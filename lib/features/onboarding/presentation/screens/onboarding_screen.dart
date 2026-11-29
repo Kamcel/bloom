@@ -1,3 +1,4 @@
+import 'package:bloom/core/router/routes.dart';
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
 import 'package:bloom/core/widgets/app_button.dart';
@@ -16,8 +17,6 @@ class OnboardingScreen extends ConsumerStatefulWidget {
   final List<OnboardingQuestionsPage> pages;
   final VoidCallback? onCompleted;
 
-  // Defaults to the titles/subtitles in onboarding_constants.dart, so the
-  // router does not need to (and should not) pass its own copies.
   const OnboardingScreen({
     super.key,
     this.pages = onboardingQuestions,
@@ -29,7 +28,6 @@ class OnboardingScreen extends ConsumerStatefulWidget {
 }
 
 class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
-  // Created once the saved step is known, so a returning user lands on it.
   PageController? _pageController;
 
   @override
@@ -47,11 +45,11 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   }
 
   void _listenToStepChanges() {
-    // Only fires when the step itself changes, not on every keystroke.
     ref.listen(
       onboardingControllerProvider.select((a) => a.value?.currentStep),
       (previous, next) {
         final pc = _pageController;
+
         if (next == null || pc == null || !pc.hasClients) return;
         if (pc.page?.round() == next) return;
 
@@ -66,12 +64,10 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
 
   Future<void> _goNextOrFinish() async {
     final controller = ref.read(onboardingControllerProvider.notifier);
-
-    // Read at tap time so we always see the latest answers.
     final onboardingState = ref.read(onboardingControllerProvider).value;
+
     if (onboardingState == null || onboardingState.isSubmitting) return;
 
-    // Validate required information before moving forward.
     final validationError = switch (onboardingState.currentStep) {
       0 => controller.validatePersonalInformation(onboardingState.data),
       1 => controller.validatePregnancyInformation(onboardingState.data),
@@ -83,41 +79,53 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       return;
     }
 
-    try {
-      if (onboardingState.currentStep < OnboardingController.totalSteps - 1) {
+    if (onboardingState.currentStep < OnboardingController.totalSteps - 1) {
+      try {
         await controller.nextStep();
-        return;
+      } catch (e, stack) {
+        debugPrint('Next step error: $e');
+        debugPrintStack(stackTrace: stack);
+        _showMessage('We could not save your progress.');
       }
+      return;
+    }
 
-      // Page 3 contains optional pregnancy history information.
+    try {
+      debugPrint('Finishing onboarding...');
+
       await controller.completeOnboarding();
+
+      debugPrint('Onboarding completion method returned.');
 
       if (!mounted) return;
 
-      widget.onCompleted?.call();
+      debugPrint('Navigating to sign-up.');
 
-      if (widget.onCompleted == null) {
-        _showMessage('Your onboarding information has been saved.');
-      }
-    } catch (error) {
+      context.go(Routes.signUpScreen);
+    } catch (e, stack) {
+      debugPrint('Finish onboarding error: $e');
+      debugPrintStack(stackTrace: stack);
+
       _showMessage('We could not save your progress. Please try again.');
     }
   }
 
   Future<void> _handleBack() async {
     final onboardingState = ref.read(onboardingControllerProvider).value;
+
     if (onboardingState == null) return;
 
     if (onboardingState.currentStep > 0) {
       try {
         await ref.read(onboardingControllerProvider.notifier).previousStep();
-      } catch (error) {
+      } catch (error, stackTrace) {
+        debugPrint('Onboarding back error: $error');
+        debugPrintStack(stackTrace: stackTrace);
+
         _showMessage('We could not save your progress. Please try again.');
       }
-    } else {
-      if (context.canPop()) {
-        context.pop();
-      }
+    } else if (context.canPop()) {
+      context.pop();
     }
   }
 
@@ -141,8 +149,6 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
 
     final colors = Theme.of(context).colorScheme;
 
-    // Watch only what this screen draws. Watching the whole state rebuilt the
-    // screen on every keystroke and on every autosave.
     final view = ref.watch(
       onboardingControllerProvider.select(
         (a) => (
@@ -189,6 +195,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     }
 
     final totalSteps = widget.pages.length;
+
     final pageController = _pageController ??= PageController(
       initialPage: view.step.clamp(0, totalSteps - 1).toInt(),
     );

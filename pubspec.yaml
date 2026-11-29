@@ -52,6 +52,8 @@ dependencies:
   sqlite3_flutter_libs: ^0.6.0+eol
   supabase_flutter: ^2.18.3
   flutter_dotenv: ^6.0.2
+  font_awesome_flutter: ^11.0.0
+  sign_in_button: ^5.0.0
 
 dev_dependencies:
   flutter_test:

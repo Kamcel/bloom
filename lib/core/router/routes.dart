@@ -15,4 +15,7 @@ class Routes {
   static const String forgotPasswordScreen = '/forgotPasswordScreen';
   static const String resetPasswordScreen = '/resetPasswordScreen';
   static const String createNewPasswordScreen = '/createNewPasswordScreen';
+
+  //Feature screens
+  static const String homeScreen = '/homeScreen';
 }

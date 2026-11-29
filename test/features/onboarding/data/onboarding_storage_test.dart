@@ -58,14 +58,33 @@ void main() {
       expect(loaded.currentStep, 1);
     });
 
-    test('completing onboarding clears the saved progress', () async {
-      await storage.saveProgress(data: validPersonal(), currentStep: 2);
+    test(
+      'completing onboarding keeps the answers so sign-up can use them',
+      () async {
+        await storage.saveProgress(data: validPersonal(), currentStep: 2);
 
-      await storage.completeOnboarding();
+        await storage.completeOnboarding();
 
-      expect(await storage.loadProgress(), isNull);
-      expect((await db.settingsDao.getSettings())!.onboardingCompleted, isTrue);
-    });
+        final loaded = (await storage.loadProgress())!;
+        expect(loaded.data.name, 'Amina');
+        expect(loaded.currentStep, 0);
+        expect(
+          (await db.settingsDao.getSettings())!.onboardingCompleted,
+          isTrue,
+        );
+        expect(await storage.isOnboardingComplete(), isTrue);
+      },
+    );
+
+    test(
+      'isOnboardingComplete is false until onboarding is completed',
+      () async {
+        expect(await storage.isOnboardingComplete(), isFalse);
+
+        await storage.saveProgress(data: validPersonal(), currentStep: 1);
+        expect(await storage.isOnboardingComplete(), isFalse);
+      },
+    );
 
     test('clearProgress removes the saved answers', () async {
       await storage.saveProgress(data: validPersonal(), currentStep: 1);
@@ -101,7 +120,8 @@ void main() {
       expect(loaded.currentStep, 1);
 
       await repository.completeOnboarding();
-      expect(await repository.loadProgress(), isNull);
+      expect((await repository.loadProgress())!.data, validPersonal());
+      expect(await repository.isOnboardingCompleted(), isTrue);
 
       await repository.saveProgress(
         data: const OnboardingData(name: 'x'),

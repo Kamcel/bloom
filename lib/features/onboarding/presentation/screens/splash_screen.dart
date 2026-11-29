@@ -1,11 +1,11 @@
-
 import 'package:bloom/core/router/routes.dart';
-import 'package:bloom/core/theme/app_dimension.dart';
-import 'package:bloom/core/theme/app_responsiveness.dart';
 import 'package:bloom/core/theme/app_utils.dart';
-import 'package:bloom/features/auth/presentation/controllers/auth_controller.dart';
+import 'package:bloom/features/auth/data/models/auth_state.dart';
+
+import 'package:bloom/features/auth/presentation/providers/auth_controller.dart';
 import 'package:bloom/features/auth/presentation/providers/auth_providers.dart';
-import 'package:bloom/features/onboarding/data/providers/onboarding_provider.dart';
+
+import 'package:bloom/features/onboarding/presentation/providers/onboarding_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -44,12 +44,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
     _scaleAnimation = Tween<double>(
       begin: 0.94,
       end: 1.0,
-    ).animate(
-      CurvedAnimation(
-        parent: _controller,
-        curve: Curves.easeOutCubic,
-      ),
-    );
+    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOutCubic));
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
@@ -101,14 +96,12 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
       // No authenticated session: check local onboarding completion.
       final onboardingRepository = ref.read(onboardingRepositoryProvider);
 
-      final onboardingCompleted =
-          await onboardingRepository.isOnboardingCompleted();
+      final onboardingCompleted = await onboardingRepository
+          .isOnboardingCompleted();
 
       if (!mounted || _didNavigate) return;
 
-      _navigate(
-        onboardingCompleted ? Routes.loginScreen : Routes.welcome1,
-      );
+      _navigate(onboardingCompleted ? Routes.loginScreen : Routes.welcome1);
     } catch (error, stackTrace) {
       debugPrint('App initialization failed: $error');
       debugPrintStack(stackTrace: stackTrace);
@@ -149,7 +142,8 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
             scale: _scaleAnimation,
             child: SvgPicture.asset(
               'assets/images/bloom_logo.svg',
-              // Retain your original logo asset and sizing here.
+              height: 100,
+              width: 100,
             ),
           ),
         ),

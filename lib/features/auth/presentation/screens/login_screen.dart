@@ -4,13 +4,13 @@ import 'package:bloom/core/theme/app_utils.dart';
 import 'package:bloom/core/widgets/app_button.dart';
 import 'package:bloom/features/auth/data/models/auth_state.dart';
 import 'package:bloom/features/auth/presentation/providers/auth_controller.dart';
-
 import 'package:bloom/features/auth/presentation/widgets/auth_textfield.dart';
 import 'package:bloom/features/auth/presentation/widgets/logo_and_tagline.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
+import 'package:sign_in_button/sign_in_button.dart';
 
 class LoginScreen extends ConsumerStatefulWidget {
   const LoginScreen({super.key});
@@ -140,7 +140,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       );
     });
 
-    // Read the current authentication state.
     final authState = ref.watch(authControllerProvider);
 
     final isLoading = authState.maybeWhen(
@@ -268,16 +267,19 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 Gap.vMin,
 
                 // GOOGLE SIGN IN
-                AppButton(
-                  label: 'Continue with Google',
-                  isLoading: isLoading,
-                  isEnabled: !isLoading,
-                  icon: PhosphorIcon(PhosphorIcons.googleLogo),
-                  onPressed: _onGoogleLoginPressed,
+                SizedBox(
+                  width: double.infinity,
+                  height: AppSize.buttonLarge,
+                  child: SignInButton(
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(999),
+                    ),
+
+                    Buttons.google,
+                    onPressed: _onGoogleLoginPressed,
+                  ),
                 ),
-
-                const SizedBox(height: AppSpacing.standard),
-
+                Gap.vGroup,
                 // SIGN UP NAVIGATION
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,

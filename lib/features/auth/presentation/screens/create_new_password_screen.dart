@@ -157,8 +157,17 @@ class _CreateNewPasswordScreenState
         .maybeWhen(authenticated: (_) => true, orElse: () => false);
 
     if (isAuthenticated) {
+      // The reset link signed the user in. End that session so they log in
+      // with the new password instead of arriving at the login screen while
+      // already signed in.
+      await ref.read(authControllerProvider.notifier).signOut();
+
+      if (!mounted) return;
+
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Your password has been updated.')),
+        const SnackBar(
+          content: Text('Your password has been updated. Please log in.'),
+        ),
       );
 
       context.go(Routes.loginScreen);

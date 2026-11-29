@@ -1,16 +1,19 @@
 import 'package:bloom/core/router/routes.dart';
 import 'package:bloom/core/theme/app_dimension.dart';
+
 import 'package:bloom/core/theme/app_utils.dart';
+
 import 'package:bloom/core/widgets/app_button.dart';
 import 'package:bloom/features/auth/data/models/auth_state.dart';
 import 'package:bloom/features/auth/presentation/providers/auth_controller.dart';
 import 'package:bloom/features/auth/presentation/widgets/auth_textfield.dart';
 import 'package:bloom/features/auth/presentation/widgets/logo_and_tagline.dart';
-import 'package:bloom/features/onboarding/presentation/providers/onboarding_controller.dart';
+import 'package:bloom/features/onboarding/presentation/providers/onboarding_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
+import 'package:sign_in_button/sign_in_button.dart';
 
 class SignUpScreen extends ConsumerStatefulWidget {
   const SignUpScreen({super.key});
@@ -164,9 +167,11 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
       );
       return;
     }
-    //Retrieve name collected from onboarding
-    final onboarding = ref.read(onboardingControllerProvider);
-    final name = onboarding.asData?.value.data.name?.trim();
+    // The name was collected during onboarding and is read from storage.
+    // (The onboarding controller is already gone by the time this screen
+    // opens, so reading it here would return nothing.)
+    final name = await _savedOnboardingName();
+    if (!mounted) return;
 
     if (name == null || name.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -183,6 +188,18 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
           email: _emailController.text.trim(),
           password: _passwordController.text,
         );
+  }
+
+  Future<String?> _savedOnboardingName() async {
+    try {
+      final progress = await ref
+          .read(onboardingRepositoryProvider)
+          .loadProgress();
+
+      return progress?.data.name?.trim();
+    } catch (_) {
+      return null;
+    }
   }
 
   Future<void> _onGoogleSignInPressed() async {
@@ -393,15 +410,19 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                   onPressed: _onSignUpPressed,
                 ),
 
-                Gap.vGroup,
+                Gap.vMin,
 
-                // Continue with Google button
-                AppButton(
-                  label: 'Continue with Google',
-                  isLoading: isLoading,
-                  isEnabled: !anyLoading,
-                  icon: PhosphorIcon(PhosphorIcons.googleLogo),
-                  onPressed: _onGoogleSignInPressed,
+                SizedBox(
+                  width: double.infinity,
+                  height: AppSize.buttonLarge,
+                  child: SignInButton(
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(999),
+                    ),
+
+                    Buttons.google,
+                    onPressed: _onGoogleSignInPressed,
+                  ),
                 ),
 
                 const SizedBox(height: AppSpacing.standard),

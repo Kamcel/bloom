@@ -2,6 +2,7 @@ import 'package:bloom/core/models/dating_method.dart';
 import 'package:bloom/core/router/app_router.dart';
 import 'package:bloom/core/router/routes.dart';
 import 'package:bloom/core/utils/date_util.dart';
+import 'package:bloom/features/auth/presentation/providers/auth_providers.dart';
 import 'package:bloom/features/onboarding/data/constants/onboarding_constants.dart';
 import 'package:bloom/features/onboarding/presentation/providers/onboarding_controller.dart';
 import 'package:bloom/features/onboarding/presentation/providers/onboarding_provider.dart';
@@ -9,7 +10,9 @@ import 'package:bloom/features/onboarding/presentation/screens/onboarding_screen
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../../helpers/fake_auth_repository.dart';
 import '../../../helpers/fake_onboarding_repository.dart';
 import '../../../helpers/onboarding_test.dart';
 
@@ -23,8 +26,16 @@ void _phoneScreen(WidgetTester tester) {
 }
 
 ProviderContainer _container(FakeOnboardingRepository repo) {
+  // The real router wraps every screen in AuthEventListener, which needs an
+  // auth repository. The fake keeps Supabase out of the tests.
+  final auth = FakeAuthRepository();
+  addTearDown(auth.dispose);
+
   final container = ProviderContainer(
-    overrides: [onboardingRepositoryProvider.overrideWithValue(repo)],
+    overrides: [
+      onboardingRepositoryProvider.overrideWithValue(repo),
+      authRepositoryProvider.overrideWithValue(auth),
+    ],
   );
   addTearDown(container.dispose);
   return container;
@@ -34,18 +45,30 @@ ProviderContainer _container(FakeOnboardingRepository repo) {
 Future<void> _flushAutosave(WidgetTester tester) =>
     tester.pump(const Duration(seconds: 1));
 
+/// Hosts the screen in a tiny router, because finishing onboarding calls
+/// context.go(Routes.signUpScreen).
 Future<ProviderContainer> _pumpScreen(
   WidgetTester tester,
-  FakeOnboardingRepository repo, {
-  VoidCallback? onCompleted,
-}) async {
+  FakeOnboardingRepository repo,
+) async {
   _phoneScreen(tester);
   final container = _container(repo);
+  final router = GoRouter(
+    initialLocation: '/start',
+    routes: [
+      GoRoute(path: '/start', builder: (_, __) => const OnboardingScreen()),
+      GoRoute(
+        path: Routes.signUpScreen,
+        builder: (_, __) => const Text('SIGN UP SCREEN'),
+      ),
+    ],
+  );
+  addTearDown(router.dispose);
 
   await tester.pumpWidget(
     UncontrolledProviderScope(
       container: container,
-      child: MaterialApp(home: OnboardingScreen(onCompleted: onCompleted)),
+      child: MaterialApp.router(routerConfig: router),
     ),
   );
   await tester.pumpAndSettle();
@@ -220,42 +243,39 @@ void main() {
       await _flushAutosave(tester);
     });
 
-    testWidgets('Finish completes onboarding and calls onCompleted', (
+    testWidgets('Finish completes onboarding and opens the sign-up screen', (
       tester,
     ) async {
-      var completed = 0;
       final repo = FakeOnboardingRepository(
         progress: (data: validLmp(), currentStep: 2),
       );
 
-      await _pumpScreen(tester, repo, onCompleted: () => completed++);
+      await _pumpScreen(tester, repo);
 
       await tester.tap(find.text('Finish'));
       await tester.pumpAndSettle();
 
       expect(repo.completeCalls, 1);
-      expect(completed, 1);
+      expect(find.text('SIGN UP SCREEN'), findsOneWidget);
     });
 
-    testWidgets(
-      'a failed Finish shows an error and does not call onCompleted',
-      (tester) async {
-        var completed = 0;
-        final repo = FakeOnboardingRepository(
-          progress: (data: validLmp(), currentStep: 2),
-        )..completeError = StateError('disk full');
+    testWidgets('a failed Finish shows an error and stays on the screen', (
+      tester,
+    ) async {
+      final repo = FakeOnboardingRepository(
+        progress: (data: validLmp(), currentStep: 2),
+      )..completeError = StateError('disk full');
 
-        await _pumpScreen(tester, repo, onCompleted: () => completed++);
+      await _pumpScreen(tester, repo);
 
-        await tester.tap(find.text('Finish'));
-        await tester.pumpAndSettle();
+      await tester.tap(find.text('Finish'));
+      await tester.pumpAndSettle();
 
-        expect(
-          find.text('We could not save your progress. Please try again.'),
-          findsOneWidget,
-        );
-        expect(completed, 0);
-      },
-    );
+      expect(
+        find.text('We could not save your progress. Please try again.'),
+        findsOneWidget,
+      );
+      expect(find.text('SIGN UP SCREEN'), findsNothing);
+    });
   });
 }

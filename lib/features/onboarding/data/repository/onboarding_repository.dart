@@ -24,4 +24,8 @@ class OnboardingRepository {
   Future<void> clearProgress() {
     return _storage.clearProgress();
   }
+
+  Future<bool> isOnboardingCompleted() {
+    return _storage.isOnboardingComplete();
+  }
 }

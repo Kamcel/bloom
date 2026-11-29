@@ -42,7 +42,7 @@ void main() {
       final cleared = validPersonal().copyWith(city: null);
 
       expect(cleared.city, isNull);
-      expect(cleared.name, 'Amina');
+      expect(cleared.name, 'Marcel');
     });
   });
 

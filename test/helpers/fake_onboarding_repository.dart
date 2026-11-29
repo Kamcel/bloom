@@ -43,4 +43,10 @@ class FakeOnboardingRepository implements OnboardingRepository {
   Future<void> clearProgress() async {
     clearCalls++;
   }
+
+  @override
+  Future<bool> isOnboardingCompleted() {
+    // TODO: implement isOnboardingCompleted
+    throw UnimplementedError();
+  }
 }

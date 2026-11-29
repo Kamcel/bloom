@@ -47,4 +47,10 @@ class OnboardingStorage {
   Future<void> clearProgress() {
     return _settingsDao.clearOnboardingProgress();
   }
+
+  //Check whether onboarding has been completetd
+  Future<bool> isOnboardingComplete() async {
+    final settings = await _settingsDao.getSettings();
+    return settings?.onboardingCompleted ?? false;
+  }
 }

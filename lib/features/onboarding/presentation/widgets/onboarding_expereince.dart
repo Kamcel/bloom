@@ -39,43 +39,46 @@ class _OnboardingExperienceState extends ConsumerState<OnboardingExperience> {
     final colors = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        if (widget.questionsPage.title.isNotEmpty) ...[
-          Text(
-            widget.questionsPage.title,
-            style: textTheme.headlineLarge?.copyWith(
-              color: colors.onSurface,
-              fontWeight: FontWeight.w600,
+    return SingleChildScrollView(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (widget.questionsPage.title.isNotEmpty) ...[
+            Text(
+              widget.questionsPage.title,
+              style: textTheme.headlineLarge?.copyWith(
+                color: colors.onSurface,
+                fontWeight: FontWeight.w600,
+              ),
             ),
-          ),
-          Gap.vMin,
-        ],
-        if (widget.questionsPage.subTitle.isNotEmpty) ...[
-          Text(
-            widget.questionsPage.subTitle,
-            style: textTheme.bodyLarge?.copyWith(
-              color: colors.onSurfaceVariant,
-              fontWeight: FontWeight.w400,
+            Gap.vMin,
+          ],
+          if (widget.questionsPage.subTitle.isNotEmpty) ...[
+            Text(
+              widget.questionsPage.subTitle,
+              style: textTheme.bodyLarge?.copyWith(
+                color: colors.onSurfaceVariant,
+                fontWeight: FontWeight.w400,
+              ),
             ),
+            Gap.vGroup,
+          ],
+          OnboardingExperienceContainer(
+            title: 'Yes, this is my first pregnancy',
+            subTitle:
+                "Every step is new. We'll take each one gently, together.",
+            isSelected: _isFirstPregnancy == true,
+            onTap: () => _selectOption(true),
           ),
           Gap.vGroup,
+          OnboardingExperienceContainer(
+            title: "No, I've been pregnant before",
+            subTitle: "Every pregnancy is different. We'll meet you exactly where you are.",
+            isSelected: _isFirstPregnancy == false,
+            onTap: () => _selectOption(false),
+          ),
         ],
-        OnboardingExperienceContainer(
-          title: 'Yes, this is my first pregnancy',
-          subTitle: "Every step is new. We'll take each one gently, together.",
-          isSelected: _isFirstPregnancy == true,
-          onTap: () => _selectOption(true),
-        ),
-        Gap.vGroup,
-        OnboardingExperienceContainer(
-          title: "No, I've been pregnant before",
-          subTitle: "Every pregnancy is different. We'll meet you exactly where you are.",
-          isSelected: _isFirstPregnancy == false,
-          onTap: () => _selectOption(false),
-        ),
-      ],
+      ),
     );
   }
 }

@@ -69,9 +69,11 @@ class SettingsDao extends DatabaseAccessor<AppDatabase>
     await (update(
       appSettingsTable,
     )..where((tbl) => tbl.id.equals(_defaultRowId))).write(
+      // partialData is deliberately kept: sign-up reads the user's name from
+      // it, and the other answers have to survive until they are saved to the
+      // user's account. Clear it with clearOnboardingProgress() once they are.
       const AppSettingsTableCompanion(
         onboardingCompleted: Value(true),
-        partialData: Value(null),
         currentStep: Value(0),
       ),
     );

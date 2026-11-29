@@ -62,7 +62,7 @@ class WelcomeScreen3 extends StatelessWidget {
             child: SafeArea(
               child: AppButton(
                 label: 'Get Started',
-                onPressed: () => context.go(Routes.signUpScreen),
+                onPressed: () => context.go(Routes.onboardingScreen),
               ),
             ),
           ),
