@@ -1,0 +1,42 @@
+[
+    {
+        "weekNumber": 16,
+        "trimester": "second",
+        "fruitName": "PLACEHOLDER fruit",
+        "fruitAssetPath": "assets/images/PLACEHOLDER_fruit.png",
+        "fetalAssetPath": "assets/images/PLACEHOLDER_fetal.png",
+        "babyDevelopment": {
+            "title": "PLACEHOLDER: baby development",
+            "description": "PLACEHOLDER text only. Not medical content. Replace with sourced content.",
+            "sources": [
+                {
+                    "name": "PLACEHOLDER SOURCE (replace before release)",
+                    "url": "https://example.com/placeholder",
+                    "publisher": "PLACEHOLDER"
+                }
+            ]
+        },
+        "maternalChanges": {
+            "title": "PLACEHOLDER: maternal changes",
+            "description": "PLACEHOLDER text only. Not medical content. Replace with sourced content.",
+            "sources": [
+                {
+                    "name": "PLACEHOLDER SOURCE (replace before release)",
+                    "url": "https://example.com/placeholder"
+                }
+            ]
+        },
+        "tips": [
+            {
+                "title": "PLACEHOLDER: tip",
+                "description": "PLACEHOLDER text only. Not medical content.",
+                "sources": [
+                    {
+                        "name": "PLACEHOLDER SOURCE (replace before release)",
+                        "url": "https://example.com/placeholder"
+                    }
+                ]
+            }
+        ]
+    }
+]
