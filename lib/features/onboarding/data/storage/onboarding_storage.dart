@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:bloom/core/theme/data/settings_dao.dart';
+import 'package:bloom/core/database/data/daos/settings_dao.dart';
 import 'package:bloom/features/onboarding/data/models/onboarding_data.dart';
 
 class OnboardingStorage {

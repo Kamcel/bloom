@@ -1,7 +1,11 @@
 import 'dart:io';
 
+import 'package:bloom/core/database/converters/date_only_convert.dart';
 import 'package:bloom/core/database/tables/app_settings_table.dart';
-import 'package:bloom/core/theme/data/settings_dao.dart';
+import 'package:bloom/core/database/tables/pregnancy_table.dart';
+import 'package:bloom/core/database/data/daos/pregnancy_dao.dart';
+import 'package:bloom/core/database/data/daos/settings_dao.dart';
+import 'package:bloom/core/models/dating_method.dart';
 import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
 import 'package:path/path.dart' as p;
@@ -9,15 +13,26 @@ import 'package:path_provider/path_provider.dart';
 
 part 'app_database.g.dart';
 
-@DriftDatabase(tables: [AppSettingsTable], daos: [SettingsDao])
+@DriftDatabase(
+  tables: [AppSettingsTable, PregnancyTable],
+  daos: [SettingsDao, PregnancyDao],
+)
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? _openConnection());
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
+    onCreate: (m) => m.createAll(),
+    onUpgrade: (m, from, to) async {
+      // v1 -> v2: add the permanent pregnancy record. Existing tables and
+      // rows (settings, saved onboarding answers) are left untouched.
+      if (from < 2) {
+        await m.createTable(pregnancyTable);
+      }
+    },
     beforeOpen: (details) async {
       await customStatement('PRAGMA foreign_keys = ON');
     },

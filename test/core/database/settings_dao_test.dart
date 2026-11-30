@@ -3,7 +3,7 @@
 // available there. If NativeDatabase.memory() fails to open, see
 // https://drift.simonbinder.eu/testing/ for the setup on your OS.
 import 'package:bloom/core/database/app_database.dart';
-import 'package:bloom/core/theme/data/theme_repository.dart';
+import 'package:bloom/core/database/data/theme_repository.dart';
 import 'package:bloom/core/theme/theme_state.dart';
 import 'package:drift/drift.dart' show Value;
 import 'package:drift/native.dart';

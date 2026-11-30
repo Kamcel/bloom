@@ -1,4 +1,4 @@
-import 'package:bloom/core/theme/data/settings_dao.dart';
+import 'package:bloom/core/database/data/daos/settings_dao.dart';
 import 'package:bloom/core/theme/theme_state.dart';
 
 abstract interface class ThemeRepository {

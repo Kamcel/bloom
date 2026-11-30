@@ -1,4 +1,4 @@
-import 'package:bloom/core/theme/data/theme_repository.dart';
+import 'package:bloom/core/database/data/theme_repository.dart';
 import 'package:bloom/core/theme/theme_provider.dart';
 import 'package:bloom/core/theme/theme_state.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

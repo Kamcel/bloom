@@ -369,18 +369,1035 @@ class AppSettingsTableCompanion extends UpdateCompanion<AppSettingsTableData> {
   }
 }
 
+class $PregnancyTableTable extends PregnancyTable
+    with TableInfo<$PregnancyTableTable, PregnancyTableData> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $PregnancyTableTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<DatingMethod?, String>
+  datingMethod = GeneratedColumn<String>(
+    'dating_method',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  ).withConverter<DatingMethod?>($PregnancyTableTable.$converterdatingMethodn);
+  @override
+  late final GeneratedColumnWithTypeConverter<DateTime?, String>
+  lastMenstrualPeriod =
+      GeneratedColumn<String>(
+        'last_menstrual_period',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      ).withConverter<DateTime?>(
+        $PregnancyTableTable.$converterlastMenstrualPeriodn,
+      );
+  static const VerificationMeta _cyclesRegularMeta = const VerificationMeta(
+    'cyclesRegular',
+  );
+  @override
+  late final GeneratedColumn<bool> cyclesRegular = GeneratedColumn<bool>(
+    'cycles_regular',
+    aliasedName,
+    true,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("cycles_regular" IN (0, 1))',
+    ),
+  );
+  static const VerificationMeta _cycleLengthDaysMeta = const VerificationMeta(
+    'cycleLengthDays',
+  );
+  @override
+  late final GeneratedColumn<int> cycleLengthDays = GeneratedColumn<int>(
+    'cycle_length_days',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<DateTime?, String>
+  conceptionDate = GeneratedColumn<String>(
+    'conception_date',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  ).withConverter<DateTime?>($PregnancyTableTable.$converterconceptionDaten);
+  @override
+  late final GeneratedColumnWithTypeConverter<DateTime?, String>
+  ivfTransferDate = GeneratedColumn<String>(
+    'ivf_transfer_date',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  ).withConverter<DateTime?>($PregnancyTableTable.$converterivfTransferDaten);
+  static const VerificationMeta _ivfEmbryoAgeDaysMeta = const VerificationMeta(
+    'ivfEmbryoAgeDays',
+  );
+  @override
+  late final GeneratedColumn<int> ivfEmbryoAgeDays = GeneratedColumn<int>(
+    'ivf_embryo_age_days',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<DateTime?, String>
+  ultrasoundDate = GeneratedColumn<String>(
+    'ultrasound_date',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  ).withConverter<DateTime?>($PregnancyTableTable.$converterultrasoundDaten);
+  static const VerificationMeta _ultrasoundGestationalWeeksMeta =
+      const VerificationMeta('ultrasoundGestationalWeeks');
+  @override
+  late final GeneratedColumn<int> ultrasoundGestationalWeeks =
+      GeneratedColumn<int>(
+        'ultrasound_gestational_weeks',
+        aliasedName,
+        true,
+        type: DriftSqlType.int,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _ultrasoundGestationalDaysMeta =
+      const VerificationMeta('ultrasoundGestationalDays');
+  @override
+  late final GeneratedColumn<int> ultrasoundGestationalDays =
+      GeneratedColumn<int>(
+        'ultrasound_gestational_days',
+        aliasedName,
+        true,
+        type: DriftSqlType.int,
+        requiredDuringInsert: false,
+      );
+  @override
+  late final GeneratedColumnWithTypeConverter<DateTime?, String> knownDueDate =
+      GeneratedColumn<String>(
+        'known_due_date',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      ).withConverter<DateTime?>($PregnancyTableTable.$converterknownDueDaten);
+  @override
+  late final GeneratedColumnWithTypeConverter<DateTime?, String>
+  providerConfirmedDueDate =
+      GeneratedColumn<String>(
+        'provider_confirmed_due_date',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      ).withConverter<DateTime?>(
+        $PregnancyTableTable.$converterproviderConfirmedDueDaten,
+      );
+  @override
+  late final GeneratedColumnWithTypeConverter<DateTime?, String>
+  estimatedDueDate = GeneratedColumn<String>(
+    'estimated_due_date',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  ).withConverter<DateTime?>($PregnancyTableTable.$converterestimatedDueDaten);
+  static const VerificationMeta _isFirstPregnancyMeta = const VerificationMeta(
+    'isFirstPregnancy',
+  );
+  @override
+  late final GeneratedColumn<bool> isFirstPregnancy = GeneratedColumn<bool>(
+    'is_first_pregnancy',
+    aliasedName,
+    true,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_first_pregnancy" IN (0, 1))',
+    ),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    datingMethod,
+    lastMenstrualPeriod,
+    cyclesRegular,
+    cycleLengthDays,
+    conceptionDate,
+    ivfTransferDate,
+    ivfEmbryoAgeDays,
+    ultrasoundDate,
+    ultrasoundGestationalWeeks,
+    ultrasoundGestationalDays,
+    knownDueDate,
+    providerConfirmedDueDate,
+    estimatedDueDate,
+    isFirstPregnancy,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'pregnancy_table';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<PregnancyTableData> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('cycles_regular')) {
+      context.handle(
+        _cyclesRegularMeta,
+        cyclesRegular.isAcceptableOrUnknown(
+          data['cycles_regular']!,
+          _cyclesRegularMeta,
+        ),
+      );
+    }
+    if (data.containsKey('cycle_length_days')) {
+      context.handle(
+        _cycleLengthDaysMeta,
+        cycleLengthDays.isAcceptableOrUnknown(
+          data['cycle_length_days']!,
+          _cycleLengthDaysMeta,
+        ),
+      );
+    }
+    if (data.containsKey('ivf_embryo_age_days')) {
+      context.handle(
+        _ivfEmbryoAgeDaysMeta,
+        ivfEmbryoAgeDays.isAcceptableOrUnknown(
+          data['ivf_embryo_age_days']!,
+          _ivfEmbryoAgeDaysMeta,
+        ),
+      );
+    }
+    if (data.containsKey('ultrasound_gestational_weeks')) {
+      context.handle(
+        _ultrasoundGestationalWeeksMeta,
+        ultrasoundGestationalWeeks.isAcceptableOrUnknown(
+          data['ultrasound_gestational_weeks']!,
+          _ultrasoundGestationalWeeksMeta,
+        ),
+      );
+    }
+    if (data.containsKey('ultrasound_gestational_days')) {
+      context.handle(
+        _ultrasoundGestationalDaysMeta,
+        ultrasoundGestationalDays.isAcceptableOrUnknown(
+          data['ultrasound_gestational_days']!,
+          _ultrasoundGestationalDaysMeta,
+        ),
+      );
+    }
+    if (data.containsKey('is_first_pregnancy')) {
+      context.handle(
+        _isFirstPregnancyMeta,
+        isFirstPregnancy.isAcceptableOrUnknown(
+          data['is_first_pregnancy']!,
+          _isFirstPregnancyMeta,
+        ),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  PregnancyTableData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return PregnancyTableData(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      datingMethod: $PregnancyTableTable.$converterdatingMethodn.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}dating_method'],
+        ),
+      ),
+      lastMenstrualPeriod: $PregnancyTableTable.$converterlastMenstrualPeriodn
+          .fromSql(
+            attachedDatabase.typeMapping.read(
+              DriftSqlType.string,
+              data['${effectivePrefix}last_menstrual_period'],
+            ),
+          ),
+      cyclesRegular: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}cycles_regular'],
+      ),
+      cycleLengthDays: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}cycle_length_days'],
+      ),
+      conceptionDate: $PregnancyTableTable.$converterconceptionDaten.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}conception_date'],
+        ),
+      ),
+      ivfTransferDate: $PregnancyTableTable.$converterivfTransferDaten.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}ivf_transfer_date'],
+        ),
+      ),
+      ivfEmbryoAgeDays: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}ivf_embryo_age_days'],
+      ),
+      ultrasoundDate: $PregnancyTableTable.$converterultrasoundDaten.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}ultrasound_date'],
+        ),
+      ),
+      ultrasoundGestationalWeeks: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}ultrasound_gestational_weeks'],
+      ),
+      ultrasoundGestationalDays: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}ultrasound_gestational_days'],
+      ),
+      knownDueDate: $PregnancyTableTable.$converterknownDueDaten.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}known_due_date'],
+        ),
+      ),
+      providerConfirmedDueDate: $PregnancyTableTable
+          .$converterproviderConfirmedDueDaten
+          .fromSql(
+            attachedDatabase.typeMapping.read(
+              DriftSqlType.string,
+              data['${effectivePrefix}provider_confirmed_due_date'],
+            ),
+          ),
+      estimatedDueDate: $PregnancyTableTable.$converterestimatedDueDaten
+          .fromSql(
+            attachedDatabase.typeMapping.read(
+              DriftSqlType.string,
+              data['${effectivePrefix}estimated_due_date'],
+            ),
+          ),
+      isFirstPregnancy: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_first_pregnancy'],
+      ),
+    );
+  }
+
+  @override
+  $PregnancyTableTable createAlias(String alias) {
+    return $PregnancyTableTable(attachedDatabase, alias);
+  }
+
+  static JsonTypeConverter2<DatingMethod, String, String>
+  $converterdatingMethod = const EnumNameConverter<DatingMethod>(
+    DatingMethod.values,
+  );
+  static JsonTypeConverter2<DatingMethod?, String?, String?>
+  $converterdatingMethodn = JsonTypeConverter2.asNullable(
+    $converterdatingMethod,
+  );
+  static TypeConverter<DateTime, String> $converterlastMenstrualPeriod =
+      const DateOnlyConverter();
+  static TypeConverter<DateTime?, String?> $converterlastMenstrualPeriodn =
+      NullAwareTypeConverter.wrap($converterlastMenstrualPeriod);
+  static TypeConverter<DateTime, String> $converterconceptionDate =
+      const DateOnlyConverter();
+  static TypeConverter<DateTime?, String?> $converterconceptionDaten =
+      NullAwareTypeConverter.wrap($converterconceptionDate);
+  static TypeConverter<DateTime, String> $converterivfTransferDate =
+      const DateOnlyConverter();
+  static TypeConverter<DateTime?, String?> $converterivfTransferDaten =
+      NullAwareTypeConverter.wrap($converterivfTransferDate);
+  static TypeConverter<DateTime, String> $converterultrasoundDate =
+      const DateOnlyConverter();
+  static TypeConverter<DateTime?, String?> $converterultrasoundDaten =
+      NullAwareTypeConverter.wrap($converterultrasoundDate);
+  static TypeConverter<DateTime, String> $converterknownDueDate =
+      const DateOnlyConverter();
+  static TypeConverter<DateTime?, String?> $converterknownDueDaten =
+      NullAwareTypeConverter.wrap($converterknownDueDate);
+  static TypeConverter<DateTime, String> $converterproviderConfirmedDueDate =
+      const DateOnlyConverter();
+  static TypeConverter<DateTime?, String?> $converterproviderConfirmedDueDaten =
+      NullAwareTypeConverter.wrap($converterproviderConfirmedDueDate);
+  static TypeConverter<DateTime, String> $converterestimatedDueDate =
+      const DateOnlyConverter();
+  static TypeConverter<DateTime?, String?> $converterestimatedDueDaten =
+      NullAwareTypeConverter.wrap($converterestimatedDueDate);
+}
+
+class PregnancyTableData extends DataClass
+    implements Insertable<PregnancyTableData> {
+  final int id;
+  final DatingMethod? datingMethod;
+  final DateTime? lastMenstrualPeriod;
+  final bool? cyclesRegular;
+  final int? cycleLengthDays;
+  final DateTime? conceptionDate;
+  final DateTime? ivfTransferDate;
+  final int? ivfEmbryoAgeDays;
+  final DateTime? ultrasoundDate;
+  final int? ultrasoundGestationalWeeks;
+  final int? ultrasoundGestationalDays;
+  final DateTime? knownDueDate;
+  final DateTime? providerConfirmedDueDate;
+  final DateTime? estimatedDueDate;
+  final bool? isFirstPregnancy;
+  const PregnancyTableData({
+    required this.id,
+    this.datingMethod,
+    this.lastMenstrualPeriod,
+    this.cyclesRegular,
+    this.cycleLengthDays,
+    this.conceptionDate,
+    this.ivfTransferDate,
+    this.ivfEmbryoAgeDays,
+    this.ultrasoundDate,
+    this.ultrasoundGestationalWeeks,
+    this.ultrasoundGestationalDays,
+    this.knownDueDate,
+    this.providerConfirmedDueDate,
+    this.estimatedDueDate,
+    this.isFirstPregnancy,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    if (!nullToAbsent || datingMethod != null) {
+      map['dating_method'] = Variable<String>(
+        $PregnancyTableTable.$converterdatingMethodn.toSql(datingMethod),
+      );
+    }
+    if (!nullToAbsent || lastMenstrualPeriod != null) {
+      map['last_menstrual_period'] = Variable<String>(
+        $PregnancyTableTable.$converterlastMenstrualPeriodn.toSql(
+          lastMenstrualPeriod,
+        ),
+      );
+    }
+    if (!nullToAbsent || cyclesRegular != null) {
+      map['cycles_regular'] = Variable<bool>(cyclesRegular);
+    }
+    if (!nullToAbsent || cycleLengthDays != null) {
+      map['cycle_length_days'] = Variable<int>(cycleLengthDays);
+    }
+    if (!nullToAbsent || conceptionDate != null) {
+      map['conception_date'] = Variable<String>(
+        $PregnancyTableTable.$converterconceptionDaten.toSql(conceptionDate),
+      );
+    }
+    if (!nullToAbsent || ivfTransferDate != null) {
+      map['ivf_transfer_date'] = Variable<String>(
+        $PregnancyTableTable.$converterivfTransferDaten.toSql(ivfTransferDate),
+      );
+    }
+    if (!nullToAbsent || ivfEmbryoAgeDays != null) {
+      map['ivf_embryo_age_days'] = Variable<int>(ivfEmbryoAgeDays);
+    }
+    if (!nullToAbsent || ultrasoundDate != null) {
+      map['ultrasound_date'] = Variable<String>(
+        $PregnancyTableTable.$converterultrasoundDaten.toSql(ultrasoundDate),
+      );
+    }
+    if (!nullToAbsent || ultrasoundGestationalWeeks != null) {
+      map['ultrasound_gestational_weeks'] = Variable<int>(
+        ultrasoundGestationalWeeks,
+      );
+    }
+    if (!nullToAbsent || ultrasoundGestationalDays != null) {
+      map['ultrasound_gestational_days'] = Variable<int>(
+        ultrasoundGestationalDays,
+      );
+    }
+    if (!nullToAbsent || knownDueDate != null) {
+      map['known_due_date'] = Variable<String>(
+        $PregnancyTableTable.$converterknownDueDaten.toSql(knownDueDate),
+      );
+    }
+    if (!nullToAbsent || providerConfirmedDueDate != null) {
+      map['provider_confirmed_due_date'] = Variable<String>(
+        $PregnancyTableTable.$converterproviderConfirmedDueDaten.toSql(
+          providerConfirmedDueDate,
+        ),
+      );
+    }
+    if (!nullToAbsent || estimatedDueDate != null) {
+      map['estimated_due_date'] = Variable<String>(
+        $PregnancyTableTable.$converterestimatedDueDaten.toSql(
+          estimatedDueDate,
+        ),
+      );
+    }
+    if (!nullToAbsent || isFirstPregnancy != null) {
+      map['is_first_pregnancy'] = Variable<bool>(isFirstPregnancy);
+    }
+    return map;
+  }
+
+  PregnancyTableCompanion toCompanion(bool nullToAbsent) {
+    return PregnancyTableCompanion(
+      id: Value(id),
+      datingMethod: datingMethod == null && nullToAbsent
+          ? const Value.absent()
+          : Value(datingMethod),
+      lastMenstrualPeriod: lastMenstrualPeriod == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastMenstrualPeriod),
+      cyclesRegular: cyclesRegular == null && nullToAbsent
+          ? const Value.absent()
+          : Value(cyclesRegular),
+      cycleLengthDays: cycleLengthDays == null && nullToAbsent
+          ? const Value.absent()
+          : Value(cycleLengthDays),
+      conceptionDate: conceptionDate == null && nullToAbsent
+          ? const Value.absent()
+          : Value(conceptionDate),
+      ivfTransferDate: ivfTransferDate == null && nullToAbsent
+          ? const Value.absent()
+          : Value(ivfTransferDate),
+      ivfEmbryoAgeDays: ivfEmbryoAgeDays == null && nullToAbsent
+          ? const Value.absent()
+          : Value(ivfEmbryoAgeDays),
+      ultrasoundDate: ultrasoundDate == null && nullToAbsent
+          ? const Value.absent()
+          : Value(ultrasoundDate),
+      ultrasoundGestationalWeeks:
+          ultrasoundGestationalWeeks == null && nullToAbsent
+          ? const Value.absent()
+          : Value(ultrasoundGestationalWeeks),
+      ultrasoundGestationalDays:
+          ultrasoundGestationalDays == null && nullToAbsent
+          ? const Value.absent()
+          : Value(ultrasoundGestationalDays),
+      knownDueDate: knownDueDate == null && nullToAbsent
+          ? const Value.absent()
+          : Value(knownDueDate),
+      providerConfirmedDueDate: providerConfirmedDueDate == null && nullToAbsent
+          ? const Value.absent()
+          : Value(providerConfirmedDueDate),
+      estimatedDueDate: estimatedDueDate == null && nullToAbsent
+          ? const Value.absent()
+          : Value(estimatedDueDate),
+      isFirstPregnancy: isFirstPregnancy == null && nullToAbsent
+          ? const Value.absent()
+          : Value(isFirstPregnancy),
+    );
+  }
+
+  factory PregnancyTableData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return PregnancyTableData(
+      id: serializer.fromJson<int>(json['id']),
+      datingMethod: $PregnancyTableTable.$converterdatingMethodn.fromJson(
+        serializer.fromJson<String?>(json['datingMethod']),
+      ),
+      lastMenstrualPeriod: serializer.fromJson<DateTime?>(
+        json['lastMenstrualPeriod'],
+      ),
+      cyclesRegular: serializer.fromJson<bool?>(json['cyclesRegular']),
+      cycleLengthDays: serializer.fromJson<int?>(json['cycleLengthDays']),
+      conceptionDate: serializer.fromJson<DateTime?>(json['conceptionDate']),
+      ivfTransferDate: serializer.fromJson<DateTime?>(json['ivfTransferDate']),
+      ivfEmbryoAgeDays: serializer.fromJson<int?>(json['ivfEmbryoAgeDays']),
+      ultrasoundDate: serializer.fromJson<DateTime?>(json['ultrasoundDate']),
+      ultrasoundGestationalWeeks: serializer.fromJson<int?>(
+        json['ultrasoundGestationalWeeks'],
+      ),
+      ultrasoundGestationalDays: serializer.fromJson<int?>(
+        json['ultrasoundGestationalDays'],
+      ),
+      knownDueDate: serializer.fromJson<DateTime?>(json['knownDueDate']),
+      providerConfirmedDueDate: serializer.fromJson<DateTime?>(
+        json['providerConfirmedDueDate'],
+      ),
+      estimatedDueDate: serializer.fromJson<DateTime?>(
+        json['estimatedDueDate'],
+      ),
+      isFirstPregnancy: serializer.fromJson<bool?>(json['isFirstPregnancy']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'datingMethod': serializer.toJson<String?>(
+        $PregnancyTableTable.$converterdatingMethodn.toJson(datingMethod),
+      ),
+      'lastMenstrualPeriod': serializer.toJson<DateTime?>(lastMenstrualPeriod),
+      'cyclesRegular': serializer.toJson<bool?>(cyclesRegular),
+      'cycleLengthDays': serializer.toJson<int?>(cycleLengthDays),
+      'conceptionDate': serializer.toJson<DateTime?>(conceptionDate),
+      'ivfTransferDate': serializer.toJson<DateTime?>(ivfTransferDate),
+      'ivfEmbryoAgeDays': serializer.toJson<int?>(ivfEmbryoAgeDays),
+      'ultrasoundDate': serializer.toJson<DateTime?>(ultrasoundDate),
+      'ultrasoundGestationalWeeks': serializer.toJson<int?>(
+        ultrasoundGestationalWeeks,
+      ),
+      'ultrasoundGestationalDays': serializer.toJson<int?>(
+        ultrasoundGestationalDays,
+      ),
+      'knownDueDate': serializer.toJson<DateTime?>(knownDueDate),
+      'providerConfirmedDueDate': serializer.toJson<DateTime?>(
+        providerConfirmedDueDate,
+      ),
+      'estimatedDueDate': serializer.toJson<DateTime?>(estimatedDueDate),
+      'isFirstPregnancy': serializer.toJson<bool?>(isFirstPregnancy),
+    };
+  }
+
+  PregnancyTableData copyWith({
+    int? id,
+    Value<DatingMethod?> datingMethod = const Value.absent(),
+    Value<DateTime?> lastMenstrualPeriod = const Value.absent(),
+    Value<bool?> cyclesRegular = const Value.absent(),
+    Value<int?> cycleLengthDays = const Value.absent(),
+    Value<DateTime?> conceptionDate = const Value.absent(),
+    Value<DateTime?> ivfTransferDate = const Value.absent(),
+    Value<int?> ivfEmbryoAgeDays = const Value.absent(),
+    Value<DateTime?> ultrasoundDate = const Value.absent(),
+    Value<int?> ultrasoundGestationalWeeks = const Value.absent(),
+    Value<int?> ultrasoundGestationalDays = const Value.absent(),
+    Value<DateTime?> knownDueDate = const Value.absent(),
+    Value<DateTime?> providerConfirmedDueDate = const Value.absent(),
+    Value<DateTime?> estimatedDueDate = const Value.absent(),
+    Value<bool?> isFirstPregnancy = const Value.absent(),
+  }) => PregnancyTableData(
+    id: id ?? this.id,
+    datingMethod: datingMethod.present ? datingMethod.value : this.datingMethod,
+    lastMenstrualPeriod: lastMenstrualPeriod.present
+        ? lastMenstrualPeriod.value
+        : this.lastMenstrualPeriod,
+    cyclesRegular: cyclesRegular.present
+        ? cyclesRegular.value
+        : this.cyclesRegular,
+    cycleLengthDays: cycleLengthDays.present
+        ? cycleLengthDays.value
+        : this.cycleLengthDays,
+    conceptionDate: conceptionDate.present
+        ? conceptionDate.value
+        : this.conceptionDate,
+    ivfTransferDate: ivfTransferDate.present
+        ? ivfTransferDate.value
+        : this.ivfTransferDate,
+    ivfEmbryoAgeDays: ivfEmbryoAgeDays.present
+        ? ivfEmbryoAgeDays.value
+        : this.ivfEmbryoAgeDays,
+    ultrasoundDate: ultrasoundDate.present
+        ? ultrasoundDate.value
+        : this.ultrasoundDate,
+    ultrasoundGestationalWeeks: ultrasoundGestationalWeeks.present
+        ? ultrasoundGestationalWeeks.value
+        : this.ultrasoundGestationalWeeks,
+    ultrasoundGestationalDays: ultrasoundGestationalDays.present
+        ? ultrasoundGestationalDays.value
+        : this.ultrasoundGestationalDays,
+    knownDueDate: knownDueDate.present ? knownDueDate.value : this.knownDueDate,
+    providerConfirmedDueDate: providerConfirmedDueDate.present
+        ? providerConfirmedDueDate.value
+        : this.providerConfirmedDueDate,
+    estimatedDueDate: estimatedDueDate.present
+        ? estimatedDueDate.value
+        : this.estimatedDueDate,
+    isFirstPregnancy: isFirstPregnancy.present
+        ? isFirstPregnancy.value
+        : this.isFirstPregnancy,
+  );
+  PregnancyTableData copyWithCompanion(PregnancyTableCompanion data) {
+    return PregnancyTableData(
+      id: data.id.present ? data.id.value : this.id,
+      datingMethod: data.datingMethod.present
+          ? data.datingMethod.value
+          : this.datingMethod,
+      lastMenstrualPeriod: data.lastMenstrualPeriod.present
+          ? data.lastMenstrualPeriod.value
+          : this.lastMenstrualPeriod,
+      cyclesRegular: data.cyclesRegular.present
+          ? data.cyclesRegular.value
+          : this.cyclesRegular,
+      cycleLengthDays: data.cycleLengthDays.present
+          ? data.cycleLengthDays.value
+          : this.cycleLengthDays,
+      conceptionDate: data.conceptionDate.present
+          ? data.conceptionDate.value
+          : this.conceptionDate,
+      ivfTransferDate: data.ivfTransferDate.present
+          ? data.ivfTransferDate.value
+          : this.ivfTransferDate,
+      ivfEmbryoAgeDays: data.ivfEmbryoAgeDays.present
+          ? data.ivfEmbryoAgeDays.value
+          : this.ivfEmbryoAgeDays,
+      ultrasoundDate: data.ultrasoundDate.present
+          ? data.ultrasoundDate.value
+          : this.ultrasoundDate,
+      ultrasoundGestationalWeeks: data.ultrasoundGestationalWeeks.present
+          ? data.ultrasoundGestationalWeeks.value
+          : this.ultrasoundGestationalWeeks,
+      ultrasoundGestationalDays: data.ultrasoundGestationalDays.present
+          ? data.ultrasoundGestationalDays.value
+          : this.ultrasoundGestationalDays,
+      knownDueDate: data.knownDueDate.present
+          ? data.knownDueDate.value
+          : this.knownDueDate,
+      providerConfirmedDueDate: data.providerConfirmedDueDate.present
+          ? data.providerConfirmedDueDate.value
+          : this.providerConfirmedDueDate,
+      estimatedDueDate: data.estimatedDueDate.present
+          ? data.estimatedDueDate.value
+          : this.estimatedDueDate,
+      isFirstPregnancy: data.isFirstPregnancy.present
+          ? data.isFirstPregnancy.value
+          : this.isFirstPregnancy,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PregnancyTableData(')
+          ..write('id: $id, ')
+          ..write('datingMethod: $datingMethod, ')
+          ..write('lastMenstrualPeriod: $lastMenstrualPeriod, ')
+          ..write('cyclesRegular: $cyclesRegular, ')
+          ..write('cycleLengthDays: $cycleLengthDays, ')
+          ..write('conceptionDate: $conceptionDate, ')
+          ..write('ivfTransferDate: $ivfTransferDate, ')
+          ..write('ivfEmbryoAgeDays: $ivfEmbryoAgeDays, ')
+          ..write('ultrasoundDate: $ultrasoundDate, ')
+          ..write('ultrasoundGestationalWeeks: $ultrasoundGestationalWeeks, ')
+          ..write('ultrasoundGestationalDays: $ultrasoundGestationalDays, ')
+          ..write('knownDueDate: $knownDueDate, ')
+          ..write('providerConfirmedDueDate: $providerConfirmedDueDate, ')
+          ..write('estimatedDueDate: $estimatedDueDate, ')
+          ..write('isFirstPregnancy: $isFirstPregnancy')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    datingMethod,
+    lastMenstrualPeriod,
+    cyclesRegular,
+    cycleLengthDays,
+    conceptionDate,
+    ivfTransferDate,
+    ivfEmbryoAgeDays,
+    ultrasoundDate,
+    ultrasoundGestationalWeeks,
+    ultrasoundGestationalDays,
+    knownDueDate,
+    providerConfirmedDueDate,
+    estimatedDueDate,
+    isFirstPregnancy,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is PregnancyTableData &&
+          other.id == this.id &&
+          other.datingMethod == this.datingMethod &&
+          other.lastMenstrualPeriod == this.lastMenstrualPeriod &&
+          other.cyclesRegular == this.cyclesRegular &&
+          other.cycleLengthDays == this.cycleLengthDays &&
+          other.conceptionDate == this.conceptionDate &&
+          other.ivfTransferDate == this.ivfTransferDate &&
+          other.ivfEmbryoAgeDays == this.ivfEmbryoAgeDays &&
+          other.ultrasoundDate == this.ultrasoundDate &&
+          other.ultrasoundGestationalWeeks == this.ultrasoundGestationalWeeks &&
+          other.ultrasoundGestationalDays == this.ultrasoundGestationalDays &&
+          other.knownDueDate == this.knownDueDate &&
+          other.providerConfirmedDueDate == this.providerConfirmedDueDate &&
+          other.estimatedDueDate == this.estimatedDueDate &&
+          other.isFirstPregnancy == this.isFirstPregnancy);
+}
+
+class PregnancyTableCompanion extends UpdateCompanion<PregnancyTableData> {
+  final Value<int> id;
+  final Value<DatingMethod?> datingMethod;
+  final Value<DateTime?> lastMenstrualPeriod;
+  final Value<bool?> cyclesRegular;
+  final Value<int?> cycleLengthDays;
+  final Value<DateTime?> conceptionDate;
+  final Value<DateTime?> ivfTransferDate;
+  final Value<int?> ivfEmbryoAgeDays;
+  final Value<DateTime?> ultrasoundDate;
+  final Value<int?> ultrasoundGestationalWeeks;
+  final Value<int?> ultrasoundGestationalDays;
+  final Value<DateTime?> knownDueDate;
+  final Value<DateTime?> providerConfirmedDueDate;
+  final Value<DateTime?> estimatedDueDate;
+  final Value<bool?> isFirstPregnancy;
+  const PregnancyTableCompanion({
+    this.id = const Value.absent(),
+    this.datingMethod = const Value.absent(),
+    this.lastMenstrualPeriod = const Value.absent(),
+    this.cyclesRegular = const Value.absent(),
+    this.cycleLengthDays = const Value.absent(),
+    this.conceptionDate = const Value.absent(),
+    this.ivfTransferDate = const Value.absent(),
+    this.ivfEmbryoAgeDays = const Value.absent(),
+    this.ultrasoundDate = const Value.absent(),
+    this.ultrasoundGestationalWeeks = const Value.absent(),
+    this.ultrasoundGestationalDays = const Value.absent(),
+    this.knownDueDate = const Value.absent(),
+    this.providerConfirmedDueDate = const Value.absent(),
+    this.estimatedDueDate = const Value.absent(),
+    this.isFirstPregnancy = const Value.absent(),
+  });
+  PregnancyTableCompanion.insert({
+    this.id = const Value.absent(),
+    this.datingMethod = const Value.absent(),
+    this.lastMenstrualPeriod = const Value.absent(),
+    this.cyclesRegular = const Value.absent(),
+    this.cycleLengthDays = const Value.absent(),
+    this.conceptionDate = const Value.absent(),
+    this.ivfTransferDate = const Value.absent(),
+    this.ivfEmbryoAgeDays = const Value.absent(),
+    this.ultrasoundDate = const Value.absent(),
+    this.ultrasoundGestationalWeeks = const Value.absent(),
+    this.ultrasoundGestationalDays = const Value.absent(),
+    this.knownDueDate = const Value.absent(),
+    this.providerConfirmedDueDate = const Value.absent(),
+    this.estimatedDueDate = const Value.absent(),
+    this.isFirstPregnancy = const Value.absent(),
+  });
+  static Insertable<PregnancyTableData> custom({
+    Expression<int>? id,
+    Expression<String>? datingMethod,
+    Expression<String>? lastMenstrualPeriod,
+    Expression<bool>? cyclesRegular,
+    Expression<int>? cycleLengthDays,
+    Expression<String>? conceptionDate,
+    Expression<String>? ivfTransferDate,
+    Expression<int>? ivfEmbryoAgeDays,
+    Expression<String>? ultrasoundDate,
+    Expression<int>? ultrasoundGestationalWeeks,
+    Expression<int>? ultrasoundGestationalDays,
+    Expression<String>? knownDueDate,
+    Expression<String>? providerConfirmedDueDate,
+    Expression<String>? estimatedDueDate,
+    Expression<bool>? isFirstPregnancy,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (datingMethod != null) 'dating_method': datingMethod,
+      if (lastMenstrualPeriod != null)
+        'last_menstrual_period': lastMenstrualPeriod,
+      if (cyclesRegular != null) 'cycles_regular': cyclesRegular,
+      if (cycleLengthDays != null) 'cycle_length_days': cycleLengthDays,
+      if (conceptionDate != null) 'conception_date': conceptionDate,
+      if (ivfTransferDate != null) 'ivf_transfer_date': ivfTransferDate,
+      if (ivfEmbryoAgeDays != null) 'ivf_embryo_age_days': ivfEmbryoAgeDays,
+      if (ultrasoundDate != null) 'ultrasound_date': ultrasoundDate,
+      if (ultrasoundGestationalWeeks != null)
+        'ultrasound_gestational_weeks': ultrasoundGestationalWeeks,
+      if (ultrasoundGestationalDays != null)
+        'ultrasound_gestational_days': ultrasoundGestationalDays,
+      if (knownDueDate != null) 'known_due_date': knownDueDate,
+      if (providerConfirmedDueDate != null)
+        'provider_confirmed_due_date': providerConfirmedDueDate,
+      if (estimatedDueDate != null) 'estimated_due_date': estimatedDueDate,
+      if (isFirstPregnancy != null) 'is_first_pregnancy': isFirstPregnancy,
+    });
+  }
+
+  PregnancyTableCompanion copyWith({
+    Value<int>? id,
+    Value<DatingMethod?>? datingMethod,
+    Value<DateTime?>? lastMenstrualPeriod,
+    Value<bool?>? cyclesRegular,
+    Value<int?>? cycleLengthDays,
+    Value<DateTime?>? conceptionDate,
+    Value<DateTime?>? ivfTransferDate,
+    Value<int?>? ivfEmbryoAgeDays,
+    Value<DateTime?>? ultrasoundDate,
+    Value<int?>? ultrasoundGestationalWeeks,
+    Value<int?>? ultrasoundGestationalDays,
+    Value<DateTime?>? knownDueDate,
+    Value<DateTime?>? providerConfirmedDueDate,
+    Value<DateTime?>? estimatedDueDate,
+    Value<bool?>? isFirstPregnancy,
+  }) {
+    return PregnancyTableCompanion(
+      id: id ?? this.id,
+      datingMethod: datingMethod ?? this.datingMethod,
+      lastMenstrualPeriod: lastMenstrualPeriod ?? this.lastMenstrualPeriod,
+      cyclesRegular: cyclesRegular ?? this.cyclesRegular,
+      cycleLengthDays: cycleLengthDays ?? this.cycleLengthDays,
+      conceptionDate: conceptionDate ?? this.conceptionDate,
+      ivfTransferDate: ivfTransferDate ?? this.ivfTransferDate,
+      ivfEmbryoAgeDays: ivfEmbryoAgeDays ?? this.ivfEmbryoAgeDays,
+      ultrasoundDate: ultrasoundDate ?? this.ultrasoundDate,
+      ultrasoundGestationalWeeks:
+          ultrasoundGestationalWeeks ?? this.ultrasoundGestationalWeeks,
+      ultrasoundGestationalDays:
+          ultrasoundGestationalDays ?? this.ultrasoundGestationalDays,
+      knownDueDate: knownDueDate ?? this.knownDueDate,
+      providerConfirmedDueDate:
+          providerConfirmedDueDate ?? this.providerConfirmedDueDate,
+      estimatedDueDate: estimatedDueDate ?? this.estimatedDueDate,
+      isFirstPregnancy: isFirstPregnancy ?? this.isFirstPregnancy,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (datingMethod.present) {
+      map['dating_method'] = Variable<String>(
+        $PregnancyTableTable.$converterdatingMethodn.toSql(datingMethod.value),
+      );
+    }
+    if (lastMenstrualPeriod.present) {
+      map['last_menstrual_period'] = Variable<String>(
+        $PregnancyTableTable.$converterlastMenstrualPeriodn.toSql(
+          lastMenstrualPeriod.value,
+        ),
+      );
+    }
+    if (cyclesRegular.present) {
+      map['cycles_regular'] = Variable<bool>(cyclesRegular.value);
+    }
+    if (cycleLengthDays.present) {
+      map['cycle_length_days'] = Variable<int>(cycleLengthDays.value);
+    }
+    if (conceptionDate.present) {
+      map['conception_date'] = Variable<String>(
+        $PregnancyTableTable.$converterconceptionDaten.toSql(
+          conceptionDate.value,
+        ),
+      );
+    }
+    if (ivfTransferDate.present) {
+      map['ivf_transfer_date'] = Variable<String>(
+        $PregnancyTableTable.$converterivfTransferDaten.toSql(
+          ivfTransferDate.value,
+        ),
+      );
+    }
+    if (ivfEmbryoAgeDays.present) {
+      map['ivf_embryo_age_days'] = Variable<int>(ivfEmbryoAgeDays.value);
+    }
+    if (ultrasoundDate.present) {
+      map['ultrasound_date'] = Variable<String>(
+        $PregnancyTableTable.$converterultrasoundDaten.toSql(
+          ultrasoundDate.value,
+        ),
+      );
+    }
+    if (ultrasoundGestationalWeeks.present) {
+      map['ultrasound_gestational_weeks'] = Variable<int>(
+        ultrasoundGestationalWeeks.value,
+      );
+    }
+    if (ultrasoundGestationalDays.present) {
+      map['ultrasound_gestational_days'] = Variable<int>(
+        ultrasoundGestationalDays.value,
+      );
+    }
+    if (knownDueDate.present) {
+      map['known_due_date'] = Variable<String>(
+        $PregnancyTableTable.$converterknownDueDaten.toSql(knownDueDate.value),
+      );
+    }
+    if (providerConfirmedDueDate.present) {
+      map['provider_confirmed_due_date'] = Variable<String>(
+        $PregnancyTableTable.$converterproviderConfirmedDueDaten.toSql(
+          providerConfirmedDueDate.value,
+        ),
+      );
+    }
+    if (estimatedDueDate.present) {
+      map['estimated_due_date'] = Variable<String>(
+        $PregnancyTableTable.$converterestimatedDueDaten.toSql(
+          estimatedDueDate.value,
+        ),
+      );
+    }
+    if (isFirstPregnancy.present) {
+      map['is_first_pregnancy'] = Variable<bool>(isFirstPregnancy.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PregnancyTableCompanion(')
+          ..write('id: $id, ')
+          ..write('datingMethod: $datingMethod, ')
+          ..write('lastMenstrualPeriod: $lastMenstrualPeriod, ')
+          ..write('cyclesRegular: $cyclesRegular, ')
+          ..write('cycleLengthDays: $cycleLengthDays, ')
+          ..write('conceptionDate: $conceptionDate, ')
+          ..write('ivfTransferDate: $ivfTransferDate, ')
+          ..write('ivfEmbryoAgeDays: $ivfEmbryoAgeDays, ')
+          ..write('ultrasoundDate: $ultrasoundDate, ')
+          ..write('ultrasoundGestationalWeeks: $ultrasoundGestationalWeeks, ')
+          ..write('ultrasoundGestationalDays: $ultrasoundGestationalDays, ')
+          ..write('knownDueDate: $knownDueDate, ')
+          ..write('providerConfirmedDueDate: $providerConfirmedDueDate, ')
+          ..write('estimatedDueDate: $estimatedDueDate, ')
+          ..write('isFirstPregnancy: $isFirstPregnancy')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
   late final $AppSettingsTableTable appSettingsTable = $AppSettingsTableTable(
     this,
   );
+  late final $PregnancyTableTable pregnancyTable = $PregnancyTableTable(this);
   late final SettingsDao settingsDao = SettingsDao(this as AppDatabase);
+  late final PregnancyDao pregnancyDao = PregnancyDao(this as AppDatabase);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
   @override
-  List<DatabaseSchemaEntity> get allSchemaEntities => [appSettingsTable];
+  List<DatabaseSchemaEntity> get allSchemaEntities => [
+    appSettingsTable,
+    pregnancyTable,
+  ];
 }
 
 typedef $$AppSettingsTableTableCreateCompanionBuilder =
@@ -604,10 +1621,457 @@ typedef $$AppSettingsTableTableProcessedTableManager =
       AppSettingsTableData,
       PrefetchHooks Function()
     >;
+typedef $$PregnancyTableTableCreateCompanionBuilder =
+    PregnancyTableCompanion Function({
+      Value<int> id,
+      Value<DatingMethod?> datingMethod,
+      Value<DateTime?> lastMenstrualPeriod,
+      Value<bool?> cyclesRegular,
+      Value<int?> cycleLengthDays,
+      Value<DateTime?> conceptionDate,
+      Value<DateTime?> ivfTransferDate,
+      Value<int?> ivfEmbryoAgeDays,
+      Value<DateTime?> ultrasoundDate,
+      Value<int?> ultrasoundGestationalWeeks,
+      Value<int?> ultrasoundGestationalDays,
+      Value<DateTime?> knownDueDate,
+      Value<DateTime?> providerConfirmedDueDate,
+      Value<DateTime?> estimatedDueDate,
+      Value<bool?> isFirstPregnancy,
+    });
+typedef $$PregnancyTableTableUpdateCompanionBuilder =
+    PregnancyTableCompanion Function({
+      Value<int> id,
+      Value<DatingMethod?> datingMethod,
+      Value<DateTime?> lastMenstrualPeriod,
+      Value<bool?> cyclesRegular,
+      Value<int?> cycleLengthDays,
+      Value<DateTime?> conceptionDate,
+      Value<DateTime?> ivfTransferDate,
+      Value<int?> ivfEmbryoAgeDays,
+      Value<DateTime?> ultrasoundDate,
+      Value<int?> ultrasoundGestationalWeeks,
+      Value<int?> ultrasoundGestationalDays,
+      Value<DateTime?> knownDueDate,
+      Value<DateTime?> providerConfirmedDueDate,
+      Value<DateTime?> estimatedDueDate,
+      Value<bool?> isFirstPregnancy,
+    });
+
+class $$PregnancyTableTableFilterComposer
+    extends Composer<_$AppDatabase, $PregnancyTableTable> {
+  $$PregnancyTableTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<DatingMethod?, DatingMethod, String>
+  get datingMethod => $composableBuilder(
+    column: $table.datingMethod,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<DateTime?, DateTime, String>
+  get lastMenstrualPeriod => $composableBuilder(
+    column: $table.lastMenstrualPeriod,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
+
+  ColumnFilters<bool> get cyclesRegular => $composableBuilder(
+    column: $table.cyclesRegular,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get cycleLengthDays => $composableBuilder(
+    column: $table.cycleLengthDays,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<DateTime?, DateTime, String>
+  get conceptionDate => $composableBuilder(
+    column: $table.conceptionDate,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<DateTime?, DateTime, String>
+  get ivfTransferDate => $composableBuilder(
+    column: $table.ivfTransferDate,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
+
+  ColumnFilters<int> get ivfEmbryoAgeDays => $composableBuilder(
+    column: $table.ivfEmbryoAgeDays,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<DateTime?, DateTime, String>
+  get ultrasoundDate => $composableBuilder(
+    column: $table.ultrasoundDate,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
+
+  ColumnFilters<int> get ultrasoundGestationalWeeks => $composableBuilder(
+    column: $table.ultrasoundGestationalWeeks,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get ultrasoundGestationalDays => $composableBuilder(
+    column: $table.ultrasoundGestationalDays,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<DateTime?, DateTime, String>
+  get knownDueDate => $composableBuilder(
+    column: $table.knownDueDate,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<DateTime?, DateTime, String>
+  get providerConfirmedDueDate => $composableBuilder(
+    column: $table.providerConfirmedDueDate,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<DateTime?, DateTime, String>
+  get estimatedDueDate => $composableBuilder(
+    column: $table.estimatedDueDate,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
+
+  ColumnFilters<bool> get isFirstPregnancy => $composableBuilder(
+    column: $table.isFirstPregnancy,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$PregnancyTableTableOrderingComposer
+    extends Composer<_$AppDatabase, $PregnancyTableTable> {
+  $$PregnancyTableTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get datingMethod => $composableBuilder(
+    column: $table.datingMethod,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get lastMenstrualPeriod => $composableBuilder(
+    column: $table.lastMenstrualPeriod,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get cyclesRegular => $composableBuilder(
+    column: $table.cyclesRegular,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get cycleLengthDays => $composableBuilder(
+    column: $table.cycleLengthDays,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get conceptionDate => $composableBuilder(
+    column: $table.conceptionDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get ivfTransferDate => $composableBuilder(
+    column: $table.ivfTransferDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get ivfEmbryoAgeDays => $composableBuilder(
+    column: $table.ivfEmbryoAgeDays,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get ultrasoundDate => $composableBuilder(
+    column: $table.ultrasoundDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get ultrasoundGestationalWeeks => $composableBuilder(
+    column: $table.ultrasoundGestationalWeeks,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get ultrasoundGestationalDays => $composableBuilder(
+    column: $table.ultrasoundGestationalDays,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get knownDueDate => $composableBuilder(
+    column: $table.knownDueDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get providerConfirmedDueDate => $composableBuilder(
+    column: $table.providerConfirmedDueDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get estimatedDueDate => $composableBuilder(
+    column: $table.estimatedDueDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isFirstPregnancy => $composableBuilder(
+    column: $table.isFirstPregnancy,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$PregnancyTableTableAnnotationComposer
+    extends Composer<_$AppDatabase, $PregnancyTableTable> {
+  $$PregnancyTableTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<DatingMethod?, String> get datingMethod =>
+      $composableBuilder(
+        column: $table.datingMethod,
+        builder: (column) => column,
+      );
+
+  GeneratedColumnWithTypeConverter<DateTime?, String> get lastMenstrualPeriod =>
+      $composableBuilder(
+        column: $table.lastMenstrualPeriod,
+        builder: (column) => column,
+      );
+
+  GeneratedColumn<bool> get cyclesRegular => $composableBuilder(
+    column: $table.cyclesRegular,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get cycleLengthDays => $composableBuilder(
+    column: $table.cycleLengthDays,
+    builder: (column) => column,
+  );
+
+  GeneratedColumnWithTypeConverter<DateTime?, String> get conceptionDate =>
+      $composableBuilder(
+        column: $table.conceptionDate,
+        builder: (column) => column,
+      );
+
+  GeneratedColumnWithTypeConverter<DateTime?, String> get ivfTransferDate =>
+      $composableBuilder(
+        column: $table.ivfTransferDate,
+        builder: (column) => column,
+      );
+
+  GeneratedColumn<int> get ivfEmbryoAgeDays => $composableBuilder(
+    column: $table.ivfEmbryoAgeDays,
+    builder: (column) => column,
+  );
+
+  GeneratedColumnWithTypeConverter<DateTime?, String> get ultrasoundDate =>
+      $composableBuilder(
+        column: $table.ultrasoundDate,
+        builder: (column) => column,
+      );
+
+  GeneratedColumn<int> get ultrasoundGestationalWeeks => $composableBuilder(
+    column: $table.ultrasoundGestationalWeeks,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get ultrasoundGestationalDays => $composableBuilder(
+    column: $table.ultrasoundGestationalDays,
+    builder: (column) => column,
+  );
+
+  GeneratedColumnWithTypeConverter<DateTime?, String> get knownDueDate =>
+      $composableBuilder(
+        column: $table.knownDueDate,
+        builder: (column) => column,
+      );
+
+  GeneratedColumnWithTypeConverter<DateTime?, String>
+  get providerConfirmedDueDate => $composableBuilder(
+    column: $table.providerConfirmedDueDate,
+    builder: (column) => column,
+  );
+
+  GeneratedColumnWithTypeConverter<DateTime?, String> get estimatedDueDate =>
+      $composableBuilder(
+        column: $table.estimatedDueDate,
+        builder: (column) => column,
+      );
+
+  GeneratedColumn<bool> get isFirstPregnancy => $composableBuilder(
+    column: $table.isFirstPregnancy,
+    builder: (column) => column,
+  );
+}
+
+class $$PregnancyTableTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $PregnancyTableTable,
+          PregnancyTableData,
+          $$PregnancyTableTableFilterComposer,
+          $$PregnancyTableTableOrderingComposer,
+          $$PregnancyTableTableAnnotationComposer,
+          $$PregnancyTableTableCreateCompanionBuilder,
+          $$PregnancyTableTableUpdateCompanionBuilder,
+          (
+            PregnancyTableData,
+            BaseReferences<
+              _$AppDatabase,
+              $PregnancyTableTable,
+              PregnancyTableData
+            >,
+          ),
+          PregnancyTableData,
+          PrefetchHooks Function()
+        > {
+  $$PregnancyTableTableTableManager(
+    _$AppDatabase db,
+    $PregnancyTableTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$PregnancyTableTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$PregnancyTableTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$PregnancyTableTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<DatingMethod?> datingMethod = const Value.absent(),
+                Value<DateTime?> lastMenstrualPeriod = const Value.absent(),
+                Value<bool?> cyclesRegular = const Value.absent(),
+                Value<int?> cycleLengthDays = const Value.absent(),
+                Value<DateTime?> conceptionDate = const Value.absent(),
+                Value<DateTime?> ivfTransferDate = const Value.absent(),
+                Value<int?> ivfEmbryoAgeDays = const Value.absent(),
+                Value<DateTime?> ultrasoundDate = const Value.absent(),
+                Value<int?> ultrasoundGestationalWeeks = const Value.absent(),
+                Value<int?> ultrasoundGestationalDays = const Value.absent(),
+                Value<DateTime?> knownDueDate = const Value.absent(),
+                Value<DateTime?> providerConfirmedDueDate =
+                    const Value.absent(),
+                Value<DateTime?> estimatedDueDate = const Value.absent(),
+                Value<bool?> isFirstPregnancy = const Value.absent(),
+              }) => PregnancyTableCompanion(
+                id: id,
+                datingMethod: datingMethod,
+                lastMenstrualPeriod: lastMenstrualPeriod,
+                cyclesRegular: cyclesRegular,
+                cycleLengthDays: cycleLengthDays,
+                conceptionDate: conceptionDate,
+                ivfTransferDate: ivfTransferDate,
+                ivfEmbryoAgeDays: ivfEmbryoAgeDays,
+                ultrasoundDate: ultrasoundDate,
+                ultrasoundGestationalWeeks: ultrasoundGestationalWeeks,
+                ultrasoundGestationalDays: ultrasoundGestationalDays,
+                knownDueDate: knownDueDate,
+                providerConfirmedDueDate: providerConfirmedDueDate,
+                estimatedDueDate: estimatedDueDate,
+                isFirstPregnancy: isFirstPregnancy,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<DatingMethod?> datingMethod = const Value.absent(),
+                Value<DateTime?> lastMenstrualPeriod = const Value.absent(),
+                Value<bool?> cyclesRegular = const Value.absent(),
+                Value<int?> cycleLengthDays = const Value.absent(),
+                Value<DateTime?> conceptionDate = const Value.absent(),
+                Value<DateTime?> ivfTransferDate = const Value.absent(),
+                Value<int?> ivfEmbryoAgeDays = const Value.absent(),
+                Value<DateTime?> ultrasoundDate = const Value.absent(),
+                Value<int?> ultrasoundGestationalWeeks = const Value.absent(),
+                Value<int?> ultrasoundGestationalDays = const Value.absent(),
+                Value<DateTime?> knownDueDate = const Value.absent(),
+                Value<DateTime?> providerConfirmedDueDate =
+                    const Value.absent(),
+                Value<DateTime?> estimatedDueDate = const Value.absent(),
+                Value<bool?> isFirstPregnancy = const Value.absent(),
+              }) => PregnancyTableCompanion.insert(
+                id: id,
+                datingMethod: datingMethod,
+                lastMenstrualPeriod: lastMenstrualPeriod,
+                cyclesRegular: cyclesRegular,
+                cycleLengthDays: cycleLengthDays,
+                conceptionDate: conceptionDate,
+                ivfTransferDate: ivfTransferDate,
+                ivfEmbryoAgeDays: ivfEmbryoAgeDays,
+                ultrasoundDate: ultrasoundDate,
+                ultrasoundGestationalWeeks: ultrasoundGestationalWeeks,
+                ultrasoundGestationalDays: ultrasoundGestationalDays,
+                knownDueDate: knownDueDate,
+                providerConfirmedDueDate: providerConfirmedDueDate,
+                estimatedDueDate: estimatedDueDate,
+                isFirstPregnancy: isFirstPregnancy,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$PregnancyTableTable, PregnancyTableData>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $PregnancyTableTable,
+                    PregnancyTableData
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$PregnancyTableTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $PregnancyTableTable,
+      PregnancyTableData,
+      $$PregnancyTableTableFilterComposer,
+      $$PregnancyTableTableOrderingComposer,
+      $$PregnancyTableTableAnnotationComposer,
+      $$PregnancyTableTableCreateCompanionBuilder,
+      $$PregnancyTableTableUpdateCompanionBuilder,
+      (
+        PregnancyTableData,
+        BaseReferences<_$AppDatabase, $PregnancyTableTable, PregnancyTableData>,
+      ),
+      PregnancyTableData,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
   $AppDatabaseManager(this._db);
   $$AppSettingsTableTableTableManager get appSettingsTable =>
       $$AppSettingsTableTableTableManager(_db, _db.appSettingsTable);
+  $$PregnancyTableTableTableManager get pregnancyTable =>
+      $$PregnancyTableTableTableManager(_db, _db.pregnancyTable);
 }
