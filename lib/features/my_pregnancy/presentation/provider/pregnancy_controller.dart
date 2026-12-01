@@ -1,4 +1,3 @@
-
 import 'dart:async';
 
 import 'package:bloom/features/my_pregnancy/data/models/pregnancy_record.dart';
@@ -59,9 +58,7 @@ class PregnancyController extends _$PregnancyController {
   // Watch pregnancy changes
   // ---------------------------------------------------------------------------
 
-  Future<void> _watchPregnancy(
-    PregnancyRepository repository,
-  ) async {
+  Future<void> _watchPregnancy(PregnancyRepository repository) async {
     await _pregnancySubscription?.cancel();
 
     _pregnancySubscription = repository.watchPregnancy().listen(
@@ -104,4 +101,3 @@ class PregnancyController extends _$PregnancyController {
     await loadPregnancy();
   }
 }
-
