@@ -20,7 +20,7 @@ class PregnancyRepositoryImplementation implements PregnancyRepository {
   }
 
   @override
-  Future<PregnancyRecord?> initialzeFromOnboarding() {
+  Future<PregnancyRecord?> initializeFromOnboarding() {
     return _localDataSource.initializeFromOnboarding();
   }
 

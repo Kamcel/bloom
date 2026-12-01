@@ -38,7 +38,7 @@ class PregnancyController extends _$PregnancyController {
       var record = await repository.getPregnancy();
 
       // If none exists, attempt to initialize from completed onboarding.
-      record ??= await repository.initialzeFromOnboarding();
+      record ??= await repository.initializeFromOnboarding();
 
       if (record == null) {
         state = const PregnancyState.empty();
