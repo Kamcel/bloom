@@ -7,6 +7,8 @@ import 'package:bloom/features/onboarding/data/storage/onboarding_storage.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../../../helpers/fake_onboarding_repository.dart';
+
 // All values are TEST FIXTURES.
 OnboardingData _data({DateTime? estimated, bool withDueDate = true}) =>
     OnboardingData(
@@ -54,17 +56,30 @@ void main() {
     expect(await source.getPregnancy(), isNull);
   });
 
-  test(
-    'does nothing without any due date, and can still transfer later',
-    () async {
-      await completeOnboardingWith(_data(withDueDate: false));
-      expect(await source.initializeFromOnboarding(), isNull);
-      expect(await source.getPregnancy(), isNull);
+  test('creates a record when due date is unknown', () async {
+    await completeOnboardingWith(
+      _data(withDueDate: false).copyWith(
+        datingMethod: DatingMethod.unknown,
+        lastMenstrualPeriod: null,
+        cyclesRegular: null,
+        cycleLengthDays: null,
+      ),
+    );
+    final progress = await onboarding.loadProgress();
+    expect(progress?.data.datingMethod, DatingMethod.unknown);
 
-      await completeOnboardingWith(_data());
-      expect(await source.initializeFromOnboarding(), isNotNull);
-    },
-  );
+    final record = await source.initializeFromOnboarding();
+    final row = await db.pregnancyDao.getPregnancy();
+    expect(row?.datingMethod, DatingMethod.unknown);
+
+    expect(record, isNull);
+    expect(record?.datingMethod, DatingMethod.unknown);
+    expect(record?.effectiveDueDate, isNull);
+    expect(await source.getPregnancy(), isNotNull);
+
+    await completeOnboardingWith(_data());
+    expect(await source.initializeFromOnboarding(), isNotNull);
+  });
 
   test('copies pregnancy facts from completed onboarding', () async {
     await completeOnboardingWith(_data());

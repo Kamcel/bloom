@@ -43,7 +43,6 @@ class PregnancyLocalDataSourceImpl implements PregnancyLocalDataSource {
     // 3. A record without any due date is useless, and writing it would
     //    block a later, correct transfer. Skip it.
     final record = _fromOnboarding(progress.data);
-    if (record.effectiveDueDate == null) return null;
 
     await _dao.insertIfAbsent(_toCompanion(record));
     return getPregnancy();

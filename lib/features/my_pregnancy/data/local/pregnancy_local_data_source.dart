@@ -8,8 +8,8 @@ abstract class PregnancyLocalDataSource {
 
   /// Copies the pregnancy answers from completed onboarding into the
   /// permanent record. Idempotent, and never overwrites an existing record.
-  /// Returns the stored record, or null if there is nothing valid to copy.
-  ///
+  /// Returns the stored record, or null if completed onboarding.
+  /// data is unavailable
   /// Must run BEFORE onboarding progress is cleared.
   Future<PregnancyRecord?> initializeFromOnboarding();
 

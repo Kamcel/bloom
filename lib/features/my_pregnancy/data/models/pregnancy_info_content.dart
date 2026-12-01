@@ -6,8 +6,8 @@ part 'pregnancy_info_content.g.dart';
 
 /// A reusable educational block (title + text + the sources behind it).
 @freezed
+@JsonSerializable(checked: true, explicitToJson: true)
 abstract class PregnancyInfoContent with _$PregnancyInfoContent {
-  @JsonSerializable(checked: true, explicitToJson: true)
   const factory PregnancyInfoContent({
     required String title,
     required String description,

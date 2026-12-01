@@ -10,8 +10,8 @@ enum Trimester { first, second, third }
 /// Everything Bloom needs to show one pregnancy week.
 /// Asset paths are stored per week (repeated across grouped ranges).
 @freezed
+@JsonSerializable(checked: true, explicitToJson: true)
 abstract class PregnancyWeekData with _$PregnancyWeekData {
-  @JsonSerializable(checked: true, explicitToJson: true)
   const factory PregnancyWeekData({
     required int weekNumber,
     required Trimester trimester,

@@ -12,8 +12,8 @@ enum MeasurementMethod { crownRump, crownToHeel }
 /// A sourced reference value. Bloom never calculates these.
 /// The "≈" is added by the presentation layer, never stored here.
 @freezed
+@JsonSerializable(checked: true, explicitToJson: true)
 abstract class PregnancyMeasurement with _$PregnancyMeasurement {
-  @JsonSerializable(checked: true, explicitToJson: true)
   const factory PregnancyMeasurement({
     required double value,
     required MeasurementUnit unit,
