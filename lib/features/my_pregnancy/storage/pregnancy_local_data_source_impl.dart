@@ -37,14 +37,23 @@ class PregnancyLocalDataSourceImpl implements PregnancyLocalDataSource {
 
     // 2. Only completed onboarding counts, never half-answered progress.
     if (!await _onboarding.isOnboardingComplete()) return null;
-    final progress = await _onboarding.loadProgress();
-    if (progress == null) return null;
 
-    // 3. A record without any due date is useless, and writing it would
-    //    block a later, correct transfer. Skip it.
-    final record = _fromOnboarding(progress.data);
+    // 3. Saved answers must exist and be readable. Unreadable data is
+    //    treated as unavailable rather than crashing the caller.
+    final OnboardingData data;
+    try {
+      final progress = await _onboarding.loadProgress();
+      if (progress == null) return null;
+      data = progress.data;
+    } on FormatException {
+      return null;
+    } on TypeError {
+      return null;
+    }
 
-    await _dao.insertIfAbsent(_toCompanion(record));
+    // 4. A missing due date is valid (e.g. DatingMethod.unknown). The
+    //    record is created anyway; the due date can be added later.
+    await _dao.insertIfAbsent(_toCompanion(_fromOnboarding(data)));
     return getPregnancy();
   }
 

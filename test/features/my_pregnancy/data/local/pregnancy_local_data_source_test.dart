@@ -7,8 +7,6 @@ import 'package:bloom/features/onboarding/data/storage/onboarding_storage.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../../../helpers/fake_onboarding_repository.dart';
-
 // All values are TEST FIXTURES.
 OnboardingData _data({DateTime? estimated, bool withDueDate = true}) =>
     OnboardingData(
@@ -56,29 +54,55 @@ void main() {
     expect(await source.getPregnancy(), isNull);
   });
 
-  test('creates a record when due date is unknown', () async {
+  test('DatingMethod.unknown creates a record with no due date', () async {
     await completeOnboardingWith(
-      _data(withDueDate: false).copyWith(
+      const OnboardingData(
         datingMethod: DatingMethod.unknown,
-        lastMenstrualPeriod: null,
-        cyclesRegular: null,
-        cycleLengthDays: null,
+        isFirstPregnancy: false,
       ),
     );
-    final progress = await onboarding.loadProgress();
-    expect(progress?.data.datingMethod, DatingMethod.unknown);
 
     final record = await source.initializeFromOnboarding();
-    final row = await db.pregnancyDao.getPregnancy();
-    expect(row?.datingMethod, DatingMethod.unknown);
 
-    expect(record, isNull);
+    expect(record, isNotNull);
     expect(record?.datingMethod, DatingMethod.unknown);
+    expect(record?.isFirstPregnancy, false);
     expect(record?.effectiveDueDate, isNull);
-    expect(await source.getPregnancy(), isNotNull);
+    expect(await source.getPregnancy(), record);
+  });
 
-    await completeOnboardingWith(_data());
-    expect(await source.initializeFromOnboarding(), isNotNull);
+  test(
+    'a record created without a due date is never overwritten later',
+    () async {
+      await completeOnboardingWith(
+        const OnboardingData(datingMethod: DatingMethod.unknown),
+      );
+      await source.initializeFromOnboarding();
+
+      await completeOnboardingWith(_data());
+      final again = await source.initializeFromOnboarding();
+
+      expect(again?.datingMethod, DatingMethod.unknown);
+      expect(again?.effectiveDueDate, isNull);
+    },
+  );
+
+  test('completed onboarding with no saved answers creates nothing', () async {
+    await onboarding.completeOnboarding(); // no saveProgress before this
+
+    expect(await source.initializeFromOnboarding(), isNull);
+    expect(await source.getPregnancy(), isNull);
+  });
+
+  test('unreadable saved answers create nothing', () async {
+    await db.settingsDao.saveOnboardingProgress(
+      partialData: 'this is not json',
+      currentStep: 3,
+    );
+    await onboarding.completeOnboarding();
+
+    expect(await source.initializeFromOnboarding(), isNull);
+    expect(await source.getPregnancy(), isNull);
   });
 
   test('copies pregnancy facts from completed onboarding', () async {
@@ -97,7 +121,8 @@ void main() {
 
   test('is idempotent and never overwrites an existing record', () async {
     await completeOnboardingWith(_data());
-    await source.initializeFromOnboarding();
+    final first = await source.initializeFromOnboarding();
+    expect(await source.initializeFromOnboarding(), first);
 
     await completeOnboardingWith(_data(estimated: DateTime.utc(2027, 3, 3)));
     final again = await source.initializeFromOnboarding();

@@ -8,8 +8,14 @@ abstract class PregnancyLocalDataSource {
 
   /// Copies the pregnancy answers from completed onboarding into the
   /// permanent record. Idempotent, and never overwrites an existing record.
-  /// Returns the stored record, or null if completed onboarding.
-  /// data is unavailable
+  ///
+  /// A record is created even when no due date was supplied (for example
+  /// when the dating method is unknown); the due date can be added later.
+  ///
+  /// Returns the stored record. Returns null only when completed onboarding
+  /// data is unavailable (onboarding not completed, or no saved answers) or
+  /// cannot be loaded (unreadable saved data). Nothing is written then.
+  ///
   /// Must run BEFORE onboarding progress is cleared.
   Future<PregnancyRecord?> initializeFromOnboarding();
 
