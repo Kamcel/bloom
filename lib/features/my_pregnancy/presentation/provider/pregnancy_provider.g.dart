@@ -1,0 +1,106 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'pregnancy_provider.dart';
+
+// **************************************************************************
+// RiverpodGenerator
+// **************************************************************************
+
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
+
+@ProviderFor(pregnancyLocalDataSource)
+final pregnancyLocalDataSourceProvider = PregnancyLocalDataSourceProvider._();
+
+final class PregnancyLocalDataSourceProvider
+    extends
+        $FunctionalProvider<
+          PregnancyLocalDataSource,
+          PregnancyLocalDataSource,
+          PregnancyLocalDataSource
+        >
+    with $Provider<PregnancyLocalDataSource> {
+  PregnancyLocalDataSourceProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'pregnancyLocalDataSourceProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$pregnancyLocalDataSourceHash();
+
+  @$internal
+  @override
+  $ProviderElement<PregnancyLocalDataSource> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  PregnancyLocalDataSource create(Ref ref) {
+    return pregnancyLocalDataSource(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(PregnancyLocalDataSource value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<PregnancyLocalDataSource>(value),
+    );
+  }
+}
+
+String _$pregnancyLocalDataSourceHash() =>
+    r'eddae28891966c97fc0d8675401440112bf698b3';
+
+@ProviderFor(pregnancyRepository)
+final pregnancyRepositoryProvider = PregnancyRepositoryProvider._();
+
+final class PregnancyRepositoryProvider
+    extends
+        $FunctionalProvider<
+          PregnancyRepository,
+          PregnancyRepository,
+          PregnancyRepository
+        >
+    with $Provider<PregnancyRepository> {
+  PregnancyRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'pregnancyRepositoryProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$pregnancyRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<PregnancyRepository> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  PregnancyRepository create(Ref ref) {
+    return pregnancyRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(PregnancyRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<PregnancyRepository>(value),
+    );
+  }
+}
+
+String _$pregnancyRepositoryHash() =>
+    r'5c04fef6186bf591c53df97ab60787a88340ca70';

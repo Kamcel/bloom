@@ -1,7 +1,6 @@
 import 'package:bloom/core/database/providers/database_provider.dart';
 import 'package:bloom/features/my_pregnancy/data/local/pregnancy_local_data_source.dart';
 import 'package:bloom/features/my_pregnancy/data/local/pregnancy_local_data_source_impl.dart';
-import 'package:bloom/features/my_pregnancy/data/models/pregnancy_record.dart';
 import 'package:bloom/features/my_pregnancy/data/repository/pregnancy_repository.dart';
 import 'package:bloom/features/my_pregnancy/data/repository/pregnancy_repository_implementation.dart';
 import 'package:bloom/features/onboarding/presentation/providers/onboarding_provider.dart';
