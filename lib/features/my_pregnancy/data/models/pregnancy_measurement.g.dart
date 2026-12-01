@@ -19,6 +19,14 @@ _PregnancyMeasurement _$PregnancyMeasurementFromJson(
       'method',
       (v) => $enumDecodeNullable(_$MeasurementMethodEnumMap, v),
     ),
+    imperialValue: $checkedConvert(
+      'imperialValue',
+      (v) => (v as num?)?.toDouble(),
+    ),
+    imperialUnit: $checkedConvert(
+      'imperialUnit',
+      (v) => $enumDecodeNullable(_$MeasurementUnitEnumMap, v),
+    ),
     note: $checkedConvert('note', (v) => v as String?),
     source: $checkedConvert(
       'source',
@@ -34,6 +42,8 @@ Map<String, dynamic> _$PregnancyMeasurementToJson(
   'value': instance.value,
   'unit': _$MeasurementUnitEnumMap[instance.unit]!,
   'method': _$MeasurementMethodEnumMap[instance.method],
+  'imperialValue': instance.imperialValue,
+  'imperialUnit': _$MeasurementUnitEnumMap[instance.imperialUnit],
   'note': instance.note,
   'source': instance.source.toJson(),
 };
@@ -43,9 +53,12 @@ const _$MeasurementUnitEnumMap = {
   MeasurementUnit.cm: 'cm',
   MeasurementUnit.g: 'g',
   MeasurementUnit.kg: 'kg',
+  MeasurementUnit.inch: 'in',
+  MeasurementUnit.oz: 'oz',
+  MeasurementUnit.ib: 'ib',
 };
 
 const _$MeasurementMethodEnumMap = {
   MeasurementMethod.crownRump: 'crownRump',
-  MeasurementMethod.crownToHeel: 'crownToHeel',
+  MeasurementMethod.crownToHeel: 'crownHeel',
 };

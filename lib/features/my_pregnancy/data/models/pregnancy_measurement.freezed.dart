@@ -17,7 +17,7 @@ T _$identity<T>(T value) => value;
 mixin _$PregnancyMeasurement {
 
  double get value; MeasurementUnit get unit;/// Set for lengths; null for weights.
- MeasurementMethod? get method; String? get note; MedicalSource get source;
+ MeasurementMethod? get method; double? get imperialValue; MeasurementUnit? get imperialUnit; String? get note; MedicalSource get source;
 /// Create a copy of PregnancyMeasurement
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -31,20 +31,20 @@ $PregnancyMeasurementCopyWith<PregnancyMeasurement> get copyWith => _$PregnancyM
 @override
 bool operator ==(Object other) {
   final _this = this as PregnancyMeasurement;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PregnancyMeasurement&&(identical(other.value, _this.value) || other.value == _this.value)&&(identical(other.unit, _this.unit) || other.unit == _this.unit)&&(identical(other.method, _this.method) || other.method == _this.method)&&(identical(other.note, _this.note) || other.note == _this.note)&&(identical(other.source, _this.source) || other.source == _this.source));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PregnancyMeasurement&&(identical(other.value, _this.value) || other.value == _this.value)&&(identical(other.unit, _this.unit) || other.unit == _this.unit)&&(identical(other.method, _this.method) || other.method == _this.method)&&(identical(other.imperialValue, _this.imperialValue) || other.imperialValue == _this.imperialValue)&&(identical(other.imperialUnit, _this.imperialUnit) || other.imperialUnit == _this.imperialUnit)&&(identical(other.note, _this.note) || other.note == _this.note)&&(identical(other.source, _this.source) || other.source == _this.source));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as PregnancyMeasurement;
-  return Object.hash(runtimeType,_this.value,_this.unit,_this.method,_this.note,_this.source);
+  return Object.hash(runtimeType,_this.value,_this.unit,_this.method,_this.imperialValue,_this.imperialUnit,_this.note,_this.source);
 }
 
 @override
 String toString() {
   final _this = this as PregnancyMeasurement;
-  return 'PregnancyMeasurement(value: ${_this.value}, unit: ${_this.unit}, method: ${_this.method}, note: ${_this.note}, source: ${_this.source})';
+  return 'PregnancyMeasurement(value: ${_this.value}, unit: ${_this.unit}, method: ${_this.method}, imperialValue: ${_this.imperialValue}, imperialUnit: ${_this.imperialUnit}, note: ${_this.note}, source: ${_this.source})';
 }
 
 
@@ -55,7 +55,7 @@ abstract mixin class $PregnancyMeasurementCopyWith<$Res>  {
   factory $PregnancyMeasurementCopyWith(PregnancyMeasurement value, $Res Function(PregnancyMeasurement) _then) = _$PregnancyMeasurementCopyWithImpl;
 @useResult
 $Res call({
- double value, MeasurementUnit unit, MeasurementMethod? method, String? note, MedicalSource source
+ double value, MeasurementUnit unit, MeasurementMethod? method, double? imperialValue, MeasurementUnit? imperialUnit, String? note, MedicalSource source
 });
 
 
@@ -72,12 +72,14 @@ class _$PregnancyMeasurementCopyWithImpl<$Res>
 
 /// Create a copy of PregnancyMeasurement
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? value = null,Object? unit = null,Object? method = freezed,Object? note = freezed,Object? source = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? value = null,Object? unit = null,Object? method = freezed,Object? imperialValue = freezed,Object? imperialUnit = freezed,Object? note = freezed,Object? source = null,}) {
   return _then(PregnancyMeasurement(
 value: null == value ? _self.value : value // ignore: cast_nullable_to_non_nullable
 as double,unit: null == unit ? _self.unit : unit // ignore: cast_nullable_to_non_nullable
 as MeasurementUnit,method: freezed == method ? _self.method : method // ignore: cast_nullable_to_non_nullable
-as MeasurementMethod?,note: freezed == note ? _self.note : note // ignore: cast_nullable_to_non_nullable
+as MeasurementMethod?,imperialValue: freezed == imperialValue ? _self.imperialValue : imperialValue // ignore: cast_nullable_to_non_nullable
+as double?,imperialUnit: freezed == imperialUnit ? _self.imperialUnit : imperialUnit // ignore: cast_nullable_to_non_nullable
+as MeasurementUnit?,note: freezed == note ? _self.note : note // ignore: cast_nullable_to_non_nullable
 as String?,source: null == source ? _self.source : source // ignore: cast_nullable_to_non_nullable
 as MedicalSource,
   ));
@@ -173,10 +175,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( double value,  MeasurementUnit unit,  MeasurementMethod? method,  String? note,  MedicalSource source)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( double value,  MeasurementUnit unit,  MeasurementMethod? method,  double? imperialValue,  MeasurementUnit? imperialUnit,  String? note,  MedicalSource source)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _PregnancyMeasurement() when $default != null:
-return $default(_that.value,_that.unit,_that.method,_that.note,_that.source);case _:
+return $default(_that.value,_that.unit,_that.method,_that.imperialValue,_that.imperialUnit,_that.note,_that.source);case _:
   return orElse();
 
 }
@@ -194,10 +196,10 @@ return $default(_that.value,_that.unit,_that.method,_that.note,_that.source);cas
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( double value,  MeasurementUnit unit,  MeasurementMethod? method,  String? note,  MedicalSource source)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( double value,  MeasurementUnit unit,  MeasurementMethod? method,  double? imperialValue,  MeasurementUnit? imperialUnit,  String? note,  MedicalSource source)  $default,) {final _that = this;
 switch (_that) {
 case _PregnancyMeasurement():
-return $default(_that.value,_that.unit,_that.method,_that.note,_that.source);case _:
+return $default(_that.value,_that.unit,_that.method,_that.imperialValue,_that.imperialUnit,_that.note,_that.source);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -214,10 +216,10 @@ return $default(_that.value,_that.unit,_that.method,_that.note,_that.source);cas
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( double value,  MeasurementUnit unit,  MeasurementMethod? method,  String? note,  MedicalSource source)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( double value,  MeasurementUnit unit,  MeasurementMethod? method,  double? imperialValue,  MeasurementUnit? imperialUnit,  String? note,  MedicalSource source)?  $default,) {final _that = this;
 switch (_that) {
 case _PregnancyMeasurement() when $default != null:
-return $default(_that.value,_that.unit,_that.method,_that.note,_that.source);case _:
+return $default(_that.value,_that.unit,_that.method,_that.imperialValue,_that.imperialUnit,_that.note,_that.source);case _:
   return null;
 
 }
@@ -229,13 +231,15 @@ return $default(_that.value,_that.unit,_that.method,_that.note,_that.source);cas
 
 @JsonSerializable(checked: true, explicitToJson: true)
 class _PregnancyMeasurement implements PregnancyMeasurement {
-  const _PregnancyMeasurement({required this.value, required this.unit, this.method, this.note, required this.source});
+  const _PregnancyMeasurement({required this.value, required this.unit, this.method, this.imperialValue, this.imperialUnit, this.note, required this.source});
   factory _PregnancyMeasurement.fromJson(Map<String, dynamic> json) => _$PregnancyMeasurementFromJson(json);
 
 @override final  double value;
 @override final  MeasurementUnit unit;
 /// Set for lengths; null for weights.
 @override final  MeasurementMethod? method;
+@override final  double? imperialValue;
+@override final  MeasurementUnit? imperialUnit;
 @override final  String? note;
 @override final  MedicalSource source;
 
@@ -252,18 +256,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PregnancyMeasurement&&(identical(other.value, value) || other.value == value)&&(identical(other.unit, unit) || other.unit == unit)&&(identical(other.method, method) || other.method == method)&&(identical(other.note, note) || other.note == note)&&(identical(other.source, source) || other.source == source));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PregnancyMeasurement&&(identical(other.value, value) || other.value == value)&&(identical(other.unit, unit) || other.unit == unit)&&(identical(other.method, method) || other.method == method)&&(identical(other.imperialValue, imperialValue) || other.imperialValue == imperialValue)&&(identical(other.imperialUnit, imperialUnit) || other.imperialUnit == imperialUnit)&&(identical(other.note, note) || other.note == note)&&(identical(other.source, source) || other.source == source));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,value,unit,method,note,source);
+    return Object.hash(runtimeType,value,unit,method,imperialValue,imperialUnit,note,source);
 }
 
 @override
 String toString() {
-    return 'PregnancyMeasurement(value: $value, unit: $unit, method: $method, note: $note, source: $source)';
+    return 'PregnancyMeasurement(value: $value, unit: $unit, method: $method, imperialValue: $imperialValue, imperialUnit: $imperialUnit, note: $note, source: $source)';
 }
 
 
@@ -274,7 +278,7 @@ abstract mixin class _$PregnancyMeasurementCopyWith<$Res> implements $PregnancyM
   factory _$PregnancyMeasurementCopyWith(_PregnancyMeasurement value, $Res Function(_PregnancyMeasurement) _then) = __$PregnancyMeasurementCopyWithImpl;
 @override @useResult
 $Res call({
- double value, MeasurementUnit unit, MeasurementMethod? method, String? note, MedicalSource source
+ double value, MeasurementUnit unit, MeasurementMethod? method, double? imperialValue, MeasurementUnit? imperialUnit, String? note, MedicalSource source
 });
 
 
@@ -291,12 +295,14 @@ class __$PregnancyMeasurementCopyWithImpl<$Res>
 
 /// Create a copy of PregnancyMeasurement
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? value = null,Object? unit = null,Object? method = freezed,Object? note = freezed,Object? source = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? value = null,Object? unit = null,Object? method = freezed,Object? imperialValue = freezed,Object? imperialUnit = freezed,Object? note = freezed,Object? source = null,}) {
   return _then(_PregnancyMeasurement(
 value: null == value ? _self.value : value // ignore: cast_nullable_to_non_nullable
 as double,unit: null == unit ? _self.unit : unit // ignore: cast_nullable_to_non_nullable
 as MeasurementUnit,method: freezed == method ? _self.method : method // ignore: cast_nullable_to_non_nullable
-as MeasurementMethod?,note: freezed == note ? _self.note : note // ignore: cast_nullable_to_non_nullable
+as MeasurementMethod?,imperialValue: freezed == imperialValue ? _self.imperialValue : imperialValue // ignore: cast_nullable_to_non_nullable
+as double?,imperialUnit: freezed == imperialUnit ? _self.imperialUnit : imperialUnit // ignore: cast_nullable_to_non_nullable
+as MeasurementUnit?,note: freezed == note ? _self.note : note // ignore: cast_nullable_to_non_nullable
 as String?,source: null == source ? _self.source : source // ignore: cast_nullable_to_non_nullable
 as MedicalSource,
   ));

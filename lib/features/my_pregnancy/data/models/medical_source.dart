@@ -5,8 +5,8 @@ part 'medical_source.g.dart';
 
 /// Where a medical measurement or educational statement comes from.
 @freezed
-@JsonSerializable(checked: true)
 abstract class MedicalSource with _$MedicalSource {
+  @JsonSerializable(checked: true)
   const factory MedicalSource({
     required String name,
     required String url,
