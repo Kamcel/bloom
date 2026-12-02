@@ -83,17 +83,11 @@ class _MyPregnancyScreenState extends ConsumerState<MyPregnancyScreen> {
     final minWeek = availableWeeks.first;
     final maxWeek = availableWeeks.last;
 
-    // The selector can only select weeks represented by the JSON.
-    // If the pregnancy is outside that range, show the nearest available
-    // educational content without changing the calculated pregnancy age.
-    final suggestedWeek = currentWeek == null
-        ? minWeek
-        : currentWeek.clamp(minWeek, maxWeek);
-
+    // Start the selector at Week 1.
     final selectedWeek =
         _selectedWeek != null && availableWeeks.contains(_selectedWeek)
         ? _selectedWeek!
-        : suggestedWeek;
+        : minWeek;
 
     final weekData = weeks.firstWhere(
       (week) => week.weekNumber == selectedWeek,
@@ -120,16 +114,21 @@ class _MyPregnancyScreenState extends ConsumerState<MyPregnancyScreen> {
             textColor: context.colors.textPrimary,
           ),
 
-          if (currentWeek != null && currentWeek != selectedWeek)
+          if (currentWeek != null &&
+              currentWeek != selectedWeek &&
+              currentWeek >= minWeek &&
+              currentWeek <= maxWeek)
             _InfoBanner(
-              message: currentWeek < minWeek
-                  ? 'You are currently $currentWeek weeks pregnant. Detailed weekly content starts at week $minWeek.'
-                  : 'You are currently $currentWeek weeks pregnant. You are viewing week $selectedWeek.',
+              message:
+                  'You are currently $currentWeek weeks pregnant. '
+                  'You are viewing week $selectedWeek.',
             ),
 
           if (currentWeek == null)
             const _InfoBanner(
-              message: 'Your pregnancy dates are not available yet. You can still explore the weekly information below.',
+              message:
+                  'Your pregnancy dates are not available yet. '
+                  'You can still explore the weekly information below.',
             ),
 
           _WeekOverview(week: weekData),
@@ -141,48 +140,51 @@ class _MyPregnancyScreenState extends ConsumerState<MyPregnancyScreen> {
 
           _BabyDevelopmentCard(week: weekData),
 
-          _SectionHeading(
-            title: 'Pregnancy at a glance',
-            subtitle: 'General reference information for this week.',
-          ),
+          // Fetal measurements are only displayed from Week 3.
+          if (weekData.weekNumber >= 3) ...[
+            _SectionHeading(
+              title: 'Pregnancy at a glance',
+              subtitle: 'General reference information for this week.',
+            ),
 
-          Center(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: AppSpacing.standard,
-              ),
-              child: Wrap(
-                spacing: AppSpacing.standard,
-                runSpacing: AppSpacing.standard,
-                children: [
-                  StatCard(
-                    statIcon: const Icon(Icons.straighten_rounded),
-                    title: 'Size',
-                    stat: _measurementText(weekData.fetalLength),
-                    backgroundColor: context.colors.card,
-                  ),
-                  StatCard(
-                    statIcon: const Icon(Icons.monitor_weight_outlined),
-                    title: 'Weight',
-                    stat: _measurementText(weekData.fetalWeight),
-                    backgroundColor: context.colors.card,
-                  ),
-                  StatCard(
-                    statIcon: const Icon(Icons.science_outlined),
-                    title: 'HCG',
-                    stat: _rangeText(weekData.hcgRange),
-                    backgroundColor: context.colors.card,
-                  ),
-                  StatCard(
-                    statIcon: const Icon(Icons.favorite_outline_rounded),
-                    title: 'Heart rate',
-                    stat: _heartRateText(weekData),
-                    backgroundColor: context.colors.card,
-                  ),
-                ],
+            Center(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.standard,
+                ),
+                child: Wrap(
+                  spacing: AppSpacing.standard,
+                  runSpacing: AppSpacing.standard,
+                  children: [
+                    StatCard(
+                      statIcon: const Icon(Icons.straighten_rounded),
+                      title: 'Size',
+                      stat: _measurementText(weekData.fetalLength),
+                      backgroundColor: context.colors.card,
+                    ),
+                    StatCard(
+                      statIcon: const Icon(Icons.monitor_weight_outlined),
+                      title: 'Weight',
+                      stat: _measurementText(weekData.fetalWeight),
+                      backgroundColor: context.colors.card,
+                    ),
+                    StatCard(
+                      statIcon: const Icon(Icons.science_outlined),
+                      title: 'HCG',
+                      stat: _rangeText(weekData.hcgRange),
+                      backgroundColor: context.colors.card,
+                    ),
+                    StatCard(
+                      statIcon: const Icon(Icons.favorite_outline_rounded),
+                      title: 'Heart rate',
+                      stat: _heartRateText(weekData),
+                      backgroundColor: context.colors.card,
+                    ),
+                  ],
+                ),
               ),
             ),
-          ),
+          ],
 
           const _SectionHeading(
             title: 'Your body this week',
@@ -282,6 +284,10 @@ class _WeekOverview extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final imagePath = week.weekNumber <= 2
+        ? 'assets/images/bloom_illustration_no_mask.png'
+        : week.fetalAssetPath;
+
     return Padding(
       padding: const EdgeInsets.all(AppSpacing.standard),
       child: Column(
@@ -290,7 +296,9 @@ class _WeekOverview extends StatelessWidget {
           Text('Week ${week.weekNumber}', style: context.text.headlineMedium),
           const SizedBox(height: AppSpacing.tight),
           Text(
-            week.fetalStageLabel ?? week.fruitName,
+            week.weekNumber <= 2
+                ? 'Your pregnancy journey is beginning'
+                : week.fetalStageLabel ?? week.fruitName,
             style: context.text.bodyMedium?.copyWith(
               color: context.colors.textSecondary,
             ),
@@ -299,7 +307,7 @@ class _WeekOverview extends StatelessWidget {
           ClipRRect(
             borderRadius: BorderRadius.circular(AppRadius.feature),
             child: Image.asset(
-              week.fetalAssetPath,
+              imagePath,
               width: double.infinity,
               height: 220,
               fit: BoxFit.contain,
@@ -328,13 +336,7 @@ class _BabyDevelopmentCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        color: context.colors.card,
-        borderRadius: BorderRadius.circular(AppRadius.card),
-      ),
-      child: _InformationCard(content: week.babyDevelopment),
-    );
+    return _InformationCard(content: week.babyDevelopment);
   }
 }
 
