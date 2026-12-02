@@ -20,6 +20,7 @@ class StatCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       height: 150,
+      width: 200,
       padding: const EdgeInsets.all(AppSpacing.standard),
       decoration: BoxDecoration(
         color: backgroundColor ?? context.colors.card,

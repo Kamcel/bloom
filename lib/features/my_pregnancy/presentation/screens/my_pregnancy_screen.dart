@@ -155,6 +155,7 @@ class _MyPregnancyScreenState extends ConsumerState<MyPregnancyScreen> {
                 child: Wrap(
                   spacing: AppSpacing.standard,
                   runSpacing: AppSpacing.standard,
+                  direction: Axis.horizontal,
                   children: [
                     StatCard(
                       statIcon: const Icon(Icons.straighten_rounded),
