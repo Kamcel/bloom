@@ -1,5 +1,133 @@
 [
     {
+        "weekNumber": 1,
+        "trimester": "first",
+        "fruitName": "No size comparison yet",
+        "fruitAssetPath": "assets/images/fruit_images/PLACEHOLDER_fr-wk-01t02.png",
+        "fetalAssetPath": "assets/images/fetal_images/PLACEHOLDER_fd-wk-01t02.png",
+        "fetalStageLabel": "Getting ready: your cycle begins",
+        "babyDevelopment": {
+            "title": "Your body is getting ready",
+            "description": "Pregnancy is counted from the first day of your last period, so week 1 begins before there is a baby. In weeks 1 and 2 you are not pregnant yet. Your body slowly releases more hormones and your womb prepares for a possible pregnancy. There is nothing to measure at this stage, and that is exactly as expected.",
+            "sources": [
+                {
+                    "name": "Fetal Development: Week-by-Week Stages of Pregnancy",
+                    "url": "https://my.clevelandclinic.org/health/articles/7247-fetal-development-stages-of-growth",
+                    "publisher": "Cleveland Clinic"
+                },
+                {
+                    "name": "Fetal development: MedlinePlus Medical Encyclopedia",
+                    "url": "https://medlineplus.gov/ency/article/002398.htm",
+                    "publisher": "MedlinePlus"
+                }
+            ]
+        },
+        "maternalChanges": {
+            "title": "The start of a new cycle",
+            "description": "Week 1 begins on the first day of your period, so you may be bleeding and may notice the usual changes that come with it, such as cramps, tiredness or mood shifts. Everyone's cycle is different, and some people notice very little.",
+            "sources": [
+                {
+                    "name": "Fetal Development: Week-by-Week Stages of Pregnancy",
+                    "url": "https://my.clevelandclinic.org/health/articles/7247-fetal-development-stages-of-growth",
+                    "publisher": "Cleveland Clinic"
+                }
+            ]
+        },
+        "hcgInfo": {
+            "title": "hCG: not part of the picture yet",
+            "description": "hCG is the hormone that pregnancy tests look for. It is made after an egg has been fertilised and implants in the womb, which happens later in the cycle, so there is nothing to track or measure in the first two weeks.",
+            "sources": [
+                {
+                    "name": "Human Chorionic Gonadotropin (hCG), Quantitative, Pregnancy",
+                    "url": "https://www.mayocliniclabs.com/test-catalog/overview/80678/human-chorionic-gonadotropin-hcg-quantitative-pregnancy-serum",
+                    "publisher": "Mayo Clinic Laboratories"
+                },
+                {
+                    "name": "Fetal Development: Week-by-Week Stages of Pregnancy",
+                    "url": "https://my.clevelandclinic.org/health/articles/7247-fetal-development-stages-of-growth",
+                    "publisher": "Cleveland Clinic"
+                }
+            ]
+        },
+        "tips": [
+            {
+                "title": "Ask about a daily folic acid supplement",
+                "description": "If you are trying to conceive or think you might be pregnant, the NHS advises taking 400 micrograms of folic acid every day until 12 weeks of pregnancy. If you are unsure about a medicine or supplement, ask a pharmacist, midwife or GP.",
+                "sources": [
+                    {
+                        "name": "Pregnancy vitamins and supplements - NHS",
+                        "url": "https://www.nhs.uk/pregnancy/keeping-well/pregnancy-vitamins-and-supplements/",
+                        "publisher": "NHS"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "weekNumber": 2,
+        "trimester": "first",
+        "fruitName": "No size comparison yet",
+        "fruitAssetPath": "assets/images/fruit_images/PLACEHOLDER_fr-wk-01t02.png",
+        "fetalAssetPath": "assets/images/fetal_images/PLACEHOLDER_fd-wk-01t02.png",
+        "fetalStageLabel": "Getting ready: preparing for ovulation",
+        "babyDevelopment": {
+            "title": "Preparing for ovulation",
+            "description": "Your body is still getting ready. At the end of the second week, in a typical cycle, an ovary releases an egg (ovulation). If sperm meets the egg soon after, a pregnancy can begin. Your baby's development starts in week 3, and until then there is no size or weight to share.",
+            "sources": [
+                {
+                    "name": "Fetal Development: Week-by-Week Stages of Pregnancy",
+                    "url": "https://my.clevelandclinic.org/health/articles/7247-fetal-development-stages-of-growth",
+                    "publisher": "Cleveland Clinic"
+                },
+                {
+                    "name": "Fetal development: MedlinePlus Medical Encyclopedia",
+                    "url": "https://medlineplus.gov/ency/article/002398.htm",
+                    "publisher": "MedlinePlus"
+                }
+            ]
+        },
+        "maternalChanges": {
+            "title": "Moving toward ovulation",
+            "description": "Your period usually ends and your body moves toward ovulation, which in a typical cycle happens around the end of week 2. Cycle lengths vary, so this can come earlier or later for you, and that is normal.",
+            "sources": [
+                {
+                    "name": "Fetal Development: Week-by-Week Stages of Pregnancy",
+                    "url": "https://my.clevelandclinic.org/health/articles/7247-fetal-development-stages-of-growth",
+                    "publisher": "Cleveland Clinic"
+                }
+            ]
+        },
+        "hcgInfo": {
+            "title": "hCG: not part of the picture yet",
+            "description": "hCG is the hormone that pregnancy tests look for. It is made after an egg has been fertilised and implants in the womb, which happens later in the cycle, so there is nothing to track or measure in the first two weeks.",
+            "sources": [
+                {
+                    "name": "Human Chorionic Gonadotropin (hCG), Quantitative, Pregnancy",
+                    "url": "https://www.mayocliniclabs.com/test-catalog/overview/80678/human-chorionic-gonadotropin-hcg-quantitative-pregnancy-serum",
+                    "publisher": "Mayo Clinic Laboratories"
+                },
+                {
+                    "name": "Fetal Development: Week-by-Week Stages of Pregnancy",
+                    "url": "https://my.clevelandclinic.org/health/articles/7247-fetal-development-stages-of-growth",
+                    "publisher": "Cleveland Clinic"
+                }
+            ]
+        },
+        "tips": [
+            {
+                "title": "Ask about a daily folic acid supplement",
+                "description": "If you are trying to conceive or think you might be pregnant, the NHS advises taking 400 micrograms of folic acid every day until 12 weeks of pregnancy. If you are unsure about a medicine or supplement, ask a pharmacist, midwife or GP.",
+                "sources": [
+                    {
+                        "name": "Pregnancy vitamins and supplements - NHS",
+                        "url": "https://www.nhs.uk/pregnancy/keeping-well/pregnancy-vitamins-and-supplements/",
+                        "publisher": "NHS"
+                    }
+                ]
+            }
+        ]
+    },
+    {
         "weekNumber": 3,
         "trimester": "first",
         "fruitName": "Poppy seed",
@@ -59,21 +187,7 @@
                     }
                 ]
             }
-        ],
-        "hcgRange": {
-            "minValue": 5,
-            "maxValue": 50,
-            "unit": "mIU/mL",
-            "referenceWeeks": "3",
-            "note": "Published reference interval for serum hCG by weeks since the last menstrual period. Ranges vary between laboratories and pregnancies; hCG is not routinely checked weekly and these figures must not be used to assess pregnancy viability on their own.",
-            "source": {
-                "name": "Human Chorionic Gonadotropin (hCG): Purpose & Levels",
-                "url": "https://my.clevelandclinic.org/health/diagnostics/22489-human-chorionic-gonadotropin",
-                "publisher": "Cleveland Clinic"
-            }
-        },
-        "fetalHeartRateEstimate": null,
-        "fetalHeartRateRange": null
+        ]
     },
     {
         "weekNumber": 4,
@@ -135,21 +249,7 @@
                     }
                 ]
             }
-        ],
-        "hcgRange": {
-            "minValue": 5,
-            "maxValue": 426,
-            "unit": "mIU/mL",
-            "referenceWeeks": "4",
-            "note": "Published reference interval for serum hCG by weeks since the last menstrual period. Ranges vary between laboratories and pregnancies; hCG is not routinely checked weekly and these figures must not be used to assess pregnancy viability on their own.",
-            "source": {
-                "name": "Human Chorionic Gonadotropin (hCG): Purpose & Levels",
-                "url": "https://my.clevelandclinic.org/health/diagnostics/22489-human-chorionic-gonadotropin",
-                "publisher": "Cleveland Clinic"
-            }
-        },
-        "fetalHeartRateEstimate": null,
-        "fetalHeartRateRange": null
+        ]
     },
     {
         "weekNumber": 5,
@@ -221,21 +321,7 @@
                     }
                 ]
             }
-        ],
-        "hcgRange": {
-            "minValue": 18,
-            "maxValue": 7340,
-            "unit": "mIU/mL",
-            "referenceWeeks": "5",
-            "note": "Published reference interval for serum hCG by weeks since the last menstrual period. Ranges vary between laboratories and pregnancies; hCG is not routinely checked weekly and these figures must not be used to assess pregnancy viability on their own.",
-            "source": {
-                "name": "Human Chorionic Gonadotropin (hCG): Purpose & Levels",
-                "url": "https://my.clevelandclinic.org/health/diagnostics/22489-human-chorionic-gonadotropin",
-                "publisher": "Cleveland Clinic"
-            }
-        },
-        "fetalHeartRateEstimate": null,
-        "fetalHeartRateRange": null
+        ]
     },
     {
         "weekNumber": 6,
@@ -307,30 +393,7 @@
                     }
                 ]
             }
-        ],
-        "hcgRange": {
-            "minValue": 1080,
-            "maxValue": 56500,
-            "unit": "mIU/mL",
-            "referenceWeeks": "6",
-            "note": "Published reference interval for serum hCG by weeks since the last menstrual period. Ranges vary between laboratories and pregnancies; hCG is not routinely checked weekly and these figures must not be used to assess pregnancy viability on their own.",
-            "source": {
-                "name": "Human Chorionic Gonadotropin (hCG): Purpose & Levels",
-                "url": "https://my.clevelandclinic.org/health/diagnostics/22489-human-chorionic-gonadotropin",
-                "publisher": "Cleveland Clinic"
-            }
-        },
-        "fetalHeartRateEstimate": {
-            "value": 110,
-            "unit": "bpm",
-            "note": "Approximate value read from an ISUOG educational trend chart for early gestation. It is a population reference, not an individual fetal reading or a viability criterion.",
-            "source": {
-                "name": "Basic Training: Fetal heartbeat (gestational-age heart-rate chart)",
-                "url": "https://www.isuog.org/static/uploaded/bb90c8fe-3b24-4318-8d1ae9bf49418431.pdf",
-                "publisher": "ISUOG"
-            }
-        },
-        "fetalHeartRateRange": null
+        ]
     },
     {
         "weekNumber": 7,
@@ -402,30 +465,7 @@
                     }
                 ]
             }
-        ],
-        "hcgRange": {
-            "minValue": 7650,
-            "maxValue": 229000,
-            "unit": "mIU/mL",
-            "referenceWeeks": "7–8",
-            "note": "Published reference interval for serum hCG by weeks since the last menstrual period. Ranges vary between laboratories and pregnancies; hCG is not routinely checked weekly and these figures must not be used to assess pregnancy viability on their own.",
-            "source": {
-                "name": "Human Chorionic Gonadotropin (hCG): Purpose & Levels",
-                "url": "https://my.clevelandclinic.org/health/diagnostics/22489-human-chorionic-gonadotropin",
-                "publisher": "Cleveland Clinic"
-            }
-        },
-        "fetalHeartRateEstimate": {
-            "value": 140,
-            "unit": "bpm",
-            "note": "Approximate value read from an ISUOG educational trend chart for early gestation. It is a population reference, not an individual fetal reading or a viability criterion.",
-            "source": {
-                "name": "Basic Training: Fetal heartbeat (gestational-age heart-rate chart)",
-                "url": "https://www.isuog.org/static/uploaded/bb90c8fe-3b24-4318-8d1ae9bf49418431.pdf",
-                "publisher": "ISUOG"
-            }
-        },
-        "fetalHeartRateRange": null
+        ]
     },
     {
         "weekNumber": 8,
@@ -522,30 +562,7 @@
                     }
                 ]
             }
-        ],
-        "hcgRange": {
-            "minValue": 7650,
-            "maxValue": 229000,
-            "unit": "mIU/mL",
-            "referenceWeeks": "7–8",
-            "note": "Published reference interval for serum hCG by weeks since the last menstrual period. Ranges vary between laboratories and pregnancies; hCG is not routinely checked weekly and these figures must not be used to assess pregnancy viability on their own.",
-            "source": {
-                "name": "Human Chorionic Gonadotropin (hCG): Purpose & Levels",
-                "url": "https://my.clevelandclinic.org/health/diagnostics/22489-human-chorionic-gonadotropin",
-                "publisher": "Cleveland Clinic"
-            }
-        },
-        "fetalHeartRateEstimate": {
-            "value": 168,
-            "unit": "bpm",
-            "note": "Approximate value read from an ISUOG educational trend chart for early gestation. It is a population reference, not an individual fetal reading or a viability criterion.",
-            "source": {
-                "name": "Basic Training: Fetal heartbeat (gestational-age heart-rate chart)",
-                "url": "https://www.isuog.org/static/uploaded/bb90c8fe-3b24-4318-8d1ae9bf49418431.pdf",
-                "publisher": "ISUOG"
-            }
-        },
-        "fetalHeartRateRange": null
+        ]
     },
     {
         "weekNumber": 9,
@@ -617,30 +634,7 @@
                     }
                 ]
             }
-        ],
-        "hcgRange": {
-            "minValue": 25700,
-            "maxValue": 288000,
-            "unit": "mIU/mL",
-            "referenceWeeks": "9–12",
-            "note": "Published reference interval for serum hCG by weeks since the last menstrual period. Ranges vary between laboratories and pregnancies; hCG is not routinely checked weekly and these figures must not be used to assess pregnancy viability on their own.",
-            "source": {
-                "name": "Human Chorionic Gonadotropin (hCG): Purpose & Levels",
-                "url": "https://my.clevelandclinic.org/health/diagnostics/22489-human-chorionic-gonadotropin",
-                "publisher": "Cleveland Clinic"
-            }
-        },
-        "fetalHeartRateEstimate": {
-            "value": 173,
-            "unit": "bpm",
-            "note": "Approximate value read from an ISUOG educational trend chart for early gestation. It is a population reference, not an individual fetal reading or a viability criterion.",
-            "source": {
-                "name": "Basic Training: Fetal heartbeat (gestational-age heart-rate chart)",
-                "url": "https://www.isuog.org/static/uploaded/bb90c8fe-3b24-4318-8d1ae9bf49418431.pdf",
-                "publisher": "ISUOG"
-            }
-        },
-        "fetalHeartRateRange": null
+        ]
     },
     {
         "weekNumber": 10,
@@ -737,30 +731,7 @@
                     }
                 ]
             }
-        ],
-        "hcgRange": {
-            "minValue": 25700,
-            "maxValue": 288000,
-            "unit": "mIU/mL",
-            "referenceWeeks": "9–12",
-            "note": "Published reference interval for serum hCG by weeks since the last menstrual period. Ranges vary between laboratories and pregnancies; hCG is not routinely checked weekly and these figures must not be used to assess pregnancy viability on their own.",
-            "source": {
-                "name": "Human Chorionic Gonadotropin (hCG): Purpose & Levels",
-                "url": "https://my.clevelandclinic.org/health/diagnostics/22489-human-chorionic-gonadotropin",
-                "publisher": "Cleveland Clinic"
-            }
-        },
-        "fetalHeartRateEstimate": {
-            "value": 170,
-            "unit": "bpm",
-            "note": "Approximate value read from an ISUOG educational trend chart for early gestation. It is a population reference, not an individual fetal reading or a viability criterion.",
-            "source": {
-                "name": "Basic Training: Fetal heartbeat (gestational-age heart-rate chart)",
-                "url": "https://www.isuog.org/static/uploaded/bb90c8fe-3b24-4318-8d1ae9bf49418431.pdf",
-                "publisher": "ISUOG"
-            }
-        },
-        "fetalHeartRateRange": null
+        ]
     },
     {
         "weekNumber": 11,
@@ -842,30 +813,7 @@
                     }
                 ]
             }
-        ],
-        "hcgRange": {
-            "minValue": 25700,
-            "maxValue": 288000,
-            "unit": "mIU/mL",
-            "referenceWeeks": "9–12",
-            "note": "Published reference interval for serum hCG by weeks since the last menstrual period. Ranges vary between laboratories and pregnancies; hCG is not routinely checked weekly and these figures must not be used to assess pregnancy viability on their own.",
-            "source": {
-                "name": "Human Chorionic Gonadotropin (hCG): Purpose & Levels",
-                "url": "https://my.clevelandclinic.org/health/diagnostics/22489-human-chorionic-gonadotropin",
-                "publisher": "Cleveland Clinic"
-            }
-        },
-        "fetalHeartRateEstimate": {
-            "value": 165,
-            "unit": "bpm",
-            "note": "Approximate value read from an ISUOG educational trend chart for early gestation. It is a population reference, not an individual fetal reading or a viability criterion.",
-            "source": {
-                "name": "Basic Training: Fetal heartbeat (gestational-age heart-rate chart)",
-                "url": "https://www.isuog.org/static/uploaded/bb90c8fe-3b24-4318-8d1ae9bf49418431.pdf",
-                "publisher": "ISUOG"
-            }
-        },
-        "fetalHeartRateRange": null
+        ]
     },
     {
         "weekNumber": 12,
@@ -972,30 +920,7 @@
                     }
                 ]
             }
-        ],
-        "hcgRange": {
-            "minValue": 25700,
-            "maxValue": 288000,
-            "unit": "mIU/mL",
-            "referenceWeeks": "9–12",
-            "note": "Published reference interval for serum hCG by weeks since the last menstrual period. Ranges vary between laboratories and pregnancies; hCG is not routinely checked weekly and these figures must not be used to assess pregnancy viability on their own.",
-            "source": {
-                "name": "Human Chorionic Gonadotropin (hCG): Purpose & Levels",
-                "url": "https://my.clevelandclinic.org/health/diagnostics/22489-human-chorionic-gonadotropin",
-                "publisher": "Cleveland Clinic"
-            }
-        },
-        "fetalHeartRateEstimate": {
-            "value": 158,
-            "unit": "bpm",
-            "note": "Approximate value read from an ISUOG educational trend chart for early gestation. It is a population reference, not an individual fetal reading or a viability criterion.",
-            "source": {
-                "name": "Basic Training: Fetal heartbeat (gestational-age heart-rate chart)",
-                "url": "https://www.isuog.org/static/uploaded/bb90c8fe-3b24-4318-8d1ae9bf49418431.pdf",
-                "publisher": "ISUOG"
-            }
-        },
-        "fetalHeartRateRange": null
+        ]
     },
     {
         "weekNumber": 13,
@@ -1077,30 +1002,7 @@
                     }
                 ]
             }
-        ],
-        "hcgRange": {
-            "minValue": 13300,
-            "maxValue": 254000,
-            "unit": "mIU/mL",
-            "referenceWeeks": "13–16",
-            "note": "Published reference interval for serum hCG by weeks since the last menstrual period. Ranges vary between laboratories and pregnancies; hCG is not routinely checked weekly and these figures must not be used to assess pregnancy viability on their own.",
-            "source": {
-                "name": "Human Chorionic Gonadotropin (hCG): Purpose & Levels",
-                "url": "https://my.clevelandclinic.org/health/diagnostics/22489-human-chorionic-gonadotropin",
-                "publisher": "Cleveland Clinic"
-            }
-        },
-        "fetalHeartRateEstimate": {
-            "value": 154,
-            "unit": "bpm",
-            "note": "Approximate value read from an ISUOG educational trend chart for early gestation. It is a population reference, not an individual fetal reading or a viability criterion.",
-            "source": {
-                "name": "Basic Training: Fetal heartbeat (gestational-age heart-rate chart)",
-                "url": "https://www.isuog.org/static/uploaded/bb90c8fe-3b24-4318-8d1ae9bf49418431.pdf",
-                "publisher": "ISUOG"
-            }
-        },
-        "fetalHeartRateRange": null
+        ]
     },
     {
         "weekNumber": 14,
@@ -1207,30 +1109,7 @@
                     }
                 ]
             }
-        ],
-        "hcgRange": {
-            "minValue": 13300,
-            "maxValue": 254000,
-            "unit": "mIU/mL",
-            "referenceWeeks": "13–16",
-            "note": "Published reference interval for serum hCG by weeks since the last menstrual period. Ranges vary between laboratories and pregnancies; hCG is not routinely checked weekly and these figures must not be used to assess pregnancy viability on their own.",
-            "source": {
-                "name": "Human Chorionic Gonadotropin (hCG): Purpose & Levels",
-                "url": "https://my.clevelandclinic.org/health/diagnostics/22489-human-chorionic-gonadotropin",
-                "publisher": "Cleveland Clinic"
-            }
-        },
-        "fetalHeartRateEstimate": {
-            "value": 152,
-            "unit": "bpm",
-            "note": "Approximate value read from an ISUOG educational trend chart for early gestation. It is a population reference, not an individual fetal reading or a viability criterion.",
-            "source": {
-                "name": "Basic Training: Fetal heartbeat (gestational-age heart-rate chart)",
-                "url": "https://www.isuog.org/static/uploaded/bb90c8fe-3b24-4318-8d1ae9bf49418431.pdf",
-                "publisher": "ISUOG"
-            }
-        },
-        "fetalHeartRateRange": null
+        ]
     },
     {
         "weekNumber": 15,
@@ -1312,30 +1191,7 @@
                     }
                 ]
             }
-        ],
-        "hcgRange": {
-            "minValue": 13300,
-            "maxValue": 254000,
-            "unit": "mIU/mL",
-            "referenceWeeks": "13–16",
-            "note": "Published reference interval for serum hCG by weeks since the last menstrual period. Ranges vary between laboratories and pregnancies; hCG is not routinely checked weekly and these figures must not be used to assess pregnancy viability on their own.",
-            "source": {
-                "name": "Human Chorionic Gonadotropin (hCG): Purpose & Levels",
-                "url": "https://my.clevelandclinic.org/health/diagnostics/22489-human-chorionic-gonadotropin",
-                "publisher": "Cleveland Clinic"
-            }
-        },
-        "fetalHeartRateEstimate": {
-            "value": 148,
-            "unit": "bpm",
-            "note": "Approximate value read from an ISUOG educational trend chart for early gestation. It is a population reference, not an individual fetal reading or a viability criterion.",
-            "source": {
-                "name": "Basic Training: Fetal heartbeat (gestational-age heart-rate chart)",
-                "url": "https://www.isuog.org/static/uploaded/bb90c8fe-3b24-4318-8d1ae9bf49418431.pdf",
-                "publisher": "ISUOG"
-            }
-        },
-        "fetalHeartRateRange": null
+        ]
     },
     {
         "weekNumber": 16,
@@ -1442,31 +1298,7 @@
                     }
                 ]
             }
-        ],
-        "hcgRange": {
-            "minValue": 13300,
-            "maxValue": 254000,
-            "unit": "mIU/mL",
-            "referenceWeeks": "13–16",
-            "note": "Published reference interval for serum hCG by weeks since the last menstrual period. Ranges vary between laboratories and pregnancies; hCG is not routinely checked weekly and these figures must not be used to assess pregnancy viability on their own.",
-            "source": {
-                "name": "Human Chorionic Gonadotropin (hCG): Purpose & Levels",
-                "url": "https://my.clevelandclinic.org/health/diagnostics/22489-human-chorionic-gonadotropin",
-                "publisher": "Cleveland Clinic"
-            }
-        },
-        "fetalHeartRateEstimate": null,
-        "fetalHeartRateRange": {
-            "minValue": 110,
-            "maxValue": 160,
-            "unit": "bpm",
-            "note": "General baseline reference used in fetal heart-rate monitoring. The NICE range is for intrapartum monitoring; it is not a week-specific prediction or an individual measurement. Clinical interpretation depends on gestational age and context.",
-            "source": {
-                "name": "Fetal monitoring in labour: Recommendations 1.4.15–1.4.16",
-                "url": "https://www.nice.org.uk/guidance/ng229/chapter/Recommendations",
-                "publisher": "National Institute for Health and Care Excellence (NICE)"
-            }
-        }
+        ]
     },
     {
         "weekNumber": 17,
@@ -1548,31 +1380,7 @@
                     }
                 ]
             }
-        ],
-        "hcgRange": {
-            "minValue": 4060,
-            "maxValue": 165400,
-            "unit": "mIU/mL",
-            "referenceWeeks": "17–24",
-            "note": "Published reference interval for serum hCG by weeks since the last menstrual period. Ranges vary between laboratories and pregnancies; hCG is not routinely checked weekly and these figures must not be used to assess pregnancy viability on their own.",
-            "source": {
-                "name": "Human Chorionic Gonadotropin (hCG): Purpose & Levels",
-                "url": "https://my.clevelandclinic.org/health/diagnostics/22489-human-chorionic-gonadotropin",
-                "publisher": "Cleveland Clinic"
-            }
-        },
-        "fetalHeartRateEstimate": null,
-        "fetalHeartRateRange": {
-            "minValue": 110,
-            "maxValue": 160,
-            "unit": "bpm",
-            "note": "General baseline reference used in fetal heart-rate monitoring. The NICE range is for intrapartum monitoring; it is not a week-specific prediction or an individual measurement. Clinical interpretation depends on gestational age and context.",
-            "source": {
-                "name": "Fetal monitoring in labour: Recommendations 1.4.15–1.4.16",
-                "url": "https://www.nice.org.uk/guidance/ng229/chapter/Recommendations",
-                "publisher": "National Institute for Health and Care Excellence (NICE)"
-            }
-        }
+        ]
     },
     {
         "weekNumber": 18,
@@ -1679,31 +1487,7 @@
                     }
                 ]
             }
-        ],
-        "hcgRange": {
-            "minValue": 4060,
-            "maxValue": 165400,
-            "unit": "mIU/mL",
-            "referenceWeeks": "17–24",
-            "note": "Published reference interval for serum hCG by weeks since the last menstrual period. Ranges vary between laboratories and pregnancies; hCG is not routinely checked weekly and these figures must not be used to assess pregnancy viability on their own.",
-            "source": {
-                "name": "Human Chorionic Gonadotropin (hCG): Purpose & Levels",
-                "url": "https://my.clevelandclinic.org/health/diagnostics/22489-human-chorionic-gonadotropin",
-                "publisher": "Cleveland Clinic"
-            }
-        },
-        "fetalHeartRateEstimate": null,
-        "fetalHeartRateRange": {
-            "minValue": 110,
-            "maxValue": 160,
-            "unit": "bpm",
-            "note": "General baseline reference used in fetal heart-rate monitoring. The NICE range is for intrapartum monitoring; it is not a week-specific prediction or an individual measurement. Clinical interpretation depends on gestational age and context.",
-            "source": {
-                "name": "Fetal monitoring in labour: Recommendations 1.4.15–1.4.16",
-                "url": "https://www.nice.org.uk/guidance/ng229/chapter/Recommendations",
-                "publisher": "National Institute for Health and Care Excellence (NICE)"
-            }
-        }
+        ]
     },
     {
         "weekNumber": 19,
@@ -1806,31 +1590,7 @@
                     }
                 ]
             }
-        ],
-        "hcgRange": {
-            "minValue": 4060,
-            "maxValue": 165400,
-            "unit": "mIU/mL",
-            "referenceWeeks": "17–24",
-            "note": "Published reference interval for serum hCG by weeks since the last menstrual period. Ranges vary between laboratories and pregnancies; hCG is not routinely checked weekly and these figures must not be used to assess pregnancy viability on their own.",
-            "source": {
-                "name": "Human Chorionic Gonadotropin (hCG): Purpose & Levels",
-                "url": "https://my.clevelandclinic.org/health/diagnostics/22489-human-chorionic-gonadotropin",
-                "publisher": "Cleveland Clinic"
-            }
-        },
-        "fetalHeartRateEstimate": null,
-        "fetalHeartRateRange": {
-            "minValue": 110,
-            "maxValue": 160,
-            "unit": "bpm",
-            "note": "General baseline reference used in fetal heart-rate monitoring. The NICE range is for intrapartum monitoring; it is not a week-specific prediction or an individual measurement. Clinical interpretation depends on gestational age and context.",
-            "source": {
-                "name": "Fetal monitoring in labour: Recommendations 1.4.15–1.4.16",
-                "url": "https://www.nice.org.uk/guidance/ng229/chapter/Recommendations",
-                "publisher": "National Institute for Health and Care Excellence (NICE)"
-            }
-        }
+        ]
     },
     {
         "weekNumber": 20,
@@ -1937,31 +1697,7 @@
                     }
                 ]
             }
-        ],
-        "hcgRange": {
-            "minValue": 4060,
-            "maxValue": 165400,
-            "unit": "mIU/mL",
-            "referenceWeeks": "17–24",
-            "note": "Published reference interval for serum hCG by weeks since the last menstrual period. Ranges vary between laboratories and pregnancies; hCG is not routinely checked weekly and these figures must not be used to assess pregnancy viability on their own.",
-            "source": {
-                "name": "Human Chorionic Gonadotropin (hCG): Purpose & Levels",
-                "url": "https://my.clevelandclinic.org/health/diagnostics/22489-human-chorionic-gonadotropin",
-                "publisher": "Cleveland Clinic"
-            }
-        },
-        "fetalHeartRateEstimate": null,
-        "fetalHeartRateRange": {
-            "minValue": 110,
-            "maxValue": 160,
-            "unit": "bpm",
-            "note": "General baseline reference used in fetal heart-rate monitoring. The NICE range is for intrapartum monitoring; it is not a week-specific prediction or an individual measurement. Clinical interpretation depends on gestational age and context.",
-            "source": {
-                "name": "Fetal monitoring in labour: Recommendations 1.4.15–1.4.16",
-                "url": "https://www.nice.org.uk/guidance/ng229/chapter/Recommendations",
-                "publisher": "National Institute for Health and Care Excellence (NICE)"
-            }
-        }
+        ]
     },
     {
         "weekNumber": 21,
@@ -2043,31 +1779,7 @@
                     }
                 ]
             }
-        ],
-        "hcgRange": {
-            "minValue": 4060,
-            "maxValue": 165400,
-            "unit": "mIU/mL",
-            "referenceWeeks": "17–24",
-            "note": "Published reference interval for serum hCG by weeks since the last menstrual period. Ranges vary between laboratories and pregnancies; hCG is not routinely checked weekly and these figures must not be used to assess pregnancy viability on their own.",
-            "source": {
-                "name": "Human Chorionic Gonadotropin (hCG): Purpose & Levels",
-                "url": "https://my.clevelandclinic.org/health/diagnostics/22489-human-chorionic-gonadotropin",
-                "publisher": "Cleveland Clinic"
-            }
-        },
-        "fetalHeartRateEstimate": null,
-        "fetalHeartRateRange": {
-            "minValue": 110,
-            "maxValue": 160,
-            "unit": "bpm",
-            "note": "General baseline reference used in fetal heart-rate monitoring. The NICE range is for intrapartum monitoring; it is not a week-specific prediction or an individual measurement. Clinical interpretation depends on gestational age and context.",
-            "source": {
-                "name": "Fetal monitoring in labour: Recommendations 1.4.15–1.4.16",
-                "url": "https://www.nice.org.uk/guidance/ng229/chapter/Recommendations",
-                "publisher": "National Institute for Health and Care Excellence (NICE)"
-            }
-        }
+        ]
     },
     {
         "weekNumber": 22,
@@ -2174,31 +1886,7 @@
                     }
                 ]
             }
-        ],
-        "hcgRange": {
-            "minValue": 4060,
-            "maxValue": 165400,
-            "unit": "mIU/mL",
-            "referenceWeeks": "17–24",
-            "note": "Published reference interval for serum hCG by weeks since the last menstrual period. Ranges vary between laboratories and pregnancies; hCG is not routinely checked weekly and these figures must not be used to assess pregnancy viability on their own.",
-            "source": {
-                "name": "Human Chorionic Gonadotropin (hCG): Purpose & Levels",
-                "url": "https://my.clevelandclinic.org/health/diagnostics/22489-human-chorionic-gonadotropin",
-                "publisher": "Cleveland Clinic"
-            }
-        },
-        "fetalHeartRateEstimate": null,
-        "fetalHeartRateRange": {
-            "minValue": 110,
-            "maxValue": 160,
-            "unit": "bpm",
-            "note": "General baseline reference used in fetal heart-rate monitoring. The NICE range is for intrapartum monitoring; it is not a week-specific prediction or an individual measurement. Clinical interpretation depends on gestational age and context.",
-            "source": {
-                "name": "Fetal monitoring in labour: Recommendations 1.4.15–1.4.16",
-                "url": "https://www.nice.org.uk/guidance/ng229/chapter/Recommendations",
-                "publisher": "National Institute for Health and Care Excellence (NICE)"
-            }
-        }
+        ]
     },
     {
         "weekNumber": 23,
@@ -2280,31 +1968,7 @@
                     }
                 ]
             }
-        ],
-        "hcgRange": {
-            "minValue": 4060,
-            "maxValue": 165400,
-            "unit": "mIU/mL",
-            "referenceWeeks": "17–24",
-            "note": "Published reference interval for serum hCG by weeks since the last menstrual period. Ranges vary between laboratories and pregnancies; hCG is not routinely checked weekly and these figures must not be used to assess pregnancy viability on their own.",
-            "source": {
-                "name": "Human Chorionic Gonadotropin (hCG): Purpose & Levels",
-                "url": "https://my.clevelandclinic.org/health/diagnostics/22489-human-chorionic-gonadotropin",
-                "publisher": "Cleveland Clinic"
-            }
-        },
-        "fetalHeartRateEstimate": null,
-        "fetalHeartRateRange": {
-            "minValue": 110,
-            "maxValue": 160,
-            "unit": "bpm",
-            "note": "General baseline reference used in fetal heart-rate monitoring. The NICE range is for intrapartum monitoring; it is not a week-specific prediction or an individual measurement. Clinical interpretation depends on gestational age and context.",
-            "source": {
-                "name": "Fetal monitoring in labour: Recommendations 1.4.15–1.4.16",
-                "url": "https://www.nice.org.uk/guidance/ng229/chapter/Recommendations",
-                "publisher": "National Institute for Health and Care Excellence (NICE)"
-            }
-        }
+        ]
     },
     {
         "weekNumber": 24,
@@ -2411,31 +2075,7 @@
                     }
                 ]
             }
-        ],
-        "hcgRange": {
-            "minValue": 4060,
-            "maxValue": 165400,
-            "unit": "mIU/mL",
-            "referenceWeeks": "17–24",
-            "note": "Published reference interval for serum hCG by weeks since the last menstrual period. Ranges vary between laboratories and pregnancies; hCG is not routinely checked weekly and these figures must not be used to assess pregnancy viability on their own.",
-            "source": {
-                "name": "Human Chorionic Gonadotropin (hCG): Purpose & Levels",
-                "url": "https://my.clevelandclinic.org/health/diagnostics/22489-human-chorionic-gonadotropin",
-                "publisher": "Cleveland Clinic"
-            }
-        },
-        "fetalHeartRateEstimate": null,
-        "fetalHeartRateRange": {
-            "minValue": 110,
-            "maxValue": 160,
-            "unit": "bpm",
-            "note": "General baseline reference used in fetal heart-rate monitoring. The NICE range is for intrapartum monitoring; it is not a week-specific prediction or an individual measurement. Clinical interpretation depends on gestational age and context.",
-            "source": {
-                "name": "Fetal monitoring in labour: Recommendations 1.4.15–1.4.16",
-                "url": "https://www.nice.org.uk/guidance/ng229/chapter/Recommendations",
-                "publisher": "National Institute for Health and Care Excellence (NICE)"
-            }
-        }
+        ]
     },
     {
         "weekNumber": 25,
@@ -2532,31 +2172,7 @@
                     }
                 ]
             }
-        ],
-        "hcgRange": {
-            "minValue": 3640,
-            "maxValue": 117000,
-            "unit": "mIU/mL",
-            "referenceWeeks": "25–40",
-            "note": "Published reference interval for serum hCG by weeks since the last menstrual period. Ranges vary between laboratories and pregnancies; hCG is not routinely checked weekly and these figures must not be used to assess pregnancy viability on their own.",
-            "source": {
-                "name": "Human Chorionic Gonadotropin (hCG): Purpose & Levels",
-                "url": "https://my.clevelandclinic.org/health/diagnostics/22489-human-chorionic-gonadotropin",
-                "publisher": "Cleveland Clinic"
-            }
-        },
-        "fetalHeartRateEstimate": null,
-        "fetalHeartRateRange": {
-            "minValue": 110,
-            "maxValue": 160,
-            "unit": "bpm",
-            "note": "General baseline reference used in fetal heart-rate monitoring. The NICE range is for intrapartum monitoring; it is not a week-specific prediction or an individual measurement. Clinical interpretation depends on gestational age and context.",
-            "source": {
-                "name": "Fetal monitoring in labour: Recommendations 1.4.15–1.4.16",
-                "url": "https://www.nice.org.uk/guidance/ng229/chapter/Recommendations",
-                "publisher": "National Institute for Health and Care Excellence (NICE)"
-            }
-        }
+        ]
     },
     {
         "weekNumber": 26,
@@ -2673,31 +2289,7 @@
                     }
                 ]
             }
-        ],
-        "hcgRange": {
-            "minValue": 3640,
-            "maxValue": 117000,
-            "unit": "mIU/mL",
-            "referenceWeeks": "25–40",
-            "note": "Published reference interval for serum hCG by weeks since the last menstrual period. Ranges vary between laboratories and pregnancies; hCG is not routinely checked weekly and these figures must not be used to assess pregnancy viability on their own.",
-            "source": {
-                "name": "Human Chorionic Gonadotropin (hCG): Purpose & Levels",
-                "url": "https://my.clevelandclinic.org/health/diagnostics/22489-human-chorionic-gonadotropin",
-                "publisher": "Cleveland Clinic"
-            }
-        },
-        "fetalHeartRateEstimate": null,
-        "fetalHeartRateRange": {
-            "minValue": 110,
-            "maxValue": 160,
-            "unit": "bpm",
-            "note": "General baseline reference used in fetal heart-rate monitoring. The NICE range is for intrapartum monitoring; it is not a week-specific prediction or an individual measurement. Clinical interpretation depends on gestational age and context.",
-            "source": {
-                "name": "Fetal monitoring in labour: Recommendations 1.4.15–1.4.16",
-                "url": "https://www.nice.org.uk/guidance/ng229/chapter/Recommendations",
-                "publisher": "National Institute for Health and Care Excellence (NICE)"
-            }
-        }
+        ]
     },
     {
         "weekNumber": 27,
@@ -2794,31 +2386,7 @@
                     }
                 ]
             }
-        ],
-        "hcgRange": {
-            "minValue": 3640,
-            "maxValue": 117000,
-            "unit": "mIU/mL",
-            "referenceWeeks": "25–40",
-            "note": "Published reference interval for serum hCG by weeks since the last menstrual period. Ranges vary between laboratories and pregnancies; hCG is not routinely checked weekly and these figures must not be used to assess pregnancy viability on their own.",
-            "source": {
-                "name": "Human Chorionic Gonadotropin (hCG): Purpose & Levels",
-                "url": "https://my.clevelandclinic.org/health/diagnostics/22489-human-chorionic-gonadotropin",
-                "publisher": "Cleveland Clinic"
-            }
-        },
-        "fetalHeartRateEstimate": null,
-        "fetalHeartRateRange": {
-            "minValue": 110,
-            "maxValue": 160,
-            "unit": "bpm",
-            "note": "General baseline reference used in fetal heart-rate monitoring. The NICE range is for intrapartum monitoring; it is not a week-specific prediction or an individual measurement. Clinical interpretation depends on gestational age and context.",
-            "source": {
-                "name": "Fetal monitoring in labour: Recommendations 1.4.15–1.4.16",
-                "url": "https://www.nice.org.uk/guidance/ng229/chapter/Recommendations",
-                "publisher": "National Institute for Health and Care Excellence (NICE)"
-            }
-        }
+        ]
     },
     {
         "weekNumber": 28,
@@ -2935,31 +2503,7 @@
                     }
                 ]
             }
-        ],
-        "hcgRange": {
-            "minValue": 3640,
-            "maxValue": 117000,
-            "unit": "mIU/mL",
-            "referenceWeeks": "25–40",
-            "note": "Published reference interval for serum hCG by weeks since the last menstrual period. Ranges vary between laboratories and pregnancies; hCG is not routinely checked weekly and these figures must not be used to assess pregnancy viability on their own.",
-            "source": {
-                "name": "Human Chorionic Gonadotropin (hCG): Purpose & Levels",
-                "url": "https://my.clevelandclinic.org/health/diagnostics/22489-human-chorionic-gonadotropin",
-                "publisher": "Cleveland Clinic"
-            }
-        },
-        "fetalHeartRateEstimate": null,
-        "fetalHeartRateRange": {
-            "minValue": 110,
-            "maxValue": 160,
-            "unit": "bpm",
-            "note": "General baseline reference used in fetal heart-rate monitoring. The NICE range is for intrapartum monitoring; it is not a week-specific prediction or an individual measurement. Clinical interpretation depends on gestational age and context.",
-            "source": {
-                "name": "Fetal monitoring in labour: Recommendations 1.4.15–1.4.16",
-                "url": "https://www.nice.org.uk/guidance/ng229/chapter/Recommendations",
-                "publisher": "National Institute for Health and Care Excellence (NICE)"
-            }
-        }
+        ]
     },
     {
         "weekNumber": 29,
@@ -3051,31 +2595,7 @@
                     }
                 ]
             }
-        ],
-        "hcgRange": {
-            "minValue": 3640,
-            "maxValue": 117000,
-            "unit": "mIU/mL",
-            "referenceWeeks": "25–40",
-            "note": "Published reference interval for serum hCG by weeks since the last menstrual period. Ranges vary between laboratories and pregnancies; hCG is not routinely checked weekly and these figures must not be used to assess pregnancy viability on their own.",
-            "source": {
-                "name": "Human Chorionic Gonadotropin (hCG): Purpose & Levels",
-                "url": "https://my.clevelandclinic.org/health/diagnostics/22489-human-chorionic-gonadotropin",
-                "publisher": "Cleveland Clinic"
-            }
-        },
-        "fetalHeartRateEstimate": null,
-        "fetalHeartRateRange": {
-            "minValue": 110,
-            "maxValue": 160,
-            "unit": "bpm",
-            "note": "General baseline reference used in fetal heart-rate monitoring. The NICE range is for intrapartum monitoring; it is not a week-specific prediction or an individual measurement. Clinical interpretation depends on gestational age and context.",
-            "source": {
-                "name": "Fetal monitoring in labour: Recommendations 1.4.15–1.4.16",
-                "url": "https://www.nice.org.uk/guidance/ng229/chapter/Recommendations",
-                "publisher": "National Institute for Health and Care Excellence (NICE)"
-            }
-        }
+        ]
     },
     {
         "weekNumber": 30,
@@ -3192,31 +2712,7 @@
                     }
                 ]
             }
-        ],
-        "hcgRange": {
-            "minValue": 3640,
-            "maxValue": 117000,
-            "unit": "mIU/mL",
-            "referenceWeeks": "25–40",
-            "note": "Published reference interval for serum hCG by weeks since the last menstrual period. Ranges vary between laboratories and pregnancies; hCG is not routinely checked weekly and these figures must not be used to assess pregnancy viability on their own.",
-            "source": {
-                "name": "Human Chorionic Gonadotropin (hCG): Purpose & Levels",
-                "url": "https://my.clevelandclinic.org/health/diagnostics/22489-human-chorionic-gonadotropin",
-                "publisher": "Cleveland Clinic"
-            }
-        },
-        "fetalHeartRateEstimate": null,
-        "fetalHeartRateRange": {
-            "minValue": 110,
-            "maxValue": 160,
-            "unit": "bpm",
-            "note": "General baseline reference used in fetal heart-rate monitoring. The NICE range is for intrapartum monitoring; it is not a week-specific prediction or an individual measurement. Clinical interpretation depends on gestational age and context.",
-            "source": {
-                "name": "Fetal monitoring in labour: Recommendations 1.4.15–1.4.16",
-                "url": "https://www.nice.org.uk/guidance/ng229/chapter/Recommendations",
-                "publisher": "National Institute for Health and Care Excellence (NICE)"
-            }
-        }
+        ]
     },
     {
         "weekNumber": 31,
@@ -3308,31 +2804,7 @@
                     }
                 ]
             }
-        ],
-        "hcgRange": {
-            "minValue": 3640,
-            "maxValue": 117000,
-            "unit": "mIU/mL",
-            "referenceWeeks": "25–40",
-            "note": "Published reference interval for serum hCG by weeks since the last menstrual period. Ranges vary between laboratories and pregnancies; hCG is not routinely checked weekly and these figures must not be used to assess pregnancy viability on their own.",
-            "source": {
-                "name": "Human Chorionic Gonadotropin (hCG): Purpose & Levels",
-                "url": "https://my.clevelandclinic.org/health/diagnostics/22489-human-chorionic-gonadotropin",
-                "publisher": "Cleveland Clinic"
-            }
-        },
-        "fetalHeartRateEstimate": null,
-        "fetalHeartRateRange": {
-            "minValue": 110,
-            "maxValue": 160,
-            "unit": "bpm",
-            "note": "General baseline reference used in fetal heart-rate monitoring. The NICE range is for intrapartum monitoring; it is not a week-specific prediction or an individual measurement. Clinical interpretation depends on gestational age and context.",
-            "source": {
-                "name": "Fetal monitoring in labour: Recommendations 1.4.15–1.4.16",
-                "url": "https://www.nice.org.uk/guidance/ng229/chapter/Recommendations",
-                "publisher": "National Institute for Health and Care Excellence (NICE)"
-            }
-        }
+        ]
     },
     {
         "weekNumber": 32,
@@ -3449,31 +2921,7 @@
                     }
                 ]
             }
-        ],
-        "hcgRange": {
-            "minValue": 3640,
-            "maxValue": 117000,
-            "unit": "mIU/mL",
-            "referenceWeeks": "25–40",
-            "note": "Published reference interval for serum hCG by weeks since the last menstrual period. Ranges vary between laboratories and pregnancies; hCG is not routinely checked weekly and these figures must not be used to assess pregnancy viability on their own.",
-            "source": {
-                "name": "Human Chorionic Gonadotropin (hCG): Purpose & Levels",
-                "url": "https://my.clevelandclinic.org/health/diagnostics/22489-human-chorionic-gonadotropin",
-                "publisher": "Cleveland Clinic"
-            }
-        },
-        "fetalHeartRateEstimate": null,
-        "fetalHeartRateRange": {
-            "minValue": 110,
-            "maxValue": 160,
-            "unit": "bpm",
-            "note": "General baseline reference used in fetal heart-rate monitoring. The NICE range is for intrapartum monitoring; it is not a week-specific prediction or an individual measurement. Clinical interpretation depends on gestational age and context.",
-            "source": {
-                "name": "Fetal monitoring in labour: Recommendations 1.4.15–1.4.16",
-                "url": "https://www.nice.org.uk/guidance/ng229/chapter/Recommendations",
-                "publisher": "National Institute for Health and Care Excellence (NICE)"
-            }
-        }
+        ]
     },
     {
         "weekNumber": 33,
@@ -3575,31 +3023,7 @@
                     }
                 ]
             }
-        ],
-        "hcgRange": {
-            "minValue": 3640,
-            "maxValue": 117000,
-            "unit": "mIU/mL",
-            "referenceWeeks": "25–40",
-            "note": "Published reference interval for serum hCG by weeks since the last menstrual period. Ranges vary between laboratories and pregnancies; hCG is not routinely checked weekly and these figures must not be used to assess pregnancy viability on their own.",
-            "source": {
-                "name": "Human Chorionic Gonadotropin (hCG): Purpose & Levels",
-                "url": "https://my.clevelandclinic.org/health/diagnostics/22489-human-chorionic-gonadotropin",
-                "publisher": "Cleveland Clinic"
-            }
-        },
-        "fetalHeartRateEstimate": null,
-        "fetalHeartRateRange": {
-            "minValue": 110,
-            "maxValue": 160,
-            "unit": "bpm",
-            "note": "General baseline reference used in fetal heart-rate monitoring. The NICE range is for intrapartum monitoring; it is not a week-specific prediction or an individual measurement. Clinical interpretation depends on gestational age and context.",
-            "source": {
-                "name": "Fetal monitoring in labour: Recommendations 1.4.15–1.4.16",
-                "url": "https://www.nice.org.uk/guidance/ng229/chapter/Recommendations",
-                "publisher": "National Institute for Health and Care Excellence (NICE)"
-            }
-        }
+        ]
     },
     {
         "weekNumber": 34,
@@ -3716,31 +3140,7 @@
                     }
                 ]
             }
-        ],
-        "hcgRange": {
-            "minValue": 3640,
-            "maxValue": 117000,
-            "unit": "mIU/mL",
-            "referenceWeeks": "25–40",
-            "note": "Published reference interval for serum hCG by weeks since the last menstrual period. Ranges vary between laboratories and pregnancies; hCG is not routinely checked weekly and these figures must not be used to assess pregnancy viability on their own.",
-            "source": {
-                "name": "Human Chorionic Gonadotropin (hCG): Purpose & Levels",
-                "url": "https://my.clevelandclinic.org/health/diagnostics/22489-human-chorionic-gonadotropin",
-                "publisher": "Cleveland Clinic"
-            }
-        },
-        "fetalHeartRateEstimate": null,
-        "fetalHeartRateRange": {
-            "minValue": 110,
-            "maxValue": 160,
-            "unit": "bpm",
-            "note": "General baseline reference used in fetal heart-rate monitoring. The NICE range is for intrapartum monitoring; it is not a week-specific prediction or an individual measurement. Clinical interpretation depends on gestational age and context.",
-            "source": {
-                "name": "Fetal monitoring in labour: Recommendations 1.4.15–1.4.16",
-                "url": "https://www.nice.org.uk/guidance/ng229/chapter/Recommendations",
-                "publisher": "National Institute for Health and Care Excellence (NICE)"
-            }
-        }
+        ]
     },
     {
         "weekNumber": 35,
@@ -3832,31 +3232,7 @@
                     }
                 ]
             }
-        ],
-        "hcgRange": {
-            "minValue": 3640,
-            "maxValue": 117000,
-            "unit": "mIU/mL",
-            "referenceWeeks": "25–40",
-            "note": "Published reference interval for serum hCG by weeks since the last menstrual period. Ranges vary between laboratories and pregnancies; hCG is not routinely checked weekly and these figures must not be used to assess pregnancy viability on their own.",
-            "source": {
-                "name": "Human Chorionic Gonadotropin (hCG): Purpose & Levels",
-                "url": "https://my.clevelandclinic.org/health/diagnostics/22489-human-chorionic-gonadotropin",
-                "publisher": "Cleveland Clinic"
-            }
-        },
-        "fetalHeartRateEstimate": null,
-        "fetalHeartRateRange": {
-            "minValue": 110,
-            "maxValue": 160,
-            "unit": "bpm",
-            "note": "General baseline reference used in fetal heart-rate monitoring. The NICE range is for intrapartum monitoring; it is not a week-specific prediction or an individual measurement. Clinical interpretation depends on gestational age and context.",
-            "source": {
-                "name": "Fetal monitoring in labour: Recommendations 1.4.15–1.4.16",
-                "url": "https://www.nice.org.uk/guidance/ng229/chapter/Recommendations",
-                "publisher": "National Institute for Health and Care Excellence (NICE)"
-            }
-        }
+        ]
     },
     {
         "weekNumber": 36,
@@ -3973,31 +3349,7 @@
                     }
                 ]
             }
-        ],
-        "hcgRange": {
-            "minValue": 3640,
-            "maxValue": 117000,
-            "unit": "mIU/mL",
-            "referenceWeeks": "25–40",
-            "note": "Published reference interval for serum hCG by weeks since the last menstrual period. Ranges vary between laboratories and pregnancies; hCG is not routinely checked weekly and these figures must not be used to assess pregnancy viability on their own.",
-            "source": {
-                "name": "Human Chorionic Gonadotropin (hCG): Purpose & Levels",
-                "url": "https://my.clevelandclinic.org/health/diagnostics/22489-human-chorionic-gonadotropin",
-                "publisher": "Cleveland Clinic"
-            }
-        },
-        "fetalHeartRateEstimate": null,
-        "fetalHeartRateRange": {
-            "minValue": 110,
-            "maxValue": 160,
-            "unit": "bpm",
-            "note": "General baseline reference used in fetal heart-rate monitoring. The NICE range is for intrapartum monitoring; it is not a week-specific prediction or an individual measurement. Clinical interpretation depends on gestational age and context.",
-            "source": {
-                "name": "Fetal monitoring in labour: Recommendations 1.4.15–1.4.16",
-                "url": "https://www.nice.org.uk/guidance/ng229/chapter/Recommendations",
-                "publisher": "National Institute for Health and Care Excellence (NICE)"
-            }
-        }
+        ]
     },
     {
         "weekNumber": 37,
@@ -4089,31 +3441,7 @@
                     }
                 ]
             }
-        ],
-        "hcgRange": {
-            "minValue": 3640,
-            "maxValue": 117000,
-            "unit": "mIU/mL",
-            "referenceWeeks": "25–40",
-            "note": "Published reference interval for serum hCG by weeks since the last menstrual period. Ranges vary between laboratories and pregnancies; hCG is not routinely checked weekly and these figures must not be used to assess pregnancy viability on their own.",
-            "source": {
-                "name": "Human Chorionic Gonadotropin (hCG): Purpose & Levels",
-                "url": "https://my.clevelandclinic.org/health/diagnostics/22489-human-chorionic-gonadotropin",
-                "publisher": "Cleveland Clinic"
-            }
-        },
-        "fetalHeartRateEstimate": null,
-        "fetalHeartRateRange": {
-            "minValue": 110,
-            "maxValue": 160,
-            "unit": "bpm",
-            "note": "General baseline reference used in fetal heart-rate monitoring. The NICE range is for intrapartum monitoring; it is not a week-specific prediction or an individual measurement. Clinical interpretation depends on gestational age and context.",
-            "source": {
-                "name": "Fetal monitoring in labour: Recommendations 1.4.15–1.4.16",
-                "url": "https://www.nice.org.uk/guidance/ng229/chapter/Recommendations",
-                "publisher": "National Institute for Health and Care Excellence (NICE)"
-            }
-        }
+        ]
     },
     {
         "weekNumber": 38,
@@ -4230,31 +3558,7 @@
                     }
                 ]
             }
-        ],
-        "hcgRange": {
-            "minValue": 3640,
-            "maxValue": 117000,
-            "unit": "mIU/mL",
-            "referenceWeeks": "25–40",
-            "note": "Published reference interval for serum hCG by weeks since the last menstrual period. Ranges vary between laboratories and pregnancies; hCG is not routinely checked weekly and these figures must not be used to assess pregnancy viability on their own.",
-            "source": {
-                "name": "Human Chorionic Gonadotropin (hCG): Purpose & Levels",
-                "url": "https://my.clevelandclinic.org/health/diagnostics/22489-human-chorionic-gonadotropin",
-                "publisher": "Cleveland Clinic"
-            }
-        },
-        "fetalHeartRateEstimate": null,
-        "fetalHeartRateRange": {
-            "minValue": 110,
-            "maxValue": 160,
-            "unit": "bpm",
-            "note": "General baseline reference used in fetal heart-rate monitoring. The NICE range is for intrapartum monitoring; it is not a week-specific prediction or an individual measurement. Clinical interpretation depends on gestational age and context.",
-            "source": {
-                "name": "Fetal monitoring in labour: Recommendations 1.4.15–1.4.16",
-                "url": "https://www.nice.org.uk/guidance/ng229/chapter/Recommendations",
-                "publisher": "National Institute for Health and Care Excellence (NICE)"
-            }
-        }
+        ]
     },
     {
         "weekNumber": 39,
@@ -4346,31 +3650,7 @@
                     }
                 ]
             }
-        ],
-        "hcgRange": {
-            "minValue": 3640,
-            "maxValue": 117000,
-            "unit": "mIU/mL",
-            "referenceWeeks": "25–40",
-            "note": "Published reference interval for serum hCG by weeks since the last menstrual period. Ranges vary between laboratories and pregnancies; hCG is not routinely checked weekly and these figures must not be used to assess pregnancy viability on their own.",
-            "source": {
-                "name": "Human Chorionic Gonadotropin (hCG): Purpose & Levels",
-                "url": "https://my.clevelandclinic.org/health/diagnostics/22489-human-chorionic-gonadotropin",
-                "publisher": "Cleveland Clinic"
-            }
-        },
-        "fetalHeartRateEstimate": null,
-        "fetalHeartRateRange": {
-            "minValue": 110,
-            "maxValue": 160,
-            "unit": "bpm",
-            "note": "General baseline reference used in fetal heart-rate monitoring. The NICE range is for intrapartum monitoring; it is not a week-specific prediction or an individual measurement. Clinical interpretation depends on gestational age and context.",
-            "source": {
-                "name": "Fetal monitoring in labour: Recommendations 1.4.15–1.4.16",
-                "url": "https://www.nice.org.uk/guidance/ng229/chapter/Recommendations",
-                "publisher": "National Institute for Health and Care Excellence (NICE)"
-            }
-        }
+        ]
     },
     {
         "weekNumber": 40,
@@ -4487,30 +3767,6 @@
                     }
                 ]
             }
-        ],
-        "hcgRange": {
-            "minValue": 3640,
-            "maxValue": 117000,
-            "unit": "mIU/mL",
-            "referenceWeeks": "25–40",
-            "note": "Published reference interval for serum hCG by weeks since the last menstrual period. Ranges vary between laboratories and pregnancies; hCG is not routinely checked weekly and these figures must not be used to assess pregnancy viability on their own.",
-            "source": {
-                "name": "Human Chorionic Gonadotropin (hCG): Purpose & Levels",
-                "url": "https://my.clevelandclinic.org/health/diagnostics/22489-human-chorionic-gonadotropin",
-                "publisher": "Cleveland Clinic"
-            }
-        },
-        "fetalHeartRateEstimate": null,
-        "fetalHeartRateRange": {
-            "minValue": 110,
-            "maxValue": 160,
-            "unit": "bpm",
-            "note": "General baseline reference used in fetal heart-rate monitoring. The NICE range is for intrapartum monitoring; it is not a week-specific prediction or an individual measurement. Clinical interpretation depends on gestational age and context.",
-            "source": {
-                "name": "Fetal monitoring in labour: Recommendations 1.4.15–1.4.16",
-                "url": "https://www.nice.org.uk/guidance/ng229/chapter/Recommendations",
-                "publisher": "National Institute for Health and Care Excellence (NICE)"
-            }
-        }
+        ]
     }
 ]

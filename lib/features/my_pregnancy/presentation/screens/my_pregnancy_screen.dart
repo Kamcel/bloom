@@ -1,6 +1,7 @@
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
 import 'package:bloom/core/utils/edd_calculator.dart';
+import 'package:bloom/features/my_pregnancy/data/models/pregnancy_measurement.dart';
 import 'package:bloom/features/my_pregnancy/data/models/pregnancy_record.dart';
 import 'package:bloom/features/my_pregnancy/data/models/pregnancy_state.dart';
 import 'package:bloom/features/my_pregnancy/data/models/pregnancy_week_content_state.dart';
@@ -144,39 +145,41 @@ class _MyPregnancyScreenState extends ConsumerState<MyPregnancyScreen> {
             subtitle: 'General reference information for this week.',
           ),
 
-          Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: AppSpacing.standard,
-            ),
-            child: Wrap(
-              spacing: AppSpacing.standard,
-              runSpacing: AppSpacing.standard,
-              children: [
-                StatCard(
-                  statIcon: const Icon(Icons.straighten_rounded),
-                  title: 'Size',
-                  stat: _measurementText(weekData.fetalLength),
-                  backgroundColor: context.colors.card,
-                ),
-                StatCard(
-                  statIcon: const Icon(Icons.monitor_weight_outlined),
-                  title: 'Weight',
-                  stat: _measurementText(weekData.fetalWeight),
-                  backgroundColor: context.colors.card,
-                ),
-                StatCard(
-                  statIcon: const Icon(Icons.science_outlined),
-                  title: 'HCG',
-                  stat: _rangeText(weekData.hcgRange),
-                  backgroundColor: context.colors.card,
-                ),
-                StatCard(
-                  statIcon: const Icon(Icons.favorite_outline_rounded),
-                  title: 'Heart rate',
-                  stat: _heartRateText(weekData),
-                  backgroundColor: context.colors.card,
-                ),
-              ],
+          Center(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppSpacing.standard,
+              ),
+              child: Wrap(
+                spacing: AppSpacing.standard,
+                runSpacing: AppSpacing.standard,
+                children: [
+                  StatCard(
+                    statIcon: const Icon(Icons.straighten_rounded),
+                    title: 'Size',
+                    stat: _measurementText(weekData.fetalLength),
+                    backgroundColor: context.colors.card,
+                  ),
+                  StatCard(
+                    statIcon: const Icon(Icons.monitor_weight_outlined),
+                    title: 'Weight',
+                    stat: _measurementText(weekData.fetalWeight),
+                    backgroundColor: context.colors.card,
+                  ),
+                  StatCard(
+                    statIcon: const Icon(Icons.science_outlined),
+                    title: 'HCG',
+                    stat: _rangeText(weekData.hcgRange),
+                    backgroundColor: context.colors.card,
+                  ),
+                  StatCard(
+                    statIcon: const Icon(Icons.favorite_outline_rounded),
+                    title: 'Heart rate',
+                    stat: _heartRateText(weekData),
+                    backgroundColor: context.colors.card,
+                  ),
+                ],
+              ),
             ),
           ),
 
@@ -240,7 +243,17 @@ class _MyPregnancyScreenState extends ConsumerState<MyPregnancyScreen> {
         ? value.toInt().toString()
         : value.toString();
 
-    return '$formatted ${measurement.unit.name}';
+    final unit = switch (measurement.unit) {
+      MeasurementUnit.mm => 'mm',
+      MeasurementUnit.cm => 'cm',
+      MeasurementUnit.g => 'g',
+      MeasurementUnit.kg => 'kg',
+      MeasurementUnit.oz => 'oz',
+      MeasurementUnit.lb => 'lb',
+      _ => '',
+    };
+
+    return '$formatted $unit';
   }
 
   String _rangeText(dynamic range) {
