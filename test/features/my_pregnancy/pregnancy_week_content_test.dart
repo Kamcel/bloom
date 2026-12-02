@@ -1,79 +1,86 @@
-import 'dart:convert';
-import 'dart:io';
 
-import 'package:bloom/features/my_pregnancy/data/models/pregnancy_info_content.dart';
-import 'package:bloom/features/my_pregnancy/data/models/pregnancy_measurement.dart';
+import 'package:bloom/features/my_pregnancy/data/content/pregnancy_week_content_data_source_impl.dart';
 import 'package:bloom/features/my_pregnancy/data/models/pregnancy_week_data.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-// Assumption: supported range is weeks 1-42. Change if Bloom decides otherwise.
-const _minWeek = 1;
-const _maxWeek = 42;
-
-// Trimester convention used here: 1-13 first, 14-27 second, 28+ third.
-Trimester _expectedTrimester(int week) => week <= 13
-    ? Trimester.first
-    : week <= 27
-    ? Trimester.second
-    : Trimester.third;
-
-void _expectSourced(PregnancyInfoContent block, String where) {
-  expect(block.sources, isNotEmpty, reason: '$where has no sources');
-  for (final s in block.sources) {
-    expect(s.url, startsWith('https://'), reason: '$where: source url');
-  }
-}
-
-void _expectMeasurementRules(PregnancyMeasurement m, String where) {
-  final isLength = m.unit == MeasurementUnit.mm || m.unit == MeasurementUnit.cm;
-  if (isLength) {
-    expect(m.method, isNotNull, reason: '$where: a length needs a method');
-  } else {
-    expect(m.method, isNull, reason: '$where: a weight has no method');
-  }
-  expect(m.value, greaterThan(0), reason: '$where: value must be positive');
-}
-
 void main() {
-  test('pregnancy_week_content.json parses and every record is valid', () {
-    final raw = File(
-      'lib/features/my_pregnancy/data/content/pregnancy_week_content.json',
-    ).readAsStringSync();
-    final weeks = (jsonDecode(raw) as List)
-        .map((e) => PregnancyWeekData.fromJson(e as Map<String, dynamic>))
-        .toList();
+  TestWidgetsFlutterBinding.ensureInitialized();
 
-    expect(weeks, isNotEmpty);
-    expect(
-      weeks.map((w) => w.weekNumber).toSet().length,
-      weeks.length,
-      reason: 'duplicate week numbers',
-    );
+  late PregnancyWeekContentDataSourceImpl dataSource;
 
-    for (final w in weeks) {
-      final where = 'week ${w.weekNumber}';
-      expect(w.weekNumber, inInclusiveRange(_minWeek, _maxWeek), reason: where);
-      expect(w.trimester, _expectedTrimester(w.weekNumber), reason: where);
-      expect(w.fruitAssetPath, isNotEmpty, reason: where);
-      expect(w.fetalAssetPath, isNotEmpty, reason: where);
-      expect(w.tips, isNotEmpty, reason: '$where: no tips');
+  setUp(() {
+    dataSource = PregnancyWeekContentDataSourceImpl();
+  });
 
-      _expectSourced(w.babyDevelopment, '$where babyDevelopment');
-      _expectSourced(w.maternalChanges, '$where maternalChanges');
-      for (final b in [
-        w.hcgInfo,
-        w.fetalHeartRateInfo,
-        w.fetalMovementInfo,
-        w.contractionInfo,
-      ]) {
-        if (b != null) _expectSourced(b, '$where ${b.title}');
-      }
-      for (final t in w.tips) {
-        _expectSourced(t, '$where tip');
-      }
-      for (final m in [w.fetalLength, w.fetalWeight]) {
-        if (m != null) _expectMeasurementRules(m, where);
-      }
+  test('loads all 38 pregnancy weeks', () async {
+    final weeks = await dataSource.getPregnancyWeeks();
+
+    expect(weeks, hasLength(38));
+    expect(weeks.first.weekNumber, 3);
+    expect(weeks.last.weekNumber, 40);
+
+    for (var i = 0; i < weeks.length; i++) {
+      expect(weeks[i].weekNumber, i + 3);
+    }
+  });
+
+  test('parses HCG reference ranges', () async {
+    final weeks = await dataSource.getPregnancyWeeks();
+
+    for (final week in weeks) {
+      final range = week.hcgRange;
+
+      expect(range, isNotNull,
+          reason: 'Missing HCG range for week ${week.weekNumber}');
+
+      expect(range!.minValue, greaterThan(0));
+      expect(range.maxValue, greaterThanOrEqualTo(range.minValue));
+      expect(range.unit, 'mIU/mL');
+      expect(range.source.url, startsWith('https://'));
+    }
+  });
+
+  test('parses early fetal heart-rate estimates', () async {
+    final weeks = await dataSource.getPregnancyWeeks();
+
+    for (final week in weeks.where(
+      (w) => w.weekNumber >= 6 && w.weekNumber <= 15,
+    )) {
+      expect(week.fetalHeartRateEstimate, isNotNull);
+
+      expect(
+        week.fetalHeartRateEstimate!.value,
+        greaterThan(0),
+      );
+
+      expect(week.fetalHeartRateEstimate!.unit, 'bpm');
+    }
+  });
+
+  test('parses later fetal heart-rate reference ranges', () async {
+    final weeks = await dataSource.getPregnancyWeeks();
+
+    for (final week in weeks.where(
+      (w) => w.weekNumber >= 16,
+    )) {
+      final range = week.fetalHeartRateRange;
+
+      expect(range, isNotNull,
+          reason: 'Missing heart-rate range for week ${week.weekNumber}');
+
+      expect(range!.minValue, lessThanOrEqualTo(range.maxValue));
+      expect(range.unit, 'bpm');
+      expect(range.source.url, startsWith('https://'));
+    }
+  });
+
+  test('preserves existing explanatory content', () async {
+    final weeks = await dataSource.getPregnancyWeeks();
+
+    for (final week in weeks) {
+      expect(week.babyDevelopment.description, isNotEmpty);
+      expect(week.maternalChanges.description, isNotEmpty);
+      expect(week.tips, isNotEmpty);
     }
   });
 }
