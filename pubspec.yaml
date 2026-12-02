@@ -91,6 +91,7 @@ flutter:
     - assets/images/bloom_illustration_no_mask.png
     - assets/images/fetal_images/
     - assets/images/fruit_images/
+    - lib/features/my_pregnancy/data/content/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

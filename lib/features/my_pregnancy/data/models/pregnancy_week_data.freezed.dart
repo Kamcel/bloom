@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$PregnancyWeekData {
 
- int get weekNumber; Trimester get trimester; PregnancyMeasurement? get fetalLength; PregnancyMeasurement? get fetalWeight; String get fruitName; String get fruitAssetPath; String get fetalAssetPath;/// Honest caption when one image covers a range, e.g. "Weeks 16–19".
+ int get weekNumber; Trimester get trimester; PregnancyMeasurement? get fetalLength; PregnancyMeasurement? get fetalWeight; PregnancyReferenceRange? get hcgRange; PregnancyReferenceRange? get fetalHeartRateEstimate; PregnancyReferenceRange? get fetalHeartRateRange; String get fruitName; String get fruitAssetPath; String get fetalAssetPath;/// Honest caption when one image covers a range, e.g. "Weeks 16–19".
  String? get fetalStageLabel; PregnancyInfoContent get babyDevelopment; PregnancyInfoContent get maternalChanges; PregnancyInfoContent? get hcgInfo; PregnancyInfoContent? get fetalHeartRateInfo; PregnancyInfoContent? get fetalMovementInfo; PregnancyInfoContent? get contractionInfo; List<PregnancyInfoContent> get tips;
 /// Create a copy of PregnancyWeekData
 /// with the given fields replaced by the non-null parameter values.
@@ -31,20 +31,20 @@ $PregnancyWeekDataCopyWith<PregnancyWeekData> get copyWith => _$PregnancyWeekDat
 @override
 bool operator ==(Object other) {
   final _this = this as PregnancyWeekData;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PregnancyWeekData&&(identical(other.weekNumber, _this.weekNumber) || other.weekNumber == _this.weekNumber)&&(identical(other.trimester, _this.trimester) || other.trimester == _this.trimester)&&(identical(other.fetalLength, _this.fetalLength) || other.fetalLength == _this.fetalLength)&&(identical(other.fetalWeight, _this.fetalWeight) || other.fetalWeight == _this.fetalWeight)&&(identical(other.fruitName, _this.fruitName) || other.fruitName == _this.fruitName)&&(identical(other.fruitAssetPath, _this.fruitAssetPath) || other.fruitAssetPath == _this.fruitAssetPath)&&(identical(other.fetalAssetPath, _this.fetalAssetPath) || other.fetalAssetPath == _this.fetalAssetPath)&&(identical(other.fetalStageLabel, _this.fetalStageLabel) || other.fetalStageLabel == _this.fetalStageLabel)&&(identical(other.babyDevelopment, _this.babyDevelopment) || other.babyDevelopment == _this.babyDevelopment)&&(identical(other.maternalChanges, _this.maternalChanges) || other.maternalChanges == _this.maternalChanges)&&(identical(other.hcgInfo, _this.hcgInfo) || other.hcgInfo == _this.hcgInfo)&&(identical(other.fetalHeartRateInfo, _this.fetalHeartRateInfo) || other.fetalHeartRateInfo == _this.fetalHeartRateInfo)&&(identical(other.fetalMovementInfo, _this.fetalMovementInfo) || other.fetalMovementInfo == _this.fetalMovementInfo)&&(identical(other.contractionInfo, _this.contractionInfo) || other.contractionInfo == _this.contractionInfo)&&const DeepCollectionEquality().equals(other.tips, _this.tips));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PregnancyWeekData&&(identical(other.weekNumber, _this.weekNumber) || other.weekNumber == _this.weekNumber)&&(identical(other.trimester, _this.trimester) || other.trimester == _this.trimester)&&(identical(other.fetalLength, _this.fetalLength) || other.fetalLength == _this.fetalLength)&&(identical(other.fetalWeight, _this.fetalWeight) || other.fetalWeight == _this.fetalWeight)&&(identical(other.hcgRange, _this.hcgRange) || other.hcgRange == _this.hcgRange)&&(identical(other.fetalHeartRateEstimate, _this.fetalHeartRateEstimate) || other.fetalHeartRateEstimate == _this.fetalHeartRateEstimate)&&(identical(other.fetalHeartRateRange, _this.fetalHeartRateRange) || other.fetalHeartRateRange == _this.fetalHeartRateRange)&&(identical(other.fruitName, _this.fruitName) || other.fruitName == _this.fruitName)&&(identical(other.fruitAssetPath, _this.fruitAssetPath) || other.fruitAssetPath == _this.fruitAssetPath)&&(identical(other.fetalAssetPath, _this.fetalAssetPath) || other.fetalAssetPath == _this.fetalAssetPath)&&(identical(other.fetalStageLabel, _this.fetalStageLabel) || other.fetalStageLabel == _this.fetalStageLabel)&&(identical(other.babyDevelopment, _this.babyDevelopment) || other.babyDevelopment == _this.babyDevelopment)&&(identical(other.maternalChanges, _this.maternalChanges) || other.maternalChanges == _this.maternalChanges)&&(identical(other.hcgInfo, _this.hcgInfo) || other.hcgInfo == _this.hcgInfo)&&(identical(other.fetalHeartRateInfo, _this.fetalHeartRateInfo) || other.fetalHeartRateInfo == _this.fetalHeartRateInfo)&&(identical(other.fetalMovementInfo, _this.fetalMovementInfo) || other.fetalMovementInfo == _this.fetalMovementInfo)&&(identical(other.contractionInfo, _this.contractionInfo) || other.contractionInfo == _this.contractionInfo)&&const DeepCollectionEquality().equals(other.tips, _this.tips));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as PregnancyWeekData;
-  return Object.hash(runtimeType,_this.weekNumber,_this.trimester,_this.fetalLength,_this.fetalWeight,_this.fruitName,_this.fruitAssetPath,_this.fetalAssetPath,_this.fetalStageLabel,_this.babyDevelopment,_this.maternalChanges,_this.hcgInfo,_this.fetalHeartRateInfo,_this.fetalMovementInfo,_this.contractionInfo,const DeepCollectionEquality().hash(_this.tips));
+  return Object.hash(runtimeType,_this.weekNumber,_this.trimester,_this.fetalLength,_this.fetalWeight,_this.hcgRange,_this.fetalHeartRateEstimate,_this.fetalHeartRateRange,_this.fruitName,_this.fruitAssetPath,_this.fetalAssetPath,_this.fetalStageLabel,_this.babyDevelopment,_this.maternalChanges,_this.hcgInfo,_this.fetalHeartRateInfo,_this.fetalMovementInfo,_this.contractionInfo,const DeepCollectionEquality().hash(_this.tips));
 }
 
 @override
 String toString() {
   final _this = this as PregnancyWeekData;
-  return 'PregnancyWeekData(weekNumber: ${_this.weekNumber}, trimester: ${_this.trimester}, fetalLength: ${_this.fetalLength}, fetalWeight: ${_this.fetalWeight}, fruitName: ${_this.fruitName}, fruitAssetPath: ${_this.fruitAssetPath}, fetalAssetPath: ${_this.fetalAssetPath}, fetalStageLabel: ${_this.fetalStageLabel}, babyDevelopment: ${_this.babyDevelopment}, maternalChanges: ${_this.maternalChanges}, hcgInfo: ${_this.hcgInfo}, fetalHeartRateInfo: ${_this.fetalHeartRateInfo}, fetalMovementInfo: ${_this.fetalMovementInfo}, contractionInfo: ${_this.contractionInfo}, tips: ${_this.tips})';
+  return 'PregnancyWeekData(weekNumber: ${_this.weekNumber}, trimester: ${_this.trimester}, fetalLength: ${_this.fetalLength}, fetalWeight: ${_this.fetalWeight}, hcgRange: ${_this.hcgRange}, fetalHeartRateEstimate: ${_this.fetalHeartRateEstimate}, fetalHeartRateRange: ${_this.fetalHeartRateRange}, fruitName: ${_this.fruitName}, fruitAssetPath: ${_this.fruitAssetPath}, fetalAssetPath: ${_this.fetalAssetPath}, fetalStageLabel: ${_this.fetalStageLabel}, babyDevelopment: ${_this.babyDevelopment}, maternalChanges: ${_this.maternalChanges}, hcgInfo: ${_this.hcgInfo}, fetalHeartRateInfo: ${_this.fetalHeartRateInfo}, fetalMovementInfo: ${_this.fetalMovementInfo}, contractionInfo: ${_this.contractionInfo}, tips: ${_this.tips})';
 }
 
 
@@ -55,11 +55,11 @@ abstract mixin class $PregnancyWeekDataCopyWith<$Res>  {
   factory $PregnancyWeekDataCopyWith(PregnancyWeekData value, $Res Function(PregnancyWeekData) _then) = _$PregnancyWeekDataCopyWithImpl;
 @useResult
 $Res call({
- int weekNumber, Trimester trimester, PregnancyMeasurement? fetalLength, PregnancyMeasurement? fetalWeight, String fruitName, String fruitAssetPath, String fetalAssetPath, String? fetalStageLabel, PregnancyInfoContent babyDevelopment, PregnancyInfoContent maternalChanges, PregnancyInfoContent? hcgInfo, PregnancyInfoContent? fetalHeartRateInfo, PregnancyInfoContent? fetalMovementInfo, PregnancyInfoContent? contractionInfo, List<PregnancyInfoContent> tips
+ int weekNumber, Trimester trimester, PregnancyMeasurement? fetalLength, PregnancyMeasurement? fetalWeight, PregnancyReferenceRange? hcgRange, PregnancyReferenceRange? fetalHeartRateEstimate, PregnancyReferenceRange? fetalHeartRateRange, String fruitName, String fruitAssetPath, String fetalAssetPath, String? fetalStageLabel, PregnancyInfoContent babyDevelopment, PregnancyInfoContent maternalChanges, PregnancyInfoContent? hcgInfo, PregnancyInfoContent? fetalHeartRateInfo, PregnancyInfoContent? fetalMovementInfo, PregnancyInfoContent? contractionInfo, List<PregnancyInfoContent> tips
 });
 
 
-$PregnancyMeasurementCopyWith<$Res>? get fetalLength;$PregnancyMeasurementCopyWith<$Res>? get fetalWeight;$PregnancyInfoContentCopyWith<$Res> get babyDevelopment;$PregnancyInfoContentCopyWith<$Res> get maternalChanges;$PregnancyInfoContentCopyWith<$Res>? get hcgInfo;$PregnancyInfoContentCopyWith<$Res>? get fetalHeartRateInfo;$PregnancyInfoContentCopyWith<$Res>? get fetalMovementInfo;$PregnancyInfoContentCopyWith<$Res>? get contractionInfo;
+$PregnancyMeasurementCopyWith<$Res>? get fetalLength;$PregnancyMeasurementCopyWith<$Res>? get fetalWeight;$PregnancyReferenceRangeCopyWith<$Res>? get hcgRange;$PregnancyReferenceRangeCopyWith<$Res>? get fetalHeartRateEstimate;$PregnancyReferenceRangeCopyWith<$Res>? get fetalHeartRateRange;$PregnancyInfoContentCopyWith<$Res> get babyDevelopment;$PregnancyInfoContentCopyWith<$Res> get maternalChanges;$PregnancyInfoContentCopyWith<$Res>? get hcgInfo;$PregnancyInfoContentCopyWith<$Res>? get fetalHeartRateInfo;$PregnancyInfoContentCopyWith<$Res>? get fetalMovementInfo;$PregnancyInfoContentCopyWith<$Res>? get contractionInfo;
 
 }
 /// @nodoc
@@ -72,13 +72,16 @@ class _$PregnancyWeekDataCopyWithImpl<$Res>
 
 /// Create a copy of PregnancyWeekData
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? weekNumber = null,Object? trimester = null,Object? fetalLength = freezed,Object? fetalWeight = freezed,Object? fruitName = null,Object? fruitAssetPath = null,Object? fetalAssetPath = null,Object? fetalStageLabel = freezed,Object? babyDevelopment = null,Object? maternalChanges = null,Object? hcgInfo = freezed,Object? fetalHeartRateInfo = freezed,Object? fetalMovementInfo = freezed,Object? contractionInfo = freezed,Object? tips = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? weekNumber = null,Object? trimester = null,Object? fetalLength = freezed,Object? fetalWeight = freezed,Object? hcgRange = freezed,Object? fetalHeartRateEstimate = freezed,Object? fetalHeartRateRange = freezed,Object? fruitName = null,Object? fruitAssetPath = null,Object? fetalAssetPath = null,Object? fetalStageLabel = freezed,Object? babyDevelopment = null,Object? maternalChanges = null,Object? hcgInfo = freezed,Object? fetalHeartRateInfo = freezed,Object? fetalMovementInfo = freezed,Object? contractionInfo = freezed,Object? tips = null,}) {
   return _then(PregnancyWeekData(
 weekNumber: null == weekNumber ? _self.weekNumber : weekNumber // ignore: cast_nullable_to_non_nullable
 as int,trimester: null == trimester ? _self.trimester : trimester // ignore: cast_nullable_to_non_nullable
 as Trimester,fetalLength: freezed == fetalLength ? _self.fetalLength : fetalLength // ignore: cast_nullable_to_non_nullable
 as PregnancyMeasurement?,fetalWeight: freezed == fetalWeight ? _self.fetalWeight : fetalWeight // ignore: cast_nullable_to_non_nullable
-as PregnancyMeasurement?,fruitName: null == fruitName ? _self.fruitName : fruitName // ignore: cast_nullable_to_non_nullable
+as PregnancyMeasurement?,hcgRange: freezed == hcgRange ? _self.hcgRange : hcgRange // ignore: cast_nullable_to_non_nullable
+as PregnancyReferenceRange?,fetalHeartRateEstimate: freezed == fetalHeartRateEstimate ? _self.fetalHeartRateEstimate : fetalHeartRateEstimate // ignore: cast_nullable_to_non_nullable
+as PregnancyReferenceRange?,fetalHeartRateRange: freezed == fetalHeartRateRange ? _self.fetalHeartRateRange : fetalHeartRateRange // ignore: cast_nullable_to_non_nullable
+as PregnancyReferenceRange?,fruitName: null == fruitName ? _self.fruitName : fruitName // ignore: cast_nullable_to_non_nullable
 as String,fruitAssetPath: null == fruitAssetPath ? _self.fruitAssetPath : fruitAssetPath // ignore: cast_nullable_to_non_nullable
 as String,fetalAssetPath: null == fetalAssetPath ? _self.fetalAssetPath : fetalAssetPath // ignore: cast_nullable_to_non_nullable
 as String,fetalStageLabel: freezed == fetalStageLabel ? _self.fetalStageLabel : fetalStageLabel // ignore: cast_nullable_to_non_nullable
@@ -115,6 +118,42 @@ $PregnancyMeasurementCopyWith<$Res>? get fetalWeight {
 
   return $PregnancyMeasurementCopyWith<$Res>(_self.fetalWeight!, (value) {
     return _then(_self.copyWith(fetalWeight: value));
+  });
+}/// Create a copy of PregnancyWeekData
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$PregnancyReferenceRangeCopyWith<$Res>? get hcgRange {
+    if (_self.hcgRange == null) {
+    return null;
+  }
+
+  return $PregnancyReferenceRangeCopyWith<$Res>(_self.hcgRange!, (value) {
+    return _then(_self.copyWith(hcgRange: value));
+  });
+}/// Create a copy of PregnancyWeekData
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$PregnancyReferenceRangeCopyWith<$Res>? get fetalHeartRateEstimate {
+    if (_self.fetalHeartRateEstimate == null) {
+    return null;
+  }
+
+  return $PregnancyReferenceRangeCopyWith<$Res>(_self.fetalHeartRateEstimate!, (value) {
+    return _then(_self.copyWith(fetalHeartRateEstimate: value));
+  });
+}/// Create a copy of PregnancyWeekData
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$PregnancyReferenceRangeCopyWith<$Res>? get fetalHeartRateRange {
+    if (_self.fetalHeartRateRange == null) {
+    return null;
+  }
+
+  return $PregnancyReferenceRangeCopyWith<$Res>(_self.fetalHeartRateRange!, (value) {
+    return _then(_self.copyWith(fetalHeartRateRange: value));
   });
 }/// Create a copy of PregnancyWeekData
 /// with the given fields replaced by the non-null parameter values.
@@ -264,10 +303,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int weekNumber,  Trimester trimester,  PregnancyMeasurement? fetalLength,  PregnancyMeasurement? fetalWeight,  String fruitName,  String fruitAssetPath,  String fetalAssetPath,  String? fetalStageLabel,  PregnancyInfoContent babyDevelopment,  PregnancyInfoContent maternalChanges,  PregnancyInfoContent? hcgInfo,  PregnancyInfoContent? fetalHeartRateInfo,  PregnancyInfoContent? fetalMovementInfo,  PregnancyInfoContent? contractionInfo,  List<PregnancyInfoContent> tips)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int weekNumber,  Trimester trimester,  PregnancyMeasurement? fetalLength,  PregnancyMeasurement? fetalWeight,  PregnancyReferenceRange? hcgRange,  PregnancyReferenceRange? fetalHeartRateEstimate,  PregnancyReferenceRange? fetalHeartRateRange,  String fruitName,  String fruitAssetPath,  String fetalAssetPath,  String? fetalStageLabel,  PregnancyInfoContent babyDevelopment,  PregnancyInfoContent maternalChanges,  PregnancyInfoContent? hcgInfo,  PregnancyInfoContent? fetalHeartRateInfo,  PregnancyInfoContent? fetalMovementInfo,  PregnancyInfoContent? contractionInfo,  List<PregnancyInfoContent> tips)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _PregnancyWeekData() when $default != null:
-return $default(_that.weekNumber,_that.trimester,_that.fetalLength,_that.fetalWeight,_that.fruitName,_that.fruitAssetPath,_that.fetalAssetPath,_that.fetalStageLabel,_that.babyDevelopment,_that.maternalChanges,_that.hcgInfo,_that.fetalHeartRateInfo,_that.fetalMovementInfo,_that.contractionInfo,_that.tips);case _:
+return $default(_that.weekNumber,_that.trimester,_that.fetalLength,_that.fetalWeight,_that.hcgRange,_that.fetalHeartRateEstimate,_that.fetalHeartRateRange,_that.fruitName,_that.fruitAssetPath,_that.fetalAssetPath,_that.fetalStageLabel,_that.babyDevelopment,_that.maternalChanges,_that.hcgInfo,_that.fetalHeartRateInfo,_that.fetalMovementInfo,_that.contractionInfo,_that.tips);case _:
   return orElse();
 
 }
@@ -285,10 +324,10 @@ return $default(_that.weekNumber,_that.trimester,_that.fetalLength,_that.fetalWe
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int weekNumber,  Trimester trimester,  PregnancyMeasurement? fetalLength,  PregnancyMeasurement? fetalWeight,  String fruitName,  String fruitAssetPath,  String fetalAssetPath,  String? fetalStageLabel,  PregnancyInfoContent babyDevelopment,  PregnancyInfoContent maternalChanges,  PregnancyInfoContent? hcgInfo,  PregnancyInfoContent? fetalHeartRateInfo,  PregnancyInfoContent? fetalMovementInfo,  PregnancyInfoContent? contractionInfo,  List<PregnancyInfoContent> tips)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int weekNumber,  Trimester trimester,  PregnancyMeasurement? fetalLength,  PregnancyMeasurement? fetalWeight,  PregnancyReferenceRange? hcgRange,  PregnancyReferenceRange? fetalHeartRateEstimate,  PregnancyReferenceRange? fetalHeartRateRange,  String fruitName,  String fruitAssetPath,  String fetalAssetPath,  String? fetalStageLabel,  PregnancyInfoContent babyDevelopment,  PregnancyInfoContent maternalChanges,  PregnancyInfoContent? hcgInfo,  PregnancyInfoContent? fetalHeartRateInfo,  PregnancyInfoContent? fetalMovementInfo,  PregnancyInfoContent? contractionInfo,  List<PregnancyInfoContent> tips)  $default,) {final _that = this;
 switch (_that) {
 case _PregnancyWeekData():
-return $default(_that.weekNumber,_that.trimester,_that.fetalLength,_that.fetalWeight,_that.fruitName,_that.fruitAssetPath,_that.fetalAssetPath,_that.fetalStageLabel,_that.babyDevelopment,_that.maternalChanges,_that.hcgInfo,_that.fetalHeartRateInfo,_that.fetalMovementInfo,_that.contractionInfo,_that.tips);case _:
+return $default(_that.weekNumber,_that.trimester,_that.fetalLength,_that.fetalWeight,_that.hcgRange,_that.fetalHeartRateEstimate,_that.fetalHeartRateRange,_that.fruitName,_that.fruitAssetPath,_that.fetalAssetPath,_that.fetalStageLabel,_that.babyDevelopment,_that.maternalChanges,_that.hcgInfo,_that.fetalHeartRateInfo,_that.fetalMovementInfo,_that.contractionInfo,_that.tips);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -305,10 +344,10 @@ return $default(_that.weekNumber,_that.trimester,_that.fetalLength,_that.fetalWe
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int weekNumber,  Trimester trimester,  PregnancyMeasurement? fetalLength,  PregnancyMeasurement? fetalWeight,  String fruitName,  String fruitAssetPath,  String fetalAssetPath,  String? fetalStageLabel,  PregnancyInfoContent babyDevelopment,  PregnancyInfoContent maternalChanges,  PregnancyInfoContent? hcgInfo,  PregnancyInfoContent? fetalHeartRateInfo,  PregnancyInfoContent? fetalMovementInfo,  PregnancyInfoContent? contractionInfo,  List<PregnancyInfoContent> tips)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int weekNumber,  Trimester trimester,  PregnancyMeasurement? fetalLength,  PregnancyMeasurement? fetalWeight,  PregnancyReferenceRange? hcgRange,  PregnancyReferenceRange? fetalHeartRateEstimate,  PregnancyReferenceRange? fetalHeartRateRange,  String fruitName,  String fruitAssetPath,  String fetalAssetPath,  String? fetalStageLabel,  PregnancyInfoContent babyDevelopment,  PregnancyInfoContent maternalChanges,  PregnancyInfoContent? hcgInfo,  PregnancyInfoContent? fetalHeartRateInfo,  PregnancyInfoContent? fetalMovementInfo,  PregnancyInfoContent? contractionInfo,  List<PregnancyInfoContent> tips)?  $default,) {final _that = this;
 switch (_that) {
 case _PregnancyWeekData() when $default != null:
-return $default(_that.weekNumber,_that.trimester,_that.fetalLength,_that.fetalWeight,_that.fruitName,_that.fruitAssetPath,_that.fetalAssetPath,_that.fetalStageLabel,_that.babyDevelopment,_that.maternalChanges,_that.hcgInfo,_that.fetalHeartRateInfo,_that.fetalMovementInfo,_that.contractionInfo,_that.tips);case _:
+return $default(_that.weekNumber,_that.trimester,_that.fetalLength,_that.fetalWeight,_that.hcgRange,_that.fetalHeartRateEstimate,_that.fetalHeartRateRange,_that.fruitName,_that.fruitAssetPath,_that.fetalAssetPath,_that.fetalStageLabel,_that.babyDevelopment,_that.maternalChanges,_that.hcgInfo,_that.fetalHeartRateInfo,_that.fetalMovementInfo,_that.contractionInfo,_that.tips);case _:
   return null;
 
 }
@@ -320,13 +359,16 @@ return $default(_that.weekNumber,_that.trimester,_that.fetalLength,_that.fetalWe
 
 @JsonSerializable(checked: true, explicitToJson: true)
 class _PregnancyWeekData implements PregnancyWeekData {
-  const _PregnancyWeekData({required this.weekNumber, required this.trimester, this.fetalLength, this.fetalWeight, required this.fruitName, required this.fruitAssetPath, required this.fetalAssetPath, this.fetalStageLabel, required this.babyDevelopment, required this.maternalChanges, this.hcgInfo, this.fetalHeartRateInfo, this.fetalMovementInfo, this.contractionInfo, required  List<PregnancyInfoContent> tips}): _tips = tips;
+  const _PregnancyWeekData({required this.weekNumber, required this.trimester, this.fetalLength, this.fetalWeight, this.hcgRange, this.fetalHeartRateEstimate, this.fetalHeartRateRange, required this.fruitName, required this.fruitAssetPath, required this.fetalAssetPath, this.fetalStageLabel, required this.babyDevelopment, required this.maternalChanges, this.hcgInfo, this.fetalHeartRateInfo, this.fetalMovementInfo, this.contractionInfo, required  List<PregnancyInfoContent> tips}): _tips = tips;
   factory _PregnancyWeekData.fromJson(Map<String, dynamic> json) => _$PregnancyWeekDataFromJson(json);
 
 @override final  int weekNumber;
 @override final  Trimester trimester;
 @override final  PregnancyMeasurement? fetalLength;
 @override final  PregnancyMeasurement? fetalWeight;
+@override final  PregnancyReferenceRange? hcgRange;
+@override final  PregnancyReferenceRange? fetalHeartRateEstimate;
+@override final  PregnancyReferenceRange? fetalHeartRateRange;
 @override final  String fruitName;
 @override final  String fruitAssetPath;
 @override final  String fetalAssetPath;
@@ -359,18 +401,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PregnancyWeekData&&(identical(other.weekNumber, weekNumber) || other.weekNumber == weekNumber)&&(identical(other.trimester, trimester) || other.trimester == trimester)&&(identical(other.fetalLength, fetalLength) || other.fetalLength == fetalLength)&&(identical(other.fetalWeight, fetalWeight) || other.fetalWeight == fetalWeight)&&(identical(other.fruitName, fruitName) || other.fruitName == fruitName)&&(identical(other.fruitAssetPath, fruitAssetPath) || other.fruitAssetPath == fruitAssetPath)&&(identical(other.fetalAssetPath, fetalAssetPath) || other.fetalAssetPath == fetalAssetPath)&&(identical(other.fetalStageLabel, fetalStageLabel) || other.fetalStageLabel == fetalStageLabel)&&(identical(other.babyDevelopment, babyDevelopment) || other.babyDevelopment == babyDevelopment)&&(identical(other.maternalChanges, maternalChanges) || other.maternalChanges == maternalChanges)&&(identical(other.hcgInfo, hcgInfo) || other.hcgInfo == hcgInfo)&&(identical(other.fetalHeartRateInfo, fetalHeartRateInfo) || other.fetalHeartRateInfo == fetalHeartRateInfo)&&(identical(other.fetalMovementInfo, fetalMovementInfo) || other.fetalMovementInfo == fetalMovementInfo)&&(identical(other.contractionInfo, contractionInfo) || other.contractionInfo == contractionInfo)&&const DeepCollectionEquality().equals(other.tips, _tips));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PregnancyWeekData&&(identical(other.weekNumber, weekNumber) || other.weekNumber == weekNumber)&&(identical(other.trimester, trimester) || other.trimester == trimester)&&(identical(other.fetalLength, fetalLength) || other.fetalLength == fetalLength)&&(identical(other.fetalWeight, fetalWeight) || other.fetalWeight == fetalWeight)&&(identical(other.hcgRange, hcgRange) || other.hcgRange == hcgRange)&&(identical(other.fetalHeartRateEstimate, fetalHeartRateEstimate) || other.fetalHeartRateEstimate == fetalHeartRateEstimate)&&(identical(other.fetalHeartRateRange, fetalHeartRateRange) || other.fetalHeartRateRange == fetalHeartRateRange)&&(identical(other.fruitName, fruitName) || other.fruitName == fruitName)&&(identical(other.fruitAssetPath, fruitAssetPath) || other.fruitAssetPath == fruitAssetPath)&&(identical(other.fetalAssetPath, fetalAssetPath) || other.fetalAssetPath == fetalAssetPath)&&(identical(other.fetalStageLabel, fetalStageLabel) || other.fetalStageLabel == fetalStageLabel)&&(identical(other.babyDevelopment, babyDevelopment) || other.babyDevelopment == babyDevelopment)&&(identical(other.maternalChanges, maternalChanges) || other.maternalChanges == maternalChanges)&&(identical(other.hcgInfo, hcgInfo) || other.hcgInfo == hcgInfo)&&(identical(other.fetalHeartRateInfo, fetalHeartRateInfo) || other.fetalHeartRateInfo == fetalHeartRateInfo)&&(identical(other.fetalMovementInfo, fetalMovementInfo) || other.fetalMovementInfo == fetalMovementInfo)&&(identical(other.contractionInfo, contractionInfo) || other.contractionInfo == contractionInfo)&&const DeepCollectionEquality().equals(other.tips, _tips));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,weekNumber,trimester,fetalLength,fetalWeight,fruitName,fruitAssetPath,fetalAssetPath,fetalStageLabel,babyDevelopment,maternalChanges,hcgInfo,fetalHeartRateInfo,fetalMovementInfo,contractionInfo,const DeepCollectionEquality().hash(_tips));
+    return Object.hash(runtimeType,weekNumber,trimester,fetalLength,fetalWeight,hcgRange,fetalHeartRateEstimate,fetalHeartRateRange,fruitName,fruitAssetPath,fetalAssetPath,fetalStageLabel,babyDevelopment,maternalChanges,hcgInfo,fetalHeartRateInfo,fetalMovementInfo,contractionInfo,const DeepCollectionEquality().hash(_tips));
 }
 
 @override
 String toString() {
-    return 'PregnancyWeekData(weekNumber: $weekNumber, trimester: $trimester, fetalLength: $fetalLength, fetalWeight: $fetalWeight, fruitName: $fruitName, fruitAssetPath: $fruitAssetPath, fetalAssetPath: $fetalAssetPath, fetalStageLabel: $fetalStageLabel, babyDevelopment: $babyDevelopment, maternalChanges: $maternalChanges, hcgInfo: $hcgInfo, fetalHeartRateInfo: $fetalHeartRateInfo, fetalMovementInfo: $fetalMovementInfo, contractionInfo: $contractionInfo, tips: $tips)';
+    return 'PregnancyWeekData(weekNumber: $weekNumber, trimester: $trimester, fetalLength: $fetalLength, fetalWeight: $fetalWeight, hcgRange: $hcgRange, fetalHeartRateEstimate: $fetalHeartRateEstimate, fetalHeartRateRange: $fetalHeartRateRange, fruitName: $fruitName, fruitAssetPath: $fruitAssetPath, fetalAssetPath: $fetalAssetPath, fetalStageLabel: $fetalStageLabel, babyDevelopment: $babyDevelopment, maternalChanges: $maternalChanges, hcgInfo: $hcgInfo, fetalHeartRateInfo: $fetalHeartRateInfo, fetalMovementInfo: $fetalMovementInfo, contractionInfo: $contractionInfo, tips: $tips)';
 }
 
 
@@ -381,11 +423,11 @@ abstract mixin class _$PregnancyWeekDataCopyWith<$Res> implements $PregnancyWeek
   factory _$PregnancyWeekDataCopyWith(_PregnancyWeekData value, $Res Function(_PregnancyWeekData) _then) = __$PregnancyWeekDataCopyWithImpl;
 @override @useResult
 $Res call({
- int weekNumber, Trimester trimester, PregnancyMeasurement? fetalLength, PregnancyMeasurement? fetalWeight, String fruitName, String fruitAssetPath, String fetalAssetPath, String? fetalStageLabel, PregnancyInfoContent babyDevelopment, PregnancyInfoContent maternalChanges, PregnancyInfoContent? hcgInfo, PregnancyInfoContent? fetalHeartRateInfo, PregnancyInfoContent? fetalMovementInfo, PregnancyInfoContent? contractionInfo, List<PregnancyInfoContent> tips
+ int weekNumber, Trimester trimester, PregnancyMeasurement? fetalLength, PregnancyMeasurement? fetalWeight, PregnancyReferenceRange? hcgRange, PregnancyReferenceRange? fetalHeartRateEstimate, PregnancyReferenceRange? fetalHeartRateRange, String fruitName, String fruitAssetPath, String fetalAssetPath, String? fetalStageLabel, PregnancyInfoContent babyDevelopment, PregnancyInfoContent maternalChanges, PregnancyInfoContent? hcgInfo, PregnancyInfoContent? fetalHeartRateInfo, PregnancyInfoContent? fetalMovementInfo, PregnancyInfoContent? contractionInfo, List<PregnancyInfoContent> tips
 });
 
 
-@override $PregnancyMeasurementCopyWith<$Res>? get fetalLength;@override $PregnancyMeasurementCopyWith<$Res>? get fetalWeight;@override $PregnancyInfoContentCopyWith<$Res> get babyDevelopment;@override $PregnancyInfoContentCopyWith<$Res> get maternalChanges;@override $PregnancyInfoContentCopyWith<$Res>? get hcgInfo;@override $PregnancyInfoContentCopyWith<$Res>? get fetalHeartRateInfo;@override $PregnancyInfoContentCopyWith<$Res>? get fetalMovementInfo;@override $PregnancyInfoContentCopyWith<$Res>? get contractionInfo;
+@override $PregnancyMeasurementCopyWith<$Res>? get fetalLength;@override $PregnancyMeasurementCopyWith<$Res>? get fetalWeight;@override $PregnancyReferenceRangeCopyWith<$Res>? get hcgRange;@override $PregnancyReferenceRangeCopyWith<$Res>? get fetalHeartRateEstimate;@override $PregnancyReferenceRangeCopyWith<$Res>? get fetalHeartRateRange;@override $PregnancyInfoContentCopyWith<$Res> get babyDevelopment;@override $PregnancyInfoContentCopyWith<$Res> get maternalChanges;@override $PregnancyInfoContentCopyWith<$Res>? get hcgInfo;@override $PregnancyInfoContentCopyWith<$Res>? get fetalHeartRateInfo;@override $PregnancyInfoContentCopyWith<$Res>? get fetalMovementInfo;@override $PregnancyInfoContentCopyWith<$Res>? get contractionInfo;
 
 }
 /// @nodoc
@@ -398,13 +440,16 @@ class __$PregnancyWeekDataCopyWithImpl<$Res>
 
 /// Create a copy of PregnancyWeekData
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? weekNumber = null,Object? trimester = null,Object? fetalLength = freezed,Object? fetalWeight = freezed,Object? fruitName = null,Object? fruitAssetPath = null,Object? fetalAssetPath = null,Object? fetalStageLabel = freezed,Object? babyDevelopment = null,Object? maternalChanges = null,Object? hcgInfo = freezed,Object? fetalHeartRateInfo = freezed,Object? fetalMovementInfo = freezed,Object? contractionInfo = freezed,Object? tips = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? weekNumber = null,Object? trimester = null,Object? fetalLength = freezed,Object? fetalWeight = freezed,Object? hcgRange = freezed,Object? fetalHeartRateEstimate = freezed,Object? fetalHeartRateRange = freezed,Object? fruitName = null,Object? fruitAssetPath = null,Object? fetalAssetPath = null,Object? fetalStageLabel = freezed,Object? babyDevelopment = null,Object? maternalChanges = null,Object? hcgInfo = freezed,Object? fetalHeartRateInfo = freezed,Object? fetalMovementInfo = freezed,Object? contractionInfo = freezed,Object? tips = null,}) {
   return _then(_PregnancyWeekData(
 weekNumber: null == weekNumber ? _self.weekNumber : weekNumber // ignore: cast_nullable_to_non_nullable
 as int,trimester: null == trimester ? _self.trimester : trimester // ignore: cast_nullable_to_non_nullable
 as Trimester,fetalLength: freezed == fetalLength ? _self.fetalLength : fetalLength // ignore: cast_nullable_to_non_nullable
 as PregnancyMeasurement?,fetalWeight: freezed == fetalWeight ? _self.fetalWeight : fetalWeight // ignore: cast_nullable_to_non_nullable
-as PregnancyMeasurement?,fruitName: null == fruitName ? _self.fruitName : fruitName // ignore: cast_nullable_to_non_nullable
+as PregnancyMeasurement?,hcgRange: freezed == hcgRange ? _self.hcgRange : hcgRange // ignore: cast_nullable_to_non_nullable
+as PregnancyReferenceRange?,fetalHeartRateEstimate: freezed == fetalHeartRateEstimate ? _self.fetalHeartRateEstimate : fetalHeartRateEstimate // ignore: cast_nullable_to_non_nullable
+as PregnancyReferenceRange?,fetalHeartRateRange: freezed == fetalHeartRateRange ? _self.fetalHeartRateRange : fetalHeartRateRange // ignore: cast_nullable_to_non_nullable
+as PregnancyReferenceRange?,fruitName: null == fruitName ? _self.fruitName : fruitName // ignore: cast_nullable_to_non_nullable
 as String,fruitAssetPath: null == fruitAssetPath ? _self.fruitAssetPath : fruitAssetPath // ignore: cast_nullable_to_non_nullable
 as String,fetalAssetPath: null == fetalAssetPath ? _self.fetalAssetPath : fetalAssetPath // ignore: cast_nullable_to_non_nullable
 as String,fetalStageLabel: freezed == fetalStageLabel ? _self.fetalStageLabel : fetalStageLabel // ignore: cast_nullable_to_non_nullable
@@ -442,6 +487,42 @@ $PregnancyMeasurementCopyWith<$Res>? get fetalWeight {
 
   return $PregnancyMeasurementCopyWith<$Res>(_self.fetalWeight!, (value) {
     return _then(_self.copyWith(fetalWeight: value));
+  });
+}/// Create a copy of PregnancyWeekData
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$PregnancyReferenceRangeCopyWith<$Res>? get hcgRange {
+    if (_self.hcgRange == null) {
+    return null;
+  }
+
+  return $PregnancyReferenceRangeCopyWith<$Res>(_self.hcgRange!, (value) {
+    return _then(_self.copyWith(hcgRange: value));
+  });
+}/// Create a copy of PregnancyWeekData
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$PregnancyReferenceRangeCopyWith<$Res>? get fetalHeartRateEstimate {
+    if (_self.fetalHeartRateEstimate == null) {
+    return null;
+  }
+
+  return $PregnancyReferenceRangeCopyWith<$Res>(_self.fetalHeartRateEstimate!, (value) {
+    return _then(_self.copyWith(fetalHeartRateEstimate: value));
+  });
+}/// Create a copy of PregnancyWeekData
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$PregnancyReferenceRangeCopyWith<$Res>? get fetalHeartRateRange {
+    if (_self.fetalHeartRateRange == null) {
+    return null;
+  }
+
+  return $PregnancyReferenceRangeCopyWith<$Res>(_self.fetalHeartRateRange!, (value) {
+    return _then(_self.copyWith(fetalHeartRateRange: value));
   });
 }/// Create a copy of PregnancyWeekData
 /// with the given fields replaced by the non-null parameter values.

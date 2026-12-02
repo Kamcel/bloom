@@ -1,5 +1,6 @@
 import 'package:bloom/features/my_pregnancy/data/models/pregnancy_info_content.dart';
 import 'package:bloom/features/my_pregnancy/data/models/pregnancy_measurement.dart';
+import 'package:bloom/features/my_pregnancy/data/models/pregnancy_reference_data.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'pregnancy_week_data.freezed.dart';
@@ -17,6 +18,9 @@ abstract class PregnancyWeekData with _$PregnancyWeekData {
     required Trimester trimester,
     PregnancyMeasurement? fetalLength,
     PregnancyMeasurement? fetalWeight,
+    PregnancyReferenceRange? hcgRange,
+    PregnancyReferenceRange? fetalHeartRateEstimate,
+    PregnancyReferenceRange? fetalHeartRateRange,
     required String fruitName,
     required String fruitAssetPath,
     required String fetalAssetPath,

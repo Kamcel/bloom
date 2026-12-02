@@ -27,6 +27,24 @@ _PregnancyWeekData _$PregnancyWeekDataFromJson(
           ? null
           : PregnancyMeasurement.fromJson(v as Map<String, dynamic>),
     ),
+    hcgRange: $checkedConvert(
+      'hcgRange',
+      (v) => v == null
+          ? null
+          : PregnancyReferenceRange.fromJson(v as Map<String, dynamic>),
+    ),
+    fetalHeartRateEstimate: $checkedConvert(
+      'fetalHeartRateEstimate',
+      (v) => v == null
+          ? null
+          : PregnancyReferenceRange.fromJson(v as Map<String, dynamic>),
+    ),
+    fetalHeartRateRange: $checkedConvert(
+      'fetalHeartRateRange',
+      (v) => v == null
+          ? null
+          : PregnancyReferenceRange.fromJson(v as Map<String, dynamic>),
+    ),
     fruitName: $checkedConvert('fruitName', (v) => v as String),
     fruitAssetPath: $checkedConvert('fruitAssetPath', (v) => v as String),
     fetalAssetPath: $checkedConvert('fetalAssetPath', (v) => v as String),
@@ -79,6 +97,9 @@ Map<String, dynamic> _$PregnancyWeekDataToJson(_PregnancyWeekData instance) =>
       'trimester': _$TrimesterEnumMap[instance.trimester]!,
       'fetalLength': instance.fetalLength?.toJson(),
       'fetalWeight': instance.fetalWeight?.toJson(),
+      'hcgRange': instance.hcgRange?.toJson(),
+      'fetalHeartRateEstimate': instance.fetalHeartRateEstimate?.toJson(),
+      'fetalHeartRateRange': instance.fetalHeartRateRange?.toJson(),
       'fruitName': instance.fruitName,
       'fruitAssetPath': instance.fruitAssetPath,
       'fetalAssetPath': instance.fetalAssetPath,
