@@ -2,7 +2,7 @@ import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:flutter/material.dart';
 
 class StatCard extends StatelessWidget {
-  final Icon statIcon;
+  final Widget statIcon;
   final String title;
   final String stat;
   final Color? backgroundColor;
@@ -28,11 +28,15 @@ class StatCard extends StatelessWidget {
             Positioned(
               top: AppSpacing.standard,
               left: AppSpacing.standard,
-              child: Container(
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(999),
-                ),
-                child: statIcon,
+              child: Row(
+                children: [
+                  Container(
+                    decoration: BoxDecoration(shape: BoxShape.circle),
+                    child: statIcon,
+                  ),
+                  SizedBox(width: AppSpacing.standard),
+                  Text(title, style: textTheme.titleMedium),
+                ],
               ),
             ),
             Positioned(child: Text(stat, style: textTheme.titleLarge)),
