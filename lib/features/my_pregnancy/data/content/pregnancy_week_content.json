@@ -3,8 +3,8 @@
         "weekNumber": 1,
         "trimester": "first",
         "fruitName": "No size comparison yet",
-        "fruitAssetPath": "assets/images/fruit_images/PLACEHOLDER_fr-wk-01t02.png",
-        "fetalAssetPath": "assets/images/fetal_images/PLACEHOLDER_fd-wk-01t02.png",
+        "fruitAssetPath": "assets/images/bloom_illustruation.png",
+        "fetalAssetPath": "assets/images/bloom_illustruation.png",
         "fetalStageLabel": "Getting ready: your cycle begins",
         "babyDevelopment": {
             "title": "Your body is getting ready",
@@ -67,8 +67,8 @@
         "weekNumber": 2,
         "trimester": "first",
         "fruitName": "No size comparison yet",
-        "fruitAssetPath": "assets/images/fruit_images/PLACEHOLDER_fr-wk-01t02.png",
-        "fetalAssetPath": "assets/images/fetal_images/PLACEHOLDER_fd-wk-01t02.png",
+        "fruitAssetPath": "assets/images/bloom_illustruation.png",
+        "fetalAssetPath": "assets/images/bloom_illustruation.png",
         "fetalStageLabel": "Getting ready: preparing for ovulation",
         "babyDevelopment": {
             "title": "Preparing for ovulation",
