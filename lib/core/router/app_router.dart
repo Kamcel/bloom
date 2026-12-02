@@ -5,6 +5,7 @@ import 'package:bloom/features/auth/presentation/screens/login_screen.dart';
 import 'package:bloom/features/auth/presentation/screens/reset_password_screen.dart';
 import 'package:bloom/features/auth/presentation/screens/sign_up_screen.dart';
 import 'package:bloom/features/auth/presentation/widgets/auth_event_listener.dart';
+import 'package:bloom/features/my_pregnancy/presentation/screens/my_pregnancy_screen.dart';
 import 'package:bloom/features/onboarding/presentation/screens/onboarding_screen.dart';
 import 'package:bloom/features/onboarding/presentation/screens/splash_screen.dart';
 import 'package:bloom/features/onboarding/presentation/screens/welcome_screen_1.dart';
@@ -17,7 +18,7 @@ import 'package:go_router/go_router.dart';
 
 GoRouter createRouter({String? initialLocation}) {
   return GoRouter(
-    initialLocation: initialLocation ?? Routes.splash,
+    initialLocation: initialLocation ?? Routes.myPregnancyScreen,
     routes: [
       // Every screen sits inside this shell, so AuthEventListener stays
       // mounted for the whole session. That keeps the auth controller alive
@@ -94,6 +95,10 @@ GoRouter createRouter({String? initialLocation}) {
             path: Routes.homeScreen,
             builder: (context, state) =>
                 const Scaffold(body: Center(child: Text('Home'))),
+          ),
+          GoRoute(
+            path: Routes.myPregnancyScreen,
+            builder: (context, state) => const MyPregnancyScreen(),
           ),
         ],
       ),

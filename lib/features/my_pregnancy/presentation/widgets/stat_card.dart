@@ -18,12 +18,14 @@ class StatCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
+    final colorScheme = Theme.of(context).colorScheme;
 
     return Container(
       height: 150,
-      padding: const EdgeInsets.all(AppSpacing.standard),
+      width: 150,
+      padding: const EdgeInsets.all(AppSpacing.tight),
       decoration: BoxDecoration(
-        color: backgroundColor ?? const Color(0xFFF3F4F6),
+        color: colorScheme.onSurface,
         borderRadius: BorderRadius.circular(AppRadius.card),
       ),
       child: Column(
@@ -34,8 +36,8 @@ class StatCard extends StatelessWidget {
             children: [
               Container(
                 padding: const EdgeInsets.all(10),
-                decoration: const BoxDecoration(
-                  color: Colors.white,
+                decoration: BoxDecoration(
+                  color: colorScheme.surfaceContainer,
                   shape: BoxShape.circle,
                 ),
                 child: statIcon,
@@ -46,7 +48,9 @@ class StatCard extends StatelessWidget {
                   title,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: textTheme.titleMedium,
+                  style: textTheme.headlineMedium?.copyWith(
+                    color: colorScheme.onPrimary,
+                  ),
                 ),
               ),
             ],
@@ -55,7 +59,9 @@ class StatCard extends StatelessWidget {
             stat,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: textTheme.titleLarge,
+            style: textTheme.headlineLarge?.copyWith(
+              color: colorScheme.onPrimary,
+            ),
           ),
         ],
       ),
