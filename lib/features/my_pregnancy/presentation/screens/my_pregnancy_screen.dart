@@ -147,43 +147,60 @@ class _MyPregnancyScreenState extends ConsumerState<MyPregnancyScreen> {
               subtitle: 'General reference information for this week.',
             ),
 
-            Center(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: AppSpacing.standard,
-                ),
-                child: Wrap(
-                  spacing: AppSpacing.standard,
-                  runSpacing: AppSpacing.standard,
-                  direction: Axis.horizontal,
-                  children: [
-                    StatCard(
-                      statIcon: const Icon(Icons.straighten_rounded),
-                      title: 'Size',
-                      stat: _measurementText(weekData.fetalLength),
-                      backgroundColor: context.colors.card,
-                    ),
-                    StatCard(
-                      statIcon: const Icon(Icons.monitor_weight_outlined),
-                      title: 'Weight',
-                      stat: _measurementText(weekData.fetalWeight),
-                      backgroundColor: context.colors.card,
-                    ),
-                    StatCard(
-                      statIcon: const Icon(Icons.science_outlined),
-                      title: 'HCG',
-                      stat: _rangeText(weekData.hcgRange),
-                      backgroundColor: context.colors.card,
-                    ),
-                    StatCard(
-                      statIcon: const Icon(Icons.favorite_outline_rounded),
-                      title: 'Heart rate',
-                      stat: _heartRateText(weekData),
-                      backgroundColor: context.colors.card,
-                    ),
-                  ],
-                ),
-              ),
+            LayoutBuilder(
+              builder: (context, constraints) {
+                const spacing = AppSpacing.standard;
+                final cardWidth = (constraints.maxWidth - spacing) / 2;
+
+                return Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.standard,
+                  ),
+                  child: Wrap(
+                    spacing: AppSpacing.standard,
+                    runSpacing: AppSpacing.standard,
+                    direction: Axis.horizontal,
+                    children: [
+                      SizedBox(
+                        width: cardWidth,
+                        child: StatCard(
+                          statIcon: const Icon(Icons.straighten_rounded),
+                          title: 'Size',
+                          stat: _measurementText(weekData.fetalLength),
+                          backgroundColor: context.colors.card,
+                        ),
+                      ),
+                      SizedBox(
+                        width: cardWidth,
+                        child: StatCard(
+                          statIcon: const Icon(Icons.monitor_weight_outlined),
+                          title: 'Weight',
+                          stat: _measurementText(weekData.fetalWeight),
+                          backgroundColor: context.colors.card,
+                        ),
+                      ),
+                      SizedBox(
+                        width: cardWidth,
+                        child: StatCard(
+                          statIcon: const Icon(Icons.science_outlined),
+                          title: 'HCG',
+                          stat: _rangeText(weekData.hcgRange),
+                          backgroundColor: context.colors.card,
+                        ),
+                      ),
+                      SizedBox(
+                        width: cardWidth,
+                        child: StatCard(
+                          statIcon: const Icon(Icons.favorite_outline_rounded),
+                          title: 'Heart rate',
+                          stat: _heartRateText(weekData),
+                          backgroundColor: context.colors.card,
+                        ),
+                      ),
+                    ],
+                  ),
+                );
+              },
             ),
           ],
 
