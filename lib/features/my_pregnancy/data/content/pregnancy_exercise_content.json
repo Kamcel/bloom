@@ -1,0 +1,672 @@
+[
+    {
+        "week": 1,
+        "trimester": 1,
+        "name": "Pelvic Floor Contractions (Kegels)",
+        "duration": "5–10 minutes daily (3 sets of 10 repetitions)",
+        "description": "Sit or lie comfortably and gently squeeze and lift the muscles you would use to stop passing wind or urine. Hold for 3–5 seconds without holding your breath, then relax fully for about 5 seconds.",
+        "advantage": "Helps strengthen your pelvic floor, which can reduce the risk of urinary leakage after birth.",
+        "sources": [
+            {
+                "name": "Pelvic floor muscle exercises - HSE",
+                "url": "https://www.hse.ie/pregnancy-birth/keeping-well/exercises/",
+                "publisher": "Health Service Executive (Ireland)"
+            },
+            {
+                "name": "A guide to pelvic floor exercises - Tommy's",
+                "url": "https://www.tommys.org/pregnancy-information/im-pregnant/exercise-in-pregnancy/pelvic-floor-exercises",
+                "publisher": "Tommy's"
+            }
+        ]
+    },
+    {
+        "week": 2,
+        "trimester": 1,
+        "name": "Gentle Daily Walking",
+        "duration": "20 minutes, 5 days a week",
+        "description": "Walk at an easy, relaxed pace on a flat, even surface, swinging your arms naturally and keeping your posture upright.",
+        "advantage": "A gentle way to start building a regular activity habit.",
+        "sources": [
+            {
+                "name": "Exercise in pregnancy - NHS",
+                "url": "https://www.nhs.uk/pregnancy/keeping-well/exercise/",
+                "publisher": "NHS"
+            }
+        ]
+    },
+    {
+        "week": 3,
+        "trimester": 1,
+        "name": "Diaphragmatic (Deep Belly) Breathing",
+        "duration": "10 minutes daily",
+        "description": "Sit upright with one hand on your chest and one on your ribs. Breathe in through your nose so your ribs expand outward, then breathe out slowly through pursed lips.",
+        "advantage": "A calm, low-effort way to slow down and relax.",
+        "sources": [
+            {
+                "name": "Exercise in pregnancy - NHS",
+                "url": "https://www.nhs.uk/pregnancy/keeping-well/exercise/",
+                "publisher": "NHS"
+            }
+        ]
+    },
+    {
+        "week": 4,
+        "trimester": 1,
+        "name": "Brisk Walking",
+        "duration": "30 minutes, 5 days a week (or three 10-minute walks)",
+        "description": "Walk briskly enough to raise your heart rate slightly while still being able to talk comfortably, but not sing.",
+        "advantage": "Counts toward the 150 minutes of moderate activity a week that the NHS recommends.",
+        "sources": [
+            {
+                "name": "Exercise in pregnancy - NHS",
+                "url": "https://www.nhs.uk/pregnancy/keeping-well/exercise/",
+                "publisher": "NHS"
+            }
+        ]
+    },
+    {
+        "week": 5,
+        "trimester": 1,
+        "name": "Bodyweight Squats",
+        "duration": "10–15 minutes, 2 days a week (2 sets of 12 repetitions)",
+        "description": "Stand with your feet shoulder-width apart, push your hips back as if sitting on a chair, lower only as far as feels comfortable, then press through your heels to stand.",
+        "advantage": "Counts as muscle-strengthening activity, which the NHS recommends twice a week.",
+        "sources": [
+            {
+                "name": "Exercise in pregnancy - NHS",
+                "url": "https://www.nhs.uk/pregnancy/keeping-well/exercise/",
+                "publisher": "NHS"
+            }
+        ]
+    },
+    {
+        "week": 6,
+        "trimester": 1,
+        "name": "Short Interval Walking",
+        "duration": "15 minutes, twice daily",
+        "description": "Take two short, comfortable walks at the times of day when you feel least tired or queasy, and drink water before and after.",
+        "advantage": "Keeps you moving in short bursts that fit around how you feel.",
+        "sources": [
+            {
+                "name": "Exercise in pregnancy - NHS",
+                "url": "https://www.nhs.uk/pregnancy/keeping-well/exercise/",
+                "publisher": "NHS"
+            }
+        ]
+    },
+    {
+        "week": 7,
+        "trimester": 1,
+        "name": "Cat-Cow Spinal Stretches",
+        "duration": "10 minutes daily",
+        "description": "On hands and knees with your wrists under your shoulders, breathe in as you let your belly soften and lift your chest (Cow), then breathe out as you gently round your back (Cat).",
+        "advantage": "A gentle stretch that many people find comfortable.",
+        "sources": [
+            {
+                "name": "Exercise in pregnancy - NHS",
+                "url": "https://www.nhs.uk/pregnancy/keeping-well/exercise/",
+                "publisher": "NHS"
+            }
+        ]
+    },
+    {
+        "week": 8,
+        "trimester": 1,
+        "name": "Upright Stationary Cycling",
+        "duration": "25 minutes, 3 days a week",
+        "description": "Set the seat so your knee has a slight bend at the bottom of each pedal stroke, and pedal at a steady, moderate effort.",
+        "advantage": "A low-impact way to build fitness that counts toward your weekly moderate activity.",
+        "sources": [
+            {
+                "name": "Exercise in pregnancy - NHS",
+                "url": "https://www.nhs.uk/pregnancy/keeping-well/exercise/",
+                "publisher": "NHS"
+            },
+            {
+                "name": "Keeping active during and after pregnancy - NHS Borders",
+                "url": "https://www.nhsborders.scot.nhs.uk/media/365948/Keeping-active-during-and-after-pregnancy.pdf",
+                "publisher": "NHS Borders"
+            }
+        ]
+    },
+    {
+        "week": 9,
+        "trimester": 1,
+        "name": "Gentle Freestyle or Kickboard Swimming",
+        "duration": "30 minutes, 3 days a week",
+        "description": "Swim slow, easy lengths in freestyle, or hold a foam kickboard with your arms extended and kick gently, resting at the wall whenever you need to.",
+        "advantage": "The water supports your weight and can relieve pressure on your muscles and joints.",
+        "sources": [
+            {
+                "name": "Exercise in pregnancy - NHS",
+                "url": "https://www.nhs.uk/pregnancy/keeping-well/exercise/",
+                "publisher": "NHS"
+            },
+            {
+                "name": "Exercising in pregnancy - NHS Start for Life",
+                "url": "https://www.nhs.uk/start-for-life/pregnancy/exercising-in-pregnancy/",
+                "publisher": "NHS"
+            }
+        ]
+    },
+    {
+        "week": 10,
+        "trimester": 1,
+        "name": "Wall Push-Ups & Seated Shoulder Presses",
+        "duration": "20 minutes, 2 days a week (2 sets of 12 repetitions each)",
+        "description": "Do push-ups standing with your hands on a wall, shoulder-width apart, then press light dumbbells overhead while sitting upright on a sturdy chair. Keep the weights light.",
+        "advantage": "Counts as muscle-strengthening activity for your arms, chest and shoulders.",
+        "sources": [
+            {
+                "name": "Exercise in pregnancy - NHS",
+                "url": "https://www.nhs.uk/pregnancy/keeping-well/exercise/",
+                "publisher": "NHS"
+            }
+        ]
+    },
+    {
+        "week": 11,
+        "trimester": 1,
+        "name": "Foundation Prenatal Yoga",
+        "duration": "30 minutes, 2 days a week",
+        "description": "Move gently through standing poses such as Warrior II, Triangle and Child's pose in a cool, well-ventilated room, and avoid deep twists. Tell your instructor you are pregnant.",
+        "advantage": "Yoga counts toward your weekly activity and can include gentle stretching and strengthening.",
+        "sources": [
+            {
+                "name": "Exercise in pregnancy - NHS",
+                "url": "https://www.nhs.uk/pregnancy/keeping-well/exercise/",
+                "publisher": "NHS"
+            }
+        ]
+    },
+    {
+        "week": 12,
+        "trimester": 1,
+        "name": "Brisk Outdoor or Treadmill Walking",
+        "duration": "30 minutes, 5 days a week",
+        "description": "Walk at a steady, brisk pace on a flat path or a zero-incline treadmill, keeping your shoulders relaxed and your core gently engaged.",
+        "advantage": "Counts toward your 150 minutes of weekly moderate activity.",
+        "sources": [
+            {
+                "name": "Exercise in pregnancy - NHS",
+                "url": "https://www.nhs.uk/pregnancy/keeping-well/exercise/",
+                "publisher": "NHS"
+            }
+        ]
+    },
+    {
+        "week": 13,
+        "trimester": 1,
+        "name": "Water Aerobics",
+        "duration": "30 minutes, 3 days a week",
+        "description": "Stand in chest-deep water and march, side-step and sweep your arms against the water's resistance. A pregnancy aqua-natal class with a qualified instructor is a good option.",
+        "advantage": "The water supports your weight, and classes are led by instructors who know pregnancy.",
+        "sources": [
+            {
+                "name": "Exercise in pregnancy - NHS",
+                "url": "https://www.nhs.uk/pregnancy/keeping-well/exercise/",
+                "publisher": "NHS"
+            },
+            {
+                "name": "Exercising in pregnancy - NHS Start for Life",
+                "url": "https://www.nhs.uk/start-for-life/pregnancy/exercising-in-pregnancy/",
+                "publisher": "NHS"
+            }
+        ]
+    },
+    {
+        "week": 14,
+        "trimester": 2,
+        "name": "Quadruped Bird-Dogs",
+        "duration": "15 minutes, 2 days a week (2 sets of 10 repetitions per side)",
+        "description": "Kneel on all fours, slowly extend your right arm forward and your left leg back while keeping your hips level, pause briefly, then switch sides.",
+        "advantage": "Counts as muscle-strengthening activity that is easy to do on a mat.",
+        "sources": [
+            {
+                "name": "Exercise in pregnancy - NHS",
+                "url": "https://www.nhs.uk/pregnancy/keeping-well/exercise/",
+                "publisher": "NHS"
+            }
+        ]
+    },
+    {
+        "week": 15,
+        "trimester": 2,
+        "name": "Gentle Incline Treadmill Walking",
+        "duration": "30 minutes, 5 days a week",
+        "description": "Set a treadmill to a low 2–4% incline and walk at a steady, conversational pace without holding tightly onto the handrails.",
+        "advantage": "A steady way to keep up your weekly moderate activity.",
+        "sources": [
+            {
+                "name": "Exercise in pregnancy - NHS",
+                "url": "https://www.nhs.uk/pregnancy/keeping-well/exercise/",
+                "publisher": "NHS"
+            }
+        ]
+    },
+    {
+        "week": 16,
+        "trimester": 2,
+        "name": "Side-Lying Leg Lifts & Clamshells",
+        "duration": "20 minutes, 2 days a week (2 sets of 12 repetitions per side)",
+        "description": "Lie on your side with your knees bent. For clamshells, lift your top knee while keeping your feet together; then straighten your top leg and lift it smoothly up and down. From around 16 weeks the NHS advises avoiding exercise that keeps you lying flat on your back for more than a few minutes, so side-lying positions are a good swap.",
+        "advantage": "Strengthens your hips and legs without lying flat on your back.",
+        "sources": [
+            {
+                "name": "Exercise in pregnancy - NHS",
+                "url": "https://www.nhs.uk/pregnancy/keeping-well/exercise/",
+                "publisher": "NHS"
+            },
+            {
+                "name": "Exercising in pregnancy - NHS Start for Life",
+                "url": "https://www.nhs.uk/start-for-life/pregnancy/exercising-in-pregnancy/",
+                "publisher": "NHS"
+            }
+        ]
+    },
+    {
+        "week": 17,
+        "trimester": 2,
+        "name": "Modified Prenatal Pilates",
+        "duration": "30 minutes, 2 days a week",
+        "description": "Try gentle pelvic tilts, side-lying leg circles and seated spine twists, breathing out as you softly draw your lower tummy in. A prenatal class with a qualified instructor is ideal.",
+        "advantage": "Gentle strengthening that counts as muscle-strengthening activity when done regularly.",
+        "sources": [
+            {
+                "name": "Exercise in pregnancy - NHS",
+                "url": "https://www.nhs.uk/pregnancy/keeping-well/exercise/",
+                "publisher": "NHS"
+            }
+        ]
+    },
+    {
+        "week": 18,
+        "trimester": 2,
+        "name": "Incline Bench Dumbbell Presses",
+        "duration": "20 minutes, 2 days a week (2 sets of 12 repetitions)",
+        "description": "Set a bench to a 30–45° incline, lean back with your feet planted firmly on the floor, and press light dumbbells up from chest height. Keep the weights light and avoid lying flat on your back.",
+        "advantage": "Counts as muscle-strengthening activity while keeping you out of a flat-on-your-back position.",
+        "sources": [
+            {
+                "name": "Exercise in pregnancy - NHS",
+                "url": "https://www.nhs.uk/pregnancy/keeping-well/exercise/",
+                "publisher": "NHS"
+            },
+            {
+                "name": "Exercising in pregnancy - NHS Start for Life",
+                "url": "https://www.nhs.uk/start-for-life/pregnancy/exercising-in-pregnancy/",
+                "publisher": "NHS"
+            }
+        ]
+    },
+    {
+        "week": 19,
+        "trimester": 2,
+        "name": "Adjusted-Handlebar Stationary Cycling",
+        "duration": "30 minutes, 4 days a week",
+        "description": "Raise the handlebars so you can stay fairly upright and leave room for your bump, then pedal at a steady effort where you can still talk.",
+        "advantage": "A low-impact way to keep up your fitness while leaving room for your bump.",
+        "sources": [
+            {
+                "name": "Exercise in pregnancy - NHS",
+                "url": "https://www.nhs.uk/pregnancy/keeping-well/exercise/",
+                "publisher": "NHS"
+            },
+            {
+                "name": "Keeping active during and after pregnancy - NHS Borders",
+                "url": "https://www.nhsborders.scot.nhs.uk/media/365948/Keeping-active-during-and-after-pregnancy.pdf",
+                "publisher": "NHS Borders"
+            }
+        ]
+    },
+    {
+        "week": 20,
+        "trimester": 2,
+        "name": "Seated Resistance Band Rows",
+        "duration": "20 minutes, 2 days a week (2 sets of 15 repetitions)",
+        "description": "Sit tall with your legs extended or on a chair, loop a resistance band around a sturdy anchor or your feet, and pull the handles toward your ribs while gently squeezing your shoulder blades together.",
+        "advantage": "Counts as muscle-strengthening activity for your back and shoulders.",
+        "sources": [
+            {
+                "name": "Exercise in pregnancy - NHS",
+                "url": "https://www.nhs.uk/pregnancy/keeping-well/exercise/",
+                "publisher": "NHS"
+            }
+        ]
+    },
+    {
+        "week": 21,
+        "trimester": 2,
+        "name": "Water Walking",
+        "duration": "35 minutes, 3 days a week",
+        "description": "Walk briskly through waist- to chest-deep water in a pool where you can stand comfortably, using big arm swings and high knees.",
+        "advantage": "The water supports your weight and can relieve pressure on your muscles and joints.",
+        "sources": [
+            {
+                "name": "Exercise in pregnancy - NHS",
+                "url": "https://www.nhs.uk/pregnancy/keeping-well/exercise/",
+                "publisher": "NHS"
+            },
+            {
+                "name": "Exercising in pregnancy - NHS Start for Life",
+                "url": "https://www.nhs.uk/start-for-life/pregnancy/exercising-in-pregnancy/",
+                "publisher": "NHS"
+            }
+        ]
+    },
+    {
+        "week": 22,
+        "trimester": 2,
+        "name": "Wide-Stance Sumo Squats",
+        "duration": "15 minutes, 2 days a week (2 sets of 12 repetitions)",
+        "description": "Stand with your feet wider than your shoulders and toes turned out about 45 degrees, lower your hips straight down with your chest lifted, then return to standing.",
+        "advantage": "Counts as muscle-strengthening activity for your legs.",
+        "sources": [
+            {
+                "name": "Exercise in pregnancy - NHS",
+                "url": "https://www.nhs.uk/pregnancy/keeping-well/exercise/",
+                "publisher": "NHS"
+            }
+        ]
+    },
+    {
+        "week": 23,
+        "trimester": 2,
+        "name": "Wall-Supported Standing Calf Raises",
+        "duration": "10 minutes daily (3 sets of 15 repetitions)",
+        "description": "Stand facing a wall with your fingertips resting on it for balance, rise slowly onto the balls of your feet, pause for 2 seconds, then lower your heels.",
+        "advantage": "A gentle lower-leg strengthening exercise.",
+        "sources": [
+            {
+                "name": "Exercise in pregnancy - NHS",
+                "url": "https://www.nhs.uk/pregnancy/keeping-well/exercise/",
+                "publisher": "NHS"
+            }
+        ]
+    },
+    {
+        "week": 24,
+        "trimester": 2,
+        "name": "Easy Swimming Laps",
+        "duration": "30 minutes, 3 days a week",
+        "description": "Swim unhurried laps in freestyle or sidestroke, resting at the wall whenever you need to catch your breath.",
+        "advantage": "The water supports your weight and can relieve pressure on your muscles and joints.",
+        "sources": [
+            {
+                "name": "Exercise in pregnancy - NHS",
+                "url": "https://www.nhs.uk/pregnancy/keeping-well/exercise/",
+                "publisher": "NHS"
+            },
+            {
+                "name": "Exercising in pregnancy - NHS Start for Life",
+                "url": "https://www.nhs.uk/start-for-life/pregnancy/exercising-in-pregnancy/",
+                "publisher": "NHS"
+            }
+        ]
+    },
+    {
+        "week": 25,
+        "trimester": 2,
+        "name": "Chair-Supported Squats",
+        "duration": "20 minutes, 2 days a week (2 sets of 12 repetitions)",
+        "description": "Stand in front of a sturdy chair, lower your hips until you lightly touch the seat, then stand back up, using the chair or a wall for balance if needed.",
+        "advantage": "Counts as muscle-strengthening activity, with a chair for support.",
+        "sources": [
+            {
+                "name": "Exercise in pregnancy - NHS",
+                "url": "https://www.nhs.uk/pregnancy/keeping-well/exercise/",
+                "publisher": "NHS"
+            }
+        ]
+    },
+    {
+        "week": 26,
+        "trimester": 2,
+        "name": "Standing or All-Fours Pelvic Tilts",
+        "duration": "15 minutes daily",
+        "description": "On hands and knees, or standing with your knees slightly bent, breathe out as you gently tuck your tailbone under, then breathe in to return to neutral.",
+        "advantage": "A gentle movement that many people find comfortable for their back.",
+        "sources": [
+            {
+                "name": "Exercise in pregnancy - 111 Wales (NHS Wales)",
+                "url": "https://111.wales.nhs.uk/livewell/pregnancy/exercise",
+                "publisher": "NHS Wales"
+            },
+            {
+                "name": "Exercise in pregnancy - NHS",
+                "url": "https://www.nhs.uk/pregnancy/keeping-well/exercise/",
+                "publisher": "NHS"
+            }
+        ]
+    },
+    {
+        "week": 27,
+        "trimester": 2,
+        "name": "Moderate-Pace Brisk Walking",
+        "duration": "30 minutes, 5 days a week",
+        "description": "Walk in supportive, cushioned shoes at a steady pace that feels moderately hard but still lets you talk.",
+        "advantage": "Counts toward your weekly moderate activity.",
+        "sources": [
+            {
+                "name": "Exercise in pregnancy - NHS",
+                "url": "https://www.nhs.uk/pregnancy/keeping-well/exercise/",
+                "publisher": "NHS"
+            }
+        ]
+    },
+    {
+        "week": 28,
+        "trimester": 3,
+        "name": "Recumbent Stationary Cycling",
+        "duration": "25 minutes, 3 days a week",
+        "description": "Sit in a recumbent bike with a full backrest, set the pedals so your knees stay slightly bent, and pedal smoothly.",
+        "advantage": "A low-impact way to keep up your fitness with your back supported.",
+        "sources": [
+            {
+                "name": "Exercise in pregnancy - NHS",
+                "url": "https://www.nhs.uk/pregnancy/keeping-well/exercise/",
+                "publisher": "NHS"
+            },
+            {
+                "name": "Keeping active during and after pregnancy - NHS Borders",
+                "url": "https://www.nhsborders.scot.nhs.uk/media/365948/Keeping-active-during-and-after-pregnancy.pdf",
+                "publisher": "NHS Borders"
+            }
+        ]
+    },
+    {
+        "week": 29,
+        "trimester": 3,
+        "name": "Wall Angels & Chest Openers",
+        "duration": "15 minutes daily (2 sets of 10 repetitions)",
+        "description": "Stand with your back, hips and head against a wall, raise your arms into a W shape, then slowly slide them up into a Y without arching your back.",
+        "advantage": "A gentle way to move your shoulders and chest and stand tall.",
+        "sources": [
+            {
+                "name": "Exercise in pregnancy - NHS",
+                "url": "https://www.nhs.uk/pregnancy/keeping-well/exercise/",
+                "publisher": "NHS"
+            }
+        ]
+    },
+    {
+        "week": 30,
+        "trimester": 3,
+        "name": "Short-Stride Low-Impact Walking",
+        "duration": "25 minutes, 5 days a week",
+        "description": "Walk on level ground taking slightly shorter steps than usual, keeping your pelvis level. If you notice pelvic pain, mention it to your midwife.",
+        "advantage": "Keeps you walking at a comfortable, controlled pace.",
+        "sources": [
+            {
+                "name": "Exercise in pregnancy - NHS",
+                "url": "https://www.nhs.uk/pregnancy/keeping-well/exercise/",
+                "publisher": "NHS"
+            }
+        ]
+    },
+    {
+        "week": 31,
+        "trimester": 3,
+        "name": "Gentle Pool Floating",
+        "duration": "30 minutes, 3 days a week",
+        "description": "In a pool where you can stand, rest a pool noodle under your arms and float while gently moving your legs. Keep it short and easy, and have someone nearby.",
+        "advantage": "The water supports your weight, which many people find restful.",
+        "sources": [
+            {
+                "name": "Exercise in pregnancy - NHS",
+                "url": "https://www.nhs.uk/pregnancy/keeping-well/exercise/",
+                "publisher": "NHS"
+            },
+            {
+                "name": "Exercising in pregnancy - NHS Start for Life",
+                "url": "https://www.nhs.uk/start-for-life/pregnancy/exercising-in-pregnancy/",
+                "publisher": "NHS"
+            }
+        ]
+    },
+    {
+        "week": 32,
+        "trimester": 3,
+        "name": "Seated Bicep Curls & Band Pull-Aparts",
+        "duration": "20 minutes, 2 days a week (2 sets of 12 repetitions)",
+        "description": "Sit upright on a bench or stability ball, curl light dumbbells toward your shoulders, then pull a light resistance band apart at chest height.",
+        "advantage": "Counts as muscle-strengthening activity for your arms and upper back.",
+        "sources": [
+            {
+                "name": "Exercise in pregnancy - NHS",
+                "url": "https://www.nhs.uk/pregnancy/keeping-well/exercise/",
+                "publisher": "NHS"
+            }
+        ]
+    },
+    {
+        "week": 33,
+        "trimester": 3,
+        "name": "Side-Lying Hip Openers & Pillow Stretches",
+        "duration": "20 minutes daily",
+        "description": "Lie on your side (many people find the left side comfortable) with a pillow between your knees. Gently extend your top leg forward over a bolster and hold each stretch for about 30 seconds per side.",
+        "advantage": "A gentle, supported stretch for your hips.",
+        "sources": [
+            {
+                "name": "Exercise in pregnancy - NHS",
+                "url": "https://www.nhs.uk/pregnancy/keeping-well/exercise/",
+                "publisher": "NHS"
+            },
+            {
+                "name": "Exercising in pregnancy - NHS Start for Life",
+                "url": "https://www.nhs.uk/start-for-life/pregnancy/exercising-in-pregnancy/",
+                "publisher": "NHS"
+            }
+        ]
+    },
+    {
+        "week": 34,
+        "trimester": 3,
+        "name": "Pelvic Floor Relaxation & Slow Kegel Holds",
+        "duration": "10 minutes daily (2 sets of 8 repetitions)",
+        "description": "Breathe in and let your pelvic floor soften, then gently lift for about 3 seconds as you breathe out, spending roughly twice as long relaxing as squeezing.",
+        "advantage": "Practises both squeezing and fully relaxing your pelvic floor.",
+        "sources": [
+            {
+                "name": "Pelvic floor muscle exercises - HSE",
+                "url": "https://www.hse.ie/pregnancy-birth/keeping-well/exercises/",
+                "publisher": "Health Service Executive (Ireland)"
+            },
+            {
+                "name": "A guide to pelvic floor exercises - Tommy's",
+                "url": "https://www.tommys.org/pregnancy-information/im-pregnant/exercise-in-pregnancy/pelvic-floor-exercises",
+                "publisher": "Tommy's"
+            }
+        ]
+    },
+    {
+        "week": 35,
+        "trimester": 3,
+        "name": "Birth Ball Seated Pelvic Circles",
+        "duration": "15 minutes daily",
+        "description": "Sit centred on an anti-burst exercise ball with your feet wide on the floor and slowly roll your hips in circles in both directions. Keep a wall or sturdy chair within reach.",
+        "advantage": "A gentle way to keep your hips moving.",
+        "sources": [
+            {
+                "name": "Exercise in pregnancy - NHS",
+                "url": "https://www.nhs.uk/pregnancy/keeping-well/exercise/",
+                "publisher": "NHS"
+            }
+        ]
+    },
+    {
+        "week": 36,
+        "trimester": 3,
+        "name": "Flat-Surface Gentle Strolling",
+        "duration": "20 minutes, 5 days a week",
+        "description": "Walk at a relaxed pace on smooth, even paths, ideally in the cooler parts of the day, and stop to rest whenever you need to.",
+        "advantage": "Keeps you gently active as long as you feel well and comfortable.",
+        "sources": [
+            {
+                "name": "Exercise in pregnancy - NHS",
+                "url": "https://www.nhs.uk/pregnancy/keeping-well/exercise/",
+                "publisher": "NHS"
+            }
+        ]
+    },
+    {
+        "week": 37,
+        "trimester": 3,
+        "name": "Birth Ball Figure-8 Hip Sways",
+        "duration": "15 minutes daily",
+        "description": "Sit tall on a birth ball with your hands on your thighs and trace a smooth figure of eight with your pelvis while breathing slowly. Keep a wall or sturdy chair within reach.",
+        "advantage": "A gentle way to keep your hips moving while you breathe slowly.",
+        "sources": [
+            {
+                "name": "Exercise in pregnancy - NHS",
+                "url": "https://www.nhs.uk/pregnancy/keeping-well/exercise/",
+                "publisher": "NHS"
+            }
+        ]
+    },
+    {
+        "week": 38,
+        "trimester": 3,
+        "name": "Supported Deep Squats (Malasana)",
+        "duration": "5–10 minutes daily (hold 30–45 seconds at a time)",
+        "description": "Stand with your feet wide and toes turned out, then lower into a squat while resting on stacked yoga blocks or holding a sturdy chair. Stay only as long as it feels comfortable, and skip it if it causes pain, dizziness or pressure.",
+        "advantage": "A supported squat position you can ease in and out of at your own pace.",
+        "sources": [
+            {
+                "name": "Exercise in pregnancy - NHS",
+                "url": "https://www.nhs.uk/pregnancy/keeping-well/exercise/",
+                "publisher": "NHS"
+            }
+        ]
+    },
+    {
+        "week": 39,
+        "trimester": 3,
+        "name": "Forward-Leaning Birth Ball Rests with Labour Breathing",
+        "duration": "15 minutes daily",
+        "description": "Kneel on a soft mat and rest your chest and arms over a birth ball, swaying gently and breathing slowly with long, easy exhales.",
+        "advantage": "A comfortable, supported position for practising slow breathing.",
+        "sources": [
+            {
+                "name": "Exercise in pregnancy - NHS",
+                "url": "https://www.nhs.uk/pregnancy/keeping-well/exercise/",
+                "publisher": "NHS"
+            }
+        ]
+    },
+    {
+        "week": 40,
+        "trimester": 3,
+        "name": "Easy Strolls & Seated Butterfly Stretches",
+        "duration": "15 minutes daily",
+        "description": "Take a calm 10-minute walk, then sit upright with the soles of your feet together and your knees dropping gently outward for about 5 minutes.",
+        "advantage": "A calm way to wind down and stay gently active.",
+        "sources": [
+            {
+                "name": "Exercise in pregnancy - NHS",
+                "url": "https://www.nhs.uk/pregnancy/keeping-well/exercise/",
+                "publisher": "NHS"
+            }
+        ]
+    }
+]
