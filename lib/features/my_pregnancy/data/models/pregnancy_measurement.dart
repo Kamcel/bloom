@@ -12,7 +12,8 @@ enum MeasurementUnit {
   @JsonValue('in')
   inch,
   oz,
-  ib,
+  @JsonValue('lb')
+  lb,
 }
 
 /// Length measurement methods are NOT interchangeable.

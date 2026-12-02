@@ -55,7 +55,7 @@ const _$MeasurementUnitEnumMap = {
   MeasurementUnit.kg: 'kg',
   MeasurementUnit.inch: 'in',
   MeasurementUnit.oz: 'oz',
-  MeasurementUnit.ib: 'ib',
+  MeasurementUnit.lb: 'lb',
 };
 
 const _$MeasurementMethodEnumMap = {

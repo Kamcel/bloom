@@ -28,7 +28,7 @@ abstract class PregnancyReferenceValue with _$PregnancyReferenceValue {
     required double value,
     required String unit,
     String? note,
-    required MedicalSource medicalSource,
+    required MedicalSource source,
   }) = _PregnancyReferenceValue;
 
   factory PregnancyReferenceValue.fromJson(Map<String, dynamic> json) =>

@@ -37,7 +37,7 @@ void main() {
       expect(range!.minValue, greaterThan(0));
       expect(range.maxValue, greaterThanOrEqualTo(range.minValue));
       expect(range.unit, 'mIU/mL');
-      expect(range.medicalSource.url, startsWith('https://'));
+      expect(range.source.url, startsWith('https://'));
     }
   });
 
@@ -49,7 +49,7 @@ void main() {
     )) {
       expect(week.fetalHeartRateEstimate, isNotNull);
 
-      expect(week.fetalHeartRateEstimate!.minValue, greaterThan(0));
+      expect(week.fetalHeartRateEstimate!.value, greaterThan(0));
 
       expect(week.fetalHeartRateEstimate!.unit, 'bpm');
     }
@@ -69,7 +69,7 @@ void main() {
 
       expect(range!.minValue, lessThanOrEqualTo(range.maxValue));
       expect(range.unit, 'bpm');
-      expect(range.medicalSource.url, startsWith('https://'));
+      expect(range.source.url, startsWith('https://'));
     }
   });
 

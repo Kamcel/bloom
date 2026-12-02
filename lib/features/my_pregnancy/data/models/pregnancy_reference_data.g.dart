@@ -34,9 +34,7 @@ _PregnancyReferenceValue _$PregnancyReferenceValueFromJson(
   value: (json['value'] as num).toDouble(),
   unit: json['unit'] as String,
   note: json['note'] as String?,
-  medicalSource: MedicalSource.fromJson(
-    json['medicalSource'] as Map<String, dynamic>,
-  ),
+  source: MedicalSource.fromJson(json['source'] as Map<String, dynamic>),
 );
 
 Map<String, dynamic> _$PregnancyReferenceValueToJson(
@@ -45,5 +43,5 @@ Map<String, dynamic> _$PregnancyReferenceValueToJson(
   'value': instance.value,
   'unit': instance.unit,
   'note': instance.note,
-  'medicalSource': instance.medicalSource.toJson(),
+  'source': instance.source.toJson(),
 };

@@ -319,7 +319,7 @@ $MedicalSourceCopyWith<$Res> get source {
 /// @nodoc
 mixin _$PregnancyReferenceValue {
 
- double get value; String get unit; String? get note; MedicalSource get medicalSource;
+ double get value; String get unit; String? get note; MedicalSource get source;
 /// Create a copy of PregnancyReferenceValue
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -333,20 +333,20 @@ $PregnancyReferenceValueCopyWith<PregnancyReferenceValue> get copyWith => _$Preg
 @override
 bool operator ==(Object other) {
   final _this = this as PregnancyReferenceValue;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PregnancyReferenceValue&&(identical(other.value, _this.value) || other.value == _this.value)&&(identical(other.unit, _this.unit) || other.unit == _this.unit)&&(identical(other.note, _this.note) || other.note == _this.note)&&(identical(other.medicalSource, _this.medicalSource) || other.medicalSource == _this.medicalSource));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PregnancyReferenceValue&&(identical(other.value, _this.value) || other.value == _this.value)&&(identical(other.unit, _this.unit) || other.unit == _this.unit)&&(identical(other.note, _this.note) || other.note == _this.note)&&(identical(other.source, _this.source) || other.source == _this.source));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as PregnancyReferenceValue;
-  return Object.hash(runtimeType,_this.value,_this.unit,_this.note,_this.medicalSource);
+  return Object.hash(runtimeType,_this.value,_this.unit,_this.note,_this.source);
 }
 
 @override
 String toString() {
   final _this = this as PregnancyReferenceValue;
-  return 'PregnancyReferenceValue(value: ${_this.value}, unit: ${_this.unit}, note: ${_this.note}, medicalSource: ${_this.medicalSource})';
+  return 'PregnancyReferenceValue(value: ${_this.value}, unit: ${_this.unit}, note: ${_this.note}, source: ${_this.source})';
 }
 
 
@@ -357,11 +357,11 @@ abstract mixin class $PregnancyReferenceValueCopyWith<$Res>  {
   factory $PregnancyReferenceValueCopyWith(PregnancyReferenceValue value, $Res Function(PregnancyReferenceValue) _then) = _$PregnancyReferenceValueCopyWithImpl;
 @useResult
 $Res call({
- double value, String unit, String? note, MedicalSource medicalSource
+ double value, String unit, String? note, MedicalSource source
 });
 
 
-$MedicalSourceCopyWith<$Res> get medicalSource;
+$MedicalSourceCopyWith<$Res> get source;
 
 }
 /// @nodoc
@@ -374,12 +374,12 @@ class _$PregnancyReferenceValueCopyWithImpl<$Res>
 
 /// Create a copy of PregnancyReferenceValue
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? value = null,Object? unit = null,Object? note = freezed,Object? medicalSource = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? value = null,Object? unit = null,Object? note = freezed,Object? source = null,}) {
   return _then(PregnancyReferenceValue(
 value: null == value ? _self.value : value // ignore: cast_nullable_to_non_nullable
 as double,unit: null == unit ? _self.unit : unit // ignore: cast_nullable_to_non_nullable
 as String,note: freezed == note ? _self.note : note // ignore: cast_nullable_to_non_nullable
-as String?,medicalSource: null == medicalSource ? _self.medicalSource : medicalSource // ignore: cast_nullable_to_non_nullable
+as String?,source: null == source ? _self.source : source // ignore: cast_nullable_to_non_nullable
 as MedicalSource,
   ));
 }
@@ -387,10 +387,10 @@ as MedicalSource,
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
-$MedicalSourceCopyWith<$Res> get medicalSource {
+$MedicalSourceCopyWith<$Res> get source {
   
-  return $MedicalSourceCopyWith<$Res>(_self.medicalSource, (value) {
-    return _then(_self.copyWith(medicalSource: value));
+  return $MedicalSourceCopyWith<$Res>(_self.source, (value) {
+    return _then(_self.copyWith(source: value));
   });
 }
 }
@@ -474,10 +474,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( double value,  String unit,  String? note,  MedicalSource medicalSource)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( double value,  String unit,  String? note,  MedicalSource source)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _PregnancyReferenceValue() when $default != null:
-return $default(_that.value,_that.unit,_that.note,_that.medicalSource);case _:
+return $default(_that.value,_that.unit,_that.note,_that.source);case _:
   return orElse();
 
 }
@@ -495,10 +495,10 @@ return $default(_that.value,_that.unit,_that.note,_that.medicalSource);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( double value,  String unit,  String? note,  MedicalSource medicalSource)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( double value,  String unit,  String? note,  MedicalSource source)  $default,) {final _that = this;
 switch (_that) {
 case _PregnancyReferenceValue():
-return $default(_that.value,_that.unit,_that.note,_that.medicalSource);case _:
+return $default(_that.value,_that.unit,_that.note,_that.source);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -515,10 +515,10 @@ return $default(_that.value,_that.unit,_that.note,_that.medicalSource);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( double value,  String unit,  String? note,  MedicalSource medicalSource)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( double value,  String unit,  String? note,  MedicalSource source)?  $default,) {final _that = this;
 switch (_that) {
 case _PregnancyReferenceValue() when $default != null:
-return $default(_that.value,_that.unit,_that.note,_that.medicalSource);case _:
+return $default(_that.value,_that.unit,_that.note,_that.source);case _:
   return null;
 
 }
@@ -530,13 +530,13 @@ return $default(_that.value,_that.unit,_that.note,_that.medicalSource);case _:
 
 @JsonSerializable(explicitToJson: true)
 class _PregnancyReferenceValue implements PregnancyReferenceValue {
-  const _PregnancyReferenceValue({required this.value, required this.unit, this.note, required this.medicalSource});
+  const _PregnancyReferenceValue({required this.value, required this.unit, this.note, required this.source});
   factory _PregnancyReferenceValue.fromJson(Map<String, dynamic> json) => _$PregnancyReferenceValueFromJson(json);
 
 @override final  double value;
 @override final  String unit;
 @override final  String? note;
-@override final  MedicalSource medicalSource;
+@override final  MedicalSource source;
 
 /// Create a copy of PregnancyReferenceValue
 /// with the given fields replaced by the non-null parameter values.
@@ -551,18 +551,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PregnancyReferenceValue&&(identical(other.value, value) || other.value == value)&&(identical(other.unit, unit) || other.unit == unit)&&(identical(other.note, note) || other.note == note)&&(identical(other.medicalSource, medicalSource) || other.medicalSource == medicalSource));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PregnancyReferenceValue&&(identical(other.value, value) || other.value == value)&&(identical(other.unit, unit) || other.unit == unit)&&(identical(other.note, note) || other.note == note)&&(identical(other.source, source) || other.source == source));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,value,unit,note,medicalSource);
+    return Object.hash(runtimeType,value,unit,note,source);
 }
 
 @override
 String toString() {
-    return 'PregnancyReferenceValue(value: $value, unit: $unit, note: $note, medicalSource: $medicalSource)';
+    return 'PregnancyReferenceValue(value: $value, unit: $unit, note: $note, source: $source)';
 }
 
 
@@ -573,11 +573,11 @@ abstract mixin class _$PregnancyReferenceValueCopyWith<$Res> implements $Pregnan
   factory _$PregnancyReferenceValueCopyWith(_PregnancyReferenceValue value, $Res Function(_PregnancyReferenceValue) _then) = __$PregnancyReferenceValueCopyWithImpl;
 @override @useResult
 $Res call({
- double value, String unit, String? note, MedicalSource medicalSource
+ double value, String unit, String? note, MedicalSource source
 });
 
 
-@override $MedicalSourceCopyWith<$Res> get medicalSource;
+@override $MedicalSourceCopyWith<$Res> get source;
 
 }
 /// @nodoc
@@ -590,12 +590,12 @@ class __$PregnancyReferenceValueCopyWithImpl<$Res>
 
 /// Create a copy of PregnancyReferenceValue
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? value = null,Object? unit = null,Object? note = freezed,Object? medicalSource = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? value = null,Object? unit = null,Object? note = freezed,Object? source = null,}) {
   return _then(_PregnancyReferenceValue(
 value: null == value ? _self.value : value // ignore: cast_nullable_to_non_nullable
 as double,unit: null == unit ? _self.unit : unit // ignore: cast_nullable_to_non_nullable
 as String,note: freezed == note ? _self.note : note // ignore: cast_nullable_to_non_nullable
-as String?,medicalSource: null == medicalSource ? _self.medicalSource : medicalSource // ignore: cast_nullable_to_non_nullable
+as String?,source: null == source ? _self.source : source // ignore: cast_nullable_to_non_nullable
 as MedicalSource,
   ));
 }
@@ -604,10 +604,10 @@ as MedicalSource,
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
-$MedicalSourceCopyWith<$Res> get medicalSource {
+$MedicalSourceCopyWith<$Res> get source {
   
-  return $MedicalSourceCopyWith<$Res>(_self.medicalSource, (value) {
-    return _then(_self.copyWith(medicalSource: value));
+  return $MedicalSourceCopyWith<$Res>(_self.source, (value) {
+    return _then(_self.copyWith(source: value));
   });
 }
 }
