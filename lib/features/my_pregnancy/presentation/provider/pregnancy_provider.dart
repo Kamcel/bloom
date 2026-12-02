@@ -1,13 +1,19 @@
 import 'package:bloom/core/database/providers/database_provider.dart';
+import 'package:bloom/features/my_pregnancy/data/content/pregnancy_exercise_data_source.dart';
+import 'package:bloom/features/my_pregnancy/data/content/pregnancy_exercise_data_source_implementation.dart';
 import 'package:bloom/features/my_pregnancy/data/content/pregnancy_week_content_data_source.dart';
 import 'package:bloom/features/my_pregnancy/data/content/pregnancy_week_content_data_source_implementation.dart';
 import 'package:bloom/features/my_pregnancy/data/local/pregnancy_local_data_source.dart';
 import 'package:bloom/features/my_pregnancy/data/local/pregnancy_local_data_source_impl.dart';
+import 'package:bloom/features/my_pregnancy/data/models/pregnancy_exercise.dart';
+import 'package:bloom/features/my_pregnancy/data/repository/pregnancy_exercise_repository.dart';
+import 'package:bloom/features/my_pregnancy/data/repository/pregnancy_exercise_repository_implementation.dart';
 import 'package:bloom/features/my_pregnancy/data/repository/pregnancy_repository.dart';
 import 'package:bloom/features/my_pregnancy/data/repository/pregnancy_repository_implementation.dart';
 import 'package:bloom/features/my_pregnancy/data/repository/pregnancy_week_content_repository.dart';
 import 'package:bloom/features/my_pregnancy/data/repository/pregnancy_week_content_repository_implementation.dart';
 import 'package:bloom/features/onboarding/presentation/providers/onboarding_provider.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'pregnancy_provider.g.dart';
@@ -42,25 +48,21 @@ PregnancyWeekContentRepository pregnancyWeekContentRepository(Ref ref) {
   return PregnancyWeekContentRepositoryImplementation(dataSource: dataSource);
 }
 
-
-
 final pregnancyExerciseDataSourceProvider =
     Provider<PregnancyExerciseDataSource>((ref) {
-  return PregnancyExerciseDataSourceImplementation();
-});
+      return PregnancyExerciseDataSourceImplementation();
+    });
 
 final pregnancyExerciseRepositoryProvider =
     Provider<PregnancyExerciseRepository>((ref) {
-  final dataSource = ref.watch(pregnancyExerciseDataSourceProvider);
+      final dataSource = ref.watch(pregnancyExerciseDataSourceProvider);
 
-  return PregnancyExerciseRepositoryImplementation(
-    dataSource: dataSource,
-  );
-});
+      return PregnancyExerciseRepositoryImplementation(dataSource: dataSource);
+    });
 
 final pregnancyExerciseContentProvider =
     FutureProvider<List<PregnancyExercise>>((ref) async {
-  final repository = ref.watch(pregnancyExerciseRepositoryProvider);
+      final repository = ref.watch(pregnancyExerciseRepositoryProvider);
 
-  return repository.getExercises();
-});
+      return repository.getExercises();
+    });

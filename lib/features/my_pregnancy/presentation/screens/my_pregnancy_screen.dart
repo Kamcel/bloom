@@ -9,6 +9,7 @@ import 'package:bloom/features/my_pregnancy/data/models/pregnancy_week_data.dart
 import 'package:bloom/features/my_pregnancy/presentation/provider/pregnancy_controller.dart';
 import 'package:bloom/features/my_pregnancy/presentation/provider/pregnancy_week_content_controller.dart';
 import 'package:bloom/features/my_pregnancy/presentation/widgets/horizontal_step_selector.dart';
+import 'package:bloom/features/my_pregnancy/presentation/widgets/pregnancy_exercise_section.dart';
 import 'package:bloom/features/my_pregnancy/presentation/widgets/stat_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -202,15 +203,7 @@ class _MyPregnancyScreenState extends ConsumerState<MyPregnancyScreen> {
             subtitle: 'Explore more about your pregnancy.',
           ),
 
-          _ExpandableInformation(
-            title: 'Suggested pregnancy exercise',
-            icon: Icons.directions_walk_rounded,
-            content: null,
-            fallback:
-                'Choose gentle movement that feels comfortable for you. '
-                'Ask your healthcare professional which activities are '
-                'appropriate for your pregnancy.',
-          ),
+          PregnancyExerciseSection(weekNumber: selectedWeek),
 
           _ExpandableInformation(
             title: 'Understanding pregnancy hormones',
@@ -335,7 +328,13 @@ class _BabyDevelopmentCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return _InformationCard(content: week.babyDevelopment);
+    return Container(
+      decoration: BoxDecoration(
+        color: context.colors.card,
+        borderRadius: BorderRadius.circular(AppRadius.card),
+      ),
+      child: _InformationCard(content: week.babyDevelopment),
+    );
   }
 }
 
