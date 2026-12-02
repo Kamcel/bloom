@@ -1,3 +1,4 @@
+
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
 import 'package:flutter/material.dart';
@@ -19,8 +20,7 @@ class StatCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 150,
-      width: 200,
+      height: 130,
       padding: const EdgeInsets.all(AppSpacing.standard),
       decoration: BoxDecoration(
         color: backgroundColor ?? context.colors.card,
@@ -39,7 +39,10 @@ class StatCard extends StatelessWidget {
                   shape: BoxShape.circle,
                 ),
                 child: IconTheme(
-                  data: IconThemeData(color: context.colors.primary, size: 21),
+                  data: IconThemeData(
+                    color: context.colors.primary,
+                    size: 21,
+                  ),
                   child: statIcon,
                 ),
               ),
