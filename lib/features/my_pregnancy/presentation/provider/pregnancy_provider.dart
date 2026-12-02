@@ -41,3 +41,26 @@ PregnancyWeekContentRepository pregnancyWeekContentRepository(Ref ref) {
 
   return PregnancyWeekContentRepositoryImplementation(dataSource: dataSource);
 }
+
+
+
+final pregnancyExerciseDataSourceProvider =
+    Provider<PregnancyExerciseDataSource>((ref) {
+  return PregnancyExerciseDataSourceImplementation();
+});
+
+final pregnancyExerciseRepositoryProvider =
+    Provider<PregnancyExerciseRepository>((ref) {
+  final dataSource = ref.watch(pregnancyExerciseDataSourceProvider);
+
+  return PregnancyExerciseRepositoryImplementation(
+    dataSource: dataSource,
+  );
+});
+
+final pregnancyExerciseContentProvider =
+    FutureProvider<List<PregnancyExercise>>((ref) async {
+  final repository = ref.watch(pregnancyExerciseRepositoryProvider);
+
+  return repository.getExercises();
+});
