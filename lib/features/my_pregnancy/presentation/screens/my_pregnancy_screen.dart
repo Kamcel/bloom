@@ -1,8 +1,9 @@
-
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
 import 'package:bloom/core/utils/edd_calculator.dart';
 import 'package:bloom/features/my_pregnancy/data/models/pregnancy_record.dart';
+import 'package:bloom/features/my_pregnancy/data/models/pregnancy_state.dart';
+import 'package:bloom/features/my_pregnancy/data/models/pregnancy_week_content_state.dart';
 import 'package:bloom/features/my_pregnancy/data/models/pregnancy_week_data.dart';
 import 'package:bloom/features/my_pregnancy/presentation/provider/pregnancy_controller.dart';
 import 'package:bloom/features/my_pregnancy/presentation/provider/pregnancy_week_content_controller.dart';
@@ -15,8 +16,7 @@ class MyPregnancyScreen extends ConsumerStatefulWidget {
   const MyPregnancyScreen({super.key});
 
   @override
-  ConsumerState<MyPregnancyScreen> createState() =>
-      _MyPregnancyScreenState();
+  ConsumerState<MyPregnancyScreen> createState() => _MyPregnancyScreenState();
 }
 
 class _MyPregnancyScreenState extends ConsumerState<MyPregnancyScreen> {
@@ -35,10 +35,7 @@ class _MyPregnancyScreenState extends ConsumerState<MyPregnancyScreen> {
           children: [
             Text('My Pregnancy', style: context.text.headlineLarge),
             const SizedBox(height: AppSpacing.tight),
-            Text(
-              'Your journey, week by week',
-              style: context.text.bodySmall,
-            ),
+            Text('Your journey, week by week', style: context.text.bodySmall),
           ],
         ),
       ),
@@ -49,8 +46,7 @@ class _MyPregnancyScreenState extends ConsumerState<MyPregnancyScreen> {
         error: (message) => _ErrorView(
           message: message,
           onRetry: () =>
-              ref.read(pregnancyControllerProvider.notifier)
-                  .refreshPregnancy(),
+              ref.read(pregnancyControllerProvider.notifier).refreshPregnancy(),
         ),
         success: (record) => contentState.when(
           initial: () => const _LoadingView(),
@@ -58,14 +54,12 @@ class _MyPregnancyScreenState extends ConsumerState<MyPregnancyScreen> {
           empty: () => const _ContentEmptyView(),
           error: (message) => _ErrorView(
             message: message,
-            onRetry: () =>
-                ref.read(pregnancyWeekContentControllerProvider.notifier)
-                    .refresh(),
+            onRetry: () => ref
+                .read(pregnancyWeekContentControllerProvider.notifier)
+                .refresh(),
           ),
-          success: (weeks) => _buildPregnancyContent(
-            record: record,
-            weeks: weeks,
-          ),
+          success: (weeks) =>
+              _buildPregnancyContent(record: record, weeks: weeks),
         ),
       ),
     );
@@ -94,8 +88,8 @@ class _MyPregnancyScreenState extends ConsumerState<MyPregnancyScreen> {
         ? minWeek
         : currentWeek.clamp(minWeek, maxWeek);
 
-    final selectedWeek = _selectedWeek != null &&
-            availableWeeks.contains(_selectedWeek)
+    final selectedWeek =
+        _selectedWeek != null && availableWeeks.contains(_selectedWeek)
         ? _selectedWeek!
         : suggestedWeek;
 
@@ -105,9 +99,9 @@ class _MyPregnancyScreenState extends ConsumerState<MyPregnancyScreen> {
 
     return RefreshIndicator(
       onRefresh: () async {
-        await ref.read(pregnancyControllerProvider.notifier)
-            .refreshPregnancy();
-        await ref.read(pregnancyWeekContentControllerProvider.notifier)
+        await ref.read(pregnancyControllerProvider.notifier).refreshPregnancy();
+        await ref
+            .read(pregnancyWeekContentControllerProvider.notifier)
             .refresh();
       },
       child: ListView(
@@ -133,8 +127,7 @@ class _MyPregnancyScreenState extends ConsumerState<MyPregnancyScreen> {
 
           if (currentWeek == null)
             const _InfoBanner(
-              message:
-                  'Your pregnancy dates are not available yet. You can still explore the weekly information below.',
+              message: 'Your pregnancy dates are not available yet. You can still explore the weekly information below.',
             ),
 
           _WeekOverview(week: weekData),
@@ -199,9 +192,7 @@ class _MyPregnancyScreenState extends ConsumerState<MyPregnancyScreen> {
             subtitle: 'Helpful things to keep in mind this week.',
           ),
 
-          ...weekData.tips.map(
-            (tip) => _InformationCard(content: tip),
-          ),
+          ...weekData.tips.map((tip) => _InformationCard(content: tip)),
 
           const _SectionHeading(
             title: 'Learn more',
@@ -222,7 +213,8 @@ class _MyPregnancyScreenState extends ConsumerState<MyPregnancyScreen> {
             title: 'Understanding pregnancy hormones',
             icon: Icons.bubble_chart_outlined,
             content: weekData.hcgInfo,
-            fallback: 'Hormonal changes support your pregnancy and may '
+            fallback:
+                'Hormonal changes support your pregnancy and may '
                 'contribute to changes in your body and emotions.',
           ),
 
@@ -230,7 +222,8 @@ class _MyPregnancyScreenState extends ConsumerState<MyPregnancyScreen> {
             title: 'Understanding contractions',
             icon: Icons.waves_rounded,
             content: weekData.contractionInfo,
-            fallback: 'Contractions can feel different throughout pregnancy. '
+            fallback:
+                'Contractions can feel different throughout pregnancy. '
                 'If you are concerned about pain, bleeding, fluid leakage, '
                 'or regular contractions, contact your maternity care team.',
           ),
@@ -288,10 +281,7 @@ class _WeekOverview extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            'Week ${week.weekNumber}',
-            style: context.text.headlineMedium,
-          ),
+          Text('Week ${week.weekNumber}', style: context.text.headlineMedium),
           const SizedBox(height: AppSpacing.tight),
           Text(
             week.fetalStageLabel ?? week.fruitName,
@@ -424,10 +414,7 @@ class _ExpandableInformation extends StatelessWidget {
 }
 
 class _SectionHeading extends StatelessWidget {
-  const _SectionHeading({
-    required this.title,
-    required this.subtitle,
-  });
+  const _SectionHeading({required this.title, required this.subtitle});
 
   final String title;
   final String subtitle;
@@ -524,10 +511,7 @@ class _ContentEmptyView extends StatelessWidget {
 }
 
 class _ErrorView extends StatelessWidget {
-  const _ErrorView({
-    required this.message,
-    required this.onRetry,
-  });
+  const _ErrorView({required this.message, required this.onRetry});
 
   final String message;
   final VoidCallback onRetry;
@@ -550,10 +534,7 @@ class _ErrorView extends StatelessWidget {
               style: context.text.bodySmall,
             ),
             const SizedBox(height: AppSpacing.standard),
-            FilledButton(
-              onPressed: onRetry,
-              child: const Text('Try again'),
-            ),
+            FilledButton(onPressed: onRetry, child: const Text('Try again')),
           ],
         ),
       ),

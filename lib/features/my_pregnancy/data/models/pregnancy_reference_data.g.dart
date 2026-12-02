@@ -12,11 +12,9 @@ _PregnancyReferenceRange _$PregnancyReferenceRangeFromJson(
   minValue: (json['minValue'] as num).toDouble(),
   maxValue: (json['maxValue'] as num).toDouble(),
   unit: json['unit'] as String,
-  referenceWeek: json['referenceWeek'] as String?,
+  referenceWeeks: json['referenceWeeks'] as String?,
   note: json['note'] as String?,
-  medicalSource: MedicalSource.fromJson(
-    json['medicalSource'] as Map<String, dynamic>,
-  ),
+  source: MedicalSource.fromJson(json['source'] as Map<String, dynamic>),
 );
 
 Map<String, dynamic> _$PregnancyReferenceRangeToJson(
@@ -25,9 +23,9 @@ Map<String, dynamic> _$PregnancyReferenceRangeToJson(
   'minValue': instance.minValue,
   'maxValue': instance.maxValue,
   'unit': instance.unit,
-  'referenceWeek': instance.referenceWeek,
+  'referenceWeeks': instance.referenceWeeks,
   'note': instance.note,
-  'medicalSource': instance.medicalSource.toJson(),
+  'source': instance.source.toJson(),
 };
 
 _PregnancyReferenceValue _$PregnancyReferenceValueFromJson(

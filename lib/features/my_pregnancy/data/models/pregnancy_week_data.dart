@@ -19,7 +19,7 @@ abstract class PregnancyWeekData with _$PregnancyWeekData {
     PregnancyMeasurement? fetalLength,
     PregnancyMeasurement? fetalWeight,
     PregnancyReferenceRange? hcgRange,
-    PregnancyReferenceRange? fetalHeartRateEstimate,
+    PregnancyReferenceValue? fetalHeartRateEstimate,
     PregnancyReferenceRange? fetalHeartRateRange,
     required String fruitName,
     required String fruitAssetPath,

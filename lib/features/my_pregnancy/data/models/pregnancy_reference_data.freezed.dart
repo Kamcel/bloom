@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$PregnancyReferenceRange {
 
- double get minValue; double get maxValue; String get unit; String? get referenceWeek; String? get note; MedicalSource get medicalSource;
+ double get minValue; double get maxValue; String get unit; String? get referenceWeeks; String? get note; MedicalSource get source;
 /// Create a copy of PregnancyReferenceRange
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +30,20 @@ $PregnancyReferenceRangeCopyWith<PregnancyReferenceRange> get copyWith => _$Preg
 @override
 bool operator ==(Object other) {
   final _this = this as PregnancyReferenceRange;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PregnancyReferenceRange&&(identical(other.minValue, _this.minValue) || other.minValue == _this.minValue)&&(identical(other.maxValue, _this.maxValue) || other.maxValue == _this.maxValue)&&(identical(other.unit, _this.unit) || other.unit == _this.unit)&&(identical(other.referenceWeek, _this.referenceWeek) || other.referenceWeek == _this.referenceWeek)&&(identical(other.note, _this.note) || other.note == _this.note)&&(identical(other.medicalSource, _this.medicalSource) || other.medicalSource == _this.medicalSource));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PregnancyReferenceRange&&(identical(other.minValue, _this.minValue) || other.minValue == _this.minValue)&&(identical(other.maxValue, _this.maxValue) || other.maxValue == _this.maxValue)&&(identical(other.unit, _this.unit) || other.unit == _this.unit)&&(identical(other.referenceWeeks, _this.referenceWeeks) || other.referenceWeeks == _this.referenceWeeks)&&(identical(other.note, _this.note) || other.note == _this.note)&&(identical(other.source, _this.source) || other.source == _this.source));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as PregnancyReferenceRange;
-  return Object.hash(runtimeType,_this.minValue,_this.maxValue,_this.unit,_this.referenceWeek,_this.note,_this.medicalSource);
+  return Object.hash(runtimeType,_this.minValue,_this.maxValue,_this.unit,_this.referenceWeeks,_this.note,_this.source);
 }
 
 @override
 String toString() {
   final _this = this as PregnancyReferenceRange;
-  return 'PregnancyReferenceRange(minValue: ${_this.minValue}, maxValue: ${_this.maxValue}, unit: ${_this.unit}, referenceWeek: ${_this.referenceWeek}, note: ${_this.note}, medicalSource: ${_this.medicalSource})';
+  return 'PregnancyReferenceRange(minValue: ${_this.minValue}, maxValue: ${_this.maxValue}, unit: ${_this.unit}, referenceWeeks: ${_this.referenceWeeks}, note: ${_this.note}, source: ${_this.source})';
 }
 
 
@@ -54,11 +54,11 @@ abstract mixin class $PregnancyReferenceRangeCopyWith<$Res>  {
   factory $PregnancyReferenceRangeCopyWith(PregnancyReferenceRange value, $Res Function(PregnancyReferenceRange) _then) = _$PregnancyReferenceRangeCopyWithImpl;
 @useResult
 $Res call({
- double minValue, double maxValue, String unit, String? referenceWeek, String? note, MedicalSource medicalSource
+ double minValue, double maxValue, String unit, String? referenceWeeks, String? note, MedicalSource source
 });
 
 
-$MedicalSourceCopyWith<$Res> get medicalSource;
+$MedicalSourceCopyWith<$Res> get source;
 
 }
 /// @nodoc
@@ -71,14 +71,14 @@ class _$PregnancyReferenceRangeCopyWithImpl<$Res>
 
 /// Create a copy of PregnancyReferenceRange
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? minValue = null,Object? maxValue = null,Object? unit = null,Object? referenceWeek = freezed,Object? note = freezed,Object? medicalSource = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? minValue = null,Object? maxValue = null,Object? unit = null,Object? referenceWeeks = freezed,Object? note = freezed,Object? source = null,}) {
   return _then(PregnancyReferenceRange(
 minValue: null == minValue ? _self.minValue : minValue // ignore: cast_nullable_to_non_nullable
 as double,maxValue: null == maxValue ? _self.maxValue : maxValue // ignore: cast_nullable_to_non_nullable
 as double,unit: null == unit ? _self.unit : unit // ignore: cast_nullable_to_non_nullable
-as String,referenceWeek: freezed == referenceWeek ? _self.referenceWeek : referenceWeek // ignore: cast_nullable_to_non_nullable
+as String,referenceWeeks: freezed == referenceWeeks ? _self.referenceWeeks : referenceWeeks // ignore: cast_nullable_to_non_nullable
 as String?,note: freezed == note ? _self.note : note // ignore: cast_nullable_to_non_nullable
-as String?,medicalSource: null == medicalSource ? _self.medicalSource : medicalSource // ignore: cast_nullable_to_non_nullable
+as String?,source: null == source ? _self.source : source // ignore: cast_nullable_to_non_nullable
 as MedicalSource,
   ));
 }
@@ -86,10 +86,10 @@ as MedicalSource,
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
-$MedicalSourceCopyWith<$Res> get medicalSource {
+$MedicalSourceCopyWith<$Res> get source {
   
-  return $MedicalSourceCopyWith<$Res>(_self.medicalSource, (value) {
-    return _then(_self.copyWith(medicalSource: value));
+  return $MedicalSourceCopyWith<$Res>(_self.source, (value) {
+    return _then(_self.copyWith(source: value));
   });
 }
 }
@@ -173,10 +173,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( double minValue,  double maxValue,  String unit,  String? referenceWeek,  String? note,  MedicalSource medicalSource)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( double minValue,  double maxValue,  String unit,  String? referenceWeeks,  String? note,  MedicalSource source)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _PregnancyReferenceRange() when $default != null:
-return $default(_that.minValue,_that.maxValue,_that.unit,_that.referenceWeek,_that.note,_that.medicalSource);case _:
+return $default(_that.minValue,_that.maxValue,_that.unit,_that.referenceWeeks,_that.note,_that.source);case _:
   return orElse();
 
 }
@@ -194,10 +194,10 @@ return $default(_that.minValue,_that.maxValue,_that.unit,_that.referenceWeek,_th
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( double minValue,  double maxValue,  String unit,  String? referenceWeek,  String? note,  MedicalSource medicalSource)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( double minValue,  double maxValue,  String unit,  String? referenceWeeks,  String? note,  MedicalSource source)  $default,) {final _that = this;
 switch (_that) {
 case _PregnancyReferenceRange():
-return $default(_that.minValue,_that.maxValue,_that.unit,_that.referenceWeek,_that.note,_that.medicalSource);case _:
+return $default(_that.minValue,_that.maxValue,_that.unit,_that.referenceWeeks,_that.note,_that.source);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -214,10 +214,10 @@ return $default(_that.minValue,_that.maxValue,_that.unit,_that.referenceWeek,_th
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( double minValue,  double maxValue,  String unit,  String? referenceWeek,  String? note,  MedicalSource medicalSource)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( double minValue,  double maxValue,  String unit,  String? referenceWeeks,  String? note,  MedicalSource source)?  $default,) {final _that = this;
 switch (_that) {
 case _PregnancyReferenceRange() when $default != null:
-return $default(_that.minValue,_that.maxValue,_that.unit,_that.referenceWeek,_that.note,_that.medicalSource);case _:
+return $default(_that.minValue,_that.maxValue,_that.unit,_that.referenceWeeks,_that.note,_that.source);case _:
   return null;
 
 }
@@ -229,15 +229,15 @@ return $default(_that.minValue,_that.maxValue,_that.unit,_that.referenceWeek,_th
 
 @JsonSerializable(explicitToJson: true)
 class _PregnancyReferenceRange implements PregnancyReferenceRange {
-  const _PregnancyReferenceRange({required this.minValue, required this.maxValue, required this.unit, this.referenceWeek, this.note, required this.medicalSource});
+  const _PregnancyReferenceRange({required this.minValue, required this.maxValue, required this.unit, this.referenceWeeks, this.note, required this.source});
   factory _PregnancyReferenceRange.fromJson(Map<String, dynamic> json) => _$PregnancyReferenceRangeFromJson(json);
 
 @override final  double minValue;
 @override final  double maxValue;
 @override final  String unit;
-@override final  String? referenceWeek;
+@override final  String? referenceWeeks;
 @override final  String? note;
-@override final  MedicalSource medicalSource;
+@override final  MedicalSource source;
 
 /// Create a copy of PregnancyReferenceRange
 /// with the given fields replaced by the non-null parameter values.
@@ -252,18 +252,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PregnancyReferenceRange&&(identical(other.minValue, minValue) || other.minValue == minValue)&&(identical(other.maxValue, maxValue) || other.maxValue == maxValue)&&(identical(other.unit, unit) || other.unit == unit)&&(identical(other.referenceWeek, referenceWeek) || other.referenceWeek == referenceWeek)&&(identical(other.note, note) || other.note == note)&&(identical(other.medicalSource, medicalSource) || other.medicalSource == medicalSource));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PregnancyReferenceRange&&(identical(other.minValue, minValue) || other.minValue == minValue)&&(identical(other.maxValue, maxValue) || other.maxValue == maxValue)&&(identical(other.unit, unit) || other.unit == unit)&&(identical(other.referenceWeeks, referenceWeeks) || other.referenceWeeks == referenceWeeks)&&(identical(other.note, note) || other.note == note)&&(identical(other.source, source) || other.source == source));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,minValue,maxValue,unit,referenceWeek,note,medicalSource);
+    return Object.hash(runtimeType,minValue,maxValue,unit,referenceWeeks,note,source);
 }
 
 @override
 String toString() {
-    return 'PregnancyReferenceRange(minValue: $minValue, maxValue: $maxValue, unit: $unit, referenceWeek: $referenceWeek, note: $note, medicalSource: $medicalSource)';
+    return 'PregnancyReferenceRange(minValue: $minValue, maxValue: $maxValue, unit: $unit, referenceWeeks: $referenceWeeks, note: $note, source: $source)';
 }
 
 
@@ -274,11 +274,11 @@ abstract mixin class _$PregnancyReferenceRangeCopyWith<$Res> implements $Pregnan
   factory _$PregnancyReferenceRangeCopyWith(_PregnancyReferenceRange value, $Res Function(_PregnancyReferenceRange) _then) = __$PregnancyReferenceRangeCopyWithImpl;
 @override @useResult
 $Res call({
- double minValue, double maxValue, String unit, String? referenceWeek, String? note, MedicalSource medicalSource
+ double minValue, double maxValue, String unit, String? referenceWeeks, String? note, MedicalSource source
 });
 
 
-@override $MedicalSourceCopyWith<$Res> get medicalSource;
+@override $MedicalSourceCopyWith<$Res> get source;
 
 }
 /// @nodoc
@@ -291,14 +291,14 @@ class __$PregnancyReferenceRangeCopyWithImpl<$Res>
 
 /// Create a copy of PregnancyReferenceRange
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? minValue = null,Object? maxValue = null,Object? unit = null,Object? referenceWeek = freezed,Object? note = freezed,Object? medicalSource = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? minValue = null,Object? maxValue = null,Object? unit = null,Object? referenceWeeks = freezed,Object? note = freezed,Object? source = null,}) {
   return _then(_PregnancyReferenceRange(
 minValue: null == minValue ? _self.minValue : minValue // ignore: cast_nullable_to_non_nullable
 as double,maxValue: null == maxValue ? _self.maxValue : maxValue // ignore: cast_nullable_to_non_nullable
 as double,unit: null == unit ? _self.unit : unit // ignore: cast_nullable_to_non_nullable
-as String,referenceWeek: freezed == referenceWeek ? _self.referenceWeek : referenceWeek // ignore: cast_nullable_to_non_nullable
+as String,referenceWeeks: freezed == referenceWeeks ? _self.referenceWeeks : referenceWeeks // ignore: cast_nullable_to_non_nullable
 as String?,note: freezed == note ? _self.note : note // ignore: cast_nullable_to_non_nullable
-as String?,medicalSource: null == medicalSource ? _self.medicalSource : medicalSource // ignore: cast_nullable_to_non_nullable
+as String?,source: null == source ? _self.source : source // ignore: cast_nullable_to_non_nullable
 as MedicalSource,
   ));
 }
@@ -307,10 +307,10 @@ as MedicalSource,
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
-$MedicalSourceCopyWith<$Res> get medicalSource {
+$MedicalSourceCopyWith<$Res> get source {
   
-  return $MedicalSourceCopyWith<$Res>(_self.medicalSource, (value) {
-    return _then(_self.copyWith(medicalSource: value));
+  return $MedicalSourceCopyWith<$Res>(_self.source, (value) {
+    return _then(_self.copyWith(source: value));
   });
 }
 }

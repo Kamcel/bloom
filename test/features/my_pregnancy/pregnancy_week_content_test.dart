@@ -1,15 +1,13 @@
-
-import 'package:bloom/features/my_pregnancy/data/content/pregnancy_week_content_data_source_impl.dart';
-import 'package:bloom/features/my_pregnancy/data/models/pregnancy_week_data.dart';
+import 'package:bloom/features/my_pregnancy/data/content/pregnancy_week_content_data_source_implementation.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  late PregnancyWeekContentDataSourceImpl dataSource;
+  late PregnancyWeekContentDataSourceImplementation dataSource;
 
   setUp(() {
-    dataSource = PregnancyWeekContentDataSourceImpl();
+    dataSource = PregnancyWeekContentDataSourceImplementation();
   });
 
   test('loads all 38 pregnancy weeks', () async {
@@ -30,13 +28,16 @@ void main() {
     for (final week in weeks) {
       final range = week.hcgRange;
 
-      expect(range, isNotNull,
-          reason: 'Missing HCG range for week ${week.weekNumber}');
+      expect(
+        range,
+        isNotNull,
+        reason: 'Missing HCG range for week ${week.weekNumber}',
+      );
 
       expect(range!.minValue, greaterThan(0));
       expect(range.maxValue, greaterThanOrEqualTo(range.minValue));
       expect(range.unit, 'mIU/mL');
-      expect(range.source.url, startsWith('https://'));
+      expect(range.medicalSource.url, startsWith('https://'));
     }
   });
 
@@ -48,10 +49,7 @@ void main() {
     )) {
       expect(week.fetalHeartRateEstimate, isNotNull);
 
-      expect(
-        week.fetalHeartRateEstimate!.value,
-        greaterThan(0),
-      );
+      expect(week.fetalHeartRateEstimate!.minValue, greaterThan(0));
 
       expect(week.fetalHeartRateEstimate!.unit, 'bpm');
     }
@@ -60,17 +58,18 @@ void main() {
   test('parses later fetal heart-rate reference ranges', () async {
     final weeks = await dataSource.getPregnancyWeeks();
 
-    for (final week in weeks.where(
-      (w) => w.weekNumber >= 16,
-    )) {
+    for (final week in weeks.where((w) => w.weekNumber >= 16)) {
       final range = week.fetalHeartRateRange;
 
-      expect(range, isNotNull,
-          reason: 'Missing heart-rate range for week ${week.weekNumber}');
+      expect(
+        range,
+        isNotNull,
+        reason: 'Missing heart-rate range for week ${week.weekNumber}',
+      );
 
       expect(range!.minValue, lessThanOrEqualTo(range.maxValue));
       expect(range.unit, 'bpm');
-      expect(range.source.url, startsWith('https://'));
+      expect(range.medicalSource.url, startsWith('https://'));
     }
   });
 

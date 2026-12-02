@@ -12,9 +12,9 @@ abstract class PregnancyReferenceRange with _$PregnancyReferenceRange {
     required double minValue,
     required double maxValue,
     required String unit,
-    String? referenceWeek,
+    String? referenceWeeks,
     String? note,
-    required MedicalSource medicalSource,
+    required MedicalSource source,
   }) = _PregnancyReferenceRange;
 
   factory PregnancyReferenceRange.fromJson(Map<String, dynamic> json) =>

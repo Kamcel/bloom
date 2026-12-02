@@ -37,7 +37,7 @@ _PregnancyWeekData _$PregnancyWeekDataFromJson(
       'fetalHeartRateEstimate',
       (v) => v == null
           ? null
-          : PregnancyReferenceRange.fromJson(v as Map<String, dynamic>),
+          : PregnancyReferenceValue.fromJson(v as Map<String, dynamic>),
     ),
     fetalHeartRateRange: $checkedConvert(
       'fetalHeartRateRange',

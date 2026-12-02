@@ -104,3 +104,105 @@ final class PregnancyRepositoryProvider
 
 String _$pregnancyRepositoryHash() =>
     r'5c04fef6186bf591c53df97ab60787a88340ca70';
+
+@ProviderFor(pregnancyWeekContentDataSource)
+final pregnancyWeekContentDataSourceProvider =
+    PregnancyWeekContentDataSourceProvider._();
+
+final class PregnancyWeekContentDataSourceProvider
+    extends
+        $FunctionalProvider<
+          PregnancyWeekContentDataSource,
+          PregnancyWeekContentDataSource,
+          PregnancyWeekContentDataSource
+        >
+    with $Provider<PregnancyWeekContentDataSource> {
+  PregnancyWeekContentDataSourceProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'pregnancyWeekContentDataSourceProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$pregnancyWeekContentDataSourceHash();
+
+  @$internal
+  @override
+  $ProviderElement<PregnancyWeekContentDataSource> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  PregnancyWeekContentDataSource create(Ref ref) {
+    return pregnancyWeekContentDataSource(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(PregnancyWeekContentDataSource value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<PregnancyWeekContentDataSource>(
+        value,
+      ),
+    );
+  }
+}
+
+String _$pregnancyWeekContentDataSourceHash() =>
+    r'0a06e8f037606f53d255baf2d5d7c01a82cbe26b';
+
+@ProviderFor(pregnancyWeekContentRepository)
+final pregnancyWeekContentRepositoryProvider =
+    PregnancyWeekContentRepositoryProvider._();
+
+final class PregnancyWeekContentRepositoryProvider
+    extends
+        $FunctionalProvider<
+          PregnancyWeekContentRepository,
+          PregnancyWeekContentRepository,
+          PregnancyWeekContentRepository
+        >
+    with $Provider<PregnancyWeekContentRepository> {
+  PregnancyWeekContentRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'pregnancyWeekContentRepositoryProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$pregnancyWeekContentRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<PregnancyWeekContentRepository> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  PregnancyWeekContentRepository create(Ref ref) {
+    return pregnancyWeekContentRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(PregnancyWeekContentRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<PregnancyWeekContentRepository>(
+        value,
+      ),
+    );
+  }
+}
+
+String _$pregnancyWeekContentRepositoryHash() =>
+    r'3add358d527be645ae896520b53d101ac6ba44ad';

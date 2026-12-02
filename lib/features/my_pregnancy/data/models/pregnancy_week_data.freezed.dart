@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$PregnancyWeekData {
 
- int get weekNumber; Trimester get trimester; PregnancyMeasurement? get fetalLength; PregnancyMeasurement? get fetalWeight; PregnancyReferenceRange? get hcgRange; PregnancyReferenceRange? get fetalHeartRateEstimate; PregnancyReferenceRange? get fetalHeartRateRange; String get fruitName; String get fruitAssetPath; String get fetalAssetPath;/// Honest caption when one image covers a range, e.g. "Weeks 16–19".
+ int get weekNumber; Trimester get trimester; PregnancyMeasurement? get fetalLength; PregnancyMeasurement? get fetalWeight; PregnancyReferenceRange? get hcgRange; PregnancyReferenceValue? get fetalHeartRateEstimate; PregnancyReferenceRange? get fetalHeartRateRange; String get fruitName; String get fruitAssetPath; String get fetalAssetPath;/// Honest caption when one image covers a range, e.g. "Weeks 16–19".
  String? get fetalStageLabel; PregnancyInfoContent get babyDevelopment; PregnancyInfoContent get maternalChanges; PregnancyInfoContent? get hcgInfo; PregnancyInfoContent? get fetalHeartRateInfo; PregnancyInfoContent? get fetalMovementInfo; PregnancyInfoContent? get contractionInfo; List<PregnancyInfoContent> get tips;
 /// Create a copy of PregnancyWeekData
 /// with the given fields replaced by the non-null parameter values.
@@ -55,11 +55,11 @@ abstract mixin class $PregnancyWeekDataCopyWith<$Res>  {
   factory $PregnancyWeekDataCopyWith(PregnancyWeekData value, $Res Function(PregnancyWeekData) _then) = _$PregnancyWeekDataCopyWithImpl;
 @useResult
 $Res call({
- int weekNumber, Trimester trimester, PregnancyMeasurement? fetalLength, PregnancyMeasurement? fetalWeight, PregnancyReferenceRange? hcgRange, PregnancyReferenceRange? fetalHeartRateEstimate, PregnancyReferenceRange? fetalHeartRateRange, String fruitName, String fruitAssetPath, String fetalAssetPath, String? fetalStageLabel, PregnancyInfoContent babyDevelopment, PregnancyInfoContent maternalChanges, PregnancyInfoContent? hcgInfo, PregnancyInfoContent? fetalHeartRateInfo, PregnancyInfoContent? fetalMovementInfo, PregnancyInfoContent? contractionInfo, List<PregnancyInfoContent> tips
+ int weekNumber, Trimester trimester, PregnancyMeasurement? fetalLength, PregnancyMeasurement? fetalWeight, PregnancyReferenceRange? hcgRange, PregnancyReferenceValue? fetalHeartRateEstimate, PregnancyReferenceRange? fetalHeartRateRange, String fruitName, String fruitAssetPath, String fetalAssetPath, String? fetalStageLabel, PregnancyInfoContent babyDevelopment, PregnancyInfoContent maternalChanges, PregnancyInfoContent? hcgInfo, PregnancyInfoContent? fetalHeartRateInfo, PregnancyInfoContent? fetalMovementInfo, PregnancyInfoContent? contractionInfo, List<PregnancyInfoContent> tips
 });
 
 
-$PregnancyMeasurementCopyWith<$Res>? get fetalLength;$PregnancyMeasurementCopyWith<$Res>? get fetalWeight;$PregnancyReferenceRangeCopyWith<$Res>? get hcgRange;$PregnancyReferenceRangeCopyWith<$Res>? get fetalHeartRateEstimate;$PregnancyReferenceRangeCopyWith<$Res>? get fetalHeartRateRange;$PregnancyInfoContentCopyWith<$Res> get babyDevelopment;$PregnancyInfoContentCopyWith<$Res> get maternalChanges;$PregnancyInfoContentCopyWith<$Res>? get hcgInfo;$PregnancyInfoContentCopyWith<$Res>? get fetalHeartRateInfo;$PregnancyInfoContentCopyWith<$Res>? get fetalMovementInfo;$PregnancyInfoContentCopyWith<$Res>? get contractionInfo;
+$PregnancyMeasurementCopyWith<$Res>? get fetalLength;$PregnancyMeasurementCopyWith<$Res>? get fetalWeight;$PregnancyReferenceRangeCopyWith<$Res>? get hcgRange;$PregnancyReferenceValueCopyWith<$Res>? get fetalHeartRateEstimate;$PregnancyReferenceRangeCopyWith<$Res>? get fetalHeartRateRange;$PregnancyInfoContentCopyWith<$Res> get babyDevelopment;$PregnancyInfoContentCopyWith<$Res> get maternalChanges;$PregnancyInfoContentCopyWith<$Res>? get hcgInfo;$PregnancyInfoContentCopyWith<$Res>? get fetalHeartRateInfo;$PregnancyInfoContentCopyWith<$Res>? get fetalMovementInfo;$PregnancyInfoContentCopyWith<$Res>? get contractionInfo;
 
 }
 /// @nodoc
@@ -80,7 +80,7 @@ as Trimester,fetalLength: freezed == fetalLength ? _self.fetalLength : fetalLeng
 as PregnancyMeasurement?,fetalWeight: freezed == fetalWeight ? _self.fetalWeight : fetalWeight // ignore: cast_nullable_to_non_nullable
 as PregnancyMeasurement?,hcgRange: freezed == hcgRange ? _self.hcgRange : hcgRange // ignore: cast_nullable_to_non_nullable
 as PregnancyReferenceRange?,fetalHeartRateEstimate: freezed == fetalHeartRateEstimate ? _self.fetalHeartRateEstimate : fetalHeartRateEstimate // ignore: cast_nullable_to_non_nullable
-as PregnancyReferenceRange?,fetalHeartRateRange: freezed == fetalHeartRateRange ? _self.fetalHeartRateRange : fetalHeartRateRange // ignore: cast_nullable_to_non_nullable
+as PregnancyReferenceValue?,fetalHeartRateRange: freezed == fetalHeartRateRange ? _self.fetalHeartRateRange : fetalHeartRateRange // ignore: cast_nullable_to_non_nullable
 as PregnancyReferenceRange?,fruitName: null == fruitName ? _self.fruitName : fruitName // ignore: cast_nullable_to_non_nullable
 as String,fruitAssetPath: null == fruitAssetPath ? _self.fruitAssetPath : fruitAssetPath // ignore: cast_nullable_to_non_nullable
 as String,fetalAssetPath: null == fetalAssetPath ? _self.fetalAssetPath : fetalAssetPath // ignore: cast_nullable_to_non_nullable
@@ -135,12 +135,12 @@ $PregnancyReferenceRangeCopyWith<$Res>? get hcgRange {
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
-$PregnancyReferenceRangeCopyWith<$Res>? get fetalHeartRateEstimate {
+$PregnancyReferenceValueCopyWith<$Res>? get fetalHeartRateEstimate {
     if (_self.fetalHeartRateEstimate == null) {
     return null;
   }
 
-  return $PregnancyReferenceRangeCopyWith<$Res>(_self.fetalHeartRateEstimate!, (value) {
+  return $PregnancyReferenceValueCopyWith<$Res>(_self.fetalHeartRateEstimate!, (value) {
     return _then(_self.copyWith(fetalHeartRateEstimate: value));
   });
 }/// Create a copy of PregnancyWeekData
@@ -303,7 +303,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int weekNumber,  Trimester trimester,  PregnancyMeasurement? fetalLength,  PregnancyMeasurement? fetalWeight,  PregnancyReferenceRange? hcgRange,  PregnancyReferenceRange? fetalHeartRateEstimate,  PregnancyReferenceRange? fetalHeartRateRange,  String fruitName,  String fruitAssetPath,  String fetalAssetPath,  String? fetalStageLabel,  PregnancyInfoContent babyDevelopment,  PregnancyInfoContent maternalChanges,  PregnancyInfoContent? hcgInfo,  PregnancyInfoContent? fetalHeartRateInfo,  PregnancyInfoContent? fetalMovementInfo,  PregnancyInfoContent? contractionInfo,  List<PregnancyInfoContent> tips)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int weekNumber,  Trimester trimester,  PregnancyMeasurement? fetalLength,  PregnancyMeasurement? fetalWeight,  PregnancyReferenceRange? hcgRange,  PregnancyReferenceValue? fetalHeartRateEstimate,  PregnancyReferenceRange? fetalHeartRateRange,  String fruitName,  String fruitAssetPath,  String fetalAssetPath,  String? fetalStageLabel,  PregnancyInfoContent babyDevelopment,  PregnancyInfoContent maternalChanges,  PregnancyInfoContent? hcgInfo,  PregnancyInfoContent? fetalHeartRateInfo,  PregnancyInfoContent? fetalMovementInfo,  PregnancyInfoContent? contractionInfo,  List<PregnancyInfoContent> tips)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _PregnancyWeekData() when $default != null:
 return $default(_that.weekNumber,_that.trimester,_that.fetalLength,_that.fetalWeight,_that.hcgRange,_that.fetalHeartRateEstimate,_that.fetalHeartRateRange,_that.fruitName,_that.fruitAssetPath,_that.fetalAssetPath,_that.fetalStageLabel,_that.babyDevelopment,_that.maternalChanges,_that.hcgInfo,_that.fetalHeartRateInfo,_that.fetalMovementInfo,_that.contractionInfo,_that.tips);case _:
@@ -324,7 +324,7 @@ return $default(_that.weekNumber,_that.trimester,_that.fetalLength,_that.fetalWe
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int weekNumber,  Trimester trimester,  PregnancyMeasurement? fetalLength,  PregnancyMeasurement? fetalWeight,  PregnancyReferenceRange? hcgRange,  PregnancyReferenceRange? fetalHeartRateEstimate,  PregnancyReferenceRange? fetalHeartRateRange,  String fruitName,  String fruitAssetPath,  String fetalAssetPath,  String? fetalStageLabel,  PregnancyInfoContent babyDevelopment,  PregnancyInfoContent maternalChanges,  PregnancyInfoContent? hcgInfo,  PregnancyInfoContent? fetalHeartRateInfo,  PregnancyInfoContent? fetalMovementInfo,  PregnancyInfoContent? contractionInfo,  List<PregnancyInfoContent> tips)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int weekNumber,  Trimester trimester,  PregnancyMeasurement? fetalLength,  PregnancyMeasurement? fetalWeight,  PregnancyReferenceRange? hcgRange,  PregnancyReferenceValue? fetalHeartRateEstimate,  PregnancyReferenceRange? fetalHeartRateRange,  String fruitName,  String fruitAssetPath,  String fetalAssetPath,  String? fetalStageLabel,  PregnancyInfoContent babyDevelopment,  PregnancyInfoContent maternalChanges,  PregnancyInfoContent? hcgInfo,  PregnancyInfoContent? fetalHeartRateInfo,  PregnancyInfoContent? fetalMovementInfo,  PregnancyInfoContent? contractionInfo,  List<PregnancyInfoContent> tips)  $default,) {final _that = this;
 switch (_that) {
 case _PregnancyWeekData():
 return $default(_that.weekNumber,_that.trimester,_that.fetalLength,_that.fetalWeight,_that.hcgRange,_that.fetalHeartRateEstimate,_that.fetalHeartRateRange,_that.fruitName,_that.fruitAssetPath,_that.fetalAssetPath,_that.fetalStageLabel,_that.babyDevelopment,_that.maternalChanges,_that.hcgInfo,_that.fetalHeartRateInfo,_that.fetalMovementInfo,_that.contractionInfo,_that.tips);case _:
@@ -344,7 +344,7 @@ return $default(_that.weekNumber,_that.trimester,_that.fetalLength,_that.fetalWe
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int weekNumber,  Trimester trimester,  PregnancyMeasurement? fetalLength,  PregnancyMeasurement? fetalWeight,  PregnancyReferenceRange? hcgRange,  PregnancyReferenceRange? fetalHeartRateEstimate,  PregnancyReferenceRange? fetalHeartRateRange,  String fruitName,  String fruitAssetPath,  String fetalAssetPath,  String? fetalStageLabel,  PregnancyInfoContent babyDevelopment,  PregnancyInfoContent maternalChanges,  PregnancyInfoContent? hcgInfo,  PregnancyInfoContent? fetalHeartRateInfo,  PregnancyInfoContent? fetalMovementInfo,  PregnancyInfoContent? contractionInfo,  List<PregnancyInfoContent> tips)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int weekNumber,  Trimester trimester,  PregnancyMeasurement? fetalLength,  PregnancyMeasurement? fetalWeight,  PregnancyReferenceRange? hcgRange,  PregnancyReferenceValue? fetalHeartRateEstimate,  PregnancyReferenceRange? fetalHeartRateRange,  String fruitName,  String fruitAssetPath,  String fetalAssetPath,  String? fetalStageLabel,  PregnancyInfoContent babyDevelopment,  PregnancyInfoContent maternalChanges,  PregnancyInfoContent? hcgInfo,  PregnancyInfoContent? fetalHeartRateInfo,  PregnancyInfoContent? fetalMovementInfo,  PregnancyInfoContent? contractionInfo,  List<PregnancyInfoContent> tips)?  $default,) {final _that = this;
 switch (_that) {
 case _PregnancyWeekData() when $default != null:
 return $default(_that.weekNumber,_that.trimester,_that.fetalLength,_that.fetalWeight,_that.hcgRange,_that.fetalHeartRateEstimate,_that.fetalHeartRateRange,_that.fruitName,_that.fruitAssetPath,_that.fetalAssetPath,_that.fetalStageLabel,_that.babyDevelopment,_that.maternalChanges,_that.hcgInfo,_that.fetalHeartRateInfo,_that.fetalMovementInfo,_that.contractionInfo,_that.tips);case _:
@@ -367,7 +367,7 @@ class _PregnancyWeekData implements PregnancyWeekData {
 @override final  PregnancyMeasurement? fetalLength;
 @override final  PregnancyMeasurement? fetalWeight;
 @override final  PregnancyReferenceRange? hcgRange;
-@override final  PregnancyReferenceRange? fetalHeartRateEstimate;
+@override final  PregnancyReferenceValue? fetalHeartRateEstimate;
 @override final  PregnancyReferenceRange? fetalHeartRateRange;
 @override final  String fruitName;
 @override final  String fruitAssetPath;
@@ -423,11 +423,11 @@ abstract mixin class _$PregnancyWeekDataCopyWith<$Res> implements $PregnancyWeek
   factory _$PregnancyWeekDataCopyWith(_PregnancyWeekData value, $Res Function(_PregnancyWeekData) _then) = __$PregnancyWeekDataCopyWithImpl;
 @override @useResult
 $Res call({
- int weekNumber, Trimester trimester, PregnancyMeasurement? fetalLength, PregnancyMeasurement? fetalWeight, PregnancyReferenceRange? hcgRange, PregnancyReferenceRange? fetalHeartRateEstimate, PregnancyReferenceRange? fetalHeartRateRange, String fruitName, String fruitAssetPath, String fetalAssetPath, String? fetalStageLabel, PregnancyInfoContent babyDevelopment, PregnancyInfoContent maternalChanges, PregnancyInfoContent? hcgInfo, PregnancyInfoContent? fetalHeartRateInfo, PregnancyInfoContent? fetalMovementInfo, PregnancyInfoContent? contractionInfo, List<PregnancyInfoContent> tips
+ int weekNumber, Trimester trimester, PregnancyMeasurement? fetalLength, PregnancyMeasurement? fetalWeight, PregnancyReferenceRange? hcgRange, PregnancyReferenceValue? fetalHeartRateEstimate, PregnancyReferenceRange? fetalHeartRateRange, String fruitName, String fruitAssetPath, String fetalAssetPath, String? fetalStageLabel, PregnancyInfoContent babyDevelopment, PregnancyInfoContent maternalChanges, PregnancyInfoContent? hcgInfo, PregnancyInfoContent? fetalHeartRateInfo, PregnancyInfoContent? fetalMovementInfo, PregnancyInfoContent? contractionInfo, List<PregnancyInfoContent> tips
 });
 
 
-@override $PregnancyMeasurementCopyWith<$Res>? get fetalLength;@override $PregnancyMeasurementCopyWith<$Res>? get fetalWeight;@override $PregnancyReferenceRangeCopyWith<$Res>? get hcgRange;@override $PregnancyReferenceRangeCopyWith<$Res>? get fetalHeartRateEstimate;@override $PregnancyReferenceRangeCopyWith<$Res>? get fetalHeartRateRange;@override $PregnancyInfoContentCopyWith<$Res> get babyDevelopment;@override $PregnancyInfoContentCopyWith<$Res> get maternalChanges;@override $PregnancyInfoContentCopyWith<$Res>? get hcgInfo;@override $PregnancyInfoContentCopyWith<$Res>? get fetalHeartRateInfo;@override $PregnancyInfoContentCopyWith<$Res>? get fetalMovementInfo;@override $PregnancyInfoContentCopyWith<$Res>? get contractionInfo;
+@override $PregnancyMeasurementCopyWith<$Res>? get fetalLength;@override $PregnancyMeasurementCopyWith<$Res>? get fetalWeight;@override $PregnancyReferenceRangeCopyWith<$Res>? get hcgRange;@override $PregnancyReferenceValueCopyWith<$Res>? get fetalHeartRateEstimate;@override $PregnancyReferenceRangeCopyWith<$Res>? get fetalHeartRateRange;@override $PregnancyInfoContentCopyWith<$Res> get babyDevelopment;@override $PregnancyInfoContentCopyWith<$Res> get maternalChanges;@override $PregnancyInfoContentCopyWith<$Res>? get hcgInfo;@override $PregnancyInfoContentCopyWith<$Res>? get fetalHeartRateInfo;@override $PregnancyInfoContentCopyWith<$Res>? get fetalMovementInfo;@override $PregnancyInfoContentCopyWith<$Res>? get contractionInfo;
 
 }
 /// @nodoc
@@ -448,7 +448,7 @@ as Trimester,fetalLength: freezed == fetalLength ? _self.fetalLength : fetalLeng
 as PregnancyMeasurement?,fetalWeight: freezed == fetalWeight ? _self.fetalWeight : fetalWeight // ignore: cast_nullable_to_non_nullable
 as PregnancyMeasurement?,hcgRange: freezed == hcgRange ? _self.hcgRange : hcgRange // ignore: cast_nullable_to_non_nullable
 as PregnancyReferenceRange?,fetalHeartRateEstimate: freezed == fetalHeartRateEstimate ? _self.fetalHeartRateEstimate : fetalHeartRateEstimate // ignore: cast_nullable_to_non_nullable
-as PregnancyReferenceRange?,fetalHeartRateRange: freezed == fetalHeartRateRange ? _self.fetalHeartRateRange : fetalHeartRateRange // ignore: cast_nullable_to_non_nullable
+as PregnancyReferenceValue?,fetalHeartRateRange: freezed == fetalHeartRateRange ? _self.fetalHeartRateRange : fetalHeartRateRange // ignore: cast_nullable_to_non_nullable
 as PregnancyReferenceRange?,fruitName: null == fruitName ? _self.fruitName : fruitName // ignore: cast_nullable_to_non_nullable
 as String,fruitAssetPath: null == fruitAssetPath ? _self.fruitAssetPath : fruitAssetPath // ignore: cast_nullable_to_non_nullable
 as String,fetalAssetPath: null == fetalAssetPath ? _self.fetalAssetPath : fetalAssetPath // ignore: cast_nullable_to_non_nullable
@@ -504,12 +504,12 @@ $PregnancyReferenceRangeCopyWith<$Res>? get hcgRange {
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
-$PregnancyReferenceRangeCopyWith<$Res>? get fetalHeartRateEstimate {
+$PregnancyReferenceValueCopyWith<$Res>? get fetalHeartRateEstimate {
     if (_self.fetalHeartRateEstimate == null) {
     return null;
   }
 
-  return $PregnancyReferenceRangeCopyWith<$Res>(_self.fetalHeartRateEstimate!, (value) {
+  return $PregnancyReferenceValueCopyWith<$Res>(_self.fetalHeartRateEstimate!, (value) {
     return _then(_self.copyWith(fetalHeartRateEstimate: value));
   });
 }/// Create a copy of PregnancyWeekData
