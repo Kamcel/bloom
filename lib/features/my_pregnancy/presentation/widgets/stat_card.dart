@@ -6,6 +6,7 @@ class StatCard extends StatelessWidget {
   final String title;
   final String stat;
   final Color? backgroundColor;
+
   const StatCard({
     super.key,
     required this.statIcon,
@@ -17,31 +18,46 @@ class StatCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
-    return Expanded(
-      child: Container(
-        height: 150,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(AppRadius.card),
-        ),
-        child: Stack(
-          children: [
-            Positioned(
-              top: AppSpacing.standard,
-              left: AppSpacing.standard,
-              child: Row(
-                children: [
-                  Container(
-                    decoration: BoxDecoration(shape: BoxShape.circle),
-                    child: statIcon,
-                  ),
-                  SizedBox(width: AppSpacing.standard),
-                  Text(title, style: textTheme.titleMedium),
-                ],
+
+    return Container(
+      height: 150,
+      padding: const EdgeInsets.all(AppSpacing.standard),
+      decoration: BoxDecoration(
+        color: backgroundColor ?? const Color(0xFFF3F4F6),
+        borderRadius: BorderRadius.circular(AppRadius.card),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(10),
+                decoration: const BoxDecoration(
+                  color: Colors.white,
+                  shape: BoxShape.circle,
+                ),
+                child: statIcon,
               ),
-            ),
-            Positioned(child: Text(stat, style: textTheme.titleLarge)),
-          ],
-        ),
+              const SizedBox(width: AppSpacing.standard),
+              Expanded(
+                child: Text(
+                  title,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: textTheme.titleMedium,
+                ),
+              ),
+            ],
+          ),
+          Text(
+            stat,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: textTheme.titleLarge,
+          ),
+        ],
       ),
     );
   }
