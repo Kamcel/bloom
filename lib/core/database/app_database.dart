@@ -1,7 +1,9 @@
 import 'dart:io';
 
 import 'package:bloom/core/database/converters/date_only_convert.dart';
+import 'package:bloom/core/database/data/daos/support/journal_dao.dart';
 import 'package:bloom/core/database/tables/app_settings_table.dart';
+import 'package:bloom/core/database/tables/journal_entries_table.dart';
 import 'package:bloom/core/database/tables/pregnancy_table.dart';
 import 'package:bloom/core/database/data/daos/pregnancy_dao.dart';
 import 'package:bloom/core/database/data/daos/settings_dao.dart';
@@ -14,14 +16,14 @@ import 'package:path_provider/path_provider.dart';
 part 'app_database.g.dart';
 
 @DriftDatabase(
-  tables: [AppSettingsTable, PregnancyTable],
-  daos: [SettingsDao, PregnancyDao],
+  tables: [AppSettingsTable, PregnancyTable, JournalEntriesTable],
+  daos: [SettingsDao, PregnancyDao, JournalDao],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? _openConnection());
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -31,6 +33,10 @@ class AppDatabase extends _$AppDatabase {
       // rows (settings, saved onboarding answers) are left untouched.
       if (from < 2) {
         await m.createTable(pregnancyTable);
+      }
+      //v2->v3: add journal entries
+      if (from < 3) {
+        await m.createTable(journalEntriesTable);
       }
     },
     beforeOpen: (details) async {

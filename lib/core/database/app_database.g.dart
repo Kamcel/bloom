@@ -1381,6 +1381,537 @@ class PregnancyTableCompanion extends UpdateCompanion<PregnancyTableData> {
   }
 }
 
+class $JournalEntriesTableTable extends JournalEntriesTable
+    with TableInfo<$JournalEntriesTableTable, JournalEntriesTableData> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $JournalEntriesTableTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _entryTypeMeta = const VerificationMeta(
+    'entryType',
+  );
+  @override
+  late final GeneratedColumn<String> entryType = GeneratedColumn<String>(
+    'entry_type',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _titleMeta = const VerificationMeta('title');
+  @override
+  late final GeneratedColumn<String> title = GeneratedColumn<String>(
+    'title',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _bodyMeta = const VerificationMeta('body');
+  @override
+  late final GeneratedColumn<String> body = GeneratedColumn<String>(
+    'body',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _linkedEntityTypeMeta = const VerificationMeta(
+    'linkedEntityType',
+  );
+  @override
+  late final GeneratedColumn<String> linkedEntityType = GeneratedColumn<String>(
+    'linked_entity_type',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _linkedEntityIdMeta = const VerificationMeta(
+    'linkedEntityId',
+  );
+  @override
+  late final GeneratedColumn<String> linkedEntityId = GeneratedColumn<String>(
+    'linked_entity_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    entryType,
+    title,
+    body,
+    createdAt,
+    updatedAt,
+    linkedEntityType,
+    linkedEntityId,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'journal_entries_table';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<JournalEntriesTableData> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('entry_type')) {
+      context.handle(
+        _entryTypeMeta,
+        entryType.isAcceptableOrUnknown(data['entry_type']!, _entryTypeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_entryTypeMeta);
+    }
+    if (data.containsKey('title')) {
+      context.handle(
+        _titleMeta,
+        title.isAcceptableOrUnknown(data['title']!, _titleMeta),
+      );
+    }
+    if (data.containsKey('body')) {
+      context.handle(
+        _bodyMeta,
+        body.isAcceptableOrUnknown(data['body']!, _bodyMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_bodyMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    }
+    if (data.containsKey('linked_entity_type')) {
+      context.handle(
+        _linkedEntityTypeMeta,
+        linkedEntityType.isAcceptableOrUnknown(
+          data['linked_entity_type']!,
+          _linkedEntityTypeMeta,
+        ),
+      );
+    }
+    if (data.containsKey('linked_entity_id')) {
+      context.handle(
+        _linkedEntityIdMeta,
+        linkedEntityId.isAcceptableOrUnknown(
+          data['linked_entity_id']!,
+          _linkedEntityIdMeta,
+        ),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  JournalEntriesTableData map(
+    Map<String, dynamic> data, {
+    String? tablePrefix,
+  }) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return JournalEntriesTableData(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      entryType: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}entry_type'],
+      )!,
+      title: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}title'],
+      ),
+      body: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}body'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      ),
+      linkedEntityType: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}linked_entity_type'],
+      ),
+      linkedEntityId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}linked_entity_id'],
+      ),
+    );
+  }
+
+  @override
+  $JournalEntriesTableTable createAlias(String alias) {
+    return $JournalEntriesTableTable(attachedDatabase, alias);
+  }
+}
+
+class JournalEntriesTableData extends DataClass
+    implements Insertable<JournalEntriesTableData> {
+  final String id;
+  final String entryType;
+  final String? title;
+  final String body;
+  final DateTime createdAt;
+  final DateTime? updatedAt;
+  final String? linkedEntityType;
+  final String? linkedEntityId;
+  const JournalEntriesTableData({
+    required this.id,
+    required this.entryType,
+    this.title,
+    required this.body,
+    required this.createdAt,
+    this.updatedAt,
+    this.linkedEntityType,
+    this.linkedEntityId,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['entry_type'] = Variable<String>(entryType);
+    if (!nullToAbsent || title != null) {
+      map['title'] = Variable<String>(title);
+    }
+    map['body'] = Variable<String>(body);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    if (!nullToAbsent || updatedAt != null) {
+      map['updated_at'] = Variable<DateTime>(updatedAt);
+    }
+    if (!nullToAbsent || linkedEntityType != null) {
+      map['linked_entity_type'] = Variable<String>(linkedEntityType);
+    }
+    if (!nullToAbsent || linkedEntityId != null) {
+      map['linked_entity_id'] = Variable<String>(linkedEntityId);
+    }
+    return map;
+  }
+
+  JournalEntriesTableCompanion toCompanion(bool nullToAbsent) {
+    return JournalEntriesTableCompanion(
+      id: Value(id),
+      entryType: Value(entryType),
+      title: title == null && nullToAbsent
+          ? const Value.absent()
+          : Value(title),
+      body: Value(body),
+      createdAt: Value(createdAt),
+      updatedAt: updatedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(updatedAt),
+      linkedEntityType: linkedEntityType == null && nullToAbsent
+          ? const Value.absent()
+          : Value(linkedEntityType),
+      linkedEntityId: linkedEntityId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(linkedEntityId),
+    );
+  }
+
+  factory JournalEntriesTableData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return JournalEntriesTableData(
+      id: serializer.fromJson<String>(json['id']),
+      entryType: serializer.fromJson<String>(json['entryType']),
+      title: serializer.fromJson<String?>(json['title']),
+      body: serializer.fromJson<String>(json['body']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime?>(json['updatedAt']),
+      linkedEntityType: serializer.fromJson<String?>(json['linkedEntityType']),
+      linkedEntityId: serializer.fromJson<String?>(json['linkedEntityId']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'entryType': serializer.toJson<String>(entryType),
+      'title': serializer.toJson<String?>(title),
+      'body': serializer.toJson<String>(body),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime?>(updatedAt),
+      'linkedEntityType': serializer.toJson<String?>(linkedEntityType),
+      'linkedEntityId': serializer.toJson<String?>(linkedEntityId),
+    };
+  }
+
+  JournalEntriesTableData copyWith({
+    String? id,
+    String? entryType,
+    Value<String?> title = const Value.absent(),
+    String? body,
+    DateTime? createdAt,
+    Value<DateTime?> updatedAt = const Value.absent(),
+    Value<String?> linkedEntityType = const Value.absent(),
+    Value<String?> linkedEntityId = const Value.absent(),
+  }) => JournalEntriesTableData(
+    id: id ?? this.id,
+    entryType: entryType ?? this.entryType,
+    title: title.present ? title.value : this.title,
+    body: body ?? this.body,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt.present ? updatedAt.value : this.updatedAt,
+    linkedEntityType: linkedEntityType.present
+        ? linkedEntityType.value
+        : this.linkedEntityType,
+    linkedEntityId: linkedEntityId.present
+        ? linkedEntityId.value
+        : this.linkedEntityId,
+  );
+  JournalEntriesTableData copyWithCompanion(JournalEntriesTableCompanion data) {
+    return JournalEntriesTableData(
+      id: data.id.present ? data.id.value : this.id,
+      entryType: data.entryType.present ? data.entryType.value : this.entryType,
+      title: data.title.present ? data.title.value : this.title,
+      body: data.body.present ? data.body.value : this.body,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      linkedEntityType: data.linkedEntityType.present
+          ? data.linkedEntityType.value
+          : this.linkedEntityType,
+      linkedEntityId: data.linkedEntityId.present
+          ? data.linkedEntityId.value
+          : this.linkedEntityId,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('JournalEntriesTableData(')
+          ..write('id: $id, ')
+          ..write('entryType: $entryType, ')
+          ..write('title: $title, ')
+          ..write('body: $body, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('linkedEntityType: $linkedEntityType, ')
+          ..write('linkedEntityId: $linkedEntityId')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    entryType,
+    title,
+    body,
+    createdAt,
+    updatedAt,
+    linkedEntityType,
+    linkedEntityId,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is JournalEntriesTableData &&
+          other.id == this.id &&
+          other.entryType == this.entryType &&
+          other.title == this.title &&
+          other.body == this.body &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.linkedEntityType == this.linkedEntityType &&
+          other.linkedEntityId == this.linkedEntityId);
+}
+
+class JournalEntriesTableCompanion
+    extends UpdateCompanion<JournalEntriesTableData> {
+  final Value<String> id;
+  final Value<String> entryType;
+  final Value<String?> title;
+  final Value<String> body;
+  final Value<DateTime> createdAt;
+  final Value<DateTime?> updatedAt;
+  final Value<String?> linkedEntityType;
+  final Value<String?> linkedEntityId;
+  final Value<int> rowid;
+  const JournalEntriesTableCompanion({
+    this.id = const Value.absent(),
+    this.entryType = const Value.absent(),
+    this.title = const Value.absent(),
+    this.body = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.linkedEntityType = const Value.absent(),
+    this.linkedEntityId = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  JournalEntriesTableCompanion.insert({
+    required String id,
+    required String entryType,
+    this.title = const Value.absent(),
+    required String body,
+    required DateTime createdAt,
+    this.updatedAt = const Value.absent(),
+    this.linkedEntityType = const Value.absent(),
+    this.linkedEntityId = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       entryType = Value(entryType),
+       body = Value(body),
+       createdAt = Value(createdAt);
+  static Insertable<JournalEntriesTableData> custom({
+    Expression<String>? id,
+    Expression<String>? entryType,
+    Expression<String>? title,
+    Expression<String>? body,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+    Expression<String>? linkedEntityType,
+    Expression<String>? linkedEntityId,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (entryType != null) 'entry_type': entryType,
+      if (title != null) 'title': title,
+      if (body != null) 'body': body,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (linkedEntityType != null) 'linked_entity_type': linkedEntityType,
+      if (linkedEntityId != null) 'linked_entity_id': linkedEntityId,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  JournalEntriesTableCompanion copyWith({
+    Value<String>? id,
+    Value<String>? entryType,
+    Value<String?>? title,
+    Value<String>? body,
+    Value<DateTime>? createdAt,
+    Value<DateTime?>? updatedAt,
+    Value<String?>? linkedEntityType,
+    Value<String?>? linkedEntityId,
+    Value<int>? rowid,
+  }) {
+    return JournalEntriesTableCompanion(
+      id: id ?? this.id,
+      entryType: entryType ?? this.entryType,
+      title: title ?? this.title,
+      body: body ?? this.body,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      linkedEntityType: linkedEntityType ?? this.linkedEntityType,
+      linkedEntityId: linkedEntityId ?? this.linkedEntityId,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (entryType.present) {
+      map['entry_type'] = Variable<String>(entryType.value);
+    }
+    if (title.present) {
+      map['title'] = Variable<String>(title.value);
+    }
+    if (body.present) {
+      map['body'] = Variable<String>(body.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (linkedEntityType.present) {
+      map['linked_entity_type'] = Variable<String>(linkedEntityType.value);
+    }
+    if (linkedEntityId.present) {
+      map['linked_entity_id'] = Variable<String>(linkedEntityId.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('JournalEntriesTableCompanion(')
+          ..write('id: $id, ')
+          ..write('entryType: $entryType, ')
+          ..write('title: $title, ')
+          ..write('body: $body, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('linkedEntityType: $linkedEntityType, ')
+          ..write('linkedEntityId: $linkedEntityId, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -1388,8 +1919,11 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     this,
   );
   late final $PregnancyTableTable pregnancyTable = $PregnancyTableTable(this);
+  late final $JournalEntriesTableTable journalEntriesTable =
+      $JournalEntriesTableTable(this);
   late final SettingsDao settingsDao = SettingsDao(this as AppDatabase);
   late final PregnancyDao pregnancyDao = PregnancyDao(this as AppDatabase);
+  late final JournalDao journalDao = JournalDao(this as AppDatabase);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -1397,6 +1931,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   List<DatabaseSchemaEntity> get allSchemaEntities => [
     appSettingsTable,
     pregnancyTable,
+    journalEntriesTable,
   ];
 }
 
@@ -2066,6 +2601,295 @@ typedef $$PregnancyTableTableProcessedTableManager =
       PregnancyTableData,
       PrefetchHooks Function()
     >;
+typedef $$JournalEntriesTableTableCreateCompanionBuilder =
+    JournalEntriesTableCompanion Function({
+      required String id,
+      required String entryType,
+      Value<String?> title,
+      required String body,
+      required DateTime createdAt,
+      Value<DateTime?> updatedAt,
+      Value<String?> linkedEntityType,
+      Value<String?> linkedEntityId,
+      Value<int> rowid,
+    });
+typedef $$JournalEntriesTableTableUpdateCompanionBuilder =
+    JournalEntriesTableCompanion Function({
+      Value<String> id,
+      Value<String> entryType,
+      Value<String?> title,
+      Value<String> body,
+      Value<DateTime> createdAt,
+      Value<DateTime?> updatedAt,
+      Value<String?> linkedEntityType,
+      Value<String?> linkedEntityId,
+      Value<int> rowid,
+    });
+
+class $$JournalEntriesTableTableFilterComposer
+    extends Composer<_$AppDatabase, $JournalEntriesTableTable> {
+  $$JournalEntriesTableTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get entryType => $composableBuilder(
+    column: $table.entryType,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get body => $composableBuilder(
+    column: $table.body,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get linkedEntityType => $composableBuilder(
+    column: $table.linkedEntityType,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get linkedEntityId => $composableBuilder(
+    column: $table.linkedEntityId,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$JournalEntriesTableTableOrderingComposer
+    extends Composer<_$AppDatabase, $JournalEntriesTableTable> {
+  $$JournalEntriesTableTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get entryType => $composableBuilder(
+    column: $table.entryType,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get body => $composableBuilder(
+    column: $table.body,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get linkedEntityType => $composableBuilder(
+    column: $table.linkedEntityType,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get linkedEntityId => $composableBuilder(
+    column: $table.linkedEntityId,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$JournalEntriesTableTableAnnotationComposer
+    extends Composer<_$AppDatabase, $JournalEntriesTableTable> {
+  $$JournalEntriesTableTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get entryType =>
+      $composableBuilder(column: $table.entryType, builder: (column) => column);
+
+  GeneratedColumn<String> get title =>
+      $composableBuilder(column: $table.title, builder: (column) => column);
+
+  GeneratedColumn<String> get body =>
+      $composableBuilder(column: $table.body, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<String> get linkedEntityType => $composableBuilder(
+    column: $table.linkedEntityType,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get linkedEntityId => $composableBuilder(
+    column: $table.linkedEntityId,
+    builder: (column) => column,
+  );
+}
+
+class $$JournalEntriesTableTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $JournalEntriesTableTable,
+          JournalEntriesTableData,
+          $$JournalEntriesTableTableFilterComposer,
+          $$JournalEntriesTableTableOrderingComposer,
+          $$JournalEntriesTableTableAnnotationComposer,
+          $$JournalEntriesTableTableCreateCompanionBuilder,
+          $$JournalEntriesTableTableUpdateCompanionBuilder,
+          (
+            JournalEntriesTableData,
+            BaseReferences<
+              _$AppDatabase,
+              $JournalEntriesTableTable,
+              JournalEntriesTableData
+            >,
+          ),
+          JournalEntriesTableData,
+          PrefetchHooks Function()
+        > {
+  $$JournalEntriesTableTableTableManager(
+    _$AppDatabase db,
+    $JournalEntriesTableTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$JournalEntriesTableTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$JournalEntriesTableTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$JournalEntriesTableTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> entryType = const Value.absent(),
+                Value<String?> title = const Value.absent(),
+                Value<String> body = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime?> updatedAt = const Value.absent(),
+                Value<String?> linkedEntityType = const Value.absent(),
+                Value<String?> linkedEntityId = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => JournalEntriesTableCompanion(
+                id: id,
+                entryType: entryType,
+                title: title,
+                body: body,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                linkedEntityType: linkedEntityType,
+                linkedEntityId: linkedEntityId,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String entryType,
+                Value<String?> title = const Value.absent(),
+                required String body,
+                required DateTime createdAt,
+                Value<DateTime?> updatedAt = const Value.absent(),
+                Value<String?> linkedEntityType = const Value.absent(),
+                Value<String?> linkedEntityId = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => JournalEntriesTableCompanion.insert(
+                id: id,
+                entryType: entryType,
+                title: title,
+                body: body,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                linkedEntityType: linkedEntityType,
+                linkedEntityId: linkedEntityId,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<
+                    $JournalEntriesTableTable,
+                    JournalEntriesTableData
+                  >(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $JournalEntriesTableTable,
+                    JournalEntriesTableData
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$JournalEntriesTableTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $JournalEntriesTableTable,
+      JournalEntriesTableData,
+      $$JournalEntriesTableTableFilterComposer,
+      $$JournalEntriesTableTableOrderingComposer,
+      $$JournalEntriesTableTableAnnotationComposer,
+      $$JournalEntriesTableTableCreateCompanionBuilder,
+      $$JournalEntriesTableTableUpdateCompanionBuilder,
+      (
+        JournalEntriesTableData,
+        BaseReferences<
+          _$AppDatabase,
+          $JournalEntriesTableTable,
+          JournalEntriesTableData
+        >,
+      ),
+      JournalEntriesTableData,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -2074,4 +2898,6 @@ class $AppDatabaseManager {
       $$AppSettingsTableTableTableManager(_db, _db.appSettingsTable);
   $$PregnancyTableTableTableManager get pregnancyTable =>
       $$PregnancyTableTableTableManager(_db, _db.pregnancyTable);
+  $$JournalEntriesTableTableTableManager get journalEntriesTable =>
+      $$JournalEntriesTableTableTableManager(_db, _db.journalEntriesTable);
 }
