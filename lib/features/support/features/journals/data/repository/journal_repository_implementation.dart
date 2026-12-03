@@ -1,7 +1,6 @@
-
-import 'package:bloom/features/support/features/journal/data/local/journal_local_data_source.dart';
-import 'package:bloom/features/support/features/journal/data/models/journal_entry.dart';
-import 'package:bloom/features/support/features/journal/data/repository/journal_repository.dart';
+import 'package:bloom/features/support/features/journals/data/local/journal_local_data_source.dart';
+import 'package:bloom/features/support/features/journals/data/models/journal_entry.dart';
+import 'package:bloom/features/support/features/journals/data/repository/journal_repository.dart';
 
 class JournalRepositoryImplementation implements JournalRepository {
   const JournalRepositoryImplementation({
@@ -32,9 +31,7 @@ class JournalRepositoryImplementation implements JournalRepository {
 
   @override
   Future<bool> updateEntry(JournalEntry entry) {
-    final updatedEntry = entry.copyWith(
-      updatedAt: DateTime.now(),
-    );
+    final updatedEntry = entry.copyWith(updatedAt: DateTime.now());
 
     return _localDataSource.updateEntry(updatedEntry);
   }

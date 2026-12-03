@@ -1,8 +1,8 @@
-
+import 'package:bloom/core/database/app_database.dart';
 import 'package:bloom/core/database/data/daos/support/journal_dao.dart';
-import 'package:bloom/core/database/tables/support/journal_entries_table.dart';
-import 'package:bloom/features/support/features/journal/data/models/journal_entry.dart';
-import 'package:bloom/features/support/features/journal/data/models/journal_entry_type.dart';
+import 'package:bloom/features/support/features/journals/data/models/journal_entry.dart';
+import 'package:bloom/features/support/features/journals/data/models/journal_entry_type.dart';
+import 'package:drift/drift.dart';
 
 abstract interface class JournalLocalDataSource {
   Future<void> insertEntry(JournalEntry entry);
@@ -51,10 +51,7 @@ class JournalLocalDataSourceImpl implements JournalLocalDataSource {
 
   @override
   Future<bool> updateEntry(JournalEntry entry) {
-    return _journalDao.updateEntry(
-      id: entry.id,
-      entry: _toCompanion(entry),
-    );
+    return _journalDao.updateEntry(id: entry.id, entry: _toCompanion(entry));
   }
 
   @override
@@ -85,9 +82,7 @@ class JournalLocalDataSourceImpl implements JournalLocalDataSource {
       updatedAt: data.updatedAt,
       linkedEntityType: data.linkedEntityType == null
           ? null
-          : JournalLinkedEntityType.values.byName(
-              data.linkedEntityType!,
-            ),
+          : JournalLinkedEntityType.values.byName(data.linkedEntityType!),
       linkedEntityId: data.linkedEntityId,
     );
   }

@@ -1,5 +1,4 @@
-
-import 'package:bloom/features/support/features/journal/data/models/journal_entry.dart';
+import 'package:bloom/features/support/features/journals/data/models/journal_entry.dart';
 
 abstract interface class JournalRepository {
   Future<void> createEntry(JournalEntry entry);
