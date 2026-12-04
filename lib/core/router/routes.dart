@@ -22,4 +22,5 @@ class Routes {
   static const String journalScreen = '/journalScreen';
   static const String journalEntriesScreen = '/journalEntriesScreen';
   static const String moodCheckInScreen = '/moodCheckInScreen';
+  static const String moodHistoryScreen = '/moodHistoryScreen';
 }

@@ -15,6 +15,7 @@ import 'package:bloom/features/onboarding/presentation/screens/welcome_screen_2.
 import 'package:bloom/features/onboarding/presentation/screens/welcome_screen_3.dart';
 import 'package:bloom/features/support/features/journals/presentation/screens/journal_screen.dart';
 import 'package:bloom/features/support/features/mood_tracker/presentation/screens/mood_check_in_screen.dart';
+import 'package:bloom/features/support/features/mood_tracker/presentation/screens/mood_history_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -109,6 +110,10 @@ GoRouter createRouter({String? initialLocation}) {
           GoRoute(
             path: Routes.moodCheckInScreen,
             builder: (context, state) => const MoodCheckInScreen(),
+          ),
+          GoRoute(
+            path: Routes.moodHistoryScreen,
+            builder: (context, state) => const MoodHistoryScreen(),
           ),
         ],
       ),

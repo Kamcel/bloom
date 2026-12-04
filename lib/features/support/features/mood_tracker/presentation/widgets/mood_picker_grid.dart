@@ -26,7 +26,7 @@ class MoodPickerGrid extends StatelessWidget {
         for (var start = 0; start < moods.length; start += _perRow) ...[
           if (start > 0) const SizedBox(height: AppSpacing.tight),
           Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               for (var i = start; i < start + _perRow; i++) ...[
                 if (i > start) const SizedBox(width: AppSpacing.tight),

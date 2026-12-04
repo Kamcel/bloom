@@ -16,7 +16,14 @@ extension MoodTypePresentation on MoodType {
 
   /// ASSUMPTION: files are named after the enum value, as .png, e.g.
   /// assets/images/mood_images/worried.png. Change this one line if yours differ.
-  String get imageAsset => 'assets/images/mood_images/$name.png';
+  String get imageAsset => switch (this) {
+    MoodType.good => 'assets/images/mood_images/happy.png',
+    MoodType.calm => 'assets/images/mood_images/calm.png',
+    MoodType.okay => 'assets/images/mood_images/okay.png',
+    MoodType.worried => 'assets/images/mood_images/overwhelmed.png',
+    MoodType.anxious => 'assets/images/mood_images/anxious.png',
+    MoodType.sad => 'assets/images/mood_images/sad.png',
+  };
 
   /// Soft palette colours only, so the screen stays calm and on-brand.
   Color color(BuildContext context) => switch (this) {
