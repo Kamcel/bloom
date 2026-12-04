@@ -1,38 +1,37 @@
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
-import 'package:bloom/features/support/features/mood_tracker/presentation/provider/mood_view_provider.dart';
-
+import 'package:bloom/features/support/features/mood_tracker/data/models/mood_type.dart';
 import 'package:bloom/features/support/features/mood_tracker/presentation/utils/mood_presentation.dart';
-import 'package:bloom/features/support/features/mood_tracker/presentation/widgets/mood_face_badge.dart';
+import 'package:bloom/features/support/features/mood_tracker/presentation/widgets/mood_image.dart';
 import 'package:flutter/material.dart';
 
 class MoodOptionTile extends StatelessWidget {
   const MoodOptionTile({
     super.key,
-    required this.kind,
+    required this.mood,
     required this.selected,
     required this.onTap,
   });
 
-  final MoodKind kind;
+  final MoodType mood;
   final bool selected;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
+    final color = mood.color(context);
+
     return Semantics(
       button: true,
       selected: selected,
-      label: kind.label,
+      label: mood.label,
       excludeSemantics: true,
       child: Material(
-        color: selected
-            ? kind.color(context).withValues(alpha: 0.18)
-            : context.colors.card,
+        color: selected ? color.withValues(alpha: 0.18) : context.colors.card,
         shape: RoundedRectangleBorder(
           borderRadius: AppRadius.cardAll,
           side: BorderSide(
-            color: selected ? kind.color(context) : Colors.transparent,
+            color: selected ? color : Colors.transparent,
             width: 2,
           ),
         ),
@@ -44,9 +43,9 @@ class MoodOptionTile extends StatelessWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                MoodFaceBadge(kind: kind),
+                MoodImage(mood: mood),
                 const SizedBox(height: AppSpacing.tight),
-                Text(kind.label, style: context.text.labelLarge),
+                Text(mood.label, style: context.text.labelLarge),
               ],
             ),
           ),

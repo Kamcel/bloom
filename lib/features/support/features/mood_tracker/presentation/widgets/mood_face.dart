@@ -1,32 +1,30 @@
 import 'package:bloom/core/theme/app_utils.dart';
-import 'package:bloom/features/support/features/mood_tracker/presentation/provider/mood_view_provider.dart';
-
+import 'package:bloom/features/support/features/mood_tracker/data/models/mood_type.dart';
 import 'package:flutter/material.dart';
 
-/// A simple drawn face (eyes and mouth only). Put it on a coloured circle.
+/// A simple drawn face (eyes and mouth only). It is the fallback used by
+/// MoodImage when an illustration file is missing.
 class MoodFace extends StatelessWidget {
-  const MoodFace({super.key, required this.kind, this.size = 40});
+  const MoodFace({super.key, required this.mood, this.size = 40});
 
-  final MoodKind kind;
+  final MoodType mood;
   final double size;
 
   @override
   Widget build(BuildContext context) {
-    return ExcludeSemantics(
-      child: SizedBox.square(
-        dimension: size,
-        child: CustomPaint(
-          painter: _FacePainter(kind, context.colors.textPrimary),
-        ),
+    return SizedBox.square(
+      dimension: size,
+      child: CustomPaint(
+        painter: _FacePainter(mood, context.colors.textPrimary),
       ),
     );
   }
 }
 
 class _FacePainter extends CustomPainter {
-  _FacePainter(this.kind, this.color);
+  _FacePainter(this.mood, this.color);
 
-  final MoodKind kind;
+  final MoodType mood;
   final Color color;
 
   @override
@@ -70,24 +68,24 @@ class _FacePainter extends CustomPainter {
       canvas.drawPath(path, line);
     }
 
-    switch (kind) {
-      case MoodKind.good:
+    switch (mood) {
+      case MoodType.good:
         closedEye(p(.34, .42), up: true);
         closedEye(p(.66, .42), up: true);
         mouth(.84, y: .62, half: .2);
-      case MoodKind.calm:
+      case MoodType.calm:
         closedEye(p(.34, .42), up: false);
         closedEye(p(.66, .42), up: false);
         mouth(.72, y: .62, half: .12);
-      case MoodKind.okay:
+      case MoodType.okay:
         dotEyes();
         canvas.drawLine(p(.38, .66), p(.62, .66), line);
-      case MoodKind.worried:
+      case MoodType.worried:
         dotEyes();
         canvas.drawLine(p(.26, .30), p(.40, .34), line);
         canvas.drawLine(p(.74, .30), p(.60, .34), line);
         mouth(.58, y: .68, half: .12);
-      case MoodKind.anxious:
+      case MoodType.anxious:
         dotEyes();
         final wave = Path()
           ..moveTo(w * .34, h * .68)
@@ -95,7 +93,7 @@ class _FacePainter extends CustomPainter {
           ..quadraticBezierTo(w * .58, h * .76, w * .66, h * .68);
         canvas.drawPath(wave, line);
         canvas.drawCircle(p(.82, .30), w * .045, soft);
-      case MoodKind.sad:
+      case MoodType.sad:
         dotEyes();
         mouth(.52, y: .72, half: .18);
         canvas.drawCircle(p(.36, .55), w * .04, soft);
@@ -104,5 +102,5 @@ class _FacePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_FacePainter old) =>
-      old.kind != kind || old.color != color;
+      old.mood != mood || old.color != color;
 }

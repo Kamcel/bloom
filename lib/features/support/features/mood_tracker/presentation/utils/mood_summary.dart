@@ -1,58 +1,46 @@
-import 'package:bloom/features/support/features/mood_tracker/presentation/provider/mood_view_provider.dart';
-
-DateTime dayKey(DateTime d) => DateTime(d.year, d.month, d.day);
-
-/// Groups check-ins by calendar day. Keeps the input order, so with newest
-/// first, `.first` of each list is that day's latest check-in.
-Map<DateTime, List<MoodRecord>> groupByDay(List<MoodRecord> records) {
-  final map = <DateTime, List<MoodRecord>>{};
-  for (final r in records) {
-    map.putIfAbsent(dayKey(r.createdAt), () => []).add(r);
-  }
-  return map;
-}
+import 'package:bloom/features/support/features/mood_tracker/data/models/mood_entry.dart';
+import 'package:bloom/features/support/features/mood_tracker/data/models/mood_type.dart';
 
 /// Plain counts for the stat tiles. It describes what happened and never
-/// scores or judges it.
+/// scores, ranks or judges it. There are no streaks on purpose.
 class MoodSummary {
   const MoodSummary({
     required this.checkIns,
-    required this.daysCheckedIn,
     required this.notesWritten,
     this.mostFrequent,
+    this.latest,
   });
 
-  factory MoodSummary.from(List<MoodRecord> records) {
-    final days = <DateTime>{};
-    final counts = <MoodKind, int>{};
+  /// [entries] must be newest first.
+  factory MoodSummary.from(List<MoodEntry> entries) {
+    final counts = <MoodType, int>{};
     var notes = 0;
 
-    for (final r in records) {
-      days.add(dayKey(r.createdAt));
-      counts[r.kind] = (counts[r.kind] ?? 0) + 1;
-      if ((r.note ?? '').trim().isNotEmpty) notes++;
+    for (final e in entries) {
+      counts[e.mood] = (counts[e.mood] ?? 0) + 1;
+      if ((e.note ?? '').trim().isNotEmpty) notes++;
     }
 
-    MoodKind? top;
+    MoodType? top;
     var best = 0;
-    for (final kind in MoodKind.values) {
-      final c = counts[kind] ?? 0;
+    for (final mood in MoodType.values) {
+      final c = counts[mood] ?? 0;
       if (c > best) {
         best = c;
-        top = kind;
+        top = mood;
       }
     }
 
     return MoodSummary(
-      checkIns: records.length,
-      daysCheckedIn: days.length,
+      checkIns: entries.length,
       notesWritten: notes,
       mostFrequent: top,
+      latest: entries.isEmpty ? null : entries.first.mood,
     );
   }
 
   final int checkIns;
-  final int daysCheckedIn;
   final int notesWritten;
-  final MoodKind? mostFrequent;
+  final MoodType? mostFrequent;
+  final MoodType? latest;
 }

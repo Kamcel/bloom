@@ -1,5 +1,5 @@
 import 'package:bloom/core/theme/app_dimension.dart';
-import 'package:bloom/features/support/features/mood_tracker/presentation/provider/mood_view_provider.dart';
+import 'package:bloom/features/support/features/mood_tracker/data/models/mood_type.dart';
 import 'package:bloom/features/support/features/mood_tracker/presentation/widgets/mood_option_tile.dart';
 import 'package:flutter/material.dart';
 
@@ -14,16 +14,16 @@ class MoodPickerGrid extends StatelessWidget {
 
   static const int _perRow = 3;
 
-  final MoodKind? selected;
-  final ValueChanged<MoodKind> onSelected;
+  final MoodType? selected;
+  final ValueChanged<MoodType> onSelected;
 
   @override
   Widget build(BuildContext context) {
-    final kinds = MoodKind.values;
+    final moods = MoodType.values;
 
     return Column(
       children: [
-        for (var start = 0; start < kinds.length; start += _perRow) ...[
+        for (var start = 0; start < moods.length; start += _perRow) ...[
           if (start > 0) const SizedBox(height: AppSpacing.tight),
           Row(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -31,11 +31,11 @@ class MoodPickerGrid extends StatelessWidget {
               for (var i = start; i < start + _perRow; i++) ...[
                 if (i > start) const SizedBox(width: AppSpacing.tight),
                 Expanded(
-                  child: i < kinds.length
+                  child: i < moods.length
                       ? MoodOptionTile(
-                          kind: kinds[i],
-                          selected: selected == kinds[i],
-                          onTap: () => onSelected(kinds[i]),
+                          mood: moods[i],
+                          selected: selected == moods[i],
+                          onTap: () => onSelected(moods[i]),
                         )
                       : const SizedBox.shrink(),
                 ),

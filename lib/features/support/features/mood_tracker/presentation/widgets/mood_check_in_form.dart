@@ -1,8 +1,7 @@
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
-import 'package:bloom/features/support/features/mood_tracker/presentation/provider/mood_view_provider.dart';
+import 'package:bloom/features/support/features/mood_tracker/data/models/mood_type.dart';
 import 'package:bloom/features/support/features/mood_tracker/presentation/widgets/mood_note_field.dart';
-
 import 'package:bloom/features/support/features/mood_tracker/presentation/widgets/mood_picker_grid.dart';
 import 'package:flutter/material.dart';
 
@@ -13,14 +12,18 @@ class MoodCheckInForm extends StatelessWidget {
     required this.selected,
     required this.onSelected,
     required this.noteController,
+    required this.isUpdating,
     required this.isSaving,
     required this.onSave,
     required this.onOpenHistory,
   });
 
-  final MoodKind? selected;
-  final ValueChanged<MoodKind> onSelected;
+  final MoodType? selected;
+  final ValueChanged<MoodType> onSelected;
   final TextEditingController noteController;
+
+  /// True when today already has a check-in, so saving updates it.
+  final bool isUpdating;
   final bool isSaving;
   final VoidCallback onSave;
   final VoidCallback onOpenHistory;
@@ -38,7 +41,9 @@ class MoodCheckInForm extends StatelessWidget {
         Text('How are you feeling today?', style: context.text.headlineMedium),
         const SizedBox(height: AppSpacing.tight),
         Text(
-          'Pick the one that fits best right now. There are no wrong answers.',
+          isUpdating
+              ? 'You’ve already checked in today. You can change it if how you feel has shifted.'
+              : 'Pick the one that fits best right now. There are no wrong answers.',
           style: context.text.bodyMedium?.copyWith(
             color: context.colors.textSecondary,
           ),
@@ -56,7 +61,7 @@ class MoodCheckInForm extends StatelessWidget {
                   width: 20,
                   child: CircularProgressIndicator(strokeWidth: 2),
                 )
-              : const Text('Save check-in'),
+              : Text(isUpdating ? 'Update check-in' : 'Save check-in'),
         ),
         Center(
           child: TextButton(

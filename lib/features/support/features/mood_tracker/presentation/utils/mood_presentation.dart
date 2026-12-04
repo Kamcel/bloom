@@ -1,32 +1,36 @@
 import 'package:bloom/core/theme/app_colors.dart';
 import 'package:bloom/core/theme/app_utils.dart';
-import 'package:bloom/features/support/features/mood_tracker/presentation/provider/mood_view_provider.dart';
+import 'package:bloom/features/support/features/mood_tracker/data/models/mood_type.dart';
 import 'package:flutter/material.dart';
 
-/// How each mood looks and reads. The faces themselves are drawn in MoodFace.
-extension MoodKindPresentation on MoodKind {
+/// How each mood looks and reads.
+extension MoodTypePresentation on MoodType {
   String get label => switch (this) {
-    MoodKind.good => 'Good',
-    MoodKind.calm => 'Calm',
-    MoodKind.okay => 'Okay',
-    MoodKind.worried => 'Worried',
-    MoodKind.anxious => 'Anxious',
-    MoodKind.sad => 'Sad',
+    MoodType.good => 'Good',
+    MoodType.calm => 'Calm',
+    MoodType.okay => 'Okay',
+    MoodType.worried => 'Worried',
+    MoodType.anxious => 'Anxious',
+    MoodType.sad => 'Sad',
   };
+
+  /// ASSUMPTION: files are named after the enum value, as .png, e.g.
+  /// assets/images/mood_images/worried.png. Change this one line if yours differ.
+  String get imageAsset => 'assets/images/mood_images/$name.png';
 
   /// Soft palette colours only, so the screen stays calm and on-brand.
   Color color(BuildContext context) => switch (this) {
-    MoodKind.good => AppColor.softSage,
-    MoodKind.calm => AppColor.deepLavender,
-    MoodKind.okay => context.colors.primarySoft,
-    MoodKind.worried => AppColor.mutedRose,
-    MoodKind.anxious => AppColor.primaryDeep,
-    MoodKind.sad => AppColor.deepPlum,
+    MoodType.good => AppColor.softSage,
+    MoodType.calm => AppColor.deepLavender,
+    MoodType.okay => context.colors.primarySoft,
+    MoodType.worried => AppColor.mutedRose,
+    MoodType.anxious => AppColor.primaryDeep,
+    MoodType.sad => AppColor.deepPlum,
   };
 
   /// Worried, anxious and sad get a gentle, dismissible offer of support.
   bool get offersSupport =>
-      this == MoodKind.worried ||
-      this == MoodKind.anxious ||
-      this == MoodKind.sad;
+      this == MoodType.worried ||
+      this == MoodType.anxious ||
+      this == MoodType.sad;
 }

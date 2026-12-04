@@ -14,12 +14,13 @@ import 'package:bloom/features/onboarding/presentation/screens/welcome_screen.da
 import 'package:bloom/features/onboarding/presentation/screens/welcome_screen_2.dart';
 import 'package:bloom/features/onboarding/presentation/screens/welcome_screen_3.dart';
 import 'package:bloom/features/support/features/journals/presentation/screens/journal_screen.dart';
+import 'package:bloom/features/support/features/mood_tracker/presentation/screens/mood_check_in_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 GoRouter createRouter({String? initialLocation}) {
   return GoRouter(
-    initialLocation: initialLocation ?? Routes.journalScreen,
+    initialLocation: initialLocation ?? Routes.moodCheckInScreen,
     routes: [
       // Every screen sits inside this shell, so AuthEventListener stays
       // mounted for the whole session. That keeps the auth controller alive
@@ -105,10 +106,10 @@ GoRouter createRouter({String? initialLocation}) {
             path: Routes.journalScreen,
             builder: (context, state) => const JournalScreen(),
           ),
-          // GoRoute(
-          //   path: Routes.journalEntriesScreen,
-          //   builder: (context, state) => const JournalEntryDetailScreen(entry: ,),
-          // ),
+          GoRoute(
+            path: Routes.moodCheckInScreen,
+            builder: (context, state) => const MoodCheckInScreen(),
+          ),
         ],
       ),
     ],

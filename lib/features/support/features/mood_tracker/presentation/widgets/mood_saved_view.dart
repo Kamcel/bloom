@@ -1,7 +1,7 @@
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
-import 'package:bloom/features/support/features/mood_tracker/presentation/provider/mood_view_provider.dart';
-import 'package:bloom/features/support/features/mood_tracker/presentation/widgets/mood_face_badge.dart';
+import 'package:bloom/features/support/features/mood_tracker/data/models/mood_type.dart';
+import 'package:bloom/features/support/features/mood_tracker/presentation/widgets/mood_image.dart';
 import 'package:flutter/material.dart';
 
 /// The saved state. Worried, anxious or sad also get a gentle offer of
@@ -9,7 +9,7 @@ import 'package:flutter/material.dart';
 class MoodSavedView extends StatelessWidget {
   const MoodSavedView({
     super.key,
-    required this.kind,
+    required this.mood,
     required this.showSupportOffer,
     required this.onExploreSupport,
     required this.onMaybeLater,
@@ -17,9 +17,9 @@ class MoodSavedView extends StatelessWidget {
     required this.onViewHistory,
   });
 
-  final MoodKind kind;
+  final MoodType mood;
   final bool showSupportOffer;
-  final VoidCallback? onExploreSupport;
+  final VoidCallback onExploreSupport;
   final VoidCallback onMaybeLater;
   final VoidCallback onBackToSupport;
   final VoidCallback onViewHistory;
@@ -34,7 +34,7 @@ class MoodSavedView extends StatelessWidget {
         AppSpacing.breathing,
       ),
       children: [
-        Center(child: MoodFaceBadge(kind: kind, size: 96)),
+        Center(child: MoodImage(mood: mood, size: 112)),
         const SizedBox(height: AppSpacing.group),
         Text(
           'Saved. Thank you for checking in.',
@@ -49,10 +49,10 @@ class MoodSavedView extends StatelessWidget {
             color: context.colors.textSecondary,
           ),
         ),
-        if (showSupportOffer && onExploreSupport != null) ...[
+        if (showSupportOffer) ...[
           const SizedBox(height: AppSpacing.group),
           _SupportOffer(
-            onExplore: onExploreSupport!,
+            onExplore: onExploreSupport,
             onMaybeLater: onMaybeLater,
           ),
         ],
