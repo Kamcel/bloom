@@ -19,4 +19,6 @@ class Routes {
   //Feature screens
   static const String homeScreen = '/homeScreen';
   static const String myPregnancyScreen = '/myPregnancyScreen';
+  static const String journalScreen = '/journalScreen';
+  static const String journalEntriesScreen = '/journalEntriesScreen';
 }
