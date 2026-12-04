@@ -1,14 +1,21 @@
-
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
 import 'package:bloom/features/support/features/journals/data/models/journal_entry.dart';
-import 'package:bloom/features/support/features/journals/data/models/journal_entry_type.dart';
 import 'package:bloom/features/support/features/journals/presentation/provider/journal_provider.dart';
-import 'package:bloom/features/support/features/journals/presentation/screens/journal_entry_screens.dart';
-import 'package:bloom/features/support/features/journals/presentation/widgets/journal_widgets.dart';
+import 'package:bloom/features/support/features/journals/presentation/screens/journal_entry_detail_screen.dart';
+import 'package:bloom/features/support/features/journals/presentation/screens/journal_entry_form_screen.dart';
+import 'package:bloom/features/support/features/journals/presentation/widgets/journal_empty_view.dart';
+import 'package:bloom/features/support/features/journals/presentation/widgets/journal_entry_list.dart';
+import 'package:bloom/features/support/features/journals/presentation/widgets/journal_error_view.dart';
+import 'package:bloom/features/support/features/journals/presentation/widgets/journal_filter.dart';
+import 'package:bloom/features/support/features/journals/presentation/widgets/journal_header.dart';
+import 'package:bloom/features/support/features/journals/presentation/widgets/journal_loading_view.dart';
+import 'package:bloom/features/support/features/journals/presentation/widgets/journal_search_field.dart';
+import 'package:bloom/features/support/features/journals/presentation/widgets/journal_type_filters.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+/// Owns the filter and the "view all" toggle, and picks which state to show.
 class JournalScreen extends ConsumerStatefulWidget {
   const JournalScreen({super.key});
 
@@ -19,8 +26,7 @@ class JournalScreen extends ConsumerStatefulWidget {
 class _JournalScreenState extends ConsumerState<JournalScreen> {
   final _searchController = TextEditingController();
 
-  String _query = '';
-  JournalEntryType? _selectedType;
+  JournalFilter _filter = const JournalFilter();
   bool _showAll = false;
 
   @override
@@ -30,34 +36,15 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
   }
 
   void _openEditor() {
-    Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (_) => const JournalEntryFormScreen(),
-      ),
-    );
+    Navigator.of(
+      context,
+    ).push(MaterialPageRoute(builder: (_) => const JournalEntryFormScreen()));
   }
 
   void _openEntry(JournalEntry entry) {
     Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (_) => JournalEntryDetailScreen(entry: entry),
-      ),
+      MaterialPageRoute(builder: (_) => JournalEntryDetailScreen(entry: entry)),
     );
-  }
-
-  List<JournalEntry> _filterEntries(List<JournalEntry> entries) {
-    final query = _query.trim().toLowerCase();
-
-    return entries.where((entry) {
-      final matchesType =
-          _selectedType == null || entry.entryType == _selectedType;
-
-      final matchesSearch = query.isEmpty ||
-          (entry.title?.toLowerCase().contains(query) ?? false) ||
-          entry.body.toLowerCase().contains(query);
-
-      return matchesType && matchesSearch;
-    }).toList();
   }
 
   @override
@@ -85,88 +72,41 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
               const SizedBox(height: AppSpacing.group),
               JournalSearchField(
                 controller: _searchController,
-                onChanged: (value) => setState(() => _query = value),
+                onChanged: (value) =>
+                    setState(() => _filter = _filter.withQuery(value)),
               ),
               const SizedBox(height: AppSpacing.standard),
               JournalTypeFilters(
-                selectedType: _selectedType,
-                onChanged: (value) => setState(() {
-                  _selectedType = value;
+                selectedType: _filter.type,
+                onChanged: (type) => setState(() {
+                  _filter = _filter.withType(type);
                   _showAll = false;
                 }),
               ),
               const SizedBox(height: AppSpacing.group),
               Expanded(
                 child: entriesAsync.when(
-                  loading: () => const Center(
-                    child: CircularProgressIndicator(),
-                  ),
-                  error: (error, stackTrace) => Center(
-                    child: Padding(
-                      padding: const EdgeInsets.all(AppSpacing.group),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          const Icon(Icons.error_outline_rounded, size: 40),
-                          const SizedBox(height: AppSpacing.standard),
-                          Text(
-                            'We couldn’t load your journal.',
-                            style: context.text.titleMedium,
-                          ),
-                          TextButton(
-                            onPressed: () => ref.invalidate(
-                              journalEntriesProvider,
-                            ),
-                            child: const Text('Try again'),
-                          ),
-                        ],
-                      ),
-                    ),
+                  loading: () => const JournalLoadingView(),
+                  error: (error, stackTrace) => JournalErrorView(
+                    onRetry: () => ref.invalidate(journalEntriesProvider),
                   ),
                   data: (entries) {
-                    final filtered = _filterEntries(entries);
-                    final visible = _showAll
-                        ? filtered
-                        : filtered.take(3).toList();
+                    final filtered = _filter.apply(entries);
 
                     if (filtered.isEmpty) {
                       return JournalEmptyView(
-                        hasSearch: _query.isNotEmpty ||
-                            _selectedType != null,
+                        hasSearch: _filter.isActive,
                         onCreate: _openEditor,
                       );
                     }
 
-                    return ListView(
-                      padding: const EdgeInsets.only(
-                        bottom: AppSpacing.breathing,
-                      ),
-                      children: [
-                        JournalSectionHeading(
-                          title: _query.isNotEmpty ||
-                                  _selectedType != null
-                              ? 'Search results'
-                              : 'Recent entries',
-                          actionLabel: filtered.length > 3
-                              ? _showAll ? 'Show less' : 'View all'
-                              : null,
-                          onAction: () => setState(
-                            () => _showAll = !_showAll,
-                          ),
-                        ),
-                        const SizedBox(height: AppSpacing.standard),
-                        ...visible.map(
-                          (entry) => Padding(
-                            padding: const EdgeInsets.only(
-                              bottom: AppSpacing.standard,
-                            ),
-                            child: JournalEntryCard(
-                              entry: entry,
-                              onTap: () => _openEntry(entry),
-                            ),
-                          ),
-                        ),
-                      ],
+                    return JournalEntryList(
+                      entries: filtered,
+                      isFiltered: _filter.isActive,
+                      showAll: _showAll,
+                      onToggleShowAll: () =>
+                          setState(() => _showAll = !_showAll),
+                      onOpenEntry: _openEntry,
                     );
                   },
                 ),
