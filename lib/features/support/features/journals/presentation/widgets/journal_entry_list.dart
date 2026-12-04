@@ -14,6 +14,7 @@ class JournalEntryList extends StatelessWidget {
     required this.showAll,
     required this.onToggleShowAll,
     required this.onOpenEntry,
+    required this.onDeleteEntry,
   });
 
   static const int collapsedCount = 3;
@@ -23,6 +24,7 @@ class JournalEntryList extends StatelessWidget {
   final bool showAll;
   final VoidCallback onToggleShowAll;
   final ValueChanged<JournalEntry> onOpenEntry;
+  final Future<bool> Function(JournalEntry entry) onDeleteEntry;
 
   @override
   Widget build(BuildContext context) {
@@ -43,9 +45,26 @@ class JournalEntryList extends StatelessWidget {
         for (final entry in visible)
           Padding(
             padding: const EdgeInsets.only(bottom: AppSpacing.standard),
-            child: JournalEntryCard(
-              entry: entry,
-              onTap: () => onOpenEntry(entry),
+            child: Dismissible(
+              key: ValueKey(entry.id),
+              direction: DismissDirection.endToStart,
+              background: Container(
+                alignment: Alignment.centerRight,
+                padding: const EdgeInsets.only(right: AppSpacing.group),
+                decoration: BoxDecoration(
+                  color: Colors.red,
+                  borderRadius: AppRadius.cardAll,
+                ),
+                child: Icon(Icons.delete_outline, color: Colors.white),
+              ),
+              confirmDismiss: (_) async {
+                await onDeleteEntry(entry);
+                return false;
+              },
+              child: JournalEntryCard(
+                entry: entry,
+                onTap: () => onOpenEntry(entry),
+              ),
             ),
           ),
       ],

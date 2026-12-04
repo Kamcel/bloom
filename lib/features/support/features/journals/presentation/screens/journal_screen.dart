@@ -1,6 +1,7 @@
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
 import 'package:bloom/features/support/features/journals/data/models/journal_entry.dart';
+import 'package:bloom/features/support/features/journals/presentation/controllers/journal_controller.dart';
 import 'package:bloom/features/support/features/journals/presentation/provider/journal_provider.dart';
 import 'package:bloom/features/support/features/journals/presentation/screens/journal_entry_detail_screen.dart';
 import 'package:bloom/features/support/features/journals/presentation/screens/journal_entry_form_screen.dart';
@@ -45,6 +46,48 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
     Navigator.of(context).push(
       MaterialPageRoute(builder: (_) => JournalEntryDetailScreen(entry: entry)),
     );
+  }
+
+  Future<bool> _deleteEntry(JournalEntry entry) async {
+    final shouldDelete = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Delete journal entry?'),
+        content: const Text(
+          'This journal entry will be permanetly deleted.'
+          'You cannot undo this action',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('Delete'),
+          ),
+        ],
+      ),
+    );
+
+    if (shouldDelete != true || context.mounted) false;
+
+    final deleted = await ref
+        .read(journalControllerProvider.notifier)
+        .deleteEntry(entry.id);
+
+    if (!mounted) return false;
+
+    if (!deleted) {
+      Navigator.of(context).pop();
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Could not delete this entry. Please try again'),
+        ),
+      );
+    }
+    return deleted;
   }
 
   @override
@@ -107,6 +150,7 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                       onToggleShowAll: () =>
                           setState(() => _showAll = !_showAll),
                       onOpenEntry: _openEntry,
+                      onDeleteEntry: _deleteEntry,
                     );
                   },
                 ),
