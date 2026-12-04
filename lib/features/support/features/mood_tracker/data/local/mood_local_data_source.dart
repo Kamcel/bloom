@@ -1,8 +1,7 @@
+import 'package:bloom/core/database/data/daos/mood_dao.dart';
 
-import 'package:bloom/core/database/data/daos/support/mood_dao.dart';
 import 'package:bloom/core/database/app_database.dart';
 import 'package:bloom/features/support/features/mood_tracker/data/models/mood_entry.dart';
-import 'package:bloom/features/support/features/mood_tracker/data/models/mood_type.dart';
 import 'package:drift/drift.dart';
 
 abstract interface class MoodLocalDataSource {
@@ -61,10 +60,7 @@ class MoodLocalDataSourceImpl implements MoodLocalDataSource {
 
   @override
   Future<bool> updateEntry(MoodEntry entry) {
-    return _moodDao.updateEntry(
-      id: entry.id,
-      entry: _toCompanion(entry),
-    );
+    return _moodDao.updateEntry(id: entry.id, entry: _toCompanion(entry));
   }
 
   @override

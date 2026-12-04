@@ -1912,6 +1912,553 @@ class JournalEntriesTableCompanion
   }
 }
 
+class $MoodEntriesTableTable extends MoodEntriesTable
+    with TableInfo<$MoodEntriesTableTable, MoodEntriesTableData> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $MoodEntriesTableTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _dateMeta = const VerificationMeta('date');
+  @override
+  late final GeneratedColumn<String> date = GeneratedColumn<String>(
+    'date',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<MoodType, String> mood =
+      GeneratedColumn<String>(
+        'mood',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      ).withConverter<MoodType>($MoodEntriesTableTable.$convertermood);
+  static const VerificationMeta _noteMeta = const VerificationMeta('note');
+  @override
+  late final GeneratedColumn<String> note = GeneratedColumn<String>(
+    'note',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _offeredSupportMeta = const VerificationMeta(
+    'offeredSupport',
+  );
+  @override
+  late final GeneratedColumn<bool> offeredSupport = GeneratedColumn<bool>(
+    'offered_support',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("offered_support" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<MoodSupportResponse, String>
+  supportResponse =
+      GeneratedColumn<String>(
+        'support_response',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+        defaultValue: Constant(MoodSupportResponse.none.name),
+      ).withConverter<MoodSupportResponse>(
+        $MoodEntriesTableTable.$convertersupportResponse,
+      );
+  static const VerificationMeta _journalEntryIdMeta = const VerificationMeta(
+    'journalEntryId',
+  );
+  @override
+  late final GeneratedColumn<String> journalEntryId = GeneratedColumn<String>(
+    'journal_entry_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    date,
+    createdAt,
+    mood,
+    note,
+    offeredSupport,
+    supportResponse,
+    journalEntryId,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'mood_entries_table';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<MoodEntriesTableData> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('date')) {
+      context.handle(
+        _dateMeta,
+        date.isAcceptableOrUnknown(data['date']!, _dateMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_dateMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('note')) {
+      context.handle(
+        _noteMeta,
+        note.isAcceptableOrUnknown(data['note']!, _noteMeta),
+      );
+    }
+    if (data.containsKey('offered_support')) {
+      context.handle(
+        _offeredSupportMeta,
+        offeredSupport.isAcceptableOrUnknown(
+          data['offered_support']!,
+          _offeredSupportMeta,
+        ),
+      );
+    }
+    if (data.containsKey('journal_entry_id')) {
+      context.handle(
+        _journalEntryIdMeta,
+        journalEntryId.isAcceptableOrUnknown(
+          data['journal_entry_id']!,
+          _journalEntryIdMeta,
+        ),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  List<Set<GeneratedColumn>> get uniqueKeys => [
+    {date},
+  ];
+  @override
+  MoodEntriesTableData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return MoodEntriesTableData(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      date: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}date'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      mood: $MoodEntriesTableTable.$convertermood.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}mood'],
+        )!,
+      ),
+      note: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}note'],
+      ),
+      offeredSupport: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}offered_support'],
+      )!,
+      supportResponse: $MoodEntriesTableTable.$convertersupportResponse.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}support_response'],
+        )!,
+      ),
+      journalEntryId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}journal_entry_id'],
+      ),
+    );
+  }
+
+  @override
+  $MoodEntriesTableTable createAlias(String alias) {
+    return $MoodEntriesTableTable(attachedDatabase, alias);
+  }
+
+  static JsonTypeConverter2<MoodType, String, String> $convertermood =
+      const EnumNameConverter<MoodType>(MoodType.values);
+  static JsonTypeConverter2<MoodSupportResponse, String, String>
+  $convertersupportResponse = const EnumNameConverter<MoodSupportResponse>(
+    MoodSupportResponse.values,
+  );
+}
+
+class MoodEntriesTableData extends DataClass
+    implements Insertable<MoodEntriesTableData> {
+  final String id;
+
+  /// Local calendar date in YYYY-MM-DD format.
+  final String date;
+  final DateTime createdAt;
+  final MoodType mood;
+  final String? note;
+  final bool offeredSupport;
+  final MoodSupportResponse supportResponse;
+  final String? journalEntryId;
+  const MoodEntriesTableData({
+    required this.id,
+    required this.date,
+    required this.createdAt,
+    required this.mood,
+    this.note,
+    required this.offeredSupport,
+    required this.supportResponse,
+    this.journalEntryId,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['date'] = Variable<String>(date);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    {
+      map['mood'] = Variable<String>(
+        $MoodEntriesTableTable.$convertermood.toSql(mood),
+      );
+    }
+    if (!nullToAbsent || note != null) {
+      map['note'] = Variable<String>(note);
+    }
+    map['offered_support'] = Variable<bool>(offeredSupport);
+    {
+      map['support_response'] = Variable<String>(
+        $MoodEntriesTableTable.$convertersupportResponse.toSql(supportResponse),
+      );
+    }
+    if (!nullToAbsent || journalEntryId != null) {
+      map['journal_entry_id'] = Variable<String>(journalEntryId);
+    }
+    return map;
+  }
+
+  MoodEntriesTableCompanion toCompanion(bool nullToAbsent) {
+    return MoodEntriesTableCompanion(
+      id: Value(id),
+      date: Value(date),
+      createdAt: Value(createdAt),
+      mood: Value(mood),
+      note: note == null && nullToAbsent ? const Value.absent() : Value(note),
+      offeredSupport: Value(offeredSupport),
+      supportResponse: Value(supportResponse),
+      journalEntryId: journalEntryId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(journalEntryId),
+    );
+  }
+
+  factory MoodEntriesTableData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return MoodEntriesTableData(
+      id: serializer.fromJson<String>(json['id']),
+      date: serializer.fromJson<String>(json['date']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      mood: $MoodEntriesTableTable.$convertermood.fromJson(
+        serializer.fromJson<String>(json['mood']),
+      ),
+      note: serializer.fromJson<String?>(json['note']),
+      offeredSupport: serializer.fromJson<bool>(json['offeredSupport']),
+      supportResponse: $MoodEntriesTableTable.$convertersupportResponse
+          .fromJson(serializer.fromJson<String>(json['supportResponse'])),
+      journalEntryId: serializer.fromJson<String?>(json['journalEntryId']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'date': serializer.toJson<String>(date),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'mood': serializer.toJson<String>(
+        $MoodEntriesTableTable.$convertermood.toJson(mood),
+      ),
+      'note': serializer.toJson<String?>(note),
+      'offeredSupport': serializer.toJson<bool>(offeredSupport),
+      'supportResponse': serializer.toJson<String>(
+        $MoodEntriesTableTable.$convertersupportResponse.toJson(
+          supportResponse,
+        ),
+      ),
+      'journalEntryId': serializer.toJson<String?>(journalEntryId),
+    };
+  }
+
+  MoodEntriesTableData copyWith({
+    String? id,
+    String? date,
+    DateTime? createdAt,
+    MoodType? mood,
+    Value<String?> note = const Value.absent(),
+    bool? offeredSupport,
+    MoodSupportResponse? supportResponse,
+    Value<String?> journalEntryId = const Value.absent(),
+  }) => MoodEntriesTableData(
+    id: id ?? this.id,
+    date: date ?? this.date,
+    createdAt: createdAt ?? this.createdAt,
+    mood: mood ?? this.mood,
+    note: note.present ? note.value : this.note,
+    offeredSupport: offeredSupport ?? this.offeredSupport,
+    supportResponse: supportResponse ?? this.supportResponse,
+    journalEntryId: journalEntryId.present
+        ? journalEntryId.value
+        : this.journalEntryId,
+  );
+  MoodEntriesTableData copyWithCompanion(MoodEntriesTableCompanion data) {
+    return MoodEntriesTableData(
+      id: data.id.present ? data.id.value : this.id,
+      date: data.date.present ? data.date.value : this.date,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      mood: data.mood.present ? data.mood.value : this.mood,
+      note: data.note.present ? data.note.value : this.note,
+      offeredSupport: data.offeredSupport.present
+          ? data.offeredSupport.value
+          : this.offeredSupport,
+      supportResponse: data.supportResponse.present
+          ? data.supportResponse.value
+          : this.supportResponse,
+      journalEntryId: data.journalEntryId.present
+          ? data.journalEntryId.value
+          : this.journalEntryId,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MoodEntriesTableData(')
+          ..write('id: $id, ')
+          ..write('date: $date, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('mood: $mood, ')
+          ..write('note: $note, ')
+          ..write('offeredSupport: $offeredSupport, ')
+          ..write('supportResponse: $supportResponse, ')
+          ..write('journalEntryId: $journalEntryId')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    date,
+    createdAt,
+    mood,
+    note,
+    offeredSupport,
+    supportResponse,
+    journalEntryId,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is MoodEntriesTableData &&
+          other.id == this.id &&
+          other.date == this.date &&
+          other.createdAt == this.createdAt &&
+          other.mood == this.mood &&
+          other.note == this.note &&
+          other.offeredSupport == this.offeredSupport &&
+          other.supportResponse == this.supportResponse &&
+          other.journalEntryId == this.journalEntryId);
+}
+
+class MoodEntriesTableCompanion extends UpdateCompanion<MoodEntriesTableData> {
+  final Value<String> id;
+  final Value<String> date;
+  final Value<DateTime> createdAt;
+  final Value<MoodType> mood;
+  final Value<String?> note;
+  final Value<bool> offeredSupport;
+  final Value<MoodSupportResponse> supportResponse;
+  final Value<String?> journalEntryId;
+  final Value<int> rowid;
+  const MoodEntriesTableCompanion({
+    this.id = const Value.absent(),
+    this.date = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.mood = const Value.absent(),
+    this.note = const Value.absent(),
+    this.offeredSupport = const Value.absent(),
+    this.supportResponse = const Value.absent(),
+    this.journalEntryId = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  MoodEntriesTableCompanion.insert({
+    required String id,
+    required String date,
+    required DateTime createdAt,
+    required MoodType mood,
+    this.note = const Value.absent(),
+    this.offeredSupport = const Value.absent(),
+    this.supportResponse = const Value.absent(),
+    this.journalEntryId = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       date = Value(date),
+       createdAt = Value(createdAt),
+       mood = Value(mood);
+  static Insertable<MoodEntriesTableData> custom({
+    Expression<String>? id,
+    Expression<String>? date,
+    Expression<DateTime>? createdAt,
+    Expression<String>? mood,
+    Expression<String>? note,
+    Expression<bool>? offeredSupport,
+    Expression<String>? supportResponse,
+    Expression<String>? journalEntryId,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (date != null) 'date': date,
+      if (createdAt != null) 'created_at': createdAt,
+      if (mood != null) 'mood': mood,
+      if (note != null) 'note': note,
+      if (offeredSupport != null) 'offered_support': offeredSupport,
+      if (supportResponse != null) 'support_response': supportResponse,
+      if (journalEntryId != null) 'journal_entry_id': journalEntryId,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  MoodEntriesTableCompanion copyWith({
+    Value<String>? id,
+    Value<String>? date,
+    Value<DateTime>? createdAt,
+    Value<MoodType>? mood,
+    Value<String?>? note,
+    Value<bool>? offeredSupport,
+    Value<MoodSupportResponse>? supportResponse,
+    Value<String?>? journalEntryId,
+    Value<int>? rowid,
+  }) {
+    return MoodEntriesTableCompanion(
+      id: id ?? this.id,
+      date: date ?? this.date,
+      createdAt: createdAt ?? this.createdAt,
+      mood: mood ?? this.mood,
+      note: note ?? this.note,
+      offeredSupport: offeredSupport ?? this.offeredSupport,
+      supportResponse: supportResponse ?? this.supportResponse,
+      journalEntryId: journalEntryId ?? this.journalEntryId,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (date.present) {
+      map['date'] = Variable<String>(date.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (mood.present) {
+      map['mood'] = Variable<String>(
+        $MoodEntriesTableTable.$convertermood.toSql(mood.value),
+      );
+    }
+    if (note.present) {
+      map['note'] = Variable<String>(note.value);
+    }
+    if (offeredSupport.present) {
+      map['offered_support'] = Variable<bool>(offeredSupport.value);
+    }
+    if (supportResponse.present) {
+      map['support_response'] = Variable<String>(
+        $MoodEntriesTableTable.$convertersupportResponse.toSql(
+          supportResponse.value,
+        ),
+      );
+    }
+    if (journalEntryId.present) {
+      map['journal_entry_id'] = Variable<String>(journalEntryId.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MoodEntriesTableCompanion(')
+          ..write('id: $id, ')
+          ..write('date: $date, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('mood: $mood, ')
+          ..write('note: $note, ')
+          ..write('offeredSupport: $offeredSupport, ')
+          ..write('supportResponse: $supportResponse, ')
+          ..write('journalEntryId: $journalEntryId, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -1921,9 +2468,13 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $PregnancyTableTable pregnancyTable = $PregnancyTableTable(this);
   late final $JournalEntriesTableTable journalEntriesTable =
       $JournalEntriesTableTable(this);
+  late final $MoodEntriesTableTable moodEntriesTable = $MoodEntriesTableTable(
+    this,
+  );
   late final SettingsDao settingsDao = SettingsDao(this as AppDatabase);
   late final PregnancyDao pregnancyDao = PregnancyDao(this as AppDatabase);
   late final JournalDao journalDao = JournalDao(this as AppDatabase);
+  late final MoodDao moodDao = MoodDao(this as AppDatabase);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -1932,6 +2483,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     appSettingsTable,
     pregnancyTable,
     journalEntriesTable,
+    moodEntriesTable,
   ];
 }
 
@@ -2890,6 +3442,299 @@ typedef $$JournalEntriesTableTableProcessedTableManager =
       JournalEntriesTableData,
       PrefetchHooks Function()
     >;
+typedef $$MoodEntriesTableTableCreateCompanionBuilder =
+    MoodEntriesTableCompanion Function({
+      required String id,
+      required String date,
+      required DateTime createdAt,
+      required MoodType mood,
+      Value<String?> note,
+      Value<bool> offeredSupport,
+      Value<MoodSupportResponse> supportResponse,
+      Value<String?> journalEntryId,
+      Value<int> rowid,
+    });
+typedef $$MoodEntriesTableTableUpdateCompanionBuilder =
+    MoodEntriesTableCompanion Function({
+      Value<String> id,
+      Value<String> date,
+      Value<DateTime> createdAt,
+      Value<MoodType> mood,
+      Value<String?> note,
+      Value<bool> offeredSupport,
+      Value<MoodSupportResponse> supportResponse,
+      Value<String?> journalEntryId,
+      Value<int> rowid,
+    });
+
+class $$MoodEntriesTableTableFilterComposer
+    extends Composer<_$AppDatabase, $MoodEntriesTableTable> {
+  $$MoodEntriesTableTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get date => $composableBuilder(
+    column: $table.date,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<MoodType, MoodType, String> get mood =>
+      $composableBuilder(
+        column: $table.mood,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+
+  ColumnFilters<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get offeredSupport => $composableBuilder(
+    column: $table.offeredSupport,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<
+    MoodSupportResponse,
+    MoodSupportResponse,
+    String
+  >
+  get supportResponse => $composableBuilder(
+    column: $table.supportResponse,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
+
+  ColumnFilters<String> get journalEntryId => $composableBuilder(
+    column: $table.journalEntryId,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$MoodEntriesTableTableOrderingComposer
+    extends Composer<_$AppDatabase, $MoodEntriesTableTable> {
+  $$MoodEntriesTableTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get date => $composableBuilder(
+    column: $table.date,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get mood => $composableBuilder(
+    column: $table.mood,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get offeredSupport => $composableBuilder(
+    column: $table.offeredSupport,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get supportResponse => $composableBuilder(
+    column: $table.supportResponse,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get journalEntryId => $composableBuilder(
+    column: $table.journalEntryId,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$MoodEntriesTableTableAnnotationComposer
+    extends Composer<_$AppDatabase, $MoodEntriesTableTable> {
+  $$MoodEntriesTableTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get date =>
+      $composableBuilder(column: $table.date, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<MoodType, String> get mood =>
+      $composableBuilder(column: $table.mood, builder: (column) => column);
+
+  GeneratedColumn<String> get note =>
+      $composableBuilder(column: $table.note, builder: (column) => column);
+
+  GeneratedColumn<bool> get offeredSupport => $composableBuilder(
+    column: $table.offeredSupport,
+    builder: (column) => column,
+  );
+
+  GeneratedColumnWithTypeConverter<MoodSupportResponse, String>
+  get supportResponse => $composableBuilder(
+    column: $table.supportResponse,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get journalEntryId => $composableBuilder(
+    column: $table.journalEntryId,
+    builder: (column) => column,
+  );
+}
+
+class $$MoodEntriesTableTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $MoodEntriesTableTable,
+          MoodEntriesTableData,
+          $$MoodEntriesTableTableFilterComposer,
+          $$MoodEntriesTableTableOrderingComposer,
+          $$MoodEntriesTableTableAnnotationComposer,
+          $$MoodEntriesTableTableCreateCompanionBuilder,
+          $$MoodEntriesTableTableUpdateCompanionBuilder,
+          (
+            MoodEntriesTableData,
+            BaseReferences<
+              _$AppDatabase,
+              $MoodEntriesTableTable,
+              MoodEntriesTableData
+            >,
+          ),
+          MoodEntriesTableData,
+          PrefetchHooks Function()
+        > {
+  $$MoodEntriesTableTableTableManager(
+    _$AppDatabase db,
+    $MoodEntriesTableTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$MoodEntriesTableTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$MoodEntriesTableTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$MoodEntriesTableTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> date = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<MoodType> mood = const Value.absent(),
+                Value<String?> note = const Value.absent(),
+                Value<bool> offeredSupport = const Value.absent(),
+                Value<MoodSupportResponse> supportResponse =
+                    const Value.absent(),
+                Value<String?> journalEntryId = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => MoodEntriesTableCompanion(
+                id: id,
+                date: date,
+                createdAt: createdAt,
+                mood: mood,
+                note: note,
+                offeredSupport: offeredSupport,
+                supportResponse: supportResponse,
+                journalEntryId: journalEntryId,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String date,
+                required DateTime createdAt,
+                required MoodType mood,
+                Value<String?> note = const Value.absent(),
+                Value<bool> offeredSupport = const Value.absent(),
+                Value<MoodSupportResponse> supportResponse =
+                    const Value.absent(),
+                Value<String?> journalEntryId = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => MoodEntriesTableCompanion.insert(
+                id: id,
+                date: date,
+                createdAt: createdAt,
+                mood: mood,
+                note: note,
+                offeredSupport: offeredSupport,
+                supportResponse: supportResponse,
+                journalEntryId: journalEntryId,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$MoodEntriesTableTable, MoodEntriesTableData>(
+                    table,
+                  ),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $MoodEntriesTableTable,
+                    MoodEntriesTableData
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$MoodEntriesTableTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $MoodEntriesTableTable,
+      MoodEntriesTableData,
+      $$MoodEntriesTableTableFilterComposer,
+      $$MoodEntriesTableTableOrderingComposer,
+      $$MoodEntriesTableTableAnnotationComposer,
+      $$MoodEntriesTableTableCreateCompanionBuilder,
+      $$MoodEntriesTableTableUpdateCompanionBuilder,
+      (
+        MoodEntriesTableData,
+        BaseReferences<
+          _$AppDatabase,
+          $MoodEntriesTableTable,
+          MoodEntriesTableData
+        >,
+      ),
+      MoodEntriesTableData,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -2900,4 +3745,6 @@ class $AppDatabaseManager {
       $$PregnancyTableTableTableManager(_db, _db.pregnancyTable);
   $$JournalEntriesTableTableTableManager get journalEntriesTable =>
       $$JournalEntriesTableTableTableManager(_db, _db.journalEntriesTable);
+  $$MoodEntriesTableTableTableManager get moodEntriesTable =>
+      $$MoodEntriesTableTableTableManager(_db, _db.moodEntriesTable);
 }
