@@ -59,18 +59,18 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
         ),
         actions: [
           TextButton(
-            onPressed: () => Navigator.pop(dialogContext, false),
+            onPressed: () => Navigator.of(dialogContext).pop(false),
             child: const Text('Cancel'),
           ),
           FilledButton(
-            onPressed: () => Navigator.pop(context, true),
+            onPressed: () => Navigator.of(dialogContext).pop(true),
             child: const Text('Delete'),
           ),
         ],
       ),
     );
 
-    if (shouldDelete != true || context.mounted) false;
+    if (shouldDelete != true || !mounted) return false;
 
     final deleted = await ref
         .read(journalControllerProvider.notifier)
@@ -79,8 +79,6 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
     if (!mounted) return false;
 
     if (!deleted) {
-      Navigator.of(context).pop();
-
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('Could not delete this entry. Please try again'),
@@ -105,7 +103,7 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
             children: [
               const SizedBox(height: AppSpacing.standard),
               JournalHeader(onAdd: _openEditor),
-              const SizedBox(height: AppSpacing.standard),
+              const SizedBox(height: AppSpacing.tight),
               Text(
                 'Your thoughts, always within reach.',
                 style: context.text.bodyMedium?.copyWith(

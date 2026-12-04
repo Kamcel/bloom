@@ -57,10 +57,7 @@ class JournalEntryList extends StatelessWidget {
                 ),
                 child: Icon(Icons.delete_outline, color: Colors.white),
               ),
-              confirmDismiss: (_) async {
-                await onDeleteEntry(entry);
-                return false;
-              },
+              confirmDismiss: (_) => onDeleteEntry(entry),
               child: JournalEntryCard(
                 entry: entry,
                 onTap: () => onOpenEntry(entry),
