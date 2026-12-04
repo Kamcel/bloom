@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:bloom/features/support/features/journals/data/models/journal_entry.dart';
-import 'package:bloom/features/support/features/journals/presentation/providers/journal_provider.dart';
+import 'package:bloom/features/support/features/journals/presentation/provider/journal_provider.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'journal_controller.g.dart';
