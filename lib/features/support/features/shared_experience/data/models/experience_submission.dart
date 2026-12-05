@@ -28,7 +28,7 @@ abstract class ExperienceSubmission with _$ExperienceSubmission {
     @Default(false)
     bool consentToPublish,
 
-    required String consentVersion,
+     String? consentVersion,
 
     required DateTime createdAt,
     required DateTime updatedAt,
