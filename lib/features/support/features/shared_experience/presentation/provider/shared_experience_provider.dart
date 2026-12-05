@@ -1,14 +1,14 @@
-
 import 'package:bloom/core/database/providers/database_provider.dart';
-import 'package:bloom/features/support/features/shared_experiences/data/local/experience_submission_local_data_source.dart';
-import 'package:bloom/features/support/features/shared_experiences/data/local/shared_experience_local_data_source.dart';
-import 'package:bloom/features/support/features/shared_experiences/data/models/experience_category.dart';
-import 'package:bloom/features/support/features/shared_experiences/data/models/experience_submission.dart';
-import 'package:bloom/features/support/features/shared_experiences/data/models/shared_experience.dart';
-import 'package:bloom/features/support/features/shared_experiences/data/repository/experience_submission_repository.dart';
-import 'package:bloom/features/support/features/shared_experiences/data/repository/experience_submission_repository_implementation.dart';
-import 'package:bloom/features/support/features/shared_experiences/data/repository/shared_experience_repository.dart';
-import 'package:bloom/features/support/features/shared_experiences/data/repository/shared_experience_repository_implementation.dart';
+import 'package:bloom/features/support/features/shared_experience/data/local/experience_submission_local_data_source.dart';
+import 'package:bloom/features/support/features/shared_experience/data/local/shared_experience_local_data_source.dart';
+import 'package:bloom/features/support/features/shared_experience/data/models/experience_category.dart';
+import 'package:bloom/features/support/features/shared_experience/data/models/experience_submission.dart';
+import 'package:bloom/features/support/features/shared_experience/data/models/shared_experience.dart';
+import 'package:bloom/features/support/features/shared_experience/data/repository/experience_submission_repository.dart';
+import 'package:bloom/features/support/features/shared_experience/data/repository/experience_submission_repository_implementation.dart';
+import 'package:bloom/features/support/features/shared_experience/data/repository/shared_experience_repository.dart';
+import 'package:bloom/features/support/features/shared_experience/data/repository/shared_experience_repository_implementation.dart';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -40,16 +40,12 @@ ExperienceSubmissionRepository experienceSubmissionRepository(Ref ref) {
 SharedExperienceLocalDataSource sharedExperienceLocalDataSource(Ref ref) {
   final database = ref.watch(appDatabaseProvider);
 
-  return SharedExperienceLocalDataSourceImpl(
-    database.sharedExperienceDao,
-  );
+  return SharedExperienceLocalDataSourceImpl(database.sharedExperienceDao);
 }
 
 @riverpod
 SharedExperienceRepository sharedExperienceRepository(Ref ref) {
-  final localDataSource = ref.watch(
-    sharedExperienceLocalDataSourceProvider,
-  );
+  final localDataSource = ref.watch(sharedExperienceLocalDataSourceProvider);
 
   return SharedExperienceRepositoryImplementation(
     localDataSource: localDataSource,
@@ -66,10 +62,7 @@ Stream<List<ExperienceSubmission>> experienceSubmissions(Ref ref) {
 
 /// Retrieves a submission by its ID.
 @riverpod
-Future<ExperienceSubmission?> experienceSubmission(
-  Ref ref,
-  String id,
-) {
+Future<ExperienceSubmission?> experienceSubmission(Ref ref, String id) {
   final repository = ref.watch(experienceSubmissionRepositoryProvider);
 
   return repository.getSubmissionById(id);

@@ -1,9 +1,8 @@
-
 import 'dart:async';
 
-import 'package:bloom/features/support/features/shared_experiences/data/models/shared_experience.dart';
-import 'package:bloom/features/support/features/shared_experiences/data/repository/shared_experience_repository.dart';
-import 'package:bloom/features/support/features/shared_experiences/presentation/provider/shared_experience_provider.dart';
+import 'package:bloom/features/support/features/shared_experience/data/models/shared_experience.dart';
+import 'package:bloom/features/support/features/shared_experience/data/repository/shared_experience_repository.dart';
+import 'package:bloom/features/support/features/shared_experience/presentation/provider/shared_experience_provider.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'shared_experience_controller.g.dart';
@@ -30,9 +29,7 @@ class SharedExperienceController extends _$SharedExperienceController {
   }
 
   /// Caches multiple approved experiences locally.
-  Future<void> cacheExperiences(
-    List<SharedExperience> experiences,
-  ) async {
+  Future<void> cacheExperiences(List<SharedExperience> experiences) async {
     state = const AsyncLoading();
 
     try {

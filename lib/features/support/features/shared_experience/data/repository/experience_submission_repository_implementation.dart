@@ -3,7 +3,7 @@ import 'package:bloom/features/support/features/shared_experience/data/models/ex
 import 'package:bloom/features/support/features/shared_experience/data/models/experience_submission.dart';
 import 'package:bloom/features/support/features/shared_experience/data/models/experience_sync_status.dart';
 import 'package:bloom/features/support/features/shared_experience/data/repository/experience_submission_repository.dart';
-import 'package:bloom/features/support/features/shared_experience/local/experience_submission_local_data_source.dart';
+import 'package:bloom/features/support/features/shared_experience/data/local/experience_submission_local_data_source.dart';
 
 class ExperienceSubmissionRepositoryImplementation
     implements ExperienceSubmissionRepository {

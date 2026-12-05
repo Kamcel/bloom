@@ -1,7 +1,7 @@
 import 'package:bloom/features/support/features/shared_experience/data/models/experience_category.dart';
 import 'package:bloom/features/support/features/shared_experience/data/models/shared_experience.dart';
 import 'package:bloom/features/support/features/shared_experience/data/repository/shared_experience_repository.dart';
-import 'package:bloom/features/support/features/shared_experience/local/shared_experience_local_data_source.dart';
+import 'package:bloom/features/support/features/shared_experience/data/local/shared_experience_local_data_source.dart';
 
 class SharedExperienceRepositoryImplementation
     implements SharedExperienceRepository {

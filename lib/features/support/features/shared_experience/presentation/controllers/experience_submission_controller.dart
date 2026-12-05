@@ -1,16 +1,14 @@
-
 import 'dart:async';
 
-import 'package:bloom/features/support/features/shared_experiences/data/models/experience_submission.dart';
-import 'package:bloom/features/support/features/shared_experiences/data/repository/experience_submission_repository.dart';
-import 'package:bloom/features/support/features/shared_experiences/presentation/provider/shared_experience_provider.dart';
+import 'package:bloom/features/support/features/shared_experience/data/models/experience_submission.dart';
+import 'package:bloom/features/support/features/shared_experience/data/repository/experience_submission_repository.dart';
+import 'package:bloom/features/support/features/shared_experience/presentation/provider/shared_experience_provider.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'experience_submission_controller.g.dart';
 
 @riverpod
-class ExperienceSubmissionController
-    extends _$ExperienceSubmissionController {
+class ExperienceSubmissionController extends _$ExperienceSubmissionController {
   @override
   FutureOr<void> build() {}
 
@@ -31,9 +29,7 @@ class ExperienceSubmissionController
   }
 
   /// Submits a story for moderation.
-  Future<void> submitForReview(
-    ExperienceSubmission submission,
-  ) async {
+  Future<void> submitForReview(ExperienceSubmission submission) async {
     state = const AsyncLoading();
 
     try {
@@ -46,9 +42,7 @@ class ExperienceSubmissionController
   }
 
   /// Updates an existing submission.
-  Future<void> updateSubmission(
-    ExperienceSubmission submission,
-  ) async {
+  Future<void> updateSubmission(ExperienceSubmission submission) async {
     state = const AsyncLoading();
 
     try {
