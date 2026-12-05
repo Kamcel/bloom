@@ -1,7 +1,8 @@
-
+import 'package:bloom/features/support/features/shared_experience/data/models/experience_attribution.dart';
+import 'package:bloom/features/support/features/shared_experience/data/models/experience_category.dart';
+import 'package:bloom/features/support/features/shared_experience/data/models/experience_sync_status.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
-import 'experience_category.dart';
 import 'experience_status.dart';
 
 part 'experience_submission.freezed.dart';
@@ -18,17 +19,15 @@ abstract class ExperienceSubmission with _$ExperienceSubmission {
     required String story,
     required ExperienceCategory category,
 
-    @Default(ExperienceAttribution.anonymous)
-    ExperienceAttribution attribution,
+    @Default(ExperienceAttribution.anonymous) ExperienceAttribution attribution,
 
     // Required when attribution is named.
     String? displayName,
 
     // Consent must be explicitly granted.
-    @Default(false)
-    bool consentToPublish,
+    @Default(false) bool consentToPublish,
 
-     String? consentVersion,
+    String? consentVersion,
 
     required DateTime createdAt,
     required DateTime updatedAt,
@@ -36,8 +35,7 @@ abstract class ExperienceSubmission with _$ExperienceSubmission {
     @Default(ExperienceModerationStatus.draft)
     ExperienceModerationStatus moderationStatus,
 
-    @Default(ExperienceSyncStatus.pending)
-    ExperienceSyncStatus syncStatus,
+    @Default(ExperienceSyncStatus.pending) ExperienceSyncStatus syncStatus,
 
     // Private feedback from the moderation team.
     String? moderationFeedback,

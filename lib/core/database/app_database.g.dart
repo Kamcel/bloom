@@ -2459,6 +2459,1553 @@ class MoodEntriesTableCompanion extends UpdateCompanion<MoodEntriesTableData> {
   }
 }
 
+class $ExperienceSubmissionsTableTable extends ExperienceSubmissionsTable
+    with
+        TableInfo<
+          $ExperienceSubmissionsTableTable,
+          ExperienceSubmissionsTableData
+        > {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ExperienceSubmissionsTableTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _authorIdMeta = const VerificationMeta(
+    'authorId',
+  );
+  @override
+  late final GeneratedColumn<String> authorId = GeneratedColumn<String>(
+    'author_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _titleMeta = const VerificationMeta('title');
+  @override
+  late final GeneratedColumn<String> title = GeneratedColumn<String>(
+    'title',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _storyMeta = const VerificationMeta('story');
+  @override
+  late final GeneratedColumn<String> story = GeneratedColumn<String>(
+    'story',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<ExperienceCategory, String>
+  category =
+      GeneratedColumn<String>(
+        'category',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      ).withConverter<ExperienceCategory>(
+        $ExperienceSubmissionsTableTable.$convertercategory,
+      );
+  @override
+  late final GeneratedColumnWithTypeConverter<ExperienceAttribution, String>
+  attribution =
+      GeneratedColumn<String>(
+        'attribution',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+        defaultValue: Constant(ExperienceAttribution.anonymous.name),
+      ).withConverter<ExperienceAttribution>(
+        $ExperienceSubmissionsTableTable.$converterattribution,
+      );
+  static const VerificationMeta _displayNameMeta = const VerificationMeta(
+    'displayName',
+  );
+  @override
+  late final GeneratedColumn<String> displayName = GeneratedColumn<String>(
+    'display_name',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _consentToPublishMeta = const VerificationMeta(
+    'consentToPublish',
+  );
+  @override
+  late final GeneratedColumn<bool> consentToPublish = GeneratedColumn<bool>(
+    'consent_to_publish',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("consent_to_publish" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _consentVersionMeta = const VerificationMeta(
+    'consentVersion',
+  );
+  @override
+  late final GeneratedColumn<String> consentVersion = GeneratedColumn<String>(
+    'consent_version',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<
+    ExperienceModerationStatus,
+    String
+  >
+  moderationStatus =
+      GeneratedColumn<String>(
+        'moderation_status',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+        defaultValue: Constant(ExperienceModerationStatus.draft.name),
+      ).withConverter<ExperienceModerationStatus>(
+        $ExperienceSubmissionsTableTable.$convertermoderationStatus,
+      );
+  @override
+  late final GeneratedColumnWithTypeConverter<ExperienceSyncStatus, String>
+  syncStatus =
+      GeneratedColumn<String>(
+        'sync_status',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+        defaultValue: Constant(ExperienceSyncStatus.localOnly.name),
+      ).withConverter<ExperienceSyncStatus>(
+        $ExperienceSubmissionsTableTable.$convertersyncStatus,
+      );
+  static const VerificationMeta _moderationFeedbackMeta =
+      const VerificationMeta('moderationFeedback');
+  @override
+  late final GeneratedColumn<String> moderationFeedback =
+      GeneratedColumn<String>(
+        'moderation_feedback',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    authorId,
+    title,
+    story,
+    category,
+    attribution,
+    displayName,
+    consentToPublish,
+    consentVersion,
+    createdAt,
+    updatedAt,
+    moderationStatus,
+    syncStatus,
+    moderationFeedback,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'experience_submissions_table';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ExperienceSubmissionsTableData> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('author_id')) {
+      context.handle(
+        _authorIdMeta,
+        authorId.isAcceptableOrUnknown(data['author_id']!, _authorIdMeta),
+      );
+    }
+    if (data.containsKey('title')) {
+      context.handle(
+        _titleMeta,
+        title.isAcceptableOrUnknown(data['title']!, _titleMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_titleMeta);
+    }
+    if (data.containsKey('story')) {
+      context.handle(
+        _storyMeta,
+        story.isAcceptableOrUnknown(data['story']!, _storyMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_storyMeta);
+    }
+    if (data.containsKey('display_name')) {
+      context.handle(
+        _displayNameMeta,
+        displayName.isAcceptableOrUnknown(
+          data['display_name']!,
+          _displayNameMeta,
+        ),
+      );
+    }
+    if (data.containsKey('consent_to_publish')) {
+      context.handle(
+        _consentToPublishMeta,
+        consentToPublish.isAcceptableOrUnknown(
+          data['consent_to_publish']!,
+          _consentToPublishMeta,
+        ),
+      );
+    }
+    if (data.containsKey('consent_version')) {
+      context.handle(
+        _consentVersionMeta,
+        consentVersion.isAcceptableOrUnknown(
+          data['consent_version']!,
+          _consentVersionMeta,
+        ),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('moderation_feedback')) {
+      context.handle(
+        _moderationFeedbackMeta,
+        moderationFeedback.isAcceptableOrUnknown(
+          data['moderation_feedback']!,
+          _moderationFeedbackMeta,
+        ),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  ExperienceSubmissionsTableData map(
+    Map<String, dynamic> data, {
+    String? tablePrefix,
+  }) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ExperienceSubmissionsTableData(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      authorId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}author_id'],
+      ),
+      title: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}title'],
+      )!,
+      story: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}story'],
+      )!,
+      category: $ExperienceSubmissionsTableTable.$convertercategory.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}category'],
+        )!,
+      ),
+      attribution: $ExperienceSubmissionsTableTable.$converterattribution
+          .fromSql(
+            attachedDatabase.typeMapping.read(
+              DriftSqlType.string,
+              data['${effectivePrefix}attribution'],
+            )!,
+          ),
+      displayName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}display_name'],
+      ),
+      consentToPublish: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}consent_to_publish'],
+      )!,
+      consentVersion: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}consent_version'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      moderationStatus: $ExperienceSubmissionsTableTable
+          .$convertermoderationStatus
+          .fromSql(
+            attachedDatabase.typeMapping.read(
+              DriftSqlType.string,
+              data['${effectivePrefix}moderation_status'],
+            )!,
+          ),
+      syncStatus: $ExperienceSubmissionsTableTable.$convertersyncStatus.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}sync_status'],
+        )!,
+      ),
+      moderationFeedback: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}moderation_feedback'],
+      ),
+    );
+  }
+
+  @override
+  $ExperienceSubmissionsTableTable createAlias(String alias) {
+    return $ExperienceSubmissionsTableTable(attachedDatabase, alias);
+  }
+
+  static JsonTypeConverter2<ExperienceCategory, String, String>
+  $convertercategory = const EnumNameConverter<ExperienceCategory>(
+    ExperienceCategory.values,
+  );
+  static JsonTypeConverter2<ExperienceAttribution, String, String>
+  $converterattribution = const EnumNameConverter<ExperienceAttribution>(
+    ExperienceAttribution.values,
+  );
+  static JsonTypeConverter2<ExperienceModerationStatus, String, String>
+  $convertermoderationStatus =
+      const EnumNameConverter<ExperienceModerationStatus>(
+        ExperienceModerationStatus.values,
+      );
+  static JsonTypeConverter2<ExperienceSyncStatus, String, String>
+  $convertersyncStatus = const EnumNameConverter<ExperienceSyncStatus>(
+    ExperienceSyncStatus.values,
+  );
+}
+
+class ExperienceSubmissionsTableData extends DataClass
+    implements Insertable<ExperienceSubmissionsTableData> {
+  final String id;
+  final String? authorId;
+  final String title;
+  final String story;
+  final ExperienceCategory category;
+  final ExperienceAttribution attribution;
+  final String? displayName;
+  final bool consentToPublish;
+  final String? consentVersion;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  final ExperienceModerationStatus moderationStatus;
+  final ExperienceSyncStatus syncStatus;
+  final String? moderationFeedback;
+  const ExperienceSubmissionsTableData({
+    required this.id,
+    this.authorId,
+    required this.title,
+    required this.story,
+    required this.category,
+    required this.attribution,
+    this.displayName,
+    required this.consentToPublish,
+    this.consentVersion,
+    required this.createdAt,
+    required this.updatedAt,
+    required this.moderationStatus,
+    required this.syncStatus,
+    this.moderationFeedback,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    if (!nullToAbsent || authorId != null) {
+      map['author_id'] = Variable<String>(authorId);
+    }
+    map['title'] = Variable<String>(title);
+    map['story'] = Variable<String>(story);
+    {
+      map['category'] = Variable<String>(
+        $ExperienceSubmissionsTableTable.$convertercategory.toSql(category),
+      );
+    }
+    {
+      map['attribution'] = Variable<String>(
+        $ExperienceSubmissionsTableTable.$converterattribution.toSql(
+          attribution,
+        ),
+      );
+    }
+    if (!nullToAbsent || displayName != null) {
+      map['display_name'] = Variable<String>(displayName);
+    }
+    map['consent_to_publish'] = Variable<bool>(consentToPublish);
+    if (!nullToAbsent || consentVersion != null) {
+      map['consent_version'] = Variable<String>(consentVersion);
+    }
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    {
+      map['moderation_status'] = Variable<String>(
+        $ExperienceSubmissionsTableTable.$convertermoderationStatus.toSql(
+          moderationStatus,
+        ),
+      );
+    }
+    {
+      map['sync_status'] = Variable<String>(
+        $ExperienceSubmissionsTableTable.$convertersyncStatus.toSql(syncStatus),
+      );
+    }
+    if (!nullToAbsent || moderationFeedback != null) {
+      map['moderation_feedback'] = Variable<String>(moderationFeedback);
+    }
+    return map;
+  }
+
+  ExperienceSubmissionsTableCompanion toCompanion(bool nullToAbsent) {
+    return ExperienceSubmissionsTableCompanion(
+      id: Value(id),
+      authorId: authorId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(authorId),
+      title: Value(title),
+      story: Value(story),
+      category: Value(category),
+      attribution: Value(attribution),
+      displayName: displayName == null && nullToAbsent
+          ? const Value.absent()
+          : Value(displayName),
+      consentToPublish: Value(consentToPublish),
+      consentVersion: consentVersion == null && nullToAbsent
+          ? const Value.absent()
+          : Value(consentVersion),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      moderationStatus: Value(moderationStatus),
+      syncStatus: Value(syncStatus),
+      moderationFeedback: moderationFeedback == null && nullToAbsent
+          ? const Value.absent()
+          : Value(moderationFeedback),
+    );
+  }
+
+  factory ExperienceSubmissionsTableData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ExperienceSubmissionsTableData(
+      id: serializer.fromJson<String>(json['id']),
+      authorId: serializer.fromJson<String?>(json['authorId']),
+      title: serializer.fromJson<String>(json['title']),
+      story: serializer.fromJson<String>(json['story']),
+      category: $ExperienceSubmissionsTableTable.$convertercategory.fromJson(
+        serializer.fromJson<String>(json['category']),
+      ),
+      attribution: $ExperienceSubmissionsTableTable.$converterattribution
+          .fromJson(serializer.fromJson<String>(json['attribution'])),
+      displayName: serializer.fromJson<String?>(json['displayName']),
+      consentToPublish: serializer.fromJson<bool>(json['consentToPublish']),
+      consentVersion: serializer.fromJson<String?>(json['consentVersion']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+      moderationStatus: $ExperienceSubmissionsTableTable
+          .$convertermoderationStatus
+          .fromJson(serializer.fromJson<String>(json['moderationStatus'])),
+      syncStatus: $ExperienceSubmissionsTableTable.$convertersyncStatus
+          .fromJson(serializer.fromJson<String>(json['syncStatus'])),
+      moderationFeedback: serializer.fromJson<String?>(
+        json['moderationFeedback'],
+      ),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'authorId': serializer.toJson<String?>(authorId),
+      'title': serializer.toJson<String>(title),
+      'story': serializer.toJson<String>(story),
+      'category': serializer.toJson<String>(
+        $ExperienceSubmissionsTableTable.$convertercategory.toJson(category),
+      ),
+      'attribution': serializer.toJson<String>(
+        $ExperienceSubmissionsTableTable.$converterattribution.toJson(
+          attribution,
+        ),
+      ),
+      'displayName': serializer.toJson<String?>(displayName),
+      'consentToPublish': serializer.toJson<bool>(consentToPublish),
+      'consentVersion': serializer.toJson<String?>(consentVersion),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+      'moderationStatus': serializer.toJson<String>(
+        $ExperienceSubmissionsTableTable.$convertermoderationStatus.toJson(
+          moderationStatus,
+        ),
+      ),
+      'syncStatus': serializer.toJson<String>(
+        $ExperienceSubmissionsTableTable.$convertersyncStatus.toJson(
+          syncStatus,
+        ),
+      ),
+      'moderationFeedback': serializer.toJson<String?>(moderationFeedback),
+    };
+  }
+
+  ExperienceSubmissionsTableData copyWith({
+    String? id,
+    Value<String?> authorId = const Value.absent(),
+    String? title,
+    String? story,
+    ExperienceCategory? category,
+    ExperienceAttribution? attribution,
+    Value<String?> displayName = const Value.absent(),
+    bool? consentToPublish,
+    Value<String?> consentVersion = const Value.absent(),
+    DateTime? createdAt,
+    DateTime? updatedAt,
+    ExperienceModerationStatus? moderationStatus,
+    ExperienceSyncStatus? syncStatus,
+    Value<String?> moderationFeedback = const Value.absent(),
+  }) => ExperienceSubmissionsTableData(
+    id: id ?? this.id,
+    authorId: authorId.present ? authorId.value : this.authorId,
+    title: title ?? this.title,
+    story: story ?? this.story,
+    category: category ?? this.category,
+    attribution: attribution ?? this.attribution,
+    displayName: displayName.present ? displayName.value : this.displayName,
+    consentToPublish: consentToPublish ?? this.consentToPublish,
+    consentVersion: consentVersion.present
+        ? consentVersion.value
+        : this.consentVersion,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    moderationStatus: moderationStatus ?? this.moderationStatus,
+    syncStatus: syncStatus ?? this.syncStatus,
+    moderationFeedback: moderationFeedback.present
+        ? moderationFeedback.value
+        : this.moderationFeedback,
+  );
+  ExperienceSubmissionsTableData copyWithCompanion(
+    ExperienceSubmissionsTableCompanion data,
+  ) {
+    return ExperienceSubmissionsTableData(
+      id: data.id.present ? data.id.value : this.id,
+      authorId: data.authorId.present ? data.authorId.value : this.authorId,
+      title: data.title.present ? data.title.value : this.title,
+      story: data.story.present ? data.story.value : this.story,
+      category: data.category.present ? data.category.value : this.category,
+      attribution: data.attribution.present
+          ? data.attribution.value
+          : this.attribution,
+      displayName: data.displayName.present
+          ? data.displayName.value
+          : this.displayName,
+      consentToPublish: data.consentToPublish.present
+          ? data.consentToPublish.value
+          : this.consentToPublish,
+      consentVersion: data.consentVersion.present
+          ? data.consentVersion.value
+          : this.consentVersion,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      moderationStatus: data.moderationStatus.present
+          ? data.moderationStatus.value
+          : this.moderationStatus,
+      syncStatus: data.syncStatus.present
+          ? data.syncStatus.value
+          : this.syncStatus,
+      moderationFeedback: data.moderationFeedback.present
+          ? data.moderationFeedback.value
+          : this.moderationFeedback,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ExperienceSubmissionsTableData(')
+          ..write('id: $id, ')
+          ..write('authorId: $authorId, ')
+          ..write('title: $title, ')
+          ..write('story: $story, ')
+          ..write('category: $category, ')
+          ..write('attribution: $attribution, ')
+          ..write('displayName: $displayName, ')
+          ..write('consentToPublish: $consentToPublish, ')
+          ..write('consentVersion: $consentVersion, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('moderationStatus: $moderationStatus, ')
+          ..write('syncStatus: $syncStatus, ')
+          ..write('moderationFeedback: $moderationFeedback')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    authorId,
+    title,
+    story,
+    category,
+    attribution,
+    displayName,
+    consentToPublish,
+    consentVersion,
+    createdAt,
+    updatedAt,
+    moderationStatus,
+    syncStatus,
+    moderationFeedback,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ExperienceSubmissionsTableData &&
+          other.id == this.id &&
+          other.authorId == this.authorId &&
+          other.title == this.title &&
+          other.story == this.story &&
+          other.category == this.category &&
+          other.attribution == this.attribution &&
+          other.displayName == this.displayName &&
+          other.consentToPublish == this.consentToPublish &&
+          other.consentVersion == this.consentVersion &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.moderationStatus == this.moderationStatus &&
+          other.syncStatus == this.syncStatus &&
+          other.moderationFeedback == this.moderationFeedback);
+}
+
+class ExperienceSubmissionsTableCompanion
+    extends UpdateCompanion<ExperienceSubmissionsTableData> {
+  final Value<String> id;
+  final Value<String?> authorId;
+  final Value<String> title;
+  final Value<String> story;
+  final Value<ExperienceCategory> category;
+  final Value<ExperienceAttribution> attribution;
+  final Value<String?> displayName;
+  final Value<bool> consentToPublish;
+  final Value<String?> consentVersion;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  final Value<ExperienceModerationStatus> moderationStatus;
+  final Value<ExperienceSyncStatus> syncStatus;
+  final Value<String?> moderationFeedback;
+  final Value<int> rowid;
+  const ExperienceSubmissionsTableCompanion({
+    this.id = const Value.absent(),
+    this.authorId = const Value.absent(),
+    this.title = const Value.absent(),
+    this.story = const Value.absent(),
+    this.category = const Value.absent(),
+    this.attribution = const Value.absent(),
+    this.displayName = const Value.absent(),
+    this.consentToPublish = const Value.absent(),
+    this.consentVersion = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.moderationStatus = const Value.absent(),
+    this.syncStatus = const Value.absent(),
+    this.moderationFeedback = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  ExperienceSubmissionsTableCompanion.insert({
+    required String id,
+    this.authorId = const Value.absent(),
+    required String title,
+    required String story,
+    required ExperienceCategory category,
+    this.attribution = const Value.absent(),
+    this.displayName = const Value.absent(),
+    this.consentToPublish = const Value.absent(),
+    this.consentVersion = const Value.absent(),
+    required DateTime createdAt,
+    required DateTime updatedAt,
+    this.moderationStatus = const Value.absent(),
+    this.syncStatus = const Value.absent(),
+    this.moderationFeedback = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       title = Value(title),
+       story = Value(story),
+       category = Value(category),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt);
+  static Insertable<ExperienceSubmissionsTableData> custom({
+    Expression<String>? id,
+    Expression<String>? authorId,
+    Expression<String>? title,
+    Expression<String>? story,
+    Expression<String>? category,
+    Expression<String>? attribution,
+    Expression<String>? displayName,
+    Expression<bool>? consentToPublish,
+    Expression<String>? consentVersion,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+    Expression<String>? moderationStatus,
+    Expression<String>? syncStatus,
+    Expression<String>? moderationFeedback,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (authorId != null) 'author_id': authorId,
+      if (title != null) 'title': title,
+      if (story != null) 'story': story,
+      if (category != null) 'category': category,
+      if (attribution != null) 'attribution': attribution,
+      if (displayName != null) 'display_name': displayName,
+      if (consentToPublish != null) 'consent_to_publish': consentToPublish,
+      if (consentVersion != null) 'consent_version': consentVersion,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (moderationStatus != null) 'moderation_status': moderationStatus,
+      if (syncStatus != null) 'sync_status': syncStatus,
+      if (moderationFeedback != null) 'moderation_feedback': moderationFeedback,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  ExperienceSubmissionsTableCompanion copyWith({
+    Value<String>? id,
+    Value<String?>? authorId,
+    Value<String>? title,
+    Value<String>? story,
+    Value<ExperienceCategory>? category,
+    Value<ExperienceAttribution>? attribution,
+    Value<String?>? displayName,
+    Value<bool>? consentToPublish,
+    Value<String?>? consentVersion,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+    Value<ExperienceModerationStatus>? moderationStatus,
+    Value<ExperienceSyncStatus>? syncStatus,
+    Value<String?>? moderationFeedback,
+    Value<int>? rowid,
+  }) {
+    return ExperienceSubmissionsTableCompanion(
+      id: id ?? this.id,
+      authorId: authorId ?? this.authorId,
+      title: title ?? this.title,
+      story: story ?? this.story,
+      category: category ?? this.category,
+      attribution: attribution ?? this.attribution,
+      displayName: displayName ?? this.displayName,
+      consentToPublish: consentToPublish ?? this.consentToPublish,
+      consentVersion: consentVersion ?? this.consentVersion,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      moderationStatus: moderationStatus ?? this.moderationStatus,
+      syncStatus: syncStatus ?? this.syncStatus,
+      moderationFeedback: moderationFeedback ?? this.moderationFeedback,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (authorId.present) {
+      map['author_id'] = Variable<String>(authorId.value);
+    }
+    if (title.present) {
+      map['title'] = Variable<String>(title.value);
+    }
+    if (story.present) {
+      map['story'] = Variable<String>(story.value);
+    }
+    if (category.present) {
+      map['category'] = Variable<String>(
+        $ExperienceSubmissionsTableTable.$convertercategory.toSql(
+          category.value,
+        ),
+      );
+    }
+    if (attribution.present) {
+      map['attribution'] = Variable<String>(
+        $ExperienceSubmissionsTableTable.$converterattribution.toSql(
+          attribution.value,
+        ),
+      );
+    }
+    if (displayName.present) {
+      map['display_name'] = Variable<String>(displayName.value);
+    }
+    if (consentToPublish.present) {
+      map['consent_to_publish'] = Variable<bool>(consentToPublish.value);
+    }
+    if (consentVersion.present) {
+      map['consent_version'] = Variable<String>(consentVersion.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (moderationStatus.present) {
+      map['moderation_status'] = Variable<String>(
+        $ExperienceSubmissionsTableTable.$convertermoderationStatus.toSql(
+          moderationStatus.value,
+        ),
+      );
+    }
+    if (syncStatus.present) {
+      map['sync_status'] = Variable<String>(
+        $ExperienceSubmissionsTableTable.$convertersyncStatus.toSql(
+          syncStatus.value,
+        ),
+      );
+    }
+    if (moderationFeedback.present) {
+      map['moderation_feedback'] = Variable<String>(moderationFeedback.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ExperienceSubmissionsTableCompanion(')
+          ..write('id: $id, ')
+          ..write('authorId: $authorId, ')
+          ..write('title: $title, ')
+          ..write('story: $story, ')
+          ..write('category: $category, ')
+          ..write('attribution: $attribution, ')
+          ..write('displayName: $displayName, ')
+          ..write('consentToPublish: $consentToPublish, ')
+          ..write('consentVersion: $consentVersion, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('moderationStatus: $moderationStatus, ')
+          ..write('syncStatus: $syncStatus, ')
+          ..write('moderationFeedback: $moderationFeedback, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $SharedExperiencesTableTable extends SharedExperiencesTable
+    with TableInfo<$SharedExperiencesTableTable, SharedExperiencesTableData> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SharedExperiencesTableTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _titleMeta = const VerificationMeta('title');
+  @override
+  late final GeneratedColumn<String> title = GeneratedColumn<String>(
+    'title',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _storyMeta = const VerificationMeta('story');
+  @override
+  late final GeneratedColumn<String> story = GeneratedColumn<String>(
+    'story',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<ExperienceCategory, String>
+  category =
+      GeneratedColumn<String>(
+        'category',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      ).withConverter<ExperienceCategory>(
+        $SharedExperiencesTableTable.$convertercategory,
+      );
+  @override
+  late final GeneratedColumnWithTypeConverter<ExperienceAttribution, String>
+  attribution =
+      GeneratedColumn<String>(
+        'attribution',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+        defaultValue: Constant(ExperienceAttribution.anonymous.name),
+      ).withConverter<ExperienceAttribution>(
+        $SharedExperiencesTableTable.$converterattribution,
+      );
+  static const VerificationMeta _displayNameMeta = const VerificationMeta(
+    'displayName',
+  );
+  @override
+  late final GeneratedColumn<String> displayName = GeneratedColumn<String>(
+    'display_name',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _tagsJsonMeta = const VerificationMeta(
+    'tagsJson',
+  );
+  @override
+  late final GeneratedColumn<String> tagsJson = GeneratedColumn<String>(
+    'tags_json',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('[]'),
+  );
+  static const VerificationMeta _publishedAtMeta = const VerificationMeta(
+    'publishedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> publishedAt = GeneratedColumn<DateTime>(
+    'published_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _cachedAtMeta = const VerificationMeta(
+    'cachedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> cachedAt = GeneratedColumn<DateTime>(
+    'cached_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    title,
+    story,
+    category,
+    attribution,
+    displayName,
+    tagsJson,
+    publishedAt,
+    updatedAt,
+    cachedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'shared_experiences_table';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<SharedExperiencesTableData> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('title')) {
+      context.handle(
+        _titleMeta,
+        title.isAcceptableOrUnknown(data['title']!, _titleMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_titleMeta);
+    }
+    if (data.containsKey('story')) {
+      context.handle(
+        _storyMeta,
+        story.isAcceptableOrUnknown(data['story']!, _storyMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_storyMeta);
+    }
+    if (data.containsKey('display_name')) {
+      context.handle(
+        _displayNameMeta,
+        displayName.isAcceptableOrUnknown(
+          data['display_name']!,
+          _displayNameMeta,
+        ),
+      );
+    }
+    if (data.containsKey('tags_json')) {
+      context.handle(
+        _tagsJsonMeta,
+        tagsJson.isAcceptableOrUnknown(data['tags_json']!, _tagsJsonMeta),
+      );
+    }
+    if (data.containsKey('published_at')) {
+      context.handle(
+        _publishedAtMeta,
+        publishedAt.isAcceptableOrUnknown(
+          data['published_at']!,
+          _publishedAtMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_publishedAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('cached_at')) {
+      context.handle(
+        _cachedAtMeta,
+        cachedAt.isAcceptableOrUnknown(data['cached_at']!, _cachedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_cachedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  SharedExperiencesTableData map(
+    Map<String, dynamic> data, {
+    String? tablePrefix,
+  }) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SharedExperiencesTableData(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      title: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}title'],
+      )!,
+      story: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}story'],
+      )!,
+      category: $SharedExperiencesTableTable.$convertercategory.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}category'],
+        )!,
+      ),
+      attribution: $SharedExperiencesTableTable.$converterattribution.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}attribution'],
+        )!,
+      ),
+      displayName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}display_name'],
+      ),
+      tagsJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}tags_json'],
+      )!,
+      publishedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}published_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      cachedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}cached_at'],
+      )!,
+    );
+  }
+
+  @override
+  $SharedExperiencesTableTable createAlias(String alias) {
+    return $SharedExperiencesTableTable(attachedDatabase, alias);
+  }
+
+  static JsonTypeConverter2<ExperienceCategory, String, String>
+  $convertercategory = const EnumNameConverter<ExperienceCategory>(
+    ExperienceCategory.values,
+  );
+  static JsonTypeConverter2<ExperienceAttribution, String, String>
+  $converterattribution = const EnumNameConverter<ExperienceAttribution>(
+    ExperienceAttribution.values,
+  );
+}
+
+class SharedExperiencesTableData extends DataClass
+    implements Insertable<SharedExperiencesTableData> {
+  final String id;
+  final String title;
+  final String story;
+  final ExperienceCategory category;
+  final ExperienceAttribution attribution;
+  final String? displayName;
+  final String tagsJson;
+  final DateTime publishedAt;
+  final DateTime updatedAt;
+  final DateTime cachedAt;
+  const SharedExperiencesTableData({
+    required this.id,
+    required this.title,
+    required this.story,
+    required this.category,
+    required this.attribution,
+    this.displayName,
+    required this.tagsJson,
+    required this.publishedAt,
+    required this.updatedAt,
+    required this.cachedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['title'] = Variable<String>(title);
+    map['story'] = Variable<String>(story);
+    {
+      map['category'] = Variable<String>(
+        $SharedExperiencesTableTable.$convertercategory.toSql(category),
+      );
+    }
+    {
+      map['attribution'] = Variable<String>(
+        $SharedExperiencesTableTable.$converterattribution.toSql(attribution),
+      );
+    }
+    if (!nullToAbsent || displayName != null) {
+      map['display_name'] = Variable<String>(displayName);
+    }
+    map['tags_json'] = Variable<String>(tagsJson);
+    map['published_at'] = Variable<DateTime>(publishedAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    map['cached_at'] = Variable<DateTime>(cachedAt);
+    return map;
+  }
+
+  SharedExperiencesTableCompanion toCompanion(bool nullToAbsent) {
+    return SharedExperiencesTableCompanion(
+      id: Value(id),
+      title: Value(title),
+      story: Value(story),
+      category: Value(category),
+      attribution: Value(attribution),
+      displayName: displayName == null && nullToAbsent
+          ? const Value.absent()
+          : Value(displayName),
+      tagsJson: Value(tagsJson),
+      publishedAt: Value(publishedAt),
+      updatedAt: Value(updatedAt),
+      cachedAt: Value(cachedAt),
+    );
+  }
+
+  factory SharedExperiencesTableData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return SharedExperiencesTableData(
+      id: serializer.fromJson<String>(json['id']),
+      title: serializer.fromJson<String>(json['title']),
+      story: serializer.fromJson<String>(json['story']),
+      category: $SharedExperiencesTableTable.$convertercategory.fromJson(
+        serializer.fromJson<String>(json['category']),
+      ),
+      attribution: $SharedExperiencesTableTable.$converterattribution.fromJson(
+        serializer.fromJson<String>(json['attribution']),
+      ),
+      displayName: serializer.fromJson<String?>(json['displayName']),
+      tagsJson: serializer.fromJson<String>(json['tagsJson']),
+      publishedAt: serializer.fromJson<DateTime>(json['publishedAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+      cachedAt: serializer.fromJson<DateTime>(json['cachedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'title': serializer.toJson<String>(title),
+      'story': serializer.toJson<String>(story),
+      'category': serializer.toJson<String>(
+        $SharedExperiencesTableTable.$convertercategory.toJson(category),
+      ),
+      'attribution': serializer.toJson<String>(
+        $SharedExperiencesTableTable.$converterattribution.toJson(attribution),
+      ),
+      'displayName': serializer.toJson<String?>(displayName),
+      'tagsJson': serializer.toJson<String>(tagsJson),
+      'publishedAt': serializer.toJson<DateTime>(publishedAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+      'cachedAt': serializer.toJson<DateTime>(cachedAt),
+    };
+  }
+
+  SharedExperiencesTableData copyWith({
+    String? id,
+    String? title,
+    String? story,
+    ExperienceCategory? category,
+    ExperienceAttribution? attribution,
+    Value<String?> displayName = const Value.absent(),
+    String? tagsJson,
+    DateTime? publishedAt,
+    DateTime? updatedAt,
+    DateTime? cachedAt,
+  }) => SharedExperiencesTableData(
+    id: id ?? this.id,
+    title: title ?? this.title,
+    story: story ?? this.story,
+    category: category ?? this.category,
+    attribution: attribution ?? this.attribution,
+    displayName: displayName.present ? displayName.value : this.displayName,
+    tagsJson: tagsJson ?? this.tagsJson,
+    publishedAt: publishedAt ?? this.publishedAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    cachedAt: cachedAt ?? this.cachedAt,
+  );
+  SharedExperiencesTableData copyWithCompanion(
+    SharedExperiencesTableCompanion data,
+  ) {
+    return SharedExperiencesTableData(
+      id: data.id.present ? data.id.value : this.id,
+      title: data.title.present ? data.title.value : this.title,
+      story: data.story.present ? data.story.value : this.story,
+      category: data.category.present ? data.category.value : this.category,
+      attribution: data.attribution.present
+          ? data.attribution.value
+          : this.attribution,
+      displayName: data.displayName.present
+          ? data.displayName.value
+          : this.displayName,
+      tagsJson: data.tagsJson.present ? data.tagsJson.value : this.tagsJson,
+      publishedAt: data.publishedAt.present
+          ? data.publishedAt.value
+          : this.publishedAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      cachedAt: data.cachedAt.present ? data.cachedAt.value : this.cachedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SharedExperiencesTableData(')
+          ..write('id: $id, ')
+          ..write('title: $title, ')
+          ..write('story: $story, ')
+          ..write('category: $category, ')
+          ..write('attribution: $attribution, ')
+          ..write('displayName: $displayName, ')
+          ..write('tagsJson: $tagsJson, ')
+          ..write('publishedAt: $publishedAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('cachedAt: $cachedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    title,
+    story,
+    category,
+    attribution,
+    displayName,
+    tagsJson,
+    publishedAt,
+    updatedAt,
+    cachedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is SharedExperiencesTableData &&
+          other.id == this.id &&
+          other.title == this.title &&
+          other.story == this.story &&
+          other.category == this.category &&
+          other.attribution == this.attribution &&
+          other.displayName == this.displayName &&
+          other.tagsJson == this.tagsJson &&
+          other.publishedAt == this.publishedAt &&
+          other.updatedAt == this.updatedAt &&
+          other.cachedAt == this.cachedAt);
+}
+
+class SharedExperiencesTableCompanion
+    extends UpdateCompanion<SharedExperiencesTableData> {
+  final Value<String> id;
+  final Value<String> title;
+  final Value<String> story;
+  final Value<ExperienceCategory> category;
+  final Value<ExperienceAttribution> attribution;
+  final Value<String?> displayName;
+  final Value<String> tagsJson;
+  final Value<DateTime> publishedAt;
+  final Value<DateTime> updatedAt;
+  final Value<DateTime> cachedAt;
+  final Value<int> rowid;
+  const SharedExperiencesTableCompanion({
+    this.id = const Value.absent(),
+    this.title = const Value.absent(),
+    this.story = const Value.absent(),
+    this.category = const Value.absent(),
+    this.attribution = const Value.absent(),
+    this.displayName = const Value.absent(),
+    this.tagsJson = const Value.absent(),
+    this.publishedAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.cachedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  SharedExperiencesTableCompanion.insert({
+    required String id,
+    required String title,
+    required String story,
+    required ExperienceCategory category,
+    this.attribution = const Value.absent(),
+    this.displayName = const Value.absent(),
+    this.tagsJson = const Value.absent(),
+    required DateTime publishedAt,
+    required DateTime updatedAt,
+    required DateTime cachedAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       title = Value(title),
+       story = Value(story),
+       category = Value(category),
+       publishedAt = Value(publishedAt),
+       updatedAt = Value(updatedAt),
+       cachedAt = Value(cachedAt);
+  static Insertable<SharedExperiencesTableData> custom({
+    Expression<String>? id,
+    Expression<String>? title,
+    Expression<String>? story,
+    Expression<String>? category,
+    Expression<String>? attribution,
+    Expression<String>? displayName,
+    Expression<String>? tagsJson,
+    Expression<DateTime>? publishedAt,
+    Expression<DateTime>? updatedAt,
+    Expression<DateTime>? cachedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (title != null) 'title': title,
+      if (story != null) 'story': story,
+      if (category != null) 'category': category,
+      if (attribution != null) 'attribution': attribution,
+      if (displayName != null) 'display_name': displayName,
+      if (tagsJson != null) 'tags_json': tagsJson,
+      if (publishedAt != null) 'published_at': publishedAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (cachedAt != null) 'cached_at': cachedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  SharedExperiencesTableCompanion copyWith({
+    Value<String>? id,
+    Value<String>? title,
+    Value<String>? story,
+    Value<ExperienceCategory>? category,
+    Value<ExperienceAttribution>? attribution,
+    Value<String?>? displayName,
+    Value<String>? tagsJson,
+    Value<DateTime>? publishedAt,
+    Value<DateTime>? updatedAt,
+    Value<DateTime>? cachedAt,
+    Value<int>? rowid,
+  }) {
+    return SharedExperiencesTableCompanion(
+      id: id ?? this.id,
+      title: title ?? this.title,
+      story: story ?? this.story,
+      category: category ?? this.category,
+      attribution: attribution ?? this.attribution,
+      displayName: displayName ?? this.displayName,
+      tagsJson: tagsJson ?? this.tagsJson,
+      publishedAt: publishedAt ?? this.publishedAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      cachedAt: cachedAt ?? this.cachedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (title.present) {
+      map['title'] = Variable<String>(title.value);
+    }
+    if (story.present) {
+      map['story'] = Variable<String>(story.value);
+    }
+    if (category.present) {
+      map['category'] = Variable<String>(
+        $SharedExperiencesTableTable.$convertercategory.toSql(category.value),
+      );
+    }
+    if (attribution.present) {
+      map['attribution'] = Variable<String>(
+        $SharedExperiencesTableTable.$converterattribution.toSql(
+          attribution.value,
+        ),
+      );
+    }
+    if (displayName.present) {
+      map['display_name'] = Variable<String>(displayName.value);
+    }
+    if (tagsJson.present) {
+      map['tags_json'] = Variable<String>(tagsJson.value);
+    }
+    if (publishedAt.present) {
+      map['published_at'] = Variable<DateTime>(publishedAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (cachedAt.present) {
+      map['cached_at'] = Variable<DateTime>(cachedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SharedExperiencesTableCompanion(')
+          ..write('id: $id, ')
+          ..write('title: $title, ')
+          ..write('story: $story, ')
+          ..write('category: $category, ')
+          ..write('attribution: $attribution, ')
+          ..write('displayName: $displayName, ')
+          ..write('tagsJson: $tagsJson, ')
+          ..write('publishedAt: $publishedAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('cachedAt: $cachedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -2471,10 +4018,19 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $MoodEntriesTableTable moodEntriesTable = $MoodEntriesTableTable(
     this,
   );
+  late final $ExperienceSubmissionsTableTable experienceSubmissionsTable =
+      $ExperienceSubmissionsTableTable(this);
+  late final $SharedExperiencesTableTable sharedExperiencesTable =
+      $SharedExperiencesTableTable(this);
   late final SettingsDao settingsDao = SettingsDao(this as AppDatabase);
   late final PregnancyDao pregnancyDao = PregnancyDao(this as AppDatabase);
   late final JournalDao journalDao = JournalDao(this as AppDatabase);
   late final MoodDao moodDao = MoodDao(this as AppDatabase);
+  late final ExperienceSubmissionDao experienceSubmissionDao =
+      ExperienceSubmissionDao(this as AppDatabase);
+  late final SharedExperienceDao sharedExperienceDao = SharedExperienceDao(
+    this as AppDatabase,
+  );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -2484,6 +4040,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     pregnancyTable,
     journalEntriesTable,
     moodEntriesTable,
+    experienceSubmissionsTable,
+    sharedExperiencesTable,
   ];
 }
 
@@ -3735,6 +5293,782 @@ typedef $$MoodEntriesTableTableProcessedTableManager =
       MoodEntriesTableData,
       PrefetchHooks Function()
     >;
+typedef $$ExperienceSubmissionsTableTableCreateCompanionBuilder =
+    ExperienceSubmissionsTableCompanion Function({
+      required String id,
+      Value<String?> authorId,
+      required String title,
+      required String story,
+      required ExperienceCategory category,
+      Value<ExperienceAttribution> attribution,
+      Value<String?> displayName,
+      Value<bool> consentToPublish,
+      Value<String?> consentVersion,
+      required DateTime createdAt,
+      required DateTime updatedAt,
+      Value<ExperienceModerationStatus> moderationStatus,
+      Value<ExperienceSyncStatus> syncStatus,
+      Value<String?> moderationFeedback,
+      Value<int> rowid,
+    });
+typedef $$ExperienceSubmissionsTableTableUpdateCompanionBuilder =
+    ExperienceSubmissionsTableCompanion Function({
+      Value<String> id,
+      Value<String?> authorId,
+      Value<String> title,
+      Value<String> story,
+      Value<ExperienceCategory> category,
+      Value<ExperienceAttribution> attribution,
+      Value<String?> displayName,
+      Value<bool> consentToPublish,
+      Value<String?> consentVersion,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<ExperienceModerationStatus> moderationStatus,
+      Value<ExperienceSyncStatus> syncStatus,
+      Value<String?> moderationFeedback,
+      Value<int> rowid,
+    });
+
+class $$ExperienceSubmissionsTableTableFilterComposer
+    extends Composer<_$AppDatabase, $ExperienceSubmissionsTableTable> {
+  $$ExperienceSubmissionsTableTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get authorId => $composableBuilder(
+    column: $table.authorId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get story => $composableBuilder(
+    column: $table.story,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<ExperienceCategory, ExperienceCategory, String>
+  get category => $composableBuilder(
+    column: $table.category,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<
+    ExperienceAttribution,
+    ExperienceAttribution,
+    String
+  >
+  get attribution => $composableBuilder(
+    column: $table.attribution,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
+
+  ColumnFilters<String> get displayName => $composableBuilder(
+    column: $table.displayName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get consentToPublish => $composableBuilder(
+    column: $table.consentToPublish,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get consentVersion => $composableBuilder(
+    column: $table.consentVersion,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<
+    ExperienceModerationStatus,
+    ExperienceModerationStatus,
+    String
+  >
+  get moderationStatus => $composableBuilder(
+    column: $table.moderationStatus,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<
+    ExperienceSyncStatus,
+    ExperienceSyncStatus,
+    String
+  >
+  get syncStatus => $composableBuilder(
+    column: $table.syncStatus,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
+
+  ColumnFilters<String> get moderationFeedback => $composableBuilder(
+    column: $table.moderationFeedback,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$ExperienceSubmissionsTableTableOrderingComposer
+    extends Composer<_$AppDatabase, $ExperienceSubmissionsTableTable> {
+  $$ExperienceSubmissionsTableTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get authorId => $composableBuilder(
+    column: $table.authorId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get story => $composableBuilder(
+    column: $table.story,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get category => $composableBuilder(
+    column: $table.category,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get attribution => $composableBuilder(
+    column: $table.attribution,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get displayName => $composableBuilder(
+    column: $table.displayName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get consentToPublish => $composableBuilder(
+    column: $table.consentToPublish,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get consentVersion => $composableBuilder(
+    column: $table.consentVersion,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get moderationStatus => $composableBuilder(
+    column: $table.moderationStatus,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get syncStatus => $composableBuilder(
+    column: $table.syncStatus,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get moderationFeedback => $composableBuilder(
+    column: $table.moderationFeedback,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$ExperienceSubmissionsTableTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ExperienceSubmissionsTableTable> {
+  $$ExperienceSubmissionsTableTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get authorId =>
+      $composableBuilder(column: $table.authorId, builder: (column) => column);
+
+  GeneratedColumn<String> get title =>
+      $composableBuilder(column: $table.title, builder: (column) => column);
+
+  GeneratedColumn<String> get story =>
+      $composableBuilder(column: $table.story, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<ExperienceCategory, String> get category =>
+      $composableBuilder(column: $table.category, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<ExperienceAttribution, String>
+  get attribution => $composableBuilder(
+    column: $table.attribution,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get displayName => $composableBuilder(
+    column: $table.displayName,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get consentToPublish => $composableBuilder(
+    column: $table.consentToPublish,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get consentVersion => $composableBuilder(
+    column: $table.consentVersion,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<ExperienceModerationStatus, String>
+  get moderationStatus => $composableBuilder(
+    column: $table.moderationStatus,
+    builder: (column) => column,
+  );
+
+  GeneratedColumnWithTypeConverter<ExperienceSyncStatus, String>
+  get syncStatus => $composableBuilder(
+    column: $table.syncStatus,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get moderationFeedback => $composableBuilder(
+    column: $table.moderationFeedback,
+    builder: (column) => column,
+  );
+}
+
+class $$ExperienceSubmissionsTableTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $ExperienceSubmissionsTableTable,
+          ExperienceSubmissionsTableData,
+          $$ExperienceSubmissionsTableTableFilterComposer,
+          $$ExperienceSubmissionsTableTableOrderingComposer,
+          $$ExperienceSubmissionsTableTableAnnotationComposer,
+          $$ExperienceSubmissionsTableTableCreateCompanionBuilder,
+          $$ExperienceSubmissionsTableTableUpdateCompanionBuilder,
+          (
+            ExperienceSubmissionsTableData,
+            BaseReferences<
+              _$AppDatabase,
+              $ExperienceSubmissionsTableTable,
+              ExperienceSubmissionsTableData
+            >,
+          ),
+          ExperienceSubmissionsTableData,
+          PrefetchHooks Function()
+        > {
+  $$ExperienceSubmissionsTableTableTableManager(
+    _$AppDatabase db,
+    $ExperienceSubmissionsTableTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ExperienceSubmissionsTableTableFilterComposer(
+                $db: db,
+                $table: table,
+              ),
+          createOrderingComposer: () =>
+              $$ExperienceSubmissionsTableTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$ExperienceSubmissionsTableTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String?> authorId = const Value.absent(),
+                Value<String> title = const Value.absent(),
+                Value<String> story = const Value.absent(),
+                Value<ExperienceCategory> category = const Value.absent(),
+                Value<ExperienceAttribution> attribution = const Value.absent(),
+                Value<String?> displayName = const Value.absent(),
+                Value<bool> consentToPublish = const Value.absent(),
+                Value<String?> consentVersion = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<ExperienceModerationStatus> moderationStatus =
+                    const Value.absent(),
+                Value<ExperienceSyncStatus> syncStatus = const Value.absent(),
+                Value<String?> moderationFeedback = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ExperienceSubmissionsTableCompanion(
+                id: id,
+                authorId: authorId,
+                title: title,
+                story: story,
+                category: category,
+                attribution: attribution,
+                displayName: displayName,
+                consentToPublish: consentToPublish,
+                consentVersion: consentVersion,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                moderationStatus: moderationStatus,
+                syncStatus: syncStatus,
+                moderationFeedback: moderationFeedback,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                Value<String?> authorId = const Value.absent(),
+                required String title,
+                required String story,
+                required ExperienceCategory category,
+                Value<ExperienceAttribution> attribution = const Value.absent(),
+                Value<String?> displayName = const Value.absent(),
+                Value<bool> consentToPublish = const Value.absent(),
+                Value<String?> consentVersion = const Value.absent(),
+                required DateTime createdAt,
+                required DateTime updatedAt,
+                Value<ExperienceModerationStatus> moderationStatus =
+                    const Value.absent(),
+                Value<ExperienceSyncStatus> syncStatus = const Value.absent(),
+                Value<String?> moderationFeedback = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ExperienceSubmissionsTableCompanion.insert(
+                id: id,
+                authorId: authorId,
+                title: title,
+                story: story,
+                category: category,
+                attribution: attribution,
+                displayName: displayName,
+                consentToPublish: consentToPublish,
+                consentVersion: consentVersion,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                moderationStatus: moderationStatus,
+                syncStatus: syncStatus,
+                moderationFeedback: moderationFeedback,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<
+                    $ExperienceSubmissionsTableTable,
+                    ExperienceSubmissionsTableData
+                  >(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $ExperienceSubmissionsTableTable,
+                    ExperienceSubmissionsTableData
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$ExperienceSubmissionsTableTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $ExperienceSubmissionsTableTable,
+      ExperienceSubmissionsTableData,
+      $$ExperienceSubmissionsTableTableFilterComposer,
+      $$ExperienceSubmissionsTableTableOrderingComposer,
+      $$ExperienceSubmissionsTableTableAnnotationComposer,
+      $$ExperienceSubmissionsTableTableCreateCompanionBuilder,
+      $$ExperienceSubmissionsTableTableUpdateCompanionBuilder,
+      (
+        ExperienceSubmissionsTableData,
+        BaseReferences<
+          _$AppDatabase,
+          $ExperienceSubmissionsTableTable,
+          ExperienceSubmissionsTableData
+        >,
+      ),
+      ExperienceSubmissionsTableData,
+      PrefetchHooks Function()
+    >;
+typedef $$SharedExperiencesTableTableCreateCompanionBuilder =
+    SharedExperiencesTableCompanion Function({
+      required String id,
+      required String title,
+      required String story,
+      required ExperienceCategory category,
+      Value<ExperienceAttribution> attribution,
+      Value<String?> displayName,
+      Value<String> tagsJson,
+      required DateTime publishedAt,
+      required DateTime updatedAt,
+      required DateTime cachedAt,
+      Value<int> rowid,
+    });
+typedef $$SharedExperiencesTableTableUpdateCompanionBuilder =
+    SharedExperiencesTableCompanion Function({
+      Value<String> id,
+      Value<String> title,
+      Value<String> story,
+      Value<ExperienceCategory> category,
+      Value<ExperienceAttribution> attribution,
+      Value<String?> displayName,
+      Value<String> tagsJson,
+      Value<DateTime> publishedAt,
+      Value<DateTime> updatedAt,
+      Value<DateTime> cachedAt,
+      Value<int> rowid,
+    });
+
+class $$SharedExperiencesTableTableFilterComposer
+    extends Composer<_$AppDatabase, $SharedExperiencesTableTable> {
+  $$SharedExperiencesTableTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get story => $composableBuilder(
+    column: $table.story,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<ExperienceCategory, ExperienceCategory, String>
+  get category => $composableBuilder(
+    column: $table.category,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<
+    ExperienceAttribution,
+    ExperienceAttribution,
+    String
+  >
+  get attribution => $composableBuilder(
+    column: $table.attribution,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
+
+  ColumnFilters<String> get displayName => $composableBuilder(
+    column: $table.displayName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get tagsJson => $composableBuilder(
+    column: $table.tagsJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get publishedAt => $composableBuilder(
+    column: $table.publishedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get cachedAt => $composableBuilder(
+    column: $table.cachedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$SharedExperiencesTableTableOrderingComposer
+    extends Composer<_$AppDatabase, $SharedExperiencesTableTable> {
+  $$SharedExperiencesTableTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get story => $composableBuilder(
+    column: $table.story,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get category => $composableBuilder(
+    column: $table.category,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get attribution => $composableBuilder(
+    column: $table.attribution,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get displayName => $composableBuilder(
+    column: $table.displayName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get tagsJson => $composableBuilder(
+    column: $table.tagsJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get publishedAt => $composableBuilder(
+    column: $table.publishedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get cachedAt => $composableBuilder(
+    column: $table.cachedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$SharedExperiencesTableTableAnnotationComposer
+    extends Composer<_$AppDatabase, $SharedExperiencesTableTable> {
+  $$SharedExperiencesTableTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get title =>
+      $composableBuilder(column: $table.title, builder: (column) => column);
+
+  GeneratedColumn<String> get story =>
+      $composableBuilder(column: $table.story, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<ExperienceCategory, String> get category =>
+      $composableBuilder(column: $table.category, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<ExperienceAttribution, String>
+  get attribution => $composableBuilder(
+    column: $table.attribution,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get displayName => $composableBuilder(
+    column: $table.displayName,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get tagsJson =>
+      $composableBuilder(column: $table.tagsJson, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get publishedAt => $composableBuilder(
+    column: $table.publishedAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get cachedAt =>
+      $composableBuilder(column: $table.cachedAt, builder: (column) => column);
+}
+
+class $$SharedExperiencesTableTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $SharedExperiencesTableTable,
+          SharedExperiencesTableData,
+          $$SharedExperiencesTableTableFilterComposer,
+          $$SharedExperiencesTableTableOrderingComposer,
+          $$SharedExperiencesTableTableAnnotationComposer,
+          $$SharedExperiencesTableTableCreateCompanionBuilder,
+          $$SharedExperiencesTableTableUpdateCompanionBuilder,
+          (
+            SharedExperiencesTableData,
+            BaseReferences<
+              _$AppDatabase,
+              $SharedExperiencesTableTable,
+              SharedExperiencesTableData
+            >,
+          ),
+          SharedExperiencesTableData,
+          PrefetchHooks Function()
+        > {
+  $$SharedExperiencesTableTableTableManager(
+    _$AppDatabase db,
+    $SharedExperiencesTableTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$SharedExperiencesTableTableFilterComposer(
+                $db: db,
+                $table: table,
+              ),
+          createOrderingComposer: () =>
+              $$SharedExperiencesTableTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$SharedExperiencesTableTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> title = const Value.absent(),
+                Value<String> story = const Value.absent(),
+                Value<ExperienceCategory> category = const Value.absent(),
+                Value<ExperienceAttribution> attribution = const Value.absent(),
+                Value<String?> displayName = const Value.absent(),
+                Value<String> tagsJson = const Value.absent(),
+                Value<DateTime> publishedAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<DateTime> cachedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => SharedExperiencesTableCompanion(
+                id: id,
+                title: title,
+                story: story,
+                category: category,
+                attribution: attribution,
+                displayName: displayName,
+                tagsJson: tagsJson,
+                publishedAt: publishedAt,
+                updatedAt: updatedAt,
+                cachedAt: cachedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String title,
+                required String story,
+                required ExperienceCategory category,
+                Value<ExperienceAttribution> attribution = const Value.absent(),
+                Value<String?> displayName = const Value.absent(),
+                Value<String> tagsJson = const Value.absent(),
+                required DateTime publishedAt,
+                required DateTime updatedAt,
+                required DateTime cachedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => SharedExperiencesTableCompanion.insert(
+                id: id,
+                title: title,
+                story: story,
+                category: category,
+                attribution: attribution,
+                displayName: displayName,
+                tagsJson: tagsJson,
+                publishedAt: publishedAt,
+                updatedAt: updatedAt,
+                cachedAt: cachedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<
+                    $SharedExperiencesTableTable,
+                    SharedExperiencesTableData
+                  >(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $SharedExperiencesTableTable,
+                    SharedExperiencesTableData
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$SharedExperiencesTableTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $SharedExperiencesTableTable,
+      SharedExperiencesTableData,
+      $$SharedExperiencesTableTableFilterComposer,
+      $$SharedExperiencesTableTableOrderingComposer,
+      $$SharedExperiencesTableTableAnnotationComposer,
+      $$SharedExperiencesTableTableCreateCompanionBuilder,
+      $$SharedExperiencesTableTableUpdateCompanionBuilder,
+      (
+        SharedExperiencesTableData,
+        BaseReferences<
+          _$AppDatabase,
+          $SharedExperiencesTableTable,
+          SharedExperiencesTableData
+        >,
+      ),
+      SharedExperiencesTableData,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -3747,4 +6081,15 @@ class $AppDatabaseManager {
       $$JournalEntriesTableTableTableManager(_db, _db.journalEntriesTable);
   $$MoodEntriesTableTableTableManager get moodEntriesTable =>
       $$MoodEntriesTableTableTableManager(_db, _db.moodEntriesTable);
+  $$ExperienceSubmissionsTableTableTableManager
+  get experienceSubmissionsTable =>
+      $$ExperienceSubmissionsTableTableTableManager(
+        _db,
+        _db.experienceSubmissionsTable,
+      );
+  $$SharedExperiencesTableTableTableManager get sharedExperiencesTable =>
+      $$SharedExperiencesTableTableTableManager(
+        _db,
+        _db.sharedExperiencesTable,
+      );
 }

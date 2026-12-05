@@ -2,15 +2,23 @@ import 'dart:io';
 
 import 'package:bloom/core/database/converters/date_only_convert.dart';
 import 'package:bloom/core/database/data/daos/mood_dao.dart';
+import 'package:bloom/core/database/data/daos/support/experience_submission_dao.dart';
 import 'package:bloom/core/database/data/daos/support/journal_dao.dart';
+import 'package:bloom/core/database/data/daos/support/shared_experience_dao.dart';
 import 'package:bloom/core/database/tables/app_settings_table.dart';
+import 'package:bloom/core/database/tables/experience_submissions_table.dart';
 import 'package:bloom/core/database/tables/journal_entries_table.dart';
 import 'package:bloom/core/database/tables/mood_entries_table.dart';
 import 'package:bloom/core/database/tables/pregnancy_table.dart';
 import 'package:bloom/core/database/data/daos/pregnancy_dao.dart';
 import 'package:bloom/core/database/data/daos/settings_dao.dart';
+import 'package:bloom/core/database/tables/shared_experience_table.dart';
 import 'package:bloom/core/models/dating_method.dart';
 import 'package:bloom/features/support/features/mood_tracker/data/models/mood_type.dart';
+import 'package:bloom/features/support/features/shared_experience/data/models/experience_attribution.dart';
+import 'package:bloom/features/support/features/shared_experience/data/models/experience_category.dart';
+import 'package:bloom/features/support/features/shared_experience/data/models/experience_status.dart';
+import 'package:bloom/features/support/features/shared_experience/data/models/experience_sync_status.dart';
 import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
 import 'package:path/path.dart' as p;
@@ -24,14 +32,23 @@ part 'app_database.g.dart';
     PregnancyTable,
     JournalEntriesTable,
     MoodEntriesTable,
+    ExperienceSubmissionsTable,
+    SharedExperiencesTable,
   ],
-  daos: [SettingsDao, PregnancyDao, JournalDao, MoodDao],
+  daos: [
+    SettingsDao,
+    PregnancyDao,
+    JournalDao,
+    MoodDao,
+    ExperienceSubmissionDao,
+    SharedExperienceDao,
+  ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? _openConnection());
 
   @override
-  int get schemaVersion => 4;
+  int get schemaVersion => 5;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -49,6 +66,10 @@ class AppDatabase extends _$AppDatabase {
       //v3->v4: add journal entries
       if (from < 4) {
         await m.createTable(moodEntriesTable);
+      }
+      if (from < 5) {
+        await m.createTable(experienceSubmissionsTable);
+        await m.createTable(sharedExperiencesTable);
       }
     },
     beforeOpen: (details) async {

@@ -1,8 +1,8 @@
-
+import 'package:bloom/features/support/features/shared_experience/data/models/experience_attribution.dart';
+import 'package:bloom/features/support/features/shared_experience/data/models/experience_category.dart';
+import 'package:bloom/features/support/features/shared_experience/data/models/experience_status.dart';
+import 'package:bloom/features/support/features/shared_experience/data/models/experience_sync_status.dart';
 import 'package:drift/drift.dart';
-
-import 'package:bloom/features/support/features/shared_experiences/data/models/experience_category.dart';
-import 'package:bloom/features/support/features/shared_experiences/data/models/experience_status.dart';
 
 class ExperienceSubmissionsTable extends Table {
   TextColumn get id => text()();
@@ -15,11 +15,9 @@ class ExperienceSubmissionsTable extends Table {
 
   TextColumn get category => textEnum<ExperienceCategory>()();
 
-  TextColumn get attribution =>
-      textEnum<ExperienceAttribution>()
-          .withDefault(
-            Constant(ExperienceAttribution.anonymous.name),
-          )();
+  TextColumn get attribution => textEnum<ExperienceAttribution>().withDefault(
+    Constant(ExperienceAttribution.anonymous.name),
+  )();
 
   TextColumn get displayName => text().nullable()();
 
@@ -32,17 +30,12 @@ class ExperienceSubmissionsTable extends Table {
 
   DateTimeColumn get updatedAt => dateTime()();
 
-  TextColumn get moderationStatus =>
-      textEnum<ExperienceModerationStatus>()
-          .withDefault(
-            Constant(ExperienceModerationStatus.draft.name),
-          )();
+  TextColumn get moderationStatus => textEnum<ExperienceModerationStatus>()
+      .withDefault(Constant(ExperienceModerationStatus.draft.name))();
 
-  TextColumn get syncStatus =>
-      textEnum<ExperienceSyncStatus>()
-          .withDefault(
-            Constant(ExperienceSyncStatus.localOnly.name),
-          )();
+  TextColumn get syncStatus => textEnum<ExperienceSyncStatus>().withDefault(
+    Constant(ExperienceSyncStatus.localOnly.name),
+  )();
 
   TextColumn get moderationFeedback => text().nullable()();
 

@@ -1,6 +1,5 @@
-
-import 'package:bloom/features/support/features/shared_experiences/data/models/experience_category.dart';
-import 'package:bloom/features/support/features/shared_experiences/data/models/shared_experience.dart';
+import 'package:bloom/features/support/features/shared_experience/data/models/experience_category.dart';
+import 'package:bloom/features/support/features/shared_experience/data/models/shared_experience.dart';
 
 abstract interface class SharedExperienceRepository {
   Future<void> cacheExperience(SharedExperience experience);

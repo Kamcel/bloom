@@ -1,8 +1,9 @@
-
-import 'package:bloom/features/support/features/shared_experiences/data/local/experience_submission_local_data_source.dart';
-import 'package:bloom/features/support/features/shared_experiences/data/models/experience_submission.dart';
-import 'package:bloom/features/support/features/shared_experiences/data/models/experience_status.dart';
-import 'package:bloom/features/support/features/shared_experiences/data/repository/experience_submission_repository.dart';
+import 'package:bloom/features/support/features/shared_experience/data/models/experience_attribution.dart';
+import 'package:bloom/features/support/features/shared_experience/data/models/experience_status.dart';
+import 'package:bloom/features/support/features/shared_experience/data/models/experience_submission.dart';
+import 'package:bloom/features/support/features/shared_experience/data/models/experience_sync_status.dart';
+import 'package:bloom/features/support/features/shared_experience/data/repository/experience_submission_repository.dart';
+import 'package:bloom/features/support/features/shared_experience/local/experience_submission_local_data_source.dart';
 
 class ExperienceSubmissionRepositoryImplementation
     implements ExperienceSubmissionRepository {
@@ -27,31 +28,22 @@ class ExperienceSubmissionRepositoryImplementation
   @override
   Future<void> submitForReview(ExperienceSubmission submission) {
     if (!submission.consentToPublish) {
-      throw ArgumentError(
-        'Explicit publication consent is required.',
-      );
+      throw ArgumentError('Explicit publication consent is required.');
     }
 
-    if (submission.title.trim().isEmpty ||
-        submission.story.trim().isEmpty) {
-      throw ArgumentError(
-        'A submission must have a title and story.',
-      );
+    if (submission.title.trim().isEmpty || submission.story.trim().isEmpty) {
+      throw ArgumentError('A submission must have a title and story.');
     }
 
     if (submission.attribution == ExperienceAttribution.named &&
         (submission.displayName == null ||
             submission.displayName!.trim().isEmpty)) {
-      throw ArgumentError(
-        'A display name is required for named attribution.',
-      );
+      throw ArgumentError('A display name is required for named attribution.');
     }
 
     if (submission.consentVersion == null ||
         submission.consentVersion!.trim().isEmpty) {
-      throw ArgumentError(
-        'A consent version must be recorded.',
-      );
+      throw ArgumentError('A consent version must be recorded.');
     }
 
     final submitted = submission.copyWith(
@@ -85,18 +77,13 @@ class ExperienceSubmissionRepositoryImplementation
 
   @override
   Future<bool> updateSubmission(ExperienceSubmission submission) {
-    final updated = submission.copyWith(
-      updatedAt: DateTime.now(),
-    );
+    final updated = submission.copyWith(updatedAt: DateTime.now());
 
     return _localDataSource.updateSubmission(updated);
   }
 
   @override
-  Future<bool> updateSyncStatus(
-    String id,
-    ExperienceSyncStatus status,
-  ) {
+  Future<bool> updateSyncStatus(String id, ExperienceSyncStatus status) {
     return _localDataSource.updateSyncStatus(id, status);
   }
 

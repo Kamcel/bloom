@@ -1,10 +1,9 @@
-
 import 'dart:convert';
 
-import 'package:bloom/core/database/data/daos/shared_experience_dao.dart';
 import 'package:bloom/core/database/app_database.dart';
-import 'package:bloom/features/support/features/shared_experiences/data/models/experience_category.dart';
-import 'package:bloom/features/support/features/shared_experiences/data/models/shared_experience.dart';
+import 'package:bloom/core/database/data/daos/support/shared_experience_dao.dart';
+import 'package:bloom/features/support/features/shared_experience/data/models/experience_category.dart';
+import 'package:bloom/features/support/features/shared_experience/data/models/shared_experience.dart';
 
 import 'package:drift/drift.dart';
 
@@ -38,9 +37,7 @@ class SharedExperienceLocalDataSourceImpl
   }
 
   @override
-  Future<void> saveExperiences(
-    List<SharedExperience> experiences,
-  ) {
+  Future<void> saveExperiences(List<SharedExperience> experiences) {
     final companions = experiences.map(_toCompanion).toList();
 
     return _dao.upsertExperiences(companions);
@@ -64,16 +61,14 @@ class SharedExperienceLocalDataSourceImpl
   Future<List<SharedExperience>> getExperiencesByCategory(
     ExperienceCategory category,
   ) async {
-    final results = await _dao.getByCategory(category.name);
+    final results = await _dao.getByCategory(category);
 
     return results.map(_toModel).toList();
   }
 
   @override
   Stream<List<SharedExperience>> watchAllExperiences() {
-    return _dao.watchAll().map(
-      (results) => results.map(_toModel).toList(),
-    );
+    return _dao.watchAll().map((results) => results.map(_toModel).toList());
   }
 
   @override
@@ -81,9 +76,7 @@ class SharedExperienceLocalDataSourceImpl
     return _dao.deleteById(id);
   }
 
-  SharedExperiencesTableCompanion _toCompanion(
-    SharedExperience experience,
-  ) {
+  SharedExperiencesTableCompanion _toCompanion(SharedExperience experience) {
     return SharedExperiencesTableCompanion.insert(
       id: experience.id,
       title: experience.title,
@@ -98,9 +91,7 @@ class SharedExperienceLocalDataSourceImpl
     );
   }
 
-  SharedExperience _toModel(
-    SharedExperiencesTableData data,
-  ) {
+  SharedExperience _toModel(SharedExperiencesTableData data) {
     final decodedTags = jsonDecode(data.tagsJson);
 
     final tags = decodedTags is List

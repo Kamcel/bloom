@@ -1,8 +1,6 @@
-
+import 'package:bloom/features/support/features/shared_experience/data/models/experience_attribution.dart';
+import 'package:bloom/features/support/features/shared_experience/data/models/experience_category.dart';
 import 'package:drift/drift.dart';
-
-import 'package:bloom/features/support/features/shared_experiences/data/models/experience_category.dart';
-import 'package:bloom/features/support/features/shared_experiences/data/models/experience_status.dart';
 
 class SharedExperiencesTable extends Table {
   TextColumn get id => text()();
@@ -13,17 +11,14 @@ class SharedExperiencesTable extends Table {
 
   TextColumn get category => textEnum<ExperienceCategory>()();
 
-  TextColumn get attribution =>
-      textEnum<ExperienceAttribution>()
-          .withDefault(
-            Constant(ExperienceAttribution.anonymous.name),
-          )();
+  TextColumn get attribution => textEnum<ExperienceAttribution>().withDefault(
+    Constant(ExperienceAttribution.anonymous.name),
+  )();
 
   TextColumn get displayName => text().nullable()();
 
   // Stored as JSON text locally.
-  TextColumn get tagsJson =>
-      text().withDefault(const Constant('[]'))();
+  TextColumn get tagsJson => text().withDefault(const Constant('[]'))();
 
   DateTimeColumn get publishedAt => dateTime()();
 

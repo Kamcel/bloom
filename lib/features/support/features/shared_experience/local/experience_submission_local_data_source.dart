@@ -1,8 +1,7 @@
-
-import 'package:bloom/core/database/data/daos/experience_submission_dao.dart';
 import 'package:bloom/core/database/app_database.dart';
-import 'package:bloom/features/support/features/shared_experiences/data/models/experience_submission.dart';
-import 'package:bloom/features/support/features/shared_experiences/data/models/experience_status.dart';
+import 'package:bloom/core/database/data/daos/support/experience_submission_dao.dart';
+import 'package:bloom/features/support/features/shared_experience/data/models/experience_submission.dart';
+import 'package:bloom/features/support/features/shared_experience/data/models/experience_sync_status.dart';
 
 import 'package:drift/drift.dart';
 
@@ -19,10 +18,7 @@ abstract interface class ExperienceSubmissionLocalDataSource {
 
   Future<bool> updateSubmission(ExperienceSubmission submission);
 
-  Future<bool> updateSyncStatus(
-    String id,
-    ExperienceSyncStatus status,
-  );
+  Future<bool> updateSyncStatus(String id, ExperienceSyncStatus status);
 
   Future<bool> deleteSubmission(String id);
 }
@@ -54,9 +50,7 @@ class ExperienceSubmissionLocalDataSourceImpl
 
   @override
   Stream<List<ExperienceSubmission>> watchAllSubmissions() {
-    return _dao.watchAll().map(
-      (results) => results.map(_toModel).toList(),
-    );
+    return _dao.watchAll().map((results) => results.map(_toModel).toList());
   }
 
   @override
@@ -75,10 +69,7 @@ class ExperienceSubmissionLocalDataSourceImpl
   }
 
   @override
-  Future<bool> updateSyncStatus(
-    String id,
-    ExperienceSyncStatus status,
-  ) {
+  Future<bool> updateSyncStatus(String id, ExperienceSyncStatus status) {
     return _dao.updateSyncStatus(id: id, status: status);
   }
 
@@ -108,9 +99,7 @@ class ExperienceSubmissionLocalDataSourceImpl
     );
   }
 
-  ExperienceSubmission _toModel(
-    ExperienceSubmissionsTableData data,
-  ) {
+  ExperienceSubmission _toModel(ExperienceSubmissionsTableData data) {
     return ExperienceSubmission(
       id: data.id,
       authorId: data.authorId,

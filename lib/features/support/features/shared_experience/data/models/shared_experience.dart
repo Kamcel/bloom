@@ -1,8 +1,7 @@
-
+import 'package:bloom/features/support/features/shared_experience/data/models/experience_attribution.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 import 'experience_category.dart';
-import 'experience_status.dart';
 
 part 'shared_experience.freezed.dart';
 
@@ -14,13 +13,11 @@ abstract class SharedExperience with _$SharedExperience {
     required String story,
     required ExperienceCategory category,
 
-    @Default(ExperienceAttribution.anonymous)
-    ExperienceAttribution attribution,
+    @Default(ExperienceAttribution.anonymous) ExperienceAttribution attribution,
 
     String? displayName,
 
-    @Default([])
-    List<String> tags,
+    @Default([]) List<String> tags,
 
     required DateTime publishedAt,
     required DateTime updatedAt,
