@@ -568,3 +568,105 @@ final class ExperiencesByCategoryFamily extends $Family
   @override
   String toString() => r'experiencesByCategoryProvider';
 }
+
+@ProviderFor(experienceSubmissionRemoteDataSource)
+final experienceSubmissionRemoteDataSourceProvider =
+    ExperienceSubmissionRemoteDataSourceProvider._();
+
+final class ExperienceSubmissionRemoteDataSourceProvider
+    extends
+        $FunctionalProvider<
+          ExperienceSubmissionRemoteDataSource,
+          ExperienceSubmissionRemoteDataSource,
+          ExperienceSubmissionRemoteDataSource
+        >
+    with $Provider<ExperienceSubmissionRemoteDataSource> {
+  ExperienceSubmissionRemoteDataSourceProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'experienceSubmissionRemoteDataSourceProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() =>
+      _$experienceSubmissionRemoteDataSourceHash();
+
+  @$internal
+  @override
+  $ProviderElement<ExperienceSubmissionRemoteDataSource> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  ExperienceSubmissionRemoteDataSource create(Ref ref) {
+    return experienceSubmissionRemoteDataSource(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(ExperienceSubmissionRemoteDataSource value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride:
+          $SyncValueProvider<ExperienceSubmissionRemoteDataSource>(value),
+    );
+  }
+}
+
+String _$experienceSubmissionRemoteDataSourceHash() =>
+    r'a33285c7eae0f1c43371bbd12ff846c26d16fe61';
+
+@ProviderFor(sharedExperienceRemoteDataSource)
+final sharedExperienceRemoteDataSourceProvider =
+    SharedExperienceRemoteDataSourceProvider._();
+
+final class SharedExperienceRemoteDataSourceProvider
+    extends
+        $FunctionalProvider<
+          SharedExperienceRemoteDataSource,
+          SharedExperienceRemoteDataSource,
+          SharedExperienceRemoteDataSource
+        >
+    with $Provider<SharedExperienceRemoteDataSource> {
+  SharedExperienceRemoteDataSourceProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'sharedExperienceRemoteDataSourceProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$sharedExperienceRemoteDataSourceHash();
+
+  @$internal
+  @override
+  $ProviderElement<SharedExperienceRemoteDataSource> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  SharedExperienceRemoteDataSource create(Ref ref) {
+    return sharedExperienceRemoteDataSource(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(SharedExperienceRemoteDataSource value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<SharedExperienceRemoteDataSource>(
+        value,
+      ),
+    );
+  }
+}
+
+String _$sharedExperienceRemoteDataSourceHash() =>
+    r'4439da47f36bf48d83c9233d55c344e398fff689';

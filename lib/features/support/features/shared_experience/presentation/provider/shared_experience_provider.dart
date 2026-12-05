@@ -1,4 +1,5 @@
 import 'package:bloom/core/database/providers/database_provider.dart';
+import 'package:bloom/features/auth/presentation/providers/auth_providers.dart';
 import 'package:bloom/features/support/features/shared_experience/data/local/experience_submission_local_data_source.dart';
 import 'package:bloom/features/support/features/shared_experience/data/local/shared_experience_local_data_source.dart';
 import 'package:bloom/features/support/features/shared_experience/data/models/experience_category.dart';
@@ -8,6 +9,8 @@ import 'package:bloom/features/support/features/shared_experience/data/repositor
 import 'package:bloom/features/support/features/shared_experience/data/repository/experience_submission_repository_implementation.dart';
 import 'package:bloom/features/support/features/shared_experience/data/repository/shared_experience_repository.dart';
 import 'package:bloom/features/support/features/shared_experience/data/repository/shared_experience_repository_implementation.dart';
+import 'package:bloom/features/support/features/shared_experience/remote/experience_submission_remote_data_source.dart';
+import 'package:bloom/features/support/features/shared_experience/remote/shared_experience_remote_data_source.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -93,4 +96,20 @@ Future<List<SharedExperience>> experiencesByCategory(
   final repository = ref.watch(sharedExperienceRepositoryProvider);
 
   return repository.getExperiencesByCategory(category);
+}
+
+@riverpod
+ExperienceSubmissionRemoteDataSource experienceSubmissionRemoteDataSource(
+  Ref ref,
+) {
+  final client = ref.watch(supabaseClientProvider);
+
+  return ExperienceSubmissionRemoteDataSourceImpl(client);
+}
+
+@riverpod
+SharedExperienceRemoteDataSource sharedExperienceRemoteDataSource(Ref ref) {
+  final client = ref.watch(supabaseClientProvider);
+
+  return SharedExperienceRemoteDataSourceImpl(client);
 }
