@@ -41,7 +41,9 @@ class ExperienceSubmissionDao extends DatabaseAccessor<AppDatabase>
     return (select(experienceSubmissionsTable)..where(
           (tbl) =>
               tbl.consentToPublish.equals(true) &
-              tbl.moderationStatus.equals(ExperienceModerationStatus.pending) &
+              tbl.moderationStatus.equals(
+                ExperienceModerationStatus.pending.name,
+              ) &
               tbl.syncStatus.isIn([
                 ExperienceSyncStatus.pending.name,
                 ExperienceSyncStatus.failed.name,

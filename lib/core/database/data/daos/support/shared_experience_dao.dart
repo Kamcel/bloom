@@ -46,7 +46,7 @@ class SharedExperienceDao extends DatabaseAccessor<AppDatabase>
   ) {
     return (select(
       sharedExperiencesTable,
-    )..where((tbl) => tbl.category.equals(category))).get();
+    )..where((tbl) => tbl.category.equals(category.name))).get();
   }
 
   Future<bool> deleteById(String id) async {
