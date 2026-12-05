@@ -4,12 +4,14 @@ import 'package:bloom/features/support/features/mood_tracker/data/models/mood_en
 import 'package:bloom/features/support/features/mood_tracker/presentation/utils/mood_date_range.dart';
 import 'package:bloom/features/support/features/mood_tracker/presentation/utils/mood_date_utils.dart';
 import 'package:bloom/features/support/features/mood_tracker/presentation/utils/mood_summary.dart';
-
+import 'package:bloom/features/support/features/mood_tracker/presentation/widgets/mood_contribution_grid.dart';
+import 'package:bloom/features/support/features/mood_tracker/presentation/widgets/mood_day_sheet.dart';
 import 'package:bloom/features/support/features/mood_tracker/presentation/widgets/mood_entry_tile.dart';
-import 'package:bloom/features/support/features/mood_tracker/presentation/widgets/mood_glance_card.dart';
+import 'package:bloom/features/support/features/mood_tracker/presentation/widgets/mood_month_calendar.dart';
 import 'package:bloom/features/support/features/mood_tracker/presentation/widgets/mood_range_header.dart';
 import 'package:bloom/features/support/features/mood_tracker/presentation/widgets/mood_stat_grid.dart';
 import 'package:bloom/features/support/features/mood_tracker/presentation/widgets/mood_timeline_chart.dart';
+
 import 'package:flutter/material.dart';
 
 /// The success view. Works out what falls inside the chosen period and lays
@@ -39,6 +41,9 @@ class MoodHistoryContent extends StatelessWidget {
         entries.where((e) => range.contains(moodEntryDay(e))).toList()
           ..sort((a, b) => b.date.compareTo(a.date));
     final byDate = {for (final e in inRange) e.date: e};
+    // The grid and calendar look beyond the chosen period, so they get everything.
+    final allByDate = {for (final e in entries) e.date: e};
+    void openDay(MoodEntry entry) => showMoodDaySheet(context, entry);
 
     return ListView(
       padding: const EdgeInsets.only(
@@ -53,11 +58,19 @@ class MoodHistoryContent extends StatelessWidget {
           onNext: onNext,
         ),
         const SizedBox(height: AppSpacing.group),
+        // Week: contribution grid. Month: calendar with the mood images.
+        if (range.kind == MoodRangeKind.week)
+          MoodContributionGrid(
+            range: range,
+            byDate: allByDate,
+            onDayTap: openDay,
+          )
+        else
+          MoodMonthCalendar(range: range, byDate: allByDate, onDayTap: openDay),
+        const SizedBox(height: AppSpacing.standard),
         if (inRange.isEmpty)
           const _NothingInThisPeriod()
         else ...[
-          MoodGlanceCard(range: range, byDate: byDate),
-          const SizedBox(height: AppSpacing.standard),
           MoodStatsGrid(summary: MoodSummary.from(inRange)),
           const SizedBox(height: AppSpacing.standard),
           MoodTimelineChart(range: range, byDate: byDate),

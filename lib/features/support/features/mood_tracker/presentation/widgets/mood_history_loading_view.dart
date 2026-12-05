@@ -1,5 +1,6 @@
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/features/support/features/journals/presentation/widgets/blank_box.dart';
+
 import 'package:flutter/material.dart';
 
 /// Mirrors MoodHistoryContent with plain blank boxes (no shimmer).
@@ -24,7 +25,10 @@ class MoodHistoryLoadingView extends StatelessWidget {
             gap,
             const BlankBox(width: double.infinity, height: 56), // range
             const SizedBox(height: AppSpacing.group),
-            const BlankBox(width: double.infinity, height: 130), // glance
+            const BlankBox(
+              width: double.infinity,
+              height: 230,
+            ), // grid or calendar
             gap,
             const Row(
               children: [

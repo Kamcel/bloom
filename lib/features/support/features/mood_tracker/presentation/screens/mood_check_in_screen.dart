@@ -77,11 +77,12 @@ class _MoodCheckInScreenState extends ConsumerState<MoodCheckInScreen> {
     setState(() => _isSaving = true);
 
     try {
-      // Read today's entry from the repository (not a cached guess) so its id
-      // and journal link are kept when we update it.
-      final existing = await ref.read(
-        moodEntryByDateProvider(moodDateKey(DateTime.now())).future,
-      );
+      // Read today's entry straight from the repository (not a cached guess)
+      // so its id and journal link are kept when we update it. Going through
+      // the repository avoids awaiting an auto-disposed provider's future.
+      final existing = await ref
+          .read(moodRepositoryProvider)
+          .getEntryByDate(moodDateKey(DateTime.now()));
 
       final saved = await ref
           .read(moodControllerProvider.notifier)
@@ -140,6 +141,11 @@ class _MoodCheckInScreenState extends ConsumerState<MoodCheckInScreen> {
     final saved = _savedEntry;
     final hasToday = ref.watch(todayMoodEntryProvider) != null;
 
+    // Watching keeps the (auto-dispose) controller alive while it saves.
+    // Without this it is disposed mid-save, setting its state throws, and the
+    // screen reports a failure even though the entry was written.
+    final saveState = ref.watch(moodControllerProvider);
+
     return Scaffold(
       appBar: AppBar(title: const Text('Mood check-in')),
       body: SafeArea(
@@ -152,7 +158,7 @@ class _MoodCheckInScreenState extends ConsumerState<MoodCheckInScreen> {
                   onSelected: (mood) => setState(() => _selected = mood),
                   noteController: _noteController,
                   isUpdating: hasToday,
-                  isSaving: _isSaving,
+                  isSaving: _isSaving || saveState.isLoading,
                   onSave: _save,
                   onOpenHistory: _openHistory,
                 )

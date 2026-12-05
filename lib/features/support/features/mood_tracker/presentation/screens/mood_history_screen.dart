@@ -63,6 +63,9 @@ class _MoodHistoryScreenState extends ConsumerState<MoodHistoryScreen> {
   Widget build(BuildContext context) {
     final entriesAsync = ref.watch(moodEntriesProvider);
 
+    // Keeps the auto-dispose controller alive while a delete is running.
+    ref.watch(moodControllerProvider);
+
     return Scaffold(
       appBar: AppBar(title: const Text('Mood history')),
       body: SafeArea(

@@ -1,5 +1,3 @@
-import 'package:bloom/core/theme/app_colors.dart';
-import 'package:bloom/core/theme/app_utils.dart';
 import 'package:bloom/features/support/features/mood_tracker/data/models/mood_type.dart';
 import 'package:flutter/material.dart';
 
@@ -25,14 +23,17 @@ extension MoodTypePresentation on MoodType {
     MoodType.sad => 'assets/images/mood_images/sad.png',
   };
 
-  /// Soft palette colours only, so the screen stays calm and on-brand.
+  /// The mood's colour, used by the heatmap, calendar, chart and tiles.
+  /// Soft tones: sage, lavender, rose and purple come from Bloom's palette;
+  /// yellow (good) and peach (worried) are extra warm tones for readability.
+  /// Edit the six values here and everything follows.
   Color color(BuildContext context) => switch (this) {
-    MoodType.good => AppColor.softSage,
-    MoodType.calm => AppColor.deepLavender,
-    MoodType.okay => context.colors.primarySoft,
-    MoodType.worried => AppColor.mutedRose,
-    MoodType.anxious => AppColor.primaryDeep,
-    MoodType.sad => AppColor.deepPlum,
+    MoodType.good => const Color(0xFFF4D06F), // soft yellow
+    MoodType.calm => const Color(0xFFA8BBA8), // soft green
+    MoodType.okay => const Color(0xFFC9B9DE), // soft lavender
+    MoodType.worried => const Color(0xFFF0B98D), // soft peach
+    MoodType.anxious => const Color(0xFFB77B9B), // deep rose
+    MoodType.sad => const Color(0xFF806B9B), // muted purple
   };
 
   /// Worried, anxious and sad get a gentle, dismissible offer of support.
