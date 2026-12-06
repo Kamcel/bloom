@@ -1,4 +1,4 @@
-
+import 'package:bloom/features/auth/presentation/providers/auth_providers.dart';
 import 'package:bloom/features/support/features/shared_experience/data/models/experience_sync_status.dart';
 import 'package:bloom/features/support/features/shared_experience/presentation/controllers/shared_experience_controller.dart';
 import 'package:bloom/features/support/features/shared_experience/presentation/provider/shared_experience_provider.dart';
