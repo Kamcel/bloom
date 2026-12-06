@@ -4,6 +4,7 @@ import 'package:bloom/features/support/features/shared_experience/data/models/ex
 import 'package:bloom/features/support/features/shared_experience/data/models/experience_submission.dart';
 import 'package:bloom/features/support/features/shared_experience/data/models/experience_sync_status.dart';
 import 'package:bloom/features/support/features/shared_experience/presentation/controllers/experience_submission_controller.dart';
+import 'package:bloom/features/support/features/shared_experience/presentation/provider/experience_sync.dart';
 import 'package:bloom/features/support/features/shared_experience/presentation/screens/experience_submitted_screen.dart';
 import 'package:bloom/features/support/features/shared_experience/presentation/widgets/experience_consent_tile.dart';
 import 'package:bloom/features/support/features/shared_experience/presentation/widgets/experience_preview_card.dart';
@@ -72,6 +73,7 @@ class _ExperienceReviewScreenState
       } else {
         // The repository checks consent, title, story and name rules too.
         await notifier.submitForReview(consented);
+        await syncPendingExperienceSubmissions(ref);
       }
 
       if (!mounted) return;
