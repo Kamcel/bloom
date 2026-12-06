@@ -1,14 +1,15 @@
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
 import 'package:bloom/features/support/features/calm_space/presentation/screens/calm_space_screen.dart';
+import 'package:bloom/features/support/features/journals/data/models/journal_entry_type.dart';
 import 'package:bloom/features/support/features/journals/presentation/screens/journal_screen.dart';
 import 'package:bloom/features/support/features/mood_tracker/presentation/screens/mood_check_in_screen.dart';
 import 'package:bloom/features/support/features/shared_experience/presentation/screens/shared_experiences_screen.dart';
+
 import 'package:bloom/features/support/widgets/support_assessment_card.dart';
 import 'package:bloom/features/support/widgets/support_destination.dart';
 import 'package:bloom/features/support/widgets/support_feature_card.dart';
 import 'package:bloom/features/support/widgets/support_feature_grid.dart';
-
 import 'package:flutter/material.dart';
 
 /// The Support hub: the assessment up top, then four doors in a 2 x 2 grid.
@@ -16,9 +17,9 @@ import 'package:flutter/material.dart';
 class SupportScreen extends StatelessWidget {
   const SupportScreen({super.key, this.onOpenAssessment});
 
-  /// Opens the pregnancy assessment. The assessment screens aren't built yet,
-  /// so until you pass this the card shows a gentle "coming soon" message.
-  /// Once passed, the mood tracker's "Explore support" offer uses it too.
+  /// Optional override for where the assessment card goes. By default it opens
+  /// the Journal on its Assessment section. Pass this later if the assessment
+  /// gets its own flow.
   final VoidCallback? onOpenAssessment;
 
   void _push(BuildContext context, Widget screen) {
@@ -26,14 +27,15 @@ class SupportScreen extends StatelessWidget {
   }
 
   void _openAssessment(BuildContext context) {
-    final open = onOpenAssessment;
-    if (open != null) {
-      open();
+    final override = onOpenAssessment;
+    if (override != null) {
+      override();
       return;
     }
 
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('The pregnancy assessment is coming soon.')),
+    _push(
+      context,
+      const JournalScreen(initialType: JournalEntryType.assessmentHistory),
     );
   }
 
@@ -84,9 +86,7 @@ class SupportScreen extends StatelessWidget {
                   onTap: () => _push(
                     context,
                     MoodCheckInScreen(
-                      onExploreSupport: onOpenAssessment == null
-                          ? null
-                          : () => _openAssessment(context),
+                      onExploreSupport: () => _openAssessment(context),
                     ),
                   ),
                 ),

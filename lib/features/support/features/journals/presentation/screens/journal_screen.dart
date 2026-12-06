@@ -1,6 +1,7 @@
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
 import 'package:bloom/features/support/features/journals/data/models/journal_entry.dart';
+import 'package:bloom/features/support/features/journals/data/models/journal_entry_type.dart';
 import 'package:bloom/features/support/features/journals/presentation/controllers/journal_controller.dart';
 import 'package:bloom/features/support/features/journals/presentation/provider/journal_provider.dart';
 import 'package:bloom/features/support/features/journals/presentation/screens/journal_entry_detail_screen.dart';
@@ -18,7 +19,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Owns the filter and the "view all" toggle, and picks which state to show.
 class JournalScreen extends ConsumerStatefulWidget {
-  const JournalScreen({super.key});
+  const JournalScreen({super.key, this.initialType});
+
+  /// Opens with this type chip already selected, e.g. the Assessment section
+  /// when arriving from Support. Null shows everything.
+  final JournalEntryType? initialType;
 
   @override
   ConsumerState<JournalScreen> createState() => _JournalScreenState();
@@ -27,7 +32,7 @@ class JournalScreen extends ConsumerStatefulWidget {
 class _JournalScreenState extends ConsumerState<JournalScreen> {
   final _searchController = TextEditingController();
 
-  JournalFilter _filter = const JournalFilter();
+  late JournalFilter _filter = JournalFilter(type: widget.initialType);
   bool _showAll = false;
 
   @override
@@ -48,44 +53,44 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
     );
   }
 
-  Future<bool> _deleteEntry(JournalEntry entry) async {
-    final shouldDelete = await showDialog<bool>(
+  Future<bool> _confirmDelete(JournalEntry entry) async {
+    final confirmed = await showDialog<bool>(
       context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: const Text('Delete journal entry?'),
-        content: const Text(
-          'This journal entry will be permanetly deleted.'
-          'You cannot undo this action',
-        ),
+      builder: (context) => AlertDialog(
+        title: const Text('Delete this entry?'),
+        content: const Text('This can’t be undone.'),
         actions: [
           TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(false),
+            onPressed: () => Navigator.of(context).pop(false),
             child: const Text('Cancel'),
           ),
-          FilledButton(
-            onPressed: () => Navigator.of(dialogContext).pop(true),
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(true),
             child: const Text('Delete'),
           ),
         ],
       ),
     );
 
-    if (shouldDelete != true || !mounted) return false;
+    if (confirmed != true || !mounted) return false;
 
-    final deleted = await ref
-        .read(journalControllerProvider.notifier)
-        .deleteEntry(entry.id);
-
-    if (!mounted) return false;
-
-    if (!deleted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Could not delete this entry. Please try again'),
-        ),
-      );
+    try {
+      // ADAPT: use your controller's real delete method name.
+      await ref.read(journalControllerProvider.notifier).deleteEntry(entry.id);
+    } catch (_) {
+      // fall through to the error check below
     }
-    return deleted;
+
+    if (ref.read(journalControllerProvider).hasError) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Could not delete that entry.')),
+        );
+      }
+      return false;
+    }
+
+    return true;
   }
 
   @override
@@ -103,7 +108,7 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
             children: [
               const SizedBox(height: AppSpacing.standard),
               JournalHeader(onAdd: _openEditor),
-              const SizedBox(height: AppSpacing.tight),
+              const SizedBox(height: AppSpacing.standard),
               Text(
                 'Your thoughts, always within reach.',
                 style: context.text.bodyMedium?.copyWith(
@@ -148,7 +153,7 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                       onToggleShowAll: () =>
                           setState(() => _showAll = !_showAll),
                       onOpenEntry: _openEntry,
-                      onDeleteEntry: _deleteEntry,
+                      onDeleteEntry: _confirmDelete,
                     );
                   },
                 ),

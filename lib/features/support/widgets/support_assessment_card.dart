@@ -1,6 +1,5 @@
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
-
 import 'package:bloom/features/support/widgets/support_destination.dart';
 import 'package:flutter/material.dart';
 
@@ -57,7 +56,7 @@ class SupportAssessmentCard extends StatelessWidget {
               const SizedBox(height: AppSpacing.standard),
               FilledButton(
                 onPressed: onTap,
-                child: const Text('Start assessment'),
+                child: const Text('View my assessments'),
               ),
               const SizedBox(height: AppSpacing.tight),
               Text(

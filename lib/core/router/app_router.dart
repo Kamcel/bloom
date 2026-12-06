@@ -13,7 +13,6 @@ import 'package:bloom/features/onboarding/presentation/screens/welcome_screen_1.
 import 'package:bloom/features/onboarding/presentation/screens/welcome_screen.dart';
 import 'package:bloom/features/onboarding/presentation/screens/welcome_screen_2.dart';
 import 'package:bloom/features/onboarding/presentation/screens/welcome_screen_3.dart';
-import 'package:bloom/features/support/features/calm_space/presentation/screens/calm_space_screen.dart';
 import 'package:bloom/features/support/features/journals/presentation/screens/journal_screen.dart';
 import 'package:bloom/features/support/features/mood_tracker/presentation/screens/mood_check_in_screen.dart';
 import 'package:bloom/features/support/features/mood_tracker/presentation/screens/mood_history_screen.dart';
