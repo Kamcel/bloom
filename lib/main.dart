@@ -1,13 +1,12 @@
+
 import 'dart:async';
 
-import 'package:bloom/core/router/app_router.dart'; // adjust if createRouter is in a different file
+import 'package:bloom/core/router/app_router.dart';
 import 'package:bloom/core/router/routes.dart';
 import 'package:bloom/core/theme/app_responsiveness.dart';
 import 'package:bloom/core/theme/app_theme.dart';
 import 'package:bloom/core/theme/theme_provider.dart';
 import 'package:bloom/core/theme/theme_state.dart';
-import 'package:bloom/features/auth/data/models/auth_event.dart';
-import 'package:bloom/features/auth/data/models/auth_state.dart';
 import 'package:bloom/features/auth/presentation/providers/auth_controller.dart';
 import 'package:bloom/features/auth/presentation/providers/auth_providers.dart';
 import 'package:bloom/features/support/features/shared_experience/presentation/provider/experience_sync.dart';
@@ -42,6 +41,7 @@ class BloomApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final themeState = ref.watch(themeProvider).value ?? const ThemeState();
 
+    // Existing authentication controller listener.
     ref.listen(authControllerProvider, (previous, next) {
       next.maybeWhen(
         passwordRecovery: (_) {
@@ -51,10 +51,11 @@ class BloomApp extends ConsumerWidget {
       );
     });
 
+    // Retry pending submissions when connectivity becomes available.
     ref.listen(connectivityChangesProvider, (previous, next) {
       next.whenData((results) {
         final hasConnection = results.any(
-          (results) => results != ConnectivityResult.none,
+          (result) => result != ConnectivityResult.none,
         );
 
         if (hasConnection) {
@@ -63,6 +64,7 @@ class BloomApp extends ConsumerWidget {
       });
     });
 
+    // Retry pending submissions when a mother signs in.
     ref.listen(authStateChangesProvider, (previous, next) {
       next.whenData((authEvent) {
         if (authEvent.event == AuthChangeEvent.signedIn &&
