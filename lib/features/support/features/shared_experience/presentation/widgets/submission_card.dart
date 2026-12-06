@@ -5,7 +5,7 @@ import 'package:bloom/features/support/features/shared_experience/data/models/ex
 import 'package:bloom/features/support/features/shared_experience/presentation/provider/experience_presentation.dart';
 
 import 'package:bloom/features/support/features/shared_experience/presentation/widgets/experience_category_pill.dart';
-import 'package:bloom/features/support/features/shared_experience/presentation/widgets/submission_stattus_chip.dart';
+import 'package:bloom/features/support/features/shared_experience/presentation/widgets/submission_status_chip.dart';
 import 'package:bloom/features/support/features/shared_experience/utils/experience_formatters.dart';
 
 import 'package:flutter/material.dart';

@@ -1,4 +1,3 @@
-
 import 'dart:async';
 
 import 'package:bloom/core/router/app_router.dart';
@@ -7,6 +6,7 @@ import 'package:bloom/core/theme/app_responsiveness.dart';
 import 'package:bloom/core/theme/app_theme.dart';
 import 'package:bloom/core/theme/theme_provider.dart';
 import 'package:bloom/core/theme/theme_state.dart';
+import 'package:bloom/features/auth/data/models/auth_state.dart';
 import 'package:bloom/features/auth/presentation/providers/auth_controller.dart';
 import 'package:bloom/features/auth/presentation/providers/auth_providers.dart';
 import 'package:bloom/features/support/features/shared_experience/presentation/provider/experience_sync.dart';

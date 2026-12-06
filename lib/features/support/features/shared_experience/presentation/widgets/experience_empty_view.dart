@@ -23,10 +23,16 @@ class ExperienceEmptyView extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(
-              Icons.menu_book_outlined,
-              size: 48,
-              color: context.colors.secondary,
+            // Icon(
+            //   Icons.menu_book_outlined,
+            //   size: 48,
+            //   color: context.colors.secondary,
+            // ),
+            Image.asset(
+              'assets/images/state_images/bloom_empty.png',
+              fit: BoxFit.cover,
+              height: 300,
+              width: 150,
             ),
             const SizedBox(height: AppSpacing.standard),
             Text(

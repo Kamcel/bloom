@@ -20,7 +20,13 @@ class ExperienceErrorView extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.error_outline_rounded, size: 40),
+            // const Icon(Icons.error_outline_rounded, size: 40),
+            Image.asset(
+              'assets/images/state_images/bloom_error.png',
+              fit: BoxFit.cover,
+              height: 300,
+              width: 150,
+            ),
             const SizedBox(height: AppSpacing.standard),
             Text(
               message,
