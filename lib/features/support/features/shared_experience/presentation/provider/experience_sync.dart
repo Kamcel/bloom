@@ -1,12 +1,42 @@
+
+import 'package:bloom/features/support/features/shared_experience/data/models/experience_sync_status.dart';
 import 'package:bloom/features/support/features/shared_experience/presentation/controllers/shared_experience_controller.dart';
 import 'package:bloom/features/support/features/shared_experience/presentation/provider/shared_experience_provider.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// Pulls the approved stories from the server into the local cache.
-/// The feed reads only the cache, so it keeps working offline.
-/// The calling screen must `ref.watch(sharedExperienceControllerProvider)`
-/// so the auto-dispose controller stays alive during the await.
+/// Uploads consented submissions when a mother is authenticated.
+/// Failed uploads remain on-device and can be retried later.
+Future<void> syncPendingExperienceSubmissions(WidgetRef ref) async {
+  final client = ref.read(supabaseClientProvider);
+
+  // Never mark a submission failed just because the mother is signed out.
+  if (client.auth.currentUser == null) return;
+
+  final repository = ref.read(experienceSubmissionRepositoryProvider);
+  final remote = ref.read(experienceSubmissionRemoteDataSourceProvider);
+  final pending = await repository.getReadyForSync();
+
+  for (final submission in pending) {
+    try {
+      await remote.submitForReview(submission);
+
+      await repository.updateSyncStatus(
+        submission.id,
+        ExperienceSyncStatus.synced,
+      );
+    } catch (_) {
+      await repository.updateSyncStatus(
+        submission.id,
+        ExperienceSyncStatus.failed,
+      );
+    }
+  }
+}
+
+/// Pushes pending submissions, then refreshes approved experiences.
 Future<void> syncSharedExperiences(WidgetRef ref) async {
+  await syncPendingExperienceSubmissions(ref);
+
   final remote = ref.read(sharedExperienceRemoteDataSourceProvider);
   final experiences = await remote.fetchAllExperiences();
 
