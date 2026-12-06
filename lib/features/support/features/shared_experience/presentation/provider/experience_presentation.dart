@@ -1,0 +1,90 @@
+import 'package:bloom/core/theme/app_colors.dart';
+import 'package:bloom/core/theme/app_utils.dart';
+import 'package:bloom/features/support/features/shared_experience/data/models/experience_category.dart';
+import 'package:bloom/features/support/features/shared_experience/data/models/experience_status.dart';
+import 'package:bloom/features/support/features/shared_experience/data/models/experience_sync_status.dart';
+import 'package:flutter/material.dart';
+
+/// How each topic looks and reads.
+extension ExperienceCategoryPresentation on ExperienceCategory {
+  String get label => switch (this) {
+    ExperienceCategory.pregnancyJourney => 'Pregnancy journey',
+    ExperienceCategory.emotionalWellbeing => 'Emotional wellbeing',
+    ExperienceCategory.physicalChanges => 'Physical changes',
+    ExperienceCategory.relationships => 'Relationships',
+    ExperienceCategory.antenatalCare => 'Antenatal care',
+    ExperienceCategory.birthPreparation => 'Birth preparation',
+    ExperienceCategory.labourAndBirth => 'Labour and birth',
+  };
+
+  IconData get icon => switch (this) {
+    ExperienceCategory.pregnancyJourney => Icons.timeline_rounded,
+    ExperienceCategory.emotionalWellbeing => Icons.spa_outlined,
+    ExperienceCategory.physicalChanges => Icons.accessibility_new_rounded,
+    ExperienceCategory.relationships => Icons.diversity_1_outlined,
+    ExperienceCategory.antenatalCare => Icons.medical_services_outlined,
+    ExperienceCategory.birthPreparation => Icons.checklist_rounded,
+    ExperienceCategory.labourAndBirth => Icons.favorite_outline_rounded,
+  };
+
+  Color color(BuildContext context) => switch (this) {
+    ExperienceCategory.pregnancyJourney => context.colors.primarySoft,
+    ExperienceCategory.emotionalWellbeing => AppColor.deepLavender,
+    ExperienceCategory.physicalChanges => AppColor.softSage,
+    ExperienceCategory.relationships => AppColor.mutedRose,
+    ExperienceCategory.antenatalCare => context.colors.secondary,
+    ExperienceCategory.birthPreparation => AppColor.primaryDeep,
+    ExperienceCategory.labourAndBirth => AppColor.deepPlum,
+  };
+}
+
+/// Where a submission is in moderation, in plain words.
+extension ExperienceModerationPresentation on ExperienceModerationStatus {
+  String get label => switch (this) {
+    ExperienceModerationStatus.draft => 'Draft',
+    ExperienceModerationStatus.pending => 'Pending review',
+    ExperienceModerationStatus.underReview => 'Under review',
+    ExperienceModerationStatus.approved => 'Published',
+    ExperienceModerationStatus.rejected => 'Not published',
+  };
+
+  String get description => switch (this) {
+    ExperienceModerationStatus.draft =>
+      'Only on this device. Nothing has been shared.',
+    ExperienceModerationStatus.pending =>
+      'Waiting for our team to take a look.',
+    ExperienceModerationStatus.underReview =>
+      'Our team is reading it carefully.',
+    ExperienceModerationStatus.approved =>
+      'Shared with other women. Thank you.',
+    ExperienceModerationStatus.rejected =>
+      'It wasn’t approved this time.',
+  };
+
+  IconData get icon => switch (this) {
+    ExperienceModerationStatus.draft => Icons.edit_note_rounded,
+    ExperienceModerationStatus.pending => Icons.schedule_rounded,
+    ExperienceModerationStatus.underReview => Icons.visibility_outlined,
+    ExperienceModerationStatus.approved => Icons.check_circle_outline_rounded,
+    ExperienceModerationStatus.rejected => Icons.info_outline_rounded,
+  };
+
+  Color color(BuildContext context) => switch (this) {
+    ExperienceModerationStatus.draft => context.colors.textSecondary,
+    ExperienceModerationStatus.pending => context.colors.secondary,
+    ExperienceModerationStatus.underReview => context.colors.primary,
+    ExperienceModerationStatus.approved => context.colors.success,
+    ExperienceModerationStatus.rejected => AppColor.mutedRose,
+  };
+}
+
+extension ExperienceSyncPresentation on ExperienceSyncStatus {
+  /// A short line for upload problems or waits. Null when nothing needs saying.
+  String? get note => switch (this) {
+    ExperienceSyncStatus.localOnly => null,
+    ExperienceSyncStatus.pending => 'Waiting to upload',
+    ExperienceSyncStatus.synced => null,
+    ExperienceSyncStatus.failed =>
+      'The upload didn’t go through. We’ll try again.',
+  };
+}
