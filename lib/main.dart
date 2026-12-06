@@ -32,20 +32,45 @@ Future<void> main() async {
   runApp(ProviderScope(child: BloomApp(router: router)));
 }
 
-class BloomApp extends ConsumerWidget {
+class BloomApp extends ConsumerStatefulWidget {
   const BloomApp({super.key, required this.router});
 
   final GoRouter router;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<BloomApp> createState() => _BloomAppState();
+}
+
+class _BloomAppState extends ConsumerState<BloomApp>
+    with WidgetsBindingObserver {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      unawaited(syncPendingExperienceSubmissions(ref));
+    }
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final themeState = ref.watch(themeProvider).value ?? const ThemeState();
 
-    // Existing authentication controller listener.
+    // Handle password recovery navigation.
     ref.listen(authControllerProvider, (previous, next) {
       next.maybeWhen(
         passwordRecovery: (_) {
-          router.go(Routes.createNewPasswordScreen);
+          widget.router.go(Routes.createNewPasswordScreen);
         },
         orElse: () {},
       );
@@ -80,7 +105,7 @@ class BloomApp extends ConsumerWidget {
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
       themeMode: themeState.themeMode,
-      routerConfig: router,
+      routerConfig: widget.router,
       builder: (context, child) => AppResponsiveness.wrap(
         context,
         child,
