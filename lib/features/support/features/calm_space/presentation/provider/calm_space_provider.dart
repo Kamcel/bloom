@@ -1,7 +1,7 @@
-
 import 'package:bloom/core/database/providers/database_provider.dart';
 import 'package:bloom/features/support/features/calm_space/data/local/calm_session_local_data_source.dart';
 import 'package:bloom/features/support/features/calm_space/data/models/calm_practice.dart';
+import 'package:bloom/features/support/features/calm_space/data/models/calm_practice_catalog.dart';
 import 'package:bloom/features/support/features/calm_space/data/models/calm_session.dart';
 import 'package:bloom/features/support/features/calm_space/data/repository/calm_session_repository.dart';
 import 'package:bloom/features/support/features/calm_space/data/repository/calm_session_repository_implementation.dart';
@@ -18,10 +18,7 @@ List<CalmPractice> calmPractices(Ref ref) {
 
 /// Retrieves a practice by its ID.
 @riverpod
-CalmPractice? calmPracticeById(
-  Ref ref,
-  CalmPracticeId id,
-) {
+CalmPractice? calmPracticeById(Ref ref, CalmPracticeId id) {
   final practices = ref.watch(calmPracticesProvider);
 
   for (final practice in practices) {
@@ -38,21 +35,15 @@ CalmPractice? calmPracticeById(
 CalmSessionLocalDataSource calmSessionLocalDataSource(Ref ref) {
   final database = ref.watch(appDatabaseProvider);
 
-  return CalmSessionLocalDataSourceImpl(
-    database.calmSessionDao,
-  );
+  return CalmSessionLocalDataSourceImpl(database.calmSessionDao);
 }
 
 /// Provides the Calm Space session repository.
 @riverpod
 CalmSessionRepository calmSessionRepository(Ref ref) {
-  final localDataSource = ref.watch(
-    calmSessionLocalDataSourceProvider,
-  );
+  final localDataSource = ref.watch(calmSessionLocalDataSourceProvider);
 
-  return CalmSessionRepositoryImplementation(
-    localDataSource: localDataSource,
-  );
+  return CalmSessionRepositoryImplementation(localDataSource: localDataSource);
 }
 
 /// Watches the mother's completed Calm Space session history.
@@ -65,10 +56,7 @@ Stream<List<CalmSession>> calmSessionHistory(Ref ref) {
 
 /// Retrieves a completed session by its ID.
 @riverpod
-Future<CalmSession?> calmSessionById(
-  Ref ref,
-  String id,
-) {
+Future<CalmSession?> calmSessionById(Ref ref, String id) {
   final repository = ref.watch(calmSessionRepositoryProvider);
 
   return repository.getSessionById(id);

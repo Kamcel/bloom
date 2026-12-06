@@ -1,6 +1,5 @@
-
-import 'package:bloom/core/database/data/daos/calm_session_dao.dart';
 import 'package:bloom/core/database/app_database.dart';
+import 'package:bloom/core/database/data/daos/support/calm_session_dao.dart';
 import 'package:bloom/features/support/features/calm_space/data/models/calm_practice.dart';
 import 'package:bloom/features/support/features/calm_space/data/models/calm_session.dart';
 import 'package:drift/drift.dart';
@@ -14,15 +13,12 @@ abstract interface class CalmSessionLocalDataSource {
 
   Stream<List<CalmSession>> watchAllSessions();
 
-  Future<List<CalmSession>> getSessionsByPractice(
-    CalmPracticeId practiceId,
-  );
+  Future<List<CalmSession>> getSessionsByPractice(CalmPracticeId practiceId);
 
   Future<bool> deleteSession(String id);
 }
 
-class CalmSessionLocalDataSourceImpl
-    implements CalmSessionLocalDataSource {
+class CalmSessionLocalDataSourceImpl implements CalmSessionLocalDataSource {
   CalmSessionLocalDataSourceImpl(this._calmSessionDao);
 
   final CalmSessionDao _calmSessionDao;
@@ -57,9 +53,7 @@ class CalmSessionLocalDataSourceImpl
   Future<List<CalmSession>> getSessionsByPractice(
     CalmPracticeId practiceId,
   ) async {
-    final results = await _calmSessionDao.getSessionsByPractice(
-      practiceId,
-    );
+    final results = await _calmSessionDao.getSessionsByPractice(practiceId);
 
     return results.map(_toModel).toList();
   }

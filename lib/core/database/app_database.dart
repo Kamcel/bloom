@@ -2,10 +2,12 @@ import 'dart:io';
 
 import 'package:bloom/core/database/converters/date_only_convert.dart';
 import 'package:bloom/core/database/data/daos/mood_dao.dart';
+import 'package:bloom/core/database/data/daos/support/calm_session_dao.dart';
 import 'package:bloom/core/database/data/daos/support/experience_submission_dao.dart';
 import 'package:bloom/core/database/data/daos/support/journal_dao.dart';
 import 'package:bloom/core/database/data/daos/support/shared_experience_dao.dart';
 import 'package:bloom/core/database/tables/app_settings_table.dart';
+import 'package:bloom/core/database/tables/calm_sessions_table.dart';
 import 'package:bloom/core/database/tables/experience_submissions_table.dart';
 import 'package:bloom/core/database/tables/journal_entries_table.dart';
 import 'package:bloom/core/database/tables/mood_entries_table.dart';
@@ -14,6 +16,7 @@ import 'package:bloom/core/database/data/daos/pregnancy_dao.dart';
 import 'package:bloom/core/database/data/daos/settings_dao.dart';
 import 'package:bloom/core/database/tables/shared_experience_table.dart';
 import 'package:bloom/core/models/dating_method.dart';
+import 'package:bloom/features/support/features/calm_space/data/models/calm_practice.dart';
 import 'package:bloom/features/support/features/mood_tracker/data/models/mood_type.dart';
 import 'package:bloom/features/support/features/shared_experience/data/models/experience_attribution.dart';
 import 'package:bloom/features/support/features/shared_experience/data/models/experience_category.dart';
@@ -34,6 +37,7 @@ part 'app_database.g.dart';
     MoodEntriesTable,
     ExperienceSubmissionsTable,
     SharedExperiencesTable,
+    CalmSessionsTable,
   ],
   daos: [
     SettingsDao,
@@ -42,6 +46,7 @@ part 'app_database.g.dart';
     MoodDao,
     ExperienceSubmissionDao,
     SharedExperienceDao,
+    CalmSessionDao,
   ],
 )
 class AppDatabase extends _$AppDatabase {

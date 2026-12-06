@@ -13,16 +13,18 @@ import 'package:bloom/features/onboarding/presentation/screens/welcome_screen_1.
 import 'package:bloom/features/onboarding/presentation/screens/welcome_screen.dart';
 import 'package:bloom/features/onboarding/presentation/screens/welcome_screen_2.dart';
 import 'package:bloom/features/onboarding/presentation/screens/welcome_screen_3.dart';
+import 'package:bloom/features/support/features/calm_space/presentation/screens/calm_space_screen.dart';
 import 'package:bloom/features/support/features/journals/presentation/screens/journal_screen.dart';
 import 'package:bloom/features/support/features/mood_tracker/presentation/screens/mood_check_in_screen.dart';
 import 'package:bloom/features/support/features/mood_tracker/presentation/screens/mood_history_screen.dart';
 import 'package:bloom/features/support/features/shared_experience/presentation/screens/shared_experiences_screen.dart';
+import 'package:bloom/features/support/screens/support_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 GoRouter createRouter({String? initialLocation}) {
   return GoRouter(
-    initialLocation: initialLocation ?? Routes.sharedExperiencesScreen,
+    initialLocation: initialLocation ?? Routes.supportScreen,
     routes: [
       // Every screen sits inside this shell, so AuthEventListener stays
       // mounted for the whole session. That keeps the auth controller alive
@@ -119,6 +121,10 @@ GoRouter createRouter({String? initialLocation}) {
           GoRoute(
             path: Routes.sharedExperiencesScreen,
             builder: (context, state) => const SharedExperiencesScreen(),
+          ),
+          GoRoute(
+            path: Routes.supportScreen,
+            builder: (context, state) => const SupportScreen(),
           ),
         ],
       ),

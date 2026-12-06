@@ -24,4 +24,5 @@ class Routes {
   static const String moodCheckInScreen = '/moodCheckInScreen';
   static const String moodHistoryScreen = '/moodHistoryScreen';
   static const String sharedExperiencesScreen = '/sharedExperiencesScreen';
+  static const String supportScreen = '/supportScreen';
 }

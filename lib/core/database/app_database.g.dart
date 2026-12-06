@@ -4006,6 +4006,337 @@ class SharedExperiencesTableCompanion
   }
 }
 
+class $CalmSessionsTableTable extends CalmSessionsTable
+    with TableInfo<$CalmSessionsTableTable, CalmSessionsTableData> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $CalmSessionsTableTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<CalmPracticeId, String>
+  practiceId = GeneratedColumn<String>(
+    'practice_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  ).withConverter<CalmPracticeId>($CalmSessionsTableTable.$converterpracticeId);
+  static const VerificationMeta _startedAtMeta = const VerificationMeta(
+    'startedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> startedAt = GeneratedColumn<DateTime>(
+    'started_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _completedAtMeta = const VerificationMeta(
+    'completedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> completedAt = GeneratedColumn<DateTime>(
+    'completed_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    practiceId,
+    startedAt,
+    completedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'calm_sessions_table';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<CalmSessionsTableData> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('started_at')) {
+      context.handle(
+        _startedAtMeta,
+        startedAt.isAcceptableOrUnknown(data['started_at']!, _startedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_startedAtMeta);
+    }
+    if (data.containsKey('completed_at')) {
+      context.handle(
+        _completedAtMeta,
+        completedAt.isAcceptableOrUnknown(
+          data['completed_at']!,
+          _completedAtMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_completedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  CalmSessionsTableData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return CalmSessionsTableData(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      practiceId: $CalmSessionsTableTable.$converterpracticeId.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}practice_id'],
+        )!,
+      ),
+      startedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}started_at'],
+      )!,
+      completedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}completed_at'],
+      )!,
+    );
+  }
+
+  @override
+  $CalmSessionsTableTable createAlias(String alias) {
+    return $CalmSessionsTableTable(attachedDatabase, alias);
+  }
+
+  static JsonTypeConverter2<CalmPracticeId, String, String>
+  $converterpracticeId = const EnumNameConverter<CalmPracticeId>(
+    CalmPracticeId.values,
+  );
+}
+
+class CalmSessionsTableData extends DataClass
+    implements Insertable<CalmSessionsTableData> {
+  final String id;
+  final CalmPracticeId practiceId;
+  final DateTime startedAt;
+  final DateTime completedAt;
+  const CalmSessionsTableData({
+    required this.id,
+    required this.practiceId,
+    required this.startedAt,
+    required this.completedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    {
+      map['practice_id'] = Variable<String>(
+        $CalmSessionsTableTable.$converterpracticeId.toSql(practiceId),
+      );
+    }
+    map['started_at'] = Variable<DateTime>(startedAt);
+    map['completed_at'] = Variable<DateTime>(completedAt);
+    return map;
+  }
+
+  CalmSessionsTableCompanion toCompanion(bool nullToAbsent) {
+    return CalmSessionsTableCompanion(
+      id: Value(id),
+      practiceId: Value(practiceId),
+      startedAt: Value(startedAt),
+      completedAt: Value(completedAt),
+    );
+  }
+
+  factory CalmSessionsTableData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return CalmSessionsTableData(
+      id: serializer.fromJson<String>(json['id']),
+      practiceId: $CalmSessionsTableTable.$converterpracticeId.fromJson(
+        serializer.fromJson<String>(json['practiceId']),
+      ),
+      startedAt: serializer.fromJson<DateTime>(json['startedAt']),
+      completedAt: serializer.fromJson<DateTime>(json['completedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'practiceId': serializer.toJson<String>(
+        $CalmSessionsTableTable.$converterpracticeId.toJson(practiceId),
+      ),
+      'startedAt': serializer.toJson<DateTime>(startedAt),
+      'completedAt': serializer.toJson<DateTime>(completedAt),
+    };
+  }
+
+  CalmSessionsTableData copyWith({
+    String? id,
+    CalmPracticeId? practiceId,
+    DateTime? startedAt,
+    DateTime? completedAt,
+  }) => CalmSessionsTableData(
+    id: id ?? this.id,
+    practiceId: practiceId ?? this.practiceId,
+    startedAt: startedAt ?? this.startedAt,
+    completedAt: completedAt ?? this.completedAt,
+  );
+  CalmSessionsTableData copyWithCompanion(CalmSessionsTableCompanion data) {
+    return CalmSessionsTableData(
+      id: data.id.present ? data.id.value : this.id,
+      practiceId: data.practiceId.present
+          ? data.practiceId.value
+          : this.practiceId,
+      startedAt: data.startedAt.present ? data.startedAt.value : this.startedAt,
+      completedAt: data.completedAt.present
+          ? data.completedAt.value
+          : this.completedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CalmSessionsTableData(')
+          ..write('id: $id, ')
+          ..write('practiceId: $practiceId, ')
+          ..write('startedAt: $startedAt, ')
+          ..write('completedAt: $completedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, practiceId, startedAt, completedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is CalmSessionsTableData &&
+          other.id == this.id &&
+          other.practiceId == this.practiceId &&
+          other.startedAt == this.startedAt &&
+          other.completedAt == this.completedAt);
+}
+
+class CalmSessionsTableCompanion
+    extends UpdateCompanion<CalmSessionsTableData> {
+  final Value<String> id;
+  final Value<CalmPracticeId> practiceId;
+  final Value<DateTime> startedAt;
+  final Value<DateTime> completedAt;
+  final Value<int> rowid;
+  const CalmSessionsTableCompanion({
+    this.id = const Value.absent(),
+    this.practiceId = const Value.absent(),
+    this.startedAt = const Value.absent(),
+    this.completedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  CalmSessionsTableCompanion.insert({
+    required String id,
+    required CalmPracticeId practiceId,
+    required DateTime startedAt,
+    required DateTime completedAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       practiceId = Value(practiceId),
+       startedAt = Value(startedAt),
+       completedAt = Value(completedAt);
+  static Insertable<CalmSessionsTableData> custom({
+    Expression<String>? id,
+    Expression<String>? practiceId,
+    Expression<DateTime>? startedAt,
+    Expression<DateTime>? completedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (practiceId != null) 'practice_id': practiceId,
+      if (startedAt != null) 'started_at': startedAt,
+      if (completedAt != null) 'completed_at': completedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  CalmSessionsTableCompanion copyWith({
+    Value<String>? id,
+    Value<CalmPracticeId>? practiceId,
+    Value<DateTime>? startedAt,
+    Value<DateTime>? completedAt,
+    Value<int>? rowid,
+  }) {
+    return CalmSessionsTableCompanion(
+      id: id ?? this.id,
+      practiceId: practiceId ?? this.practiceId,
+      startedAt: startedAt ?? this.startedAt,
+      completedAt: completedAt ?? this.completedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (practiceId.present) {
+      map['practice_id'] = Variable<String>(
+        $CalmSessionsTableTable.$converterpracticeId.toSql(practiceId.value),
+      );
+    }
+    if (startedAt.present) {
+      map['started_at'] = Variable<DateTime>(startedAt.value);
+    }
+    if (completedAt.present) {
+      map['completed_at'] = Variable<DateTime>(completedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CalmSessionsTableCompanion(')
+          ..write('id: $id, ')
+          ..write('practiceId: $practiceId, ')
+          ..write('startedAt: $startedAt, ')
+          ..write('completedAt: $completedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -4022,6 +4353,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
       $ExperienceSubmissionsTableTable(this);
   late final $SharedExperiencesTableTable sharedExperiencesTable =
       $SharedExperiencesTableTable(this);
+  late final $CalmSessionsTableTable calmSessionsTable =
+      $CalmSessionsTableTable(this);
   late final SettingsDao settingsDao = SettingsDao(this as AppDatabase);
   late final PregnancyDao pregnancyDao = PregnancyDao(this as AppDatabase);
   late final JournalDao journalDao = JournalDao(this as AppDatabase);
@@ -4029,6 +4362,9 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final ExperienceSubmissionDao experienceSubmissionDao =
       ExperienceSubmissionDao(this as AppDatabase);
   late final SharedExperienceDao sharedExperienceDao = SharedExperienceDao(
+    this as AppDatabase,
+  );
+  late final CalmSessionDao calmSessionDao = CalmSessionDao(
     this as AppDatabase,
   );
   @override
@@ -4042,6 +4378,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     moodEntriesTable,
     experienceSubmissionsTable,
     sharedExperiencesTable,
+    calmSessionsTable,
   ];
 }
 
@@ -6069,6 +6406,217 @@ typedef $$SharedExperiencesTableTableProcessedTableManager =
       SharedExperiencesTableData,
       PrefetchHooks Function()
     >;
+typedef $$CalmSessionsTableTableCreateCompanionBuilder =
+    CalmSessionsTableCompanion Function({
+      required String id,
+      required CalmPracticeId practiceId,
+      required DateTime startedAt,
+      required DateTime completedAt,
+      Value<int> rowid,
+    });
+typedef $$CalmSessionsTableTableUpdateCompanionBuilder =
+    CalmSessionsTableCompanion Function({
+      Value<String> id,
+      Value<CalmPracticeId> practiceId,
+      Value<DateTime> startedAt,
+      Value<DateTime> completedAt,
+      Value<int> rowid,
+    });
+
+class $$CalmSessionsTableTableFilterComposer
+    extends Composer<_$AppDatabase, $CalmSessionsTableTable> {
+  $$CalmSessionsTableTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<CalmPracticeId, CalmPracticeId, String>
+  get practiceId => $composableBuilder(
+    column: $table.practiceId,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
+
+  ColumnFilters<DateTime> get startedAt => $composableBuilder(
+    column: $table.startedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get completedAt => $composableBuilder(
+    column: $table.completedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$CalmSessionsTableTableOrderingComposer
+    extends Composer<_$AppDatabase, $CalmSessionsTableTable> {
+  $$CalmSessionsTableTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get practiceId => $composableBuilder(
+    column: $table.practiceId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get startedAt => $composableBuilder(
+    column: $table.startedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get completedAt => $composableBuilder(
+    column: $table.completedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$CalmSessionsTableTableAnnotationComposer
+    extends Composer<_$AppDatabase, $CalmSessionsTableTable> {
+  $$CalmSessionsTableTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<CalmPracticeId, String> get practiceId =>
+      $composableBuilder(
+        column: $table.practiceId,
+        builder: (column) => column,
+      );
+
+  GeneratedColumn<DateTime> get startedAt =>
+      $composableBuilder(column: $table.startedAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get completedAt => $composableBuilder(
+    column: $table.completedAt,
+    builder: (column) => column,
+  );
+}
+
+class $$CalmSessionsTableTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $CalmSessionsTableTable,
+          CalmSessionsTableData,
+          $$CalmSessionsTableTableFilterComposer,
+          $$CalmSessionsTableTableOrderingComposer,
+          $$CalmSessionsTableTableAnnotationComposer,
+          $$CalmSessionsTableTableCreateCompanionBuilder,
+          $$CalmSessionsTableTableUpdateCompanionBuilder,
+          (
+            CalmSessionsTableData,
+            BaseReferences<
+              _$AppDatabase,
+              $CalmSessionsTableTable,
+              CalmSessionsTableData
+            >,
+          ),
+          CalmSessionsTableData,
+          PrefetchHooks Function()
+        > {
+  $$CalmSessionsTableTableTableManager(
+    _$AppDatabase db,
+    $CalmSessionsTableTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$CalmSessionsTableTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$CalmSessionsTableTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$CalmSessionsTableTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<CalmPracticeId> practiceId = const Value.absent(),
+                Value<DateTime> startedAt = const Value.absent(),
+                Value<DateTime> completedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => CalmSessionsTableCompanion(
+                id: id,
+                practiceId: practiceId,
+                startedAt: startedAt,
+                completedAt: completedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required CalmPracticeId practiceId,
+                required DateTime startedAt,
+                required DateTime completedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => CalmSessionsTableCompanion.insert(
+                id: id,
+                practiceId: practiceId,
+                startedAt: startedAt,
+                completedAt: completedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$CalmSessionsTableTable, CalmSessionsTableData>(
+                    table,
+                  ),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $CalmSessionsTableTable,
+                    CalmSessionsTableData
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$CalmSessionsTableTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $CalmSessionsTableTable,
+      CalmSessionsTableData,
+      $$CalmSessionsTableTableFilterComposer,
+      $$CalmSessionsTableTableOrderingComposer,
+      $$CalmSessionsTableTableAnnotationComposer,
+      $$CalmSessionsTableTableCreateCompanionBuilder,
+      $$CalmSessionsTableTableUpdateCompanionBuilder,
+      (
+        CalmSessionsTableData,
+        BaseReferences<
+          _$AppDatabase,
+          $CalmSessionsTableTable,
+          CalmSessionsTableData
+        >,
+      ),
+      CalmSessionsTableData,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -6092,4 +6640,6 @@ class $AppDatabaseManager {
         _db,
         _db.sharedExperiencesTable,
       );
+  $$CalmSessionsTableTableTableManager get calmSessionsTable =>
+      $$CalmSessionsTableTableTableManager(_db, _db.calmSessionsTable);
 }
