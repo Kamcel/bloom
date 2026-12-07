@@ -6,8 +6,12 @@ import 'package:bloom/core/database/data/daos/support/calm_session_dao.dart';
 import 'package:bloom/core/database/data/daos/support/experience_submission_dao.dart';
 import 'package:bloom/core/database/data/daos/support/journal_dao.dart';
 import 'package:bloom/core/database/data/daos/support/shared_experience_dao.dart';
+import 'package:bloom/core/database/data/daos/tools/contraction_dao.dart';
+import 'package:bloom/core/database/data/daos/tools/contraction_session_dao.dart';
 import 'package:bloom/core/database/tables/app_settings_table.dart';
 import 'package:bloom/core/database/tables/calm_sessions_table.dart';
+import 'package:bloom/core/database/tables/contraction_sessions_table.dart';
+import 'package:bloom/core/database/tables/contractions_table.dart';
 import 'package:bloom/core/database/tables/experience_submissions_table.dart';
 import 'package:bloom/core/database/tables/journal_entries_table.dart';
 import 'package:bloom/core/database/tables/mood_entries_table.dart';
@@ -22,6 +26,8 @@ import 'package:bloom/features/support/features/shared_experience/data/models/ex
 import 'package:bloom/features/support/features/shared_experience/data/models/experience_category.dart';
 import 'package:bloom/features/support/features/shared_experience/data/models/experience_status.dart';
 import 'package:bloom/features/support/features/shared_experience/data/models/experience_sync_status.dart';
+import 'package:bloom/features/tools/data/models/contraction_intensity.dart';
+import 'package:bloom/features/tools/data/models/contraction_session_status.dart';
 import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
 import 'package:path/path.dart' as p;
@@ -38,6 +44,8 @@ part 'app_database.g.dart';
     ExperienceSubmissionsTable,
     SharedExperiencesTable,
     CalmSessionsTable,
+    ContractionSessionsTable,
+    ContractionsTable,
   ],
   daos: [
     SettingsDao,
@@ -47,13 +55,15 @@ part 'app_database.g.dart';
     ExperienceSubmissionDao,
     SharedExperienceDao,
     CalmSessionDao,
+    ContractionSessionDao,
+    ContractionDao,
   ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? _openConnection());
 
   @override
-  int get schemaVersion => 6;
+  int get schemaVersion => 7;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -78,6 +88,10 @@ class AppDatabase extends _$AppDatabase {
       }
       if (from < 6) {
         await m.createTable(calmSessionsTable);
+      }
+      if (from < 7) {
+        await m.createTable(contractionSessionsTable);
+        await m.createTable(contractionsTable);
       }
     },
     beforeOpen: (details) async {

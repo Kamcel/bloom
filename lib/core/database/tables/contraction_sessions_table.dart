@@ -1,7 +1,5 @@
-
+import 'package:bloom/features/tools/data/models/contraction_session_status.dart';
 import 'package:drift/drift.dart';
-
-import 'package:bloom/features/support/features/contraction_tracker/data/models/contraction_session_status.dart';
 
 class ContractionSessionsTable extends Table {
   TextColumn get id => text()();
@@ -10,8 +8,7 @@ class ContractionSessionsTable extends Table {
 
   DateTimeColumn get endedAt => dateTime().nullable()();
 
-  TextColumn get status =>
-      textEnum<ContractionSessionStatus>()();
+  TextColumn get status => textEnum<ContractionSessionStatus>()();
 
   @override
   Set<Column> get primaryKey => {id};

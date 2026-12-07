@@ -1,7 +1,6 @@
-
-import 'package:bloom/core/database/data/daos/support/contraction_dao.dart';
-import 'package:bloom/core/database/data/daos/support/contraction_session_dao.dart';
 import 'package:bloom/core/database/app_database.dart';
+import 'package:bloom/core/database/data/daos/tools/contraction_dao.dart';
+import 'package:bloom/core/database/data/daos/tools/contraction_session_dao.dart';
 import 'package:drift/drift.dart';
 
 import '../models/contraction.dart';
@@ -27,8 +26,7 @@ abstract interface class ContractionLocalDataSource {
   Future<bool> deleteContraction(String id);
 }
 
-class ContractionLocalDataSourceImpl
-    implements ContractionLocalDataSource {
+class ContractionLocalDataSourceImpl implements ContractionLocalDataSource {
   ContractionLocalDataSourceImpl({
     required ContractionSessionDao sessionDao,
     required ContractionDao contractionDao,
@@ -129,8 +127,9 @@ class ContractionLocalDataSourceImpl
   Future<ContractionSession> _toSessionModel(
     ContractionSessionsTableData data,
   ) async {
-    final contractions =
-        await _contractionDao.getContractionsBySession(data.id);
+    final contractions = await _contractionDao.getContractionsBySession(
+      data.id,
+    );
 
     return ContractionSession(
       id: data.id,
@@ -141,9 +140,7 @@ class ContractionLocalDataSourceImpl
     );
   }
 
-  Contraction _toContractionModel(
-    ContractionsTableData data,
-  ) {
+  Contraction _toContractionModel(ContractionsTableData data) {
     return Contraction(
       id: data.id,
       sessionId: data.sessionId,

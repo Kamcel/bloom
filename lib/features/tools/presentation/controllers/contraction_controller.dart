@@ -1,9 +1,8 @@
-
 import 'dart:async';
 
-import 'package:bloom/features/support/features/contraction_tracker/data/models/contraction.dart';
-import 'package:bloom/features/support/features/contraction_tracker/data/models/contraction_session.dart';
-import 'package:bloom/features/support/features/contraction_tracker/presentation/provider/contraction_provider.dart';
+import 'package:bloom/features/tools/data/models/contraction.dart';
+import 'package:bloom/features/tools/data/models/contraction_session.dart';
+import 'package:bloom/features/tools/presentation/provider/contraction_provider.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'contraction_controller.g.dart';
@@ -36,10 +35,7 @@ class ContractionController extends _$ContractionController {
     return _execute(() async {
       final repository = ref.read(contractionRepositoryProvider);
 
-      await repository.completeSession(
-        sessionId: sessionId,
-        endedAt: endedAt,
-      );
+      await repository.completeSession(sessionId: sessionId, endedAt: endedAt);
 
       _invalidateActiveSession();
       _invalidateHistory();
