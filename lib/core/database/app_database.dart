@@ -30,9 +30,10 @@ import 'package:bloom/features/support/features/shared_experience/data/models/ex
 import 'package:bloom/features/support/features/shared_experience/data/models/experience_category.dart';
 import 'package:bloom/features/support/features/shared_experience/data/models/experience_status.dart';
 import 'package:bloom/features/support/features/shared_experience/data/models/experience_sync_status.dart';
+import 'package:bloom/features/tools/baby_movement_tracker/data/models/movement_session_status.dart';
 import 'package:bloom/features/tools/contraction_tracker/data/models/contraction_intensity.dart';
 import 'package:bloom/features/tools/contraction_tracker/data/models/contraction_session_status.dart';
-import 'package:bloom/features/tools/movement_session/data/models/movement_session_status.dart';
+
 import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
 import 'package:path/path.dart' as p;

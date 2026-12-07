@@ -1,9 +1,9 @@
 import 'package:bloom/core/database/providers/database_provider.dart';
-import 'package:bloom/features/tools/movement_session/data/local/baby_movement_local_data_source.dart';
+import 'package:bloom/features/tools/baby_movement_tracker/data/local/baby_movement_local_data_source.dart';
+import 'package:bloom/features/tools/baby_movement_tracker/data/models/movement_session.dart';
 
-import 'package:bloom/features/tools/movement_session/data/models/movement_session.dart';
-import 'package:bloom/features/tools/movement_session/data/repository/baby_movement_repository.dart';
-import 'package:bloom/features/tools/movement_session/data/repository/baby_movement_repository_impl.dart';
+import 'package:bloom/features/tools/baby_movement_tracker/data/repository/baby_movement_repository.dart';
+import 'package:bloom/features/tools/baby_movement_tracker/data/repository/baby_movement_repository_impl.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'baby_movement_provider.g.dart';

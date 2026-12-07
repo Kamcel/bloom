@@ -1,8 +1,9 @@
 import 'dart:async';
 
-import 'package:bloom/features/tools/movement_session/data/models/baby_movement.dart';
-import 'package:bloom/features/tools/movement_session/data/models/movement_session.dart';
-import 'package:bloom/features/tools/movement_session/presentation/provider/baby_movement_provider.dart';
+import 'package:bloom/features/tools/baby_movement_tracker/data/models/baby_movement.dart';
+import 'package:bloom/features/tools/baby_movement_tracker/data/models/movement_session.dart';
+
+import 'package:bloom/features/tools/baby_movement_tracker/presentation/provider/baby_movement_provider.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'baby_movement_controller.g.dart';

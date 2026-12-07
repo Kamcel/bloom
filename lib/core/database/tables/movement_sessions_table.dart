@@ -1,4 +1,5 @@
-import 'package:bloom/features/tools/movement_session/data/models/movement_session_status.dart';
+import 'package:bloom/features/tools/baby_movement_tracker/data/models/movement_session_status.dart';
+
 import 'package:drift/drift.dart';
 
 class MovementSessionsTable extends Table {
