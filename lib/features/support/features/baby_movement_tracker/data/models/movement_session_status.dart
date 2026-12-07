@@ -1,0 +1,5 @@
+
+enum MovementSessionStatus {
+  active,
+  completed,
+}
