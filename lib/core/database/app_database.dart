@@ -1,9 +1,9 @@
 import 'dart:io';
 
 import 'package:bloom/core/database/converters/date_only_convert.dart';
-import 'package:bloom/core/database/data/daos/baby_movement_dao.dart';
+import 'package:bloom/core/database/data/daos/tools/baby_movement_dao.dart';
 import 'package:bloom/core/database/data/daos/mood_dao.dart';
-import 'package:bloom/core/database/data/daos/movement_session_dao.dart';
+import 'package:bloom/core/database/data/daos/tools/movement_session_dao.dart';
 import 'package:bloom/core/database/data/daos/support/calm_session_dao.dart';
 import 'package:bloom/core/database/data/daos/support/experience_submission_dao.dart';
 import 'package:bloom/core/database/data/daos/support/journal_dao.dart';

@@ -1,6 +1,6 @@
 import 'package:bloom/core/database/app_database.dart';
-import 'package:bloom/core/database/data/daos/baby_movement_dao.dart';
-import 'package:bloom/core/database/data/daos/movement_session_dao.dart';
+import 'package:bloom/core/database/data/daos/tools/baby_movement_dao.dart';
+import 'package:bloom/core/database/data/daos/tools/movement_session_dao.dart';
 
 import 'package:drift/drift.dart';
 
