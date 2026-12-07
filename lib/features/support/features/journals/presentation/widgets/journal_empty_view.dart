@@ -22,12 +22,19 @@ class JournalEmptyView extends StatelessWidget {
       ),
       child: Center(
         child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(
-              Icons.auto_stories_outlined,
-              size: 48,
-              color: context.colors.secondary,
+            Image.asset(
+              'assets/images/state_images/bloom_empty.png',
+              fit: BoxFit.contain,
+              height: 200,
+              width: 400,
             ),
+            // Icon(
+            //   Icons.auto_stories_outlined,
+            //   size: 48,
+            //   color: context.colors.secondary,
+            // ),
             const SizedBox(height: AppSpacing.standard),
             Text(
               hasSearch ? 'No matching entries' : 'Your journal starts here',

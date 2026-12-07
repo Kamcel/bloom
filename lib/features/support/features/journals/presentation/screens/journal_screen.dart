@@ -108,7 +108,7 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
             children: [
               const SizedBox(height: AppSpacing.standard),
               JournalHeader(onAdd: _openEditor),
-              const SizedBox(height: AppSpacing.standard),
+              const SizedBox(height: AppSpacing.tight),
               Text(
                 'Your thoughts, always within reach.',
                 style: context.text.bodyMedium?.copyWith(

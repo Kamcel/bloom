@@ -67,21 +67,30 @@ class SupportScreen extends StatelessWidget {
             AppSpacing.breathing,
           ),
           children: [
-            SupportAssessmentCard(onTap: () => _openAssessment(context)),
+            SupportAssessmentCard(
+              onTap: () => _openAssessment(context),
+              imageUrl: 'assets/images/assessment.png',
+            ),
             const SizedBox(height: AppSpacing.group),
-            Text('More ways to feel supported', style: context.text.titleLarge),
+            Text(
+              'More ways to feel supported',
+              style: context.text.headlineMedium,
+            ),
             const SizedBox(height: AppSpacing.standard),
             SupportFeatureGrid(
               children: [
                 SupportFeatureCard(
+                  bgColor: const Color(0xFF6C001B),
                   destination: SupportDestination.journal,
                   onTap: () => _push(context, const JournalScreen()),
                 ),
                 SupportFeatureCard(
+                  bgColor: Colors.teal.withValues(alpha: 0.5),
                   destination: SupportDestination.calmSpace,
                   onTap: () => _push(context, const CalmSpaceScreen()),
                 ),
                 SupportFeatureCard(
+                  bgColor: Colors.cyan.withValues(alpha: 0.5),
                   destination: SupportDestination.moodTracker,
                   onTap: () => _push(
                     context,
@@ -91,6 +100,7 @@ class SupportScreen extends StatelessWidget {
                   ),
                 ),
                 SupportFeatureCard(
+                  bgColor: Colors.purple.withValues(alpha: 0.5),
                   destination: SupportDestination.sharedExperiences,
                   onTap: () => _push(context, const SharedExperiencesScreen()),
                 ),

@@ -11,10 +11,12 @@ class SupportFeatureCard extends StatelessWidget {
     super.key,
     required this.destination,
     required this.onTap,
+    this.bgColor,
   });
 
   final SupportDestination destination;
   final VoidCallback onTap;
+  final Color? bgColor;
 
   @override
   Widget build(BuildContext context) {
@@ -23,7 +25,8 @@ class SupportFeatureCard extends StatelessWidget {
       label: '${destination.title}. ${destination.subtitle}',
       excludeSemantics: true,
       child: Material(
-        color: context.colors.card,
+        color: bgColor,
+        //color: context.colors.card,
         borderRadius: AppRadius.cardAll,
         clipBehavior: Clip.antiAlias,
         child: InkWell(

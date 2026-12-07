@@ -15,7 +15,13 @@ class JournalErrorView extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.error_outline_rounded, size: 40),
+            Image.asset(
+              'assets/images/state_images/bloom_error.png',
+              fit: BoxFit.contain,
+              height: 200,
+              width: 400,
+            ),
+            // const Icon(Icons.error_outline_rounded, size: 40),
             const SizedBox(height: AppSpacing.standard),
             Text(
               'We couldn’t load your journal.',

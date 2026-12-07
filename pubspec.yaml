@@ -98,6 +98,8 @@ flutter:
     - lib/features/my_pregnancy/data/content/
     - assets/images/mood_images/
     - assets/images/state_images/
+    - assets/images/assessment.png
+    - assets/images/calm_space_images/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images
