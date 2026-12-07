@@ -1,4 +1,4 @@
-import 'package:bloom/features/tools/data/models/contraction_intensity.dart';
+import 'package:bloom/features/tools/contraction_tracker/data/models/contraction_intensity.dart';
 import 'package:drift/drift.dart';
 
 import 'contraction_sessions_table.dart';

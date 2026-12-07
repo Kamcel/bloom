@@ -1,8 +1,8 @@
 import 'dart:async';
 
-import 'package:bloom/features/tools/data/models/contraction.dart';
-import 'package:bloom/features/tools/data/models/contraction_session.dart';
-import 'package:bloom/features/tools/presentation/provider/contraction_provider.dart';
+import 'package:bloom/features/tools/contraction_tracker/data/models/contraction.dart';
+import 'package:bloom/features/tools/contraction_tracker/data/models/contraction_session.dart';
+import 'package:bloom/features/tools/contraction_tracker/presentation/provider/contraction_provider.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'contraction_controller.g.dart';

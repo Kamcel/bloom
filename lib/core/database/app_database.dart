@@ -1,7 +1,9 @@
 import 'dart:io';
 
 import 'package:bloom/core/database/converters/date_only_convert.dart';
+import 'package:bloom/core/database/data/daos/baby_movement_dao.dart';
 import 'package:bloom/core/database/data/daos/mood_dao.dart';
+import 'package:bloom/core/database/data/daos/movement_session_dao.dart';
 import 'package:bloom/core/database/data/daos/support/calm_session_dao.dart';
 import 'package:bloom/core/database/data/daos/support/experience_submission_dao.dart';
 import 'package:bloom/core/database/data/daos/support/journal_dao.dart';
@@ -9,12 +11,14 @@ import 'package:bloom/core/database/data/daos/support/shared_experience_dao.dart
 import 'package:bloom/core/database/data/daos/tools/contraction_dao.dart';
 import 'package:bloom/core/database/data/daos/tools/contraction_session_dao.dart';
 import 'package:bloom/core/database/tables/app_settings_table.dart';
+import 'package:bloom/core/database/tables/baby_movements_table.dart';
 import 'package:bloom/core/database/tables/calm_sessions_table.dart';
 import 'package:bloom/core/database/tables/contraction_sessions_table.dart';
 import 'package:bloom/core/database/tables/contractions_table.dart';
 import 'package:bloom/core/database/tables/experience_submissions_table.dart';
 import 'package:bloom/core/database/tables/journal_entries_table.dart';
 import 'package:bloom/core/database/tables/mood_entries_table.dart';
+import 'package:bloom/core/database/tables/movement_sessions_table.dart';
 import 'package:bloom/core/database/tables/pregnancy_table.dart';
 import 'package:bloom/core/database/data/daos/pregnancy_dao.dart';
 import 'package:bloom/core/database/data/daos/settings_dao.dart';
@@ -26,8 +30,9 @@ import 'package:bloom/features/support/features/shared_experience/data/models/ex
 import 'package:bloom/features/support/features/shared_experience/data/models/experience_category.dart';
 import 'package:bloom/features/support/features/shared_experience/data/models/experience_status.dart';
 import 'package:bloom/features/support/features/shared_experience/data/models/experience_sync_status.dart';
-import 'package:bloom/features/tools/data/models/contraction_intensity.dart';
-import 'package:bloom/features/tools/data/models/contraction_session_status.dart';
+import 'package:bloom/features/tools/contraction_tracker/data/models/contraction_intensity.dart';
+import 'package:bloom/features/tools/contraction_tracker/data/models/contraction_session_status.dart';
+import 'package:bloom/features/tools/movement_session/data/models/movement_session_status.dart';
 import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
 import 'package:path/path.dart' as p;
@@ -46,6 +51,8 @@ part 'app_database.g.dart';
     CalmSessionsTable,
     ContractionSessionsTable,
     ContractionsTable,
+    BabyMovementsTable,
+    MovementSessionsTable,
   ],
   daos: [
     SettingsDao,
@@ -57,13 +64,15 @@ part 'app_database.g.dart';
     CalmSessionDao,
     ContractionSessionDao,
     ContractionDao,
+    BabyMovementDao,
+    MovementSessionDao,
   ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? _openConnection());
 
   @override
-  int get schemaVersion => 7;
+  int get schemaVersion => 8;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -93,6 +102,7 @@ class AppDatabase extends _$AppDatabase {
         await m.createTable(contractionSessionsTable);
         await m.createTable(contractionsTable);
       }
+      if (from < 8) {}
     },
     beforeOpen: (details) async {
       await customStatement('PRAGMA foreign_keys = ON');
