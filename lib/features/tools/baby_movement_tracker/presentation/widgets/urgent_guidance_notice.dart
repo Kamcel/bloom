@@ -38,7 +38,7 @@ class UrgentGuidanceNotice extends StatelessWidget {
           Expanded(
             child: Text(
               message,
-              style: textTheme.bodyMedium?.copyWith(
+              style: textTheme.bodySmall?.copyWith(
                 color: AppColor.onUrgentTint,
               ),
             ),

@@ -73,7 +73,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? _openConnection());
 
   @override
-  int get schemaVersion => 8;
+  int get schemaVersion => 9;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -104,6 +104,10 @@ class AppDatabase extends _$AppDatabase {
         await m.createTable(contractionsTable);
       }
       if (from < 8) {}
+      if (from < 9) {
+        await m.createTable(movementSessionsTable);
+        await m.createTable(babyMovementsTable);
+      }
     },
     beforeOpen: (details) async {
       await customStatement('PRAGMA foreign_keys = ON');

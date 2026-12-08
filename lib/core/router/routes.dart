@@ -27,4 +27,5 @@ class Routes {
   static const String supportScreen = '/supportScreen';
   static const String activeContractionScreen = '/activeContractionScreen';
   static const String contractionTrackerScreen = '/contractionTrackerScreen';
+  static const String movementHomeScreen = '/movementHomeScreen';
 }

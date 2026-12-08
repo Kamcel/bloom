@@ -1,78 +1,192 @@
+import 'dart:async';
+
 import 'package:bloom/core/theme/app_dimension.dart';
+import 'package:bloom/features/tools/baby_movement_tracker/data/models/baby_movement.dart';
+import 'package:bloom/features/tools/baby_movement_tracker/data/models/movement_session.dart';
+import 'package:bloom/features/tools/baby_movement_tracker/data/models/movement_session_status.dart';
+import 'package:bloom/features/tools/baby_movement_tracker/presentation/controllers/baby_movement_controller.dart';
+import 'package:bloom/features/tools/baby_movement_tracker/presentation/provider/baby_movement_provider.dart';
 
 import 'package:bloom/features/tools/baby_movement_tracker/presentation/widgets/history_nav_card.dart';
 import 'package:bloom/features/tools/baby_movement_tracker/presentation/widgets/movement_ring_button.dart';
 import 'package:bloom/features/tools/baby_movement_tracker/presentation/widgets/session_stats_card.dart';
 import 'package:bloom/features/tools/baby_movement_tracker/presentation/widgets/urgent_guidance_notice.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:uuid/uuid.dart';
 
-/// Tracker home. Shows the start button, recent summary and history entry.
-/// Standalone: all data comes in through the constructor.
-class MovementHomeScreen extends StatelessWidget {
-  final String? lastSession;
-  final String? lastPeriod;
-  final String? lastTime;
-  final int lastCount;
-  final VoidCallback? onStartSession;
+/// Tracker home. Idle: start a session. Active: record movements, then end.
+/// Watches the active session and reads the controller for every action.
+class MovementHomeScreen extends ConsumerStatefulWidget {
+  const MovementHomeScreen({super.key, this.onOpenHistory});
+
+  /// Called when the History card is tapped. The router decides the route.
   final VoidCallback? onOpenHistory;
-  final VoidCallback? onOpenSettings;
 
-  const MovementHomeScreen({
-    super.key,
-    this.lastSession,
-    this.lastPeriod,
-    this.lastTime,
-    this.lastCount = 0,
-    this.onStartSession,
-    this.onOpenHistory,
-    this.onOpenSettings,
-  });
+  @override
+  ConsumerState<MovementHomeScreen> createState() => _MovementHomeScreenState();
+}
+
+class _MovementHomeScreenState extends ConsumerState<MovementHomeScreen> {
+  static const _uuid = Uuid();
+  Timer? _ticker;
+
+  @override
+  void initState() {
+    super.initState();
+    // Refreshes the displayed duration once a second while a session is active.
+    // The duration itself is always computed from timestamps, never a counter.
+    _ticker = Timer.periodic(const Duration(seconds: 1), (_) {
+      if (mounted) setState(() {});
+    });
+  }
+
+  @override
+  void dispose() {
+    _ticker?.cancel();
+    super.dispose();
+  }
+
+  Future<void> _startSession() async {
+    final now = DateTime.now();
+    final session = MovementSession(
+      id: _uuid.v4(),
+      startedAt: now,
+      status: MovementSessionStatus.active,
+      createdAt: now,
+      updatedAt: now,
+    );
+    await _run(
+      () => ref
+          .read(babyMovementControllerProvider.notifier)
+          .startSession(session),
+    );
+  }
+
+  Future<void> _recordMovement(String sessionId) async {
+    final now = DateTime.now();
+    final movement = BabyMovement(
+      id: _uuid.v4(),
+      sessionId: sessionId,
+      recordedAt: now,
+      createdAt: now,
+      updatedAt: now,
+    );
+    await _run(
+      () => ref
+          .read(babyMovementControllerProvider.notifier)
+          .recordMovement(movement),
+    );
+  }
+
+  Future<void> _endSession(String sessionId) async {
+    await _run(
+      () => ref
+          .read(babyMovementControllerProvider.notifier)
+          .endSession(sessionId: sessionId, endedAt: DateTime.now()),
+    );
+  }
+
+  /// Runs a controller action and shows any BabyMovementException as a snackbar.
+  Future<void> _run(Future<void> Function() action) async {
+    try {
+      await action();
+    } catch (error) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(error.toString())));
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
     final colors = Theme.of(context).colorScheme;
+    final activeAsync = ref.watch(activeBabyMovementSessionProvider);
+    final historyAsync = ref.watch(babyMovementSessionHistoryProvider);
+
     return Scaffold(
       backgroundColor: colors.surface,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
         title: Text(
-          'Baby Movement',
-          style: Theme.of(context).textTheme.titleLarge,
+          activeAsync.value == null ? 'Baby Movement' : 'Session in progress',
+          style: textTheme.titleLarge,
         ),
-        actions: [
-          IconButton(
-            onPressed: onOpenSettings,
-            icon: Icon(Icons.settings_outlined, color: colors.primary),
-          ),
-        ],
       ),
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppInsets.screenHorizontal,
-          ),
-          child: Column(
-            children: [
-              const SizedBox(height: AppSpacing.standard),
-              Expanded(
-                child: Center(child: MovementRingButton(onTap: onStartSession)),
+        child: activeAsync.when(
+          loading: () => const Center(child: CircularProgressIndicator()),
+          error: (error, _) => Center(child: Text(error.toString())),
+          data: (active) {
+            final last = historyAsync.value?.isNotEmpty == true
+                ? historyAsync.value!.first
+                : null;
+            final shown = active ?? last;
+            final lastMovement = shown == null || shown.movements.isEmpty
+                ? null
+                : (List.of(shown.movements)
+                        ..sort((a, b) => a.recordedAt.compareTo(b.recordedAt)))
+                      .last
+                      .recordedAt;
+
+            return Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppInsets.screenHorizontal,
               ),
-              SessionStatsCard(
-                session: lastSession,
-                period: lastPeriod,
-                last: lastTime,
-                count: lastCount,
+              child: Column(
+                children: [
+                  const SizedBox(height: AppSpacing.standard),
+                  Expanded(
+                    child: Center(
+                      child: MovementRingButton(
+                        onTap: active == null
+                            ? _startSession
+                            : () => _recordMovement(active.id),
+                      ),
+                    ),
+                  ),
+                  SessionStatsCard(
+                    session: shown == null
+                        ? null
+                        : _formatDuration(
+                            shown.duration ??
+                                DateTime.now().difference(shown.startedAt),
+                          ),
+                    period: shown == null ? null : _clock(shown.startedAt),
+                    last: lastMovement == null ? null : _clock(lastMovement),
+                    count: shown?.movementCount ?? 0,
+                  ),
+                  const SizedBox(height: AppSpacing.min),
+                  if (active != null)
+                    TextButton(
+                      onPressed: () => _endSession(active.id),
+                      child: Text(
+                        'End session',
+                        style: textTheme.labelLarge?.copyWith(
+                          color: colors.primary,
+                        ),
+                      ),
+                    )
+                  else ...[
+                    HistoryNavCard(onTap: widget.onOpenHistory),
+                    const SizedBox(height: AppSpacing.min),
+                    const UrgentGuidanceNotice(),
+                  ],
+                  const SizedBox(height: AppSpacing.standard),
+                ],
               ),
-              const SizedBox(height: AppSpacing.min),
-              HistoryNavCard(onTap: onOpenHistory),
-              const SizedBox(height: AppSpacing.min),
-              const UrgentGuidanceNotice(),
-              const SizedBox(height: AppSpacing.standard),
-            ],
-          ),
+            );
+          },
         ),
       ),
     );
   }
+
+  String _clock(DateTime t) =>
+      '${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}';
+
+  String _formatDuration(Duration d) =>
+      '${d.inHours}h ${d.inMinutes.remainder(60)}m';
 }

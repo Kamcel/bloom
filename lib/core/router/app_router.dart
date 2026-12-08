@@ -18,13 +18,14 @@ import 'package:bloom/features/support/features/mood_tracker/presentation/screen
 import 'package:bloom/features/support/features/mood_tracker/presentation/screens/mood_history_screen.dart';
 import 'package:bloom/features/support/features/shared_experience/presentation/screens/shared_experiences_screen.dart';
 import 'package:bloom/features/support/screens/support_screen.dart';
+import 'package:bloom/features/tools/baby_movement_tracker/presentation/screens/movement_home_screen.dart';
 import 'package:bloom/features/tools/contraction_tracker/screens/contraction_tracker_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 GoRouter createRouter({String? initialLocation}) {
   return GoRouter(
-    initialLocation: initialLocation ?? Routes.contractionTrackerScreen,
+    initialLocation: initialLocation ?? Routes.movementHomeScreen,
     routes: [
       // Every screen sits inside this shell, so AuthEventListener stays
       // mounted for the whole session. That keeps the auth controller alive
@@ -129,6 +130,10 @@ GoRouter createRouter({String? initialLocation}) {
           GoRoute(
             path: Routes.contractionTrackerScreen,
             builder: (context, state) => const ContractionTrackerScreen(),
+          ),
+          GoRoute(
+            path: Routes.movementHomeScreen,
+            builder: (context, state) => const MovementHomeScreen(),
           ),
         ],
       ),
