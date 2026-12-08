@@ -83,12 +83,12 @@ class MovementSessionDetailsScreen extends ConsumerWidget {
       builder: (dialogContext) => AlertDialog(
         title: const Text('Delete movement'),
         content: const Text(
-          'This movemnet record will be permanently deleted.',
+          'This movement record will be permanently deleted.',
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, false),
-            child: Text('Cancel'),
+            child: const Text('Cancel'),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(dialogContext, true),
@@ -98,7 +98,7 @@ class MovementSessionDetailsScreen extends ConsumerWidget {
       ),
     );
 
-    if (confirmed == null || !context.mounted) return;
+    if (confirmed != true || !context.mounted) return;
 
     try {
       final deleted = await ref
@@ -152,6 +152,7 @@ class MovementSessionDetailsScreen extends ConsumerWidget {
             }
 
             final duration = session.duration ?? Duration.zero;
+
             final movements = [...session.movements]
               ..sort((a, b) => a.recordedAt.compareTo(b.recordedAt));
 
@@ -167,6 +168,7 @@ class MovementSessionDetailsScreen extends ConsumerWidget {
                 ),
                 const SizedBox(height: AppSpacing.group),
 
+                // Session summary
                 Card(
                   child: Padding(
                     padding: AppInsets.card,
@@ -199,6 +201,8 @@ class MovementSessionDetailsScreen extends ConsumerWidget {
                 ),
 
                 const SizedBox(height: AppSpacing.group),
+
+                // Recorded movements
                 Text('Recorded Movements', style: textTheme.titleMedium),
                 const SizedBox(height: AppSpacing.min),
 
@@ -221,6 +225,7 @@ class MovementSessionDetailsScreen extends ConsumerWidget {
                       title: Text('Movement ${index + 1}'),
                       subtitle: Text(_date(movement.recordedAt)),
                       trailing: Row(
+                        mainAxisSize: MainAxisSize.min,
                         children: [
                           Text(
                             _clock(movement.recordedAt),
@@ -250,6 +255,7 @@ class MovementSessionDetailsScreen extends ConsumerWidget {
                     );
                   }),
 
+                // Optional session notes
                 if (session.notes?.isNotEmpty == true) ...[
                   const SizedBox(height: AppSpacing.group),
                   Text('Notes', style: textTheme.titleMedium),
