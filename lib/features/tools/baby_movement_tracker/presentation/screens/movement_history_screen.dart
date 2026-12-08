@@ -1,3 +1,4 @@
+import 'package:bloom/core/router/routes.dart';
 import 'package:bloom/core/theme/app_colors.dart';
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/features/tools/baby_movement_tracker/data/models/movement_session.dart';
@@ -9,6 +10,7 @@ import 'package:bloom/features/tools/baby_movement_tracker/presentation/widgets/
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 /// History of completed sessions. Toggles between a day-grouped list and a 7-day chart.
 /// Watches the completed-history provider; no data is held in the widget.
@@ -97,6 +99,15 @@ class _MovementHistoryScreenState extends ConsumerState<MovementHistoryScreen> {
         return SessionHistoryGroup(
           dateLabel: _dayLabel(day),
           rows: [for (final s in daySessions) _rowFor(s)],
+          onRowTap: (index) {
+            final session = daySessions[index];
+            context.push(
+              Routes.movementSessionDetailsScreen.replaceFirst(
+                ':sessionId',
+                session.id,
+              ),
+            );
+          },
         );
       },
     );
@@ -181,6 +192,15 @@ class _MovementHistoryScreenState extends ConsumerState<MovementHistoryScreen> {
           SessionHistoryGroup(
             dateLabel: _dayLabel(selectedDay),
             rows: [for (final s in daySessions) _rowFor(s)],
+            onRowTap: (index) {
+              final session = daySessions[index];
+              context.push(
+                Routes.movementSessionDetailsScreen.replaceFirst(
+                  ':sessionId',
+                  session.id,
+                ),
+              );
+            },
           ),
       ],
     );

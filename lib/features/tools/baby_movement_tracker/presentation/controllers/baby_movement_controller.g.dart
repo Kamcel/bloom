@@ -20,7 +20,7 @@ final class BabyMovementControllerProvider
         argument: null,
         retry: null,
         name: r'babyMovementControllerProvider',
-        isAutoDispose: true,
+        isAutoDispose: false,
         dependencies: null,
         $allTransitiveDependencies: null,
       );
@@ -34,7 +34,7 @@ final class BabyMovementControllerProvider
 }
 
 String _$babyMovementControllerHash() =>
-    r'587de353f53c2595d23bf8213d9307a9007df3e3';
+    r'b158ade8c04ac34d028da45f20b64d33b1e34eb7';
 
 abstract class _$BabyMovementController extends $AsyncNotifier<void> {
   FutureOr<void> build();

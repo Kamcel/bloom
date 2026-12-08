@@ -18,7 +18,9 @@ import 'package:bloom/features/support/features/mood_tracker/presentation/screen
 import 'package:bloom/features/support/features/mood_tracker/presentation/screens/mood_history_screen.dart';
 import 'package:bloom/features/support/features/shared_experience/presentation/screens/shared_experiences_screen.dart';
 import 'package:bloom/features/support/screens/support_screen.dart';
+import 'package:bloom/features/tools/baby_movement_tracker/presentation/screens/movement_history_screen.dart';
 import 'package:bloom/features/tools/baby_movement_tracker/presentation/screens/movement_home_screen.dart';
+import 'package:bloom/features/tools/baby_movement_tracker/presentation/screens/movement_session_details_screen.dart';
 import 'package:bloom/features/tools/contraction_tracker/screens/contraction_tracker_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -133,7 +135,21 @@ GoRouter createRouter({String? initialLocation}) {
           ),
           GoRoute(
             path: Routes.movementHomeScreen,
-            builder: (context, state) => const MovementHomeScreen(),
+            builder: (context, state) => MovementHomeScreen(
+              onOpenHistory: () => context.push(Routes.movementHistoryScreen),
+            ),
+          ),
+
+          GoRoute(
+            path: Routes.movementHistoryScreen,
+            builder: (context, state) => const MovementHistoryScreen(),
+          ),
+          GoRoute(
+            path: Routes.movementSessionDetailsScreen,
+            builder: (context, state) {
+              final sessionId = state.pathParameters['sessionId']!;
+              return MovementSessionDetailsScreen(sessionId: sessionId);
+            },
           ),
         ],
       ),
