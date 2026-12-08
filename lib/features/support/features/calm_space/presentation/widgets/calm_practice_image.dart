@@ -3,8 +3,6 @@ import 'package:bloom/features/support/features/calm_space/data/models/calm_prac
 import 'package:bloom/features/support/features/calm_space/presentation/utils/calm_practice_presentation.dart';
 import 'package:flutter/material.dart';
 
-/// A practice's picture. Until pictures are added it shows a soft tinted block
-/// with a placeholder icon. Every place that shows a practice uses this.
 class CalmPracticeImage extends StatelessWidget {
   const CalmPracticeImage({
     super.key,
@@ -40,7 +38,7 @@ class CalmPracticeImage extends StatelessWidget {
                 asset,
                 width: width ?? size,
                 height: size,
-                fit: BoxFit.cover,
+                fit: BoxFit.contain,
                 errorBuilder: (context, error, stackTrace) => placeholder,
               ),
             ),

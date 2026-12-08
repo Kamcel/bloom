@@ -6,15 +6,17 @@ import 'package:flutter/material.dart';
 /// How each practice looks. Pictures: set [imageAsset] for a practice and the
 /// placeholder icon is replaced everywhere it appears.
 extension CalmPracticeIdPresentation on CalmPracticeId {
-  /// SWAP: return the picture for each practice once you have them, e.g.
-  /// 'assets/images/calm_images/deep_belly_breathing.png'. While null, the
-  /// placeholder icon below is shown. Remember to add the folder to pubspec.
   String? get imageAsset => switch (this) {
-    CalmPracticeId.deepBellyBreathing => null,
-    CalmPracticeId.bodyScanRelaxation => null,
-    CalmPracticeId.selfCompassion => null,
-    CalmPracticeId.prenatalYogaNidra => null,
-    CalmPracticeId.progressiveMuscleRelaxation => null,
+    CalmPracticeId.deepBellyBreathing =>
+      'assets/images/calm_space_images/deep_belly_breathing.png',
+    CalmPracticeId.bodyScanRelaxation =>
+      'assets/images/calm_space_images/body_scan_relaxation.png',
+    CalmPracticeId.selfCompassion =>
+      'assets/images/calm_space_images/self_compassion.png',
+    CalmPracticeId.prenatalYogaNidra =>
+      'assets/images/calm_space_images/prenatal_yoga_nidra.png',
+    CalmPracticeId.progressiveMuscleRelaxation =>
+      'assets/images/calm_space_images/progressive_muscle_relaxation.png',
   };
 
   /// The placeholder icon.
