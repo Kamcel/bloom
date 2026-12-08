@@ -41,7 +41,7 @@ class PhrRecordDao extends DatabaseAccessor<AppDatabase>
     PhrRecordCategory category,
   ) {
     return (select(phrRecordsTable)
-          ..where((tbl) => tbl.category.equals(category))
+          ..where((tbl) => tbl.category.equalsValue(category))
           ..orderBy([(tbl) => OrderingTerm.desc(tbl.recordDate)]))
         .get();
   }
@@ -50,7 +50,7 @@ class PhrRecordDao extends DatabaseAccessor<AppDatabase>
     PhrRecordCategory category,
   ) {
     return (select(phrRecordsTable)
-          ..where((tbl) => tbl.category.equals(category))
+          ..where((tbl) => tbl.category.equalsValue(category))
           ..orderBy([(tbl) => OrderingTerm.desc(tbl.recordDate)]))
         .watch();
   }
