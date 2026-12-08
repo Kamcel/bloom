@@ -8,6 +8,8 @@ import 'package:bloom/features/tools/phr/presentation/widgets/phr_app_bar.dart';
 import 'package:bloom/features/tools/phr/presentation/widgets/phr_category_card.dart';
 import 'package:bloom/features/tools/phr/presentation/widgets/phr_record_group.dart';
 import 'package:bloom/features/tools/phr/presentation/widgets/phr_state_views.dart';
+
+import 'package:bloom/features/tools/phr/presentation/widgets/phr_ui.dart';
 import 'package:bloom/features/tools/phr/presentation/widgets/phr_upload_flow.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -34,7 +36,7 @@ class PhrHomeScreen extends ConsumerWidget {
         error: (error, stackTrace) =>
             PhrErrorView(onRetry: () => ref.invalidate(phrRecordsProvider)),
         data: (all) => Padding(
-          padding: AppInsets.screenHorizontal,
+          padding: phrScreenInsets,
           child: ListView(
             padding: EdgeInsets.symmetric(vertical: AppSpacing.standard),
             children: [

@@ -7,10 +7,13 @@ import 'package:bloom/features/tools/phr/presentation/screens/phr_record_detail_
 import 'package:bloom/features/tools/phr/presentation/screens/phr_record_form_screen.dart';
 
 import 'package:bloom/features/tools/phr/presentation/widgets/phr_app_bar.dart';
+import 'package:bloom/features/tools/phr/presentation/widgets/phr_record_actions.dart';
 import 'package:bloom/features/tools/phr/presentation/widgets/phr_record_card.dart';
 import 'package:bloom/features/tools/phr/presentation/widgets/phr_record_group.dart';
 import 'package:bloom/features/tools/phr/presentation/widgets/phr_state_views.dart';
+import 'package:bloom/features/tools/phr/presentation/widgets/phr_ui.dart';
 import 'package:bloom/features/tools/phr/presentation/widgets/phr_upload_flow.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -60,7 +63,7 @@ class PhrRecordsScreen extends ConsumerWidget {
           }
 
           return Padding(
-            padding: AppInsets.screenHorizontal,
+            padding: phrScreenInsets,
             child: ListView.separated(
               padding: EdgeInsets.symmetric(vertical: AppSpacing.standard),
               itemCount: items.length,

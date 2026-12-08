@@ -1,7 +1,7 @@
 import 'package:bloom/features/tools/phr/data/models/phr_attachment.dart';
 import 'package:bloom/features/tools/phr/data/models/phr_record.dart';
 import 'package:bloom/features/tools/phr/presentation/controllers/phr_controller.dart';
-import 'package:bloom/features/tools/phr/presentation/widgets/phr_file_service.dart';
+import 'package:bloom/features/tools/phr/presentation/utils/phr_file_service.dart';
 import 'package:bloom/features/tools/phr/presentation/widgets/phr_ui.dart';
 
 import 'package:flutter/material.dart';

@@ -1,3 +1,4 @@
+import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
@@ -14,6 +15,12 @@ const double kPhrButtonHeight = 56;
 
 /// Compact button height used for the dashed upload / view-all buttons.
 const double kPhrCompactButtonHeight = 48;
+
+/// Horizontal screen padding as EdgeInsets.
+/// AppInsets.screenHorizontal is a double, so every PHR screen goes through
+/// this one getter. If your constant is named differently, change it here.
+EdgeInsets get phrScreenInsets =>
+    EdgeInsets.symmetric(horizontal: AppInsets.screenHorizontal);
 
 /// "28 Nov 2026"
 String formatPhrDate(DateTime date) => DateFormat('d MMM yyyy').format(date);

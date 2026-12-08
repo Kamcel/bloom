@@ -1,8 +1,9 @@
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
-import 'package:bloom/features/tools/phr/presentation/widgets/phr_ui.dart';
 
+import 'package:bloom/features/tools/phr/presentation/widgets/phr_ui.dart';
 import 'package:flutter/material.dart';
+
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 /// Header used by every PHR screen: round back button, title, optional actions.
@@ -24,7 +25,7 @@ class PhrAppBar extends StatelessWidget implements PreferredSizeWidget {
         child: SizedBox(
           height: preferredSize.height,
           child: Padding(
-            padding: AppInsets.screenHorizontal,
+            padding: phrScreenInsets,
             child: Row(
               children: [
                 const _BackCircle(),

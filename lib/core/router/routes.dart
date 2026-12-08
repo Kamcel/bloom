@@ -31,4 +31,5 @@ class Routes {
   static const String movementHistoryScreen = '/movementHistoryScreen';
   static const String movementSessionDetailsScreen =
       '/movementSessionDetailsScreen/:sessionId';
+  static const String phrHomeScreen = '/phrHomeScreen';
 }

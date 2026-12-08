@@ -3,16 +3,18 @@ import 'package:bloom/core/theme/app_utils.dart';
 import 'package:bloom/features/tools/phr/data/models/phr_attachment.dart';
 import 'package:bloom/features/tools/phr/data/models/phr_record.dart';
 import 'package:bloom/features/tools/phr/data/models/phr_record_category.dart';
+
 import 'package:bloom/features/tools/phr/presentation/controllers/phr_controller.dart';
+import 'package:bloom/features/tools/phr/presentation/utils/phr_file_service.dart';
 
 import 'package:bloom/features/tools/phr/presentation/widgets/phr_app_bar.dart';
 import 'package:bloom/features/tools/phr/presentation/widgets/phr_attachment_thumb.dart';
-import 'package:bloom/features/tools/phr/presentation/widgets/phr_file_service.dart';
 import 'package:bloom/features/tools/phr/presentation/widgets/phr_record_group.dart';
 import 'package:bloom/features/tools/phr/presentation/widgets/phr_ui.dart';
 import 'package:bloom/features/tools/phr/presentation/widgets/phr_upload_flow.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 /// Create or edit a record.
@@ -249,7 +251,7 @@ class _PhrRecordFormScreenState extends ConsumerState<PhrRecordFormScreen> {
         body: Form(
           key: _formKey,
           child: Padding(
-            padding: AppInsets.screenHorizontal,
+            padding: phrScreenInsets,
             child: ListView(
               padding: EdgeInsets.symmetric(vertical: AppSpacing.standard),
               children: [
@@ -343,7 +345,7 @@ class _PhrRecordFormScreenState extends ConsumerState<PhrRecordFormScreen> {
         ),
         bottomNavigationBar: SafeArea(
           child: Padding(
-            padding: AppInsets.screenHorizontal.add(
+            padding: phrScreenInsets.add(
               EdgeInsets.symmetric(vertical: AppSpacing.standard),
             ),
             child: SizedBox(

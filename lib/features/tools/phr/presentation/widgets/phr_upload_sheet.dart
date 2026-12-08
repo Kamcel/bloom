@@ -2,7 +2,7 @@ import 'package:bloom/core/theme/app_colors.dart';
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
 
-import 'package:bloom/features/tools/phr/presentation/widgets/phr_file_service.dart';
+import 'package:bloom/features/tools/phr/presentation/utils/phr_file_service.dart';
 import 'package:bloom/features/tools/phr/presentation/widgets/phr_ui.dart';
 import 'package:flutter/material.dart';
 
@@ -30,7 +30,7 @@ class _UploadSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: AppInsets.screenHorizontal,
+      padding: EdgeInsets.all(AppSpacing.standard),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,

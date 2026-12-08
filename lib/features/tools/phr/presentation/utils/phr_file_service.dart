@@ -1,7 +1,9 @@
 import 'dart:io';
 
 import 'package:bloom/features/tools/phr/data/models/phr_attachment.dart';
-
+import 'package:file_picker/file_picker.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:open_filex/open_filex.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:uuid/uuid.dart';
@@ -55,8 +57,9 @@ class PhrFileService {
       }
 
       final id = _uuid.v4();
-      final saved = await File(file.path)
-          .copy(p.join(folder.path, '$id$extension'));
+      final saved = await File(file.path).copy(
+        p.join(folder.path, '$id$extension'),
+      );
 
       attachments.add(
         PhrAttachment(
@@ -111,14 +114,14 @@ class PhrFileService {
         return [for (final shot in shots) (path: shot.path, name: shot.name)];
 
       case PhrUploadSource.pdf:
-        final result = await FilePicker.platform.pickFiles(
+        // file_picker 12+: static call, multi-select by default,
+        // returns an empty list when cancelled.
+        final files = await FilePicker.pickFiles(
           type: FileType.custom,
           allowedExtensions: ['pdf'],
-          allowMultiple: true,
         );
-        if (result == null) return [];
         return [
-          for (final file in result.files)
+          for (final file in files)
             if (file.path != null) (path: file.path!, name: file.name),
         ];
     }

@@ -2,8 +2,8 @@ import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
 import 'package:bloom/features/tools/phr/data/models/phr_attachment.dart';
 import 'package:bloom/features/tools/phr/data/models/phr_record.dart';
-import 'package:bloom/features/tools/phr/presentation/controllers/phr_controller.dart';
 
+import 'package:bloom/features/tools/phr/presentation/controllers/phr_controller.dart';
 import 'package:bloom/features/tools/phr/presentation/provider/phr_provider.dart';
 import 'package:bloom/features/tools/phr/presentation/screens/phr_record_form_screen.dart';
 
@@ -16,6 +16,7 @@ import 'package:bloom/features/tools/phr/presentation/widgets/phr_state_views.da
 import 'package:bloom/features/tools/phr/presentation/widgets/phr_ui.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 /// One record in full. Reads `phrRecordByIdProvider`, which the controller
@@ -89,7 +90,7 @@ class _Body extends StatelessWidget {
     final hasDescription = description != null && description.isNotEmpty;
 
     return SingleChildScrollView(
-      padding: AppInsets.screenHorizontal.add(
+      padding: phrScreenInsets.add(
         EdgeInsets.symmetric(vertical: AppSpacing.standard),
       ),
       child: Column(

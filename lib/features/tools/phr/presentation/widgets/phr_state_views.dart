@@ -1,7 +1,9 @@
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
+
+import 'package:bloom/features/tools/phr/presentation/widgets/phr_ui.dart';
 import 'package:flutter/material.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 class PhrEmptyView extends StatelessWidget {
@@ -24,7 +26,7 @@ class PhrEmptyView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Center(
       child: Padding(
-        padding: AppInsets.screenHorizontal,
+        padding: phrScreenInsets,
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
