@@ -1,5 +1,4 @@
-
-import 'package:bloom/features/tools/phr/data/local/phr_local_data_source.dart';
+import 'package:bloom/features/tools/phr/data/locals/phr_local_data_source.dart';
 import 'package:bloom/features/tools/phr/data/models/phr_attachment.dart';
 import 'package:bloom/features/tools/phr/data/models/phr_record.dart';
 import 'package:bloom/features/tools/phr/data/models/phr_record_category.dart';
@@ -7,9 +6,8 @@ import 'package:bloom/features/tools/phr/data/models/phr_record_category.dart';
 import 'phr_repository.dart';
 
 class PhrRepositoryImpl implements PhrRepository {
-  const PhrRepositoryImpl({
-    required PhrLocalDataSource localDataSource,
-  }) : _localDataSource = localDataSource;
+  const PhrRepositoryImpl({required PhrLocalDataSource localDataSource})
+    : _localDataSource = localDataSource;
 
   final PhrLocalDataSource _localDataSource;
 
@@ -34,16 +32,12 @@ class PhrRepositoryImpl implements PhrRepository {
   }
 
   @override
-  Future<List<PhrRecord>> getRecordsByCategory(
-    PhrRecordCategory category,
-  ) {
+  Future<List<PhrRecord>> getRecordsByCategory(PhrRecordCategory category) {
     return _localDataSource.getRecordsByCategory(category);
   }
 
   @override
-  Stream<List<PhrRecord>> watchRecordsByCategory(
-    PhrRecordCategory category,
-  ) {
+  Stream<List<PhrRecord>> watchRecordsByCategory(PhrRecordCategory category) {
     return _localDataSource.watchRecordsByCategory(category);
   }
 
@@ -58,9 +52,7 @@ class PhrRepositoryImpl implements PhrRepository {
   }
 
   @override
-  Future<List<PhrAttachment>> getAttachmentsByRecord(
-    String recordId,
-  ) {
+  Future<List<PhrAttachment>> getAttachmentsByRecord(String recordId) {
     return _localDataSource.getAttachmentsByRecord(recordId);
   }
 

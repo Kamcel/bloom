@@ -1,4 +1,3 @@
-
 import 'package:bloom/core/database/app_database.dart';
 import 'package:bloom/core/database/tables/phr_attachments_table.dart';
 import 'package:bloom/core/database/tables/phr_records_table.dart';
@@ -7,12 +6,7 @@ import 'package:drift/drift.dart';
 
 part 'phr_record_dao.g.dart';
 
-@DriftAccessor(
-  tables: [
-    PhrRecordsTable,
-    PhrAttachmentsTable,
-  ],
-)
+@DriftAccessor(tables: [PhrRecordsTable, PhrAttachmentsTable])
 class PhrRecordDao extends DatabaseAccessor<AppDatabase>
     with _$PhrRecordDaoMixin {
   PhrRecordDao(super.db);
@@ -32,19 +26,15 @@ class PhrRecordDao extends DatabaseAccessor<AppDatabase>
   }
 
   Future<List<PhrRecordsTableData>> getAllRecords() {
-    return (select(phrRecordsTable)
-          ..orderBy([
-            (tbl) => OrderingTerm.desc(tbl.recordDate),
-          ]))
-        .get();
+    return (select(
+      phrRecordsTable,
+    )..orderBy([(tbl) => OrderingTerm.desc(tbl.recordDate)])).get();
   }
 
   Stream<List<PhrRecordsTableData>> watchAllRecords() {
-    return (select(phrRecordsTable)
-          ..orderBy([
-            (tbl) => OrderingTerm.desc(tbl.recordDate),
-          ]))
-        .watch();
+    return (select(
+      phrRecordsTable,
+    )..orderBy([(tbl) => OrderingTerm.desc(tbl.recordDate)])).watch();
   }
 
   Future<List<PhrRecordsTableData>> getRecordsByCategory(
@@ -52,9 +42,7 @@ class PhrRecordDao extends DatabaseAccessor<AppDatabase>
   ) {
     return (select(phrRecordsTable)
           ..where((tbl) => tbl.category.equals(category))
-          ..orderBy([
-            (tbl) => OrderingTerm.desc(tbl.recordDate),
-          ]))
+          ..orderBy([(tbl) => OrderingTerm.desc(tbl.recordDate)]))
         .get();
   }
 
@@ -63,9 +51,7 @@ class PhrRecordDao extends DatabaseAccessor<AppDatabase>
   ) {
     return (select(phrRecordsTable)
           ..where((tbl) => tbl.category.equals(category))
-          ..orderBy([
-            (tbl) => OrderingTerm.desc(tbl.recordDate),
-          ]))
+          ..orderBy([(tbl) => OrderingTerm.desc(tbl.recordDate)]))
         .watch();
   }
 
@@ -73,14 +59,15 @@ class PhrRecordDao extends DatabaseAccessor<AppDatabase>
     required String id,
     required PhrRecordsTableCompanion record,
   }) async {
-    final rows = await (update(
-      phrRecordsTable,
-    )..where((tbl) => tbl.id.equals(id))).write(
-      record.copyWith(
-        id: const Value.absent(),
-        createdAt: const Value.absent(),
-      ),
-    );
+    final rows =
+        await (update(
+          phrRecordsTable,
+        )..where((tbl) => tbl.id.equals(id))).write(
+          record.copyWith(
+            id: const Value.absent(),
+            createdAt: const Value.absent(),
+          ),
+        );
 
     return rows > 0;
   }
@@ -97,9 +84,7 @@ class PhrRecordDao extends DatabaseAccessor<AppDatabase>
   // ATTACHMENTS
   // --------------------------------------------------
 
-  Future<void> insertAttachment(
-    PhrAttachmentsTableCompanion attachment,
-  ) {
+  Future<void> insertAttachment(PhrAttachmentsTableCompanion attachment) {
     return into(phrAttachmentsTable).insert(attachment);
   }
 
@@ -114,9 +99,7 @@ class PhrRecordDao extends DatabaseAccessor<AppDatabase>
   ) {
     return (select(phrAttachmentsTable)
           ..where((tbl) => tbl.recordId.equals(recordId))
-          ..orderBy([
-            (tbl) => OrderingTerm.asc(tbl.createdAt),
-          ]))
+          ..orderBy([(tbl) => OrderingTerm.asc(tbl.createdAt)]))
         .get();
   }
 
@@ -125,9 +108,7 @@ class PhrRecordDao extends DatabaseAccessor<AppDatabase>
   ) {
     return (select(phrAttachmentsTable)
           ..where((tbl) => tbl.recordId.equals(recordId))
-          ..orderBy([
-            (tbl) => OrderingTerm.asc(tbl.createdAt),
-          ]))
+          ..orderBy([(tbl) => OrderingTerm.asc(tbl.createdAt)]))
         .watch();
   }
 
@@ -135,15 +116,16 @@ class PhrRecordDao extends DatabaseAccessor<AppDatabase>
     required String id,
     required PhrAttachmentsTableCompanion attachment,
   }) async {
-    final rows = await (update(
-      phrAttachmentsTable,
-    )..where((tbl) => tbl.id.equals(id))).write(
-      attachment.copyWith(
-        id: const Value.absent(),
-        recordId: const Value.absent(),
-        createdAt: const Value.absent(),
-      ),
-    );
+    final rows =
+        await (update(
+          phrAttachmentsTable,
+        )..where((tbl) => tbl.id.equals(id))).write(
+          attachment.copyWith(
+            id: const Value.absent(),
+            recordId: const Value.absent(),
+            createdAt: const Value.absent(),
+          ),
+        );
 
     return rows > 0;
   }

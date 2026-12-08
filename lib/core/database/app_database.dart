@@ -10,6 +10,7 @@ import 'package:bloom/core/database/data/daos/support/journal_dao.dart';
 import 'package:bloom/core/database/data/daos/support/shared_experience_dao.dart';
 import 'package:bloom/core/database/data/daos/tools/contraction_dao.dart';
 import 'package:bloom/core/database/data/daos/tools/contraction_session_dao.dart';
+import 'package:bloom/core/database/data/daos/tools/phr_record_dao.dart';
 import 'package:bloom/core/database/tables/app_settings_table.dart';
 import 'package:bloom/core/database/tables/baby_movements_table.dart';
 import 'package:bloom/core/database/tables/calm_sessions_table.dart';
@@ -19,6 +20,8 @@ import 'package:bloom/core/database/tables/experience_submissions_table.dart';
 import 'package:bloom/core/database/tables/journal_entries_table.dart';
 import 'package:bloom/core/database/tables/mood_entries_table.dart';
 import 'package:bloom/core/database/tables/movement_sessions_table.dart';
+import 'package:bloom/core/database/tables/phr_attachments_table.dart';
+import 'package:bloom/core/database/tables/phr_records_table.dart';
 import 'package:bloom/core/database/tables/pregnancy_table.dart';
 import 'package:bloom/core/database/data/daos/pregnancy_dao.dart';
 import 'package:bloom/core/database/data/daos/settings_dao.dart';
@@ -33,6 +36,7 @@ import 'package:bloom/features/support/features/shared_experience/data/models/ex
 import 'package:bloom/features/tools/baby_movement_tracker/data/models/movement_session_status.dart';
 import 'package:bloom/features/tools/contraction_tracker/data/models/contraction_intensity.dart';
 import 'package:bloom/features/tools/contraction_tracker/data/models/contraction_session_status.dart';
+import 'package:bloom/features/tools/phr/data/models/phr_record_category.dart';
 
 import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
@@ -54,6 +58,8 @@ part 'app_database.g.dart';
     ContractionsTable,
     BabyMovementsTable,
     MovementSessionsTable,
+    PhrAttachmentsTable,
+    PhrRecordsTable,
   ],
   daos: [
     SettingsDao,
@@ -67,13 +73,14 @@ part 'app_database.g.dart';
     ContractionDao,
     BabyMovementDao,
     MovementSessionDao,
+    PhrRecordDao,
   ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? _openConnection());
 
   @override
-  int get schemaVersion => 9;
+  int get schemaVersion => 10;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -107,6 +114,10 @@ class AppDatabase extends _$AppDatabase {
       if (from < 9) {
         await m.createTable(movementSessionsTable);
         await m.createTable(babyMovementsTable);
+      }
+      if (from < 10) {
+        await m.createTable(phrRecordsTable);
+        await m.createTable(phrAttachmentsTable);
       }
     },
     beforeOpen: (details) async {

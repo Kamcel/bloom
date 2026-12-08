@@ -1,6 +1,5 @@
-
-import 'package:bloom/core/database/data/daos/phr_record_dao.dart';
 import 'package:bloom/core/database/app_database.dart';
+import 'package:bloom/core/database/data/daos/tools/phr_record_dao.dart';
 import 'package:bloom/features/tools/phr/data/models/phr_attachment.dart';
 import 'package:bloom/features/tools/phr/data/models/phr_record.dart';
 import 'package:bloom/features/tools/phr/data/models/phr_record_category.dart';
@@ -15,21 +14,15 @@ abstract interface class PhrLocalDataSource {
 
   Stream<List<PhrRecord>> watchAllRecords();
 
-  Future<List<PhrRecord>> getRecordsByCategory(
-    PhrRecordCategory category,
-  );
+  Future<List<PhrRecord>> getRecordsByCategory(PhrRecordCategory category);
 
-  Stream<List<PhrRecord>> watchRecordsByCategory(
-    PhrRecordCategory category,
-  );
+  Stream<List<PhrRecord>> watchRecordsByCategory(PhrRecordCategory category);
 
   Future<bool> updateRecord(PhrRecord record);
 
   Future<bool> deleteRecord(String id);
 
-  Future<List<PhrAttachment>> getAttachmentsByRecord(
-    String recordId,
-  );
+  Future<List<PhrAttachment>> getAttachmentsByRecord(String recordId);
 
   Future<void> addAttachment(PhrAttachment attachment);
 
@@ -39,9 +32,8 @@ abstract interface class PhrLocalDataSource {
 }
 
 class PhrLocalDataSourceImpl implements PhrLocalDataSource {
-  PhrLocalDataSourceImpl({
-    required PhrRecordDao recordDao,
-  }) : _recordDao = recordDao;
+  PhrLocalDataSourceImpl({required PhrRecordDao recordDao})
+    : _recordDao = recordDao;
 
   final PhrRecordDao _recordDao;
 
@@ -113,14 +105,10 @@ class PhrLocalDataSourceImpl implements PhrLocalDataSource {
   }
 
   @override
-  Stream<List<PhrRecord>> watchRecordsByCategory(
-    PhrRecordCategory category,
-  ) {
-    return _recordDao
-        .watchRecordsByCategory(category)
-        .asyncMap((records) {
-          return Future.wait(records.map(_toRecordModel));
-        });
+  Stream<List<PhrRecord>> watchRecordsByCategory(PhrRecordCategory category) {
+    return _recordDao.watchRecordsByCategory(category).asyncMap((records) {
+      return Future.wait(records.map(_toRecordModel));
+    });
   }
 
   // UPDATE
@@ -149,9 +137,7 @@ class PhrLocalDataSourceImpl implements PhrLocalDataSource {
   // ATTACHMENTS
 
   @override
-  Future<List<PhrAttachment>> getAttachmentsByRecord(
-    String recordId,
-  ) async {
+  Future<List<PhrAttachment>> getAttachmentsByRecord(String recordId) async {
     final results = await _recordDao.getAttachmentsByRecord(recordId);
 
     return results.map(_toAttachmentModel).toList();
@@ -192,9 +178,7 @@ class PhrLocalDataSourceImpl implements PhrLocalDataSource {
 
   // MODEL MAPPERS
 
-  Future<PhrRecord> _toRecordModel(
-    PhrRecordsTableData data,
-  ) async {
+  Future<PhrRecord> _toRecordModel(PhrRecordsTableData data) async {
     final attachments = await getAttachmentsByRecord(data.id);
 
     return PhrRecord(
@@ -209,9 +193,7 @@ class PhrLocalDataSourceImpl implements PhrLocalDataSource {
     );
   }
 
-  PhrAttachment _toAttachmentModel(
-    PhrAttachmentsTableData data,
-  ) {
+  PhrAttachment _toAttachmentModel(PhrAttachmentsTableData data) {
     return PhrAttachment(
       id: data.id,
       recordId: data.recordId,

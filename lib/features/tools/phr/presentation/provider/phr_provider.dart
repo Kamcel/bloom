@@ -1,6 +1,5 @@
-
 import 'package:bloom/core/database/providers/database_provider.dart';
-import 'package:bloom/features/tools/phr/data/local/phr_local_data_source.dart';
+import 'package:bloom/features/tools/phr/data/locals/phr_local_data_source.dart';
 import 'package:bloom/features/tools/phr/data/models/phr_record.dart';
 import 'package:bloom/features/tools/phr/data/models/phr_record_category.dart';
 import 'package:bloom/features/tools/phr/data/repository/phr_repository.dart';
@@ -14,9 +13,7 @@ part 'phr_provider.g.dart';
 PhrLocalDataSource phrLocalDataSource(Ref ref) {
   final database = ref.watch(appDatabaseProvider);
 
-  return PhrLocalDataSourceImpl(
-    recordDao: database.phrRecordDao,
-  );
+  return PhrLocalDataSourceImpl(recordDao: database.phrRecordDao);
 }
 
 /// Provides the PHR repository.
@@ -24,9 +21,7 @@ PhrLocalDataSource phrLocalDataSource(Ref ref) {
 PhrRepository phrRepository(Ref ref) {
   final localDataSource = ref.watch(phrLocalDataSourceProvider);
 
-  return PhrRepositoryImpl(
-    localDataSource: localDataSource,
-  );
+  return PhrRepositoryImpl(localDataSource: localDataSource);
 }
 
 /// Watches all health records.
