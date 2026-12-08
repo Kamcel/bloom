@@ -1,5 +1,6 @@
-
 import 'package:bloom/core/theme/app_dimension.dart';
+import 'package:bloom/features/tools/baby_movement_tracker/data/models/baby_movement.dart';
+import 'package:bloom/features/tools/baby_movement_tracker/presentation/controllers/baby_movement_controller.dart';
 import 'package:bloom/features/tools/baby_movement_tracker/presentation/provider/baby_movement_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -7,28 +8,130 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 class MovementSessionDetailsScreen extends ConsumerWidget {
   final String sessionId;
 
-  const MovementSessionDetailsScreen({
-    super.key,
-    required this.sessionId,
-  });
+  const MovementSessionDetailsScreen({super.key, required this.sessionId});
 
   String _clock(DateTime date) =>
       '${date.hour.toString().padLeft(2, '0')}:'
       '${date.minute.toString().padLeft(2, '0')}';
 
-  String _date(DateTime date) =>
-      '${date.day}/${date.month}/${date.year}';
+  String _date(DateTime date) => '${date.day}/${date.month}/${date.year}';
 
   String _duration(Duration duration) =>
       '${duration.inHours}h ${duration.inMinutes.remainder(60)}m';
+
+  Future<void> _editMovement(
+    BuildContext context,
+    WidgetRef ref,
+    BabyMovement movement,
+  ) async {
+    final current = movement.recordedAt;
+
+    final date = await showDatePicker(
+      context: context,
+      initialDate: current,
+      firstDate: DateTime(2000),
+      lastDate: DateTime(2100),
+    );
+
+    if (date == null || !context.mounted) return;
+
+    final time = await showTimePicker(
+      context: context,
+      initialTime: TimeOfDay.fromDateTime(current),
+    );
+
+    if (time == null || !context.mounted) return;
+
+    final updatedAt = DateTime.now();
+
+    final updatedMovement = movement.copyWith(
+      recordedAt: DateTime(
+        date.year,
+        date.month,
+        date.day,
+        time.hour,
+        time.minute,
+      ),
+      updatedAt: updatedAt,
+    );
+
+    try {
+      await ref
+          .read(babyMovementControllerProvider.notifier)
+          .updateMovement(updatedMovement);
+
+      if (!context.mounted) return;
+
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('Movement updated')));
+    } catch (error) {
+      if (!context.mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Could not update movement: $error')),
+      );
+    }
+  }
+
+  Future<void> _deleteMovement(
+    BuildContext context,
+    WidgetRef ref,
+    BabyMovement movement,
+  ) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Delete movement'),
+        content: const Text(
+          'This movemnet record will be permanently deleted.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: const Text('Delete'),
+          ),
+        ],
+      ),
+    );
+
+    if (confirmed == null || !context.mounted) return;
+
+    try {
+      final deleted = await ref
+          .read(babyMovementControllerProvider.notifier)
+          .deleteMovement(
+            sessionId: movement.sessionId,
+            movementId: movement.id,
+          );
+
+      if (!context.mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            deleted ? 'Movement deleted' : 'Movement could not be found',
+          ),
+        ),
+      );
+    } catch (error) {
+      if (!context.mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Could not delete movement: $error')),
+      );
+    }
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final colors = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
 
-    final sessionAsync =
-        ref.watch(babyMovementSessionByIdProvider(sessionId));
+    final sessionAsync = ref.watch(babyMovementSessionByIdProvider(sessionId));
 
     return Scaffold(
       backgroundColor: colors.surface,
@@ -39,10 +142,8 @@ class MovementSessionDetailsScreen extends ConsumerWidget {
       ),
       body: SafeArea(
         child: sessionAsync.when(
-          loading: () =>
-              const Center(child: CircularProgressIndicator()),
-          error: (error, _) =>
-              Center(child: Text(error.toString())),
+          loading: () => const Center(child: CircularProgressIndicator()),
+          error: (error, _) => Center(child: Text(error.toString())),
           data: (session) {
             if (session == null) {
               return const Center(
@@ -52,19 +153,12 @@ class MovementSessionDetailsScreen extends ConsumerWidget {
 
             final duration = session.duration ?? Duration.zero;
             final movements = [...session.movements]
-              ..sort(
-                (a, b) => a.recordedAt.compareTo(b.recordedAt),
-              );
+              ..sort((a, b) => a.recordedAt.compareTo(b.recordedAt));
 
             return ListView(
-              padding: const EdgeInsets.all(
-                AppInsets.screenHorizontal,
-              ),
+              padding: const EdgeInsets.all(AppInsets.screenHorizontal),
               children: [
-                Text(
-                  _date(session.startedAt),
-                  style: textTheme.titleLarge,
-                ),
+                Text(_date(session.startedAt), style: textTheme.titleLarge),
                 const SizedBox(height: AppSpacing.min),
                 Text(
                   '${_clock(session.startedAt)}'
@@ -79,10 +173,7 @@ class MovementSessionDetailsScreen extends ConsumerWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          'Session Summary',
-                          style: textTheme.titleMedium,
-                        ),
+                        Text('Session Summary', style: textTheme.titleMedium),
                         const SizedBox(height: AppSpacing.standard),
                         _SummaryRow(
                           label: 'Movements recorded',
@@ -108,10 +199,7 @@ class MovementSessionDetailsScreen extends ConsumerWidget {
                 ),
 
                 const SizedBox(height: AppSpacing.group),
-                Text(
-                  'Recorded Movements',
-                  style: textTheme.titleMedium,
-                ),
+                Text('Recorded Movements', style: textTheme.titleMedium),
                 const SizedBox(height: AppSpacing.min),
 
                 if (movements.isEmpty)
@@ -132,9 +220,32 @@ class MovementSessionDetailsScreen extends ConsumerWidget {
                       ),
                       title: Text('Movement ${index + 1}'),
                       subtitle: Text(_date(movement.recordedAt)),
-                      trailing: Text(
-                        _clock(movement.recordedAt),
-                        style: textTheme.titleSmall,
+                      trailing: Row(
+                        children: [
+                          Text(
+                            _clock(movement.recordedAt),
+                            style: textTheme.titleSmall,
+                          ),
+                          PopupMenuButton<String>(
+                            onSelected: (action) {
+                              if (action == 'edit') {
+                                _editMovement(context, ref, movement);
+                              } else if (action == 'delete') {
+                                _deleteMovement(context, ref, movement);
+                              }
+                            },
+                            itemBuilder: (context) => const [
+                              PopupMenuItem(
+                                value: 'edit',
+                                child: Text('Edit time'),
+                              ),
+                              PopupMenuItem(
+                                value: 'delete',
+                                child: Text('Delete movement'),
+                              ),
+                            ],
+                          ),
+                        ],
                       ),
                     );
                   }),
@@ -163,10 +274,7 @@ class _SummaryRow extends StatelessWidget {
   final String label;
   final String value;
 
-  const _SummaryRow({
-    required this.label,
-    required this.value,
-  });
+  const _SummaryRow({required this.label, required this.value});
 
   @override
   Widget build(BuildContext context) {
@@ -181,9 +289,7 @@ class _SummaryRow extends StatelessWidget {
           Text(label, style: textTheme.bodyMedium),
           Text(
             value,
-            style: textTheme.titleSmall?.copyWith(
-              color: colors.onSurface,
-            ),
+            style: textTheme.titleSmall?.copyWith(color: colors.onSurface),
           ),
         ],
       ),

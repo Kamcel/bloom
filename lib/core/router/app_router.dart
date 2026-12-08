@@ -147,7 +147,7 @@ GoRouter createRouter({String? initialLocation}) {
           GoRoute(
             path: Routes.movementSessionDetailsScreen,
             builder: (context, state) {
-              final sessionId = state.pathParameters['sessionId']!;
+              final sessionId = state.pathParameters['sessionId'] ?? '';
               return MovementSessionDetailsScreen(sessionId: sessionId);
             },
           ),
