@@ -6991,6 +6991,686 @@ class PhrAttachmentsTableCompanion
   }
 }
 
+class $SafetyCircleContactsTableTable extends SafetyCircleContactsTable
+    with
+        TableInfo<
+          $SafetyCircleContactsTableTable,
+          SafetyCircleContactsTableData
+        > {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SafetyCircleContactsTableTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<SafetyCircleSlot, String> slot =
+      GeneratedColumn<String>(
+        'slot',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      ).withConverter<SafetyCircleSlot>(
+        $SafetyCircleContactsTableTable.$converterslot,
+      );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _phoneNumberMeta = const VerificationMeta(
+    'phoneNumber',
+  );
+  @override
+  late final GeneratedColumn<String> phoneNumber = GeneratedColumn<String>(
+    'phone_number',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _addressMeta = const VerificationMeta(
+    'address',
+  );
+  @override
+  late final GeneratedColumn<String> address = GeneratedColumn<String>(
+    'address',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _townMeta = const VerificationMeta('town');
+  @override
+  late final GeneratedColumn<String> town = GeneratedColumn<String>(
+    'town',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _lgaMeta = const VerificationMeta('lga');
+  @override
+  late final GeneratedColumn<String> lga = GeneratedColumn<String>(
+    'lga',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _isOpen24HoursMeta = const VerificationMeta(
+    'isOpen24Hours',
+  );
+  @override
+  late final GeneratedColumn<bool> isOpen24Hours = GeneratedColumn<bool>(
+    'is_open24_hours',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_open24_hours" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _isHiddenMeta = const VerificationMeta(
+    'isHidden',
+  );
+  @override
+  late final GeneratedColumn<bool> isHidden = GeneratedColumn<bool>(
+    'is_hidden',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_hidden" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    slot,
+    name,
+    phoneNumber,
+    address,
+    town,
+    lga,
+    isOpen24Hours,
+    isHidden,
+    createdAt,
+    updatedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'safety_circle_contacts_table';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<SafetyCircleContactsTableData> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('phone_number')) {
+      context.handle(
+        _phoneNumberMeta,
+        phoneNumber.isAcceptableOrUnknown(
+          data['phone_number']!,
+          _phoneNumberMeta,
+        ),
+      );
+    }
+    if (data.containsKey('address')) {
+      context.handle(
+        _addressMeta,
+        address.isAcceptableOrUnknown(data['address']!, _addressMeta),
+      );
+    }
+    if (data.containsKey('town')) {
+      context.handle(
+        _townMeta,
+        town.isAcceptableOrUnknown(data['town']!, _townMeta),
+      );
+    }
+    if (data.containsKey('lga')) {
+      context.handle(
+        _lgaMeta,
+        lga.isAcceptableOrUnknown(data['lga']!, _lgaMeta),
+      );
+    }
+    if (data.containsKey('is_open24_hours')) {
+      context.handle(
+        _isOpen24HoursMeta,
+        isOpen24Hours.isAcceptableOrUnknown(
+          data['is_open24_hours']!,
+          _isOpen24HoursMeta,
+        ),
+      );
+    }
+    if (data.containsKey('is_hidden')) {
+      context.handle(
+        _isHiddenMeta,
+        isHidden.isAcceptableOrUnknown(data['is_hidden']!, _isHiddenMeta),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  SafetyCircleContactsTableData map(
+    Map<String, dynamic> data, {
+    String? tablePrefix,
+  }) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SafetyCircleContactsTableData(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      slot: $SafetyCircleContactsTableTable.$converterslot.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}slot'],
+        )!,
+      ),
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      )!,
+      phoneNumber: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}phone_number'],
+      ),
+      address: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}address'],
+      ),
+      town: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}town'],
+      ),
+      lga: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}lga'],
+      ),
+      isOpen24Hours: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_open24_hours'],
+      )!,
+      isHidden: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_hidden'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $SafetyCircleContactsTableTable createAlias(String alias) {
+    return $SafetyCircleContactsTableTable(attachedDatabase, alias);
+  }
+
+  static JsonTypeConverter2<SafetyCircleSlot, String, String> $converterslot =
+      const EnumNameConverter<SafetyCircleSlot>(SafetyCircleSlot.values);
+}
+
+class SafetyCircleContactsTableData extends DataClass
+    implements Insertable<SafetyCircleContactsTableData> {
+  final String id;
+  final SafetyCircleSlot slot;
+  final String name;
+  final String? phoneNumber;
+  final String? address;
+  final String? town;
+  final String? lga;
+  final bool isOpen24Hours;
+  final bool isHidden;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  const SafetyCircleContactsTableData({
+    required this.id,
+    required this.slot,
+    required this.name,
+    this.phoneNumber,
+    this.address,
+    this.town,
+    this.lga,
+    required this.isOpen24Hours,
+    required this.isHidden,
+    required this.createdAt,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    {
+      map['slot'] = Variable<String>(
+        $SafetyCircleContactsTableTable.$converterslot.toSql(slot),
+      );
+    }
+    map['name'] = Variable<String>(name);
+    if (!nullToAbsent || phoneNumber != null) {
+      map['phone_number'] = Variable<String>(phoneNumber);
+    }
+    if (!nullToAbsent || address != null) {
+      map['address'] = Variable<String>(address);
+    }
+    if (!nullToAbsent || town != null) {
+      map['town'] = Variable<String>(town);
+    }
+    if (!nullToAbsent || lga != null) {
+      map['lga'] = Variable<String>(lga);
+    }
+    map['is_open24_hours'] = Variable<bool>(isOpen24Hours);
+    map['is_hidden'] = Variable<bool>(isHidden);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    return map;
+  }
+
+  SafetyCircleContactsTableCompanion toCompanion(bool nullToAbsent) {
+    return SafetyCircleContactsTableCompanion(
+      id: Value(id),
+      slot: Value(slot),
+      name: Value(name),
+      phoneNumber: phoneNumber == null && nullToAbsent
+          ? const Value.absent()
+          : Value(phoneNumber),
+      address: address == null && nullToAbsent
+          ? const Value.absent()
+          : Value(address),
+      town: town == null && nullToAbsent ? const Value.absent() : Value(town),
+      lga: lga == null && nullToAbsent ? const Value.absent() : Value(lga),
+      isOpen24Hours: Value(isOpen24Hours),
+      isHidden: Value(isHidden),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory SafetyCircleContactsTableData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return SafetyCircleContactsTableData(
+      id: serializer.fromJson<String>(json['id']),
+      slot: $SafetyCircleContactsTableTable.$converterslot.fromJson(
+        serializer.fromJson<String>(json['slot']),
+      ),
+      name: serializer.fromJson<String>(json['name']),
+      phoneNumber: serializer.fromJson<String?>(json['phoneNumber']),
+      address: serializer.fromJson<String?>(json['address']),
+      town: serializer.fromJson<String?>(json['town']),
+      lga: serializer.fromJson<String?>(json['lga']),
+      isOpen24Hours: serializer.fromJson<bool>(json['isOpen24Hours']),
+      isHidden: serializer.fromJson<bool>(json['isHidden']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'slot': serializer.toJson<String>(
+        $SafetyCircleContactsTableTable.$converterslot.toJson(slot),
+      ),
+      'name': serializer.toJson<String>(name),
+      'phoneNumber': serializer.toJson<String?>(phoneNumber),
+      'address': serializer.toJson<String?>(address),
+      'town': serializer.toJson<String?>(town),
+      'lga': serializer.toJson<String?>(lga),
+      'isOpen24Hours': serializer.toJson<bool>(isOpen24Hours),
+      'isHidden': serializer.toJson<bool>(isHidden),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+    };
+  }
+
+  SafetyCircleContactsTableData copyWith({
+    String? id,
+    SafetyCircleSlot? slot,
+    String? name,
+    Value<String?> phoneNumber = const Value.absent(),
+    Value<String?> address = const Value.absent(),
+    Value<String?> town = const Value.absent(),
+    Value<String?> lga = const Value.absent(),
+    bool? isOpen24Hours,
+    bool? isHidden,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+  }) => SafetyCircleContactsTableData(
+    id: id ?? this.id,
+    slot: slot ?? this.slot,
+    name: name ?? this.name,
+    phoneNumber: phoneNumber.present ? phoneNumber.value : this.phoneNumber,
+    address: address.present ? address.value : this.address,
+    town: town.present ? town.value : this.town,
+    lga: lga.present ? lga.value : this.lga,
+    isOpen24Hours: isOpen24Hours ?? this.isOpen24Hours,
+    isHidden: isHidden ?? this.isHidden,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  SafetyCircleContactsTableData copyWithCompanion(
+    SafetyCircleContactsTableCompanion data,
+  ) {
+    return SafetyCircleContactsTableData(
+      id: data.id.present ? data.id.value : this.id,
+      slot: data.slot.present ? data.slot.value : this.slot,
+      name: data.name.present ? data.name.value : this.name,
+      phoneNumber: data.phoneNumber.present
+          ? data.phoneNumber.value
+          : this.phoneNumber,
+      address: data.address.present ? data.address.value : this.address,
+      town: data.town.present ? data.town.value : this.town,
+      lga: data.lga.present ? data.lga.value : this.lga,
+      isOpen24Hours: data.isOpen24Hours.present
+          ? data.isOpen24Hours.value
+          : this.isOpen24Hours,
+      isHidden: data.isHidden.present ? data.isHidden.value : this.isHidden,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SafetyCircleContactsTableData(')
+          ..write('id: $id, ')
+          ..write('slot: $slot, ')
+          ..write('name: $name, ')
+          ..write('phoneNumber: $phoneNumber, ')
+          ..write('address: $address, ')
+          ..write('town: $town, ')
+          ..write('lga: $lga, ')
+          ..write('isOpen24Hours: $isOpen24Hours, ')
+          ..write('isHidden: $isHidden, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    slot,
+    name,
+    phoneNumber,
+    address,
+    town,
+    lga,
+    isOpen24Hours,
+    isHidden,
+    createdAt,
+    updatedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is SafetyCircleContactsTableData &&
+          other.id == this.id &&
+          other.slot == this.slot &&
+          other.name == this.name &&
+          other.phoneNumber == this.phoneNumber &&
+          other.address == this.address &&
+          other.town == this.town &&
+          other.lga == this.lga &&
+          other.isOpen24Hours == this.isOpen24Hours &&
+          other.isHidden == this.isHidden &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt);
+}
+
+class SafetyCircleContactsTableCompanion
+    extends UpdateCompanion<SafetyCircleContactsTableData> {
+  final Value<String> id;
+  final Value<SafetyCircleSlot> slot;
+  final Value<String> name;
+  final Value<String?> phoneNumber;
+  final Value<String?> address;
+  final Value<String?> town;
+  final Value<String?> lga;
+  final Value<bool> isOpen24Hours;
+  final Value<bool> isHidden;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  final Value<int> rowid;
+  const SafetyCircleContactsTableCompanion({
+    this.id = const Value.absent(),
+    this.slot = const Value.absent(),
+    this.name = const Value.absent(),
+    this.phoneNumber = const Value.absent(),
+    this.address = const Value.absent(),
+    this.town = const Value.absent(),
+    this.lga = const Value.absent(),
+    this.isOpen24Hours = const Value.absent(),
+    this.isHidden = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  SafetyCircleContactsTableCompanion.insert({
+    required String id,
+    required SafetyCircleSlot slot,
+    required String name,
+    this.phoneNumber = const Value.absent(),
+    this.address = const Value.absent(),
+    this.town = const Value.absent(),
+    this.lga = const Value.absent(),
+    this.isOpen24Hours = const Value.absent(),
+    this.isHidden = const Value.absent(),
+    required DateTime createdAt,
+    required DateTime updatedAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       slot = Value(slot),
+       name = Value(name),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt);
+  static Insertable<SafetyCircleContactsTableData> custom({
+    Expression<String>? id,
+    Expression<String>? slot,
+    Expression<String>? name,
+    Expression<String>? phoneNumber,
+    Expression<String>? address,
+    Expression<String>? town,
+    Expression<String>? lga,
+    Expression<bool>? isOpen24Hours,
+    Expression<bool>? isHidden,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (slot != null) 'slot': slot,
+      if (name != null) 'name': name,
+      if (phoneNumber != null) 'phone_number': phoneNumber,
+      if (address != null) 'address': address,
+      if (town != null) 'town': town,
+      if (lga != null) 'lga': lga,
+      if (isOpen24Hours != null) 'is_open24_hours': isOpen24Hours,
+      if (isHidden != null) 'is_hidden': isHidden,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  SafetyCircleContactsTableCompanion copyWith({
+    Value<String>? id,
+    Value<SafetyCircleSlot>? slot,
+    Value<String>? name,
+    Value<String?>? phoneNumber,
+    Value<String?>? address,
+    Value<String?>? town,
+    Value<String?>? lga,
+    Value<bool>? isOpen24Hours,
+    Value<bool>? isHidden,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+    Value<int>? rowid,
+  }) {
+    return SafetyCircleContactsTableCompanion(
+      id: id ?? this.id,
+      slot: slot ?? this.slot,
+      name: name ?? this.name,
+      phoneNumber: phoneNumber ?? this.phoneNumber,
+      address: address ?? this.address,
+      town: town ?? this.town,
+      lga: lga ?? this.lga,
+      isOpen24Hours: isOpen24Hours ?? this.isOpen24Hours,
+      isHidden: isHidden ?? this.isHidden,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (slot.present) {
+      map['slot'] = Variable<String>(
+        $SafetyCircleContactsTableTable.$converterslot.toSql(slot.value),
+      );
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (phoneNumber.present) {
+      map['phone_number'] = Variable<String>(phoneNumber.value);
+    }
+    if (address.present) {
+      map['address'] = Variable<String>(address.value);
+    }
+    if (town.present) {
+      map['town'] = Variable<String>(town.value);
+    }
+    if (lga.present) {
+      map['lga'] = Variable<String>(lga.value);
+    }
+    if (isOpen24Hours.present) {
+      map['is_open24_hours'] = Variable<bool>(isOpen24Hours.value);
+    }
+    if (isHidden.present) {
+      map['is_hidden'] = Variable<bool>(isHidden.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SafetyCircleContactsTableCompanion(')
+          ..write('id: $id, ')
+          ..write('slot: $slot, ')
+          ..write('name: $name, ')
+          ..write('phoneNumber: $phoneNumber, ')
+          ..write('address: $address, ')
+          ..write('town: $town, ')
+          ..write('lga: $lga, ')
+          ..write('isOpen24Hours: $isOpen24Hours, ')
+          ..write('isHidden: $isHidden, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -7022,6 +7702,12 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   );
   late final $PhrAttachmentsTableTable phrAttachmentsTable =
       $PhrAttachmentsTableTable(this);
+  late final $SafetyCircleContactsTableTable safetyCircleContactsTable =
+      $SafetyCircleContactsTableTable(this);
+  late final Index safetyCircleSlotUnique = Index(
+    'safety_circle_slot_unique',
+    'CREATE UNIQUE INDEX safety_circle_slot_unique ON safety_circle_contacts_table (slot)',
+  );
   late final SettingsDao settingsDao = SettingsDao(this as AppDatabase);
   late final PregnancyDao pregnancyDao = PregnancyDao(this as AppDatabase);
   late final JournalDao journalDao = JournalDao(this as AppDatabase);
@@ -7046,6 +7732,9 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     this as AppDatabase,
   );
   late final PhrRecordDao phrRecordDao = PhrRecordDao(this as AppDatabase);
+  late final SafetyCircleDao safetyCircleDao = SafetyCircleDao(
+    this as AppDatabase,
+  );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -7064,6 +7753,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     babyMovementsTable,
     phrRecordsTable,
     phrAttachmentsTable,
+    safetyCircleContactsTable,
+    safetyCircleSlotUnique,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
@@ -11507,6 +12198,356 @@ typedef $$PhrAttachmentsTableTableProcessedTableManager =
       PhrAttachmentsTableData,
       PrefetchHooks Function({bool recordId})
     >;
+typedef $$SafetyCircleContactsTableTableCreateCompanionBuilder =
+    SafetyCircleContactsTableCompanion Function({
+      required String id,
+      required SafetyCircleSlot slot,
+      required String name,
+      Value<String?> phoneNumber,
+      Value<String?> address,
+      Value<String?> town,
+      Value<String?> lga,
+      Value<bool> isOpen24Hours,
+      Value<bool> isHidden,
+      required DateTime createdAt,
+      required DateTime updatedAt,
+      Value<int> rowid,
+    });
+typedef $$SafetyCircleContactsTableTableUpdateCompanionBuilder =
+    SafetyCircleContactsTableCompanion Function({
+      Value<String> id,
+      Value<SafetyCircleSlot> slot,
+      Value<String> name,
+      Value<String?> phoneNumber,
+      Value<String?> address,
+      Value<String?> town,
+      Value<String?> lga,
+      Value<bool> isOpen24Hours,
+      Value<bool> isHidden,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<int> rowid,
+    });
+
+class $$SafetyCircleContactsTableTableFilterComposer
+    extends Composer<_$AppDatabase, $SafetyCircleContactsTableTable> {
+  $$SafetyCircleContactsTableTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<SafetyCircleSlot, SafetyCircleSlot, String>
+  get slot => $composableBuilder(
+    column: $table.slot,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
+
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get phoneNumber => $composableBuilder(
+    column: $table.phoneNumber,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get address => $composableBuilder(
+    column: $table.address,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get town => $composableBuilder(
+    column: $table.town,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get lga => $composableBuilder(
+    column: $table.lga,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isOpen24Hours => $composableBuilder(
+    column: $table.isOpen24Hours,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isHidden => $composableBuilder(
+    column: $table.isHidden,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$SafetyCircleContactsTableTableOrderingComposer
+    extends Composer<_$AppDatabase, $SafetyCircleContactsTableTable> {
+  $$SafetyCircleContactsTableTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get slot => $composableBuilder(
+    column: $table.slot,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get phoneNumber => $composableBuilder(
+    column: $table.phoneNumber,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get address => $composableBuilder(
+    column: $table.address,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get town => $composableBuilder(
+    column: $table.town,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get lga => $composableBuilder(
+    column: $table.lga,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isOpen24Hours => $composableBuilder(
+    column: $table.isOpen24Hours,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isHidden => $composableBuilder(
+    column: $table.isHidden,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$SafetyCircleContactsTableTableAnnotationComposer
+    extends Composer<_$AppDatabase, $SafetyCircleContactsTableTable> {
+  $$SafetyCircleContactsTableTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<SafetyCircleSlot, String> get slot =>
+      $composableBuilder(column: $table.slot, builder: (column) => column);
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<String> get phoneNumber => $composableBuilder(
+    column: $table.phoneNumber,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get address =>
+      $composableBuilder(column: $table.address, builder: (column) => column);
+
+  GeneratedColumn<String> get town =>
+      $composableBuilder(column: $table.town, builder: (column) => column);
+
+  GeneratedColumn<String> get lga =>
+      $composableBuilder(column: $table.lga, builder: (column) => column);
+
+  GeneratedColumn<bool> get isOpen24Hours => $composableBuilder(
+    column: $table.isOpen24Hours,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get isHidden =>
+      $composableBuilder(column: $table.isHidden, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+}
+
+class $$SafetyCircleContactsTableTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $SafetyCircleContactsTableTable,
+          SafetyCircleContactsTableData,
+          $$SafetyCircleContactsTableTableFilterComposer,
+          $$SafetyCircleContactsTableTableOrderingComposer,
+          $$SafetyCircleContactsTableTableAnnotationComposer,
+          $$SafetyCircleContactsTableTableCreateCompanionBuilder,
+          $$SafetyCircleContactsTableTableUpdateCompanionBuilder,
+          (
+            SafetyCircleContactsTableData,
+            BaseReferences<
+              _$AppDatabase,
+              $SafetyCircleContactsTableTable,
+              SafetyCircleContactsTableData
+            >,
+          ),
+          SafetyCircleContactsTableData,
+          PrefetchHooks Function()
+        > {
+  $$SafetyCircleContactsTableTableTableManager(
+    _$AppDatabase db,
+    $SafetyCircleContactsTableTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$SafetyCircleContactsTableTableFilterComposer(
+                $db: db,
+                $table: table,
+              ),
+          createOrderingComposer: () =>
+              $$SafetyCircleContactsTableTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$SafetyCircleContactsTableTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<SafetyCircleSlot> slot = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<String?> phoneNumber = const Value.absent(),
+                Value<String?> address = const Value.absent(),
+                Value<String?> town = const Value.absent(),
+                Value<String?> lga = const Value.absent(),
+                Value<bool> isOpen24Hours = const Value.absent(),
+                Value<bool> isHidden = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => SafetyCircleContactsTableCompanion(
+                id: id,
+                slot: slot,
+                name: name,
+                phoneNumber: phoneNumber,
+                address: address,
+                town: town,
+                lga: lga,
+                isOpen24Hours: isOpen24Hours,
+                isHidden: isHidden,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required SafetyCircleSlot slot,
+                required String name,
+                Value<String?> phoneNumber = const Value.absent(),
+                Value<String?> address = const Value.absent(),
+                Value<String?> town = const Value.absent(),
+                Value<String?> lga = const Value.absent(),
+                Value<bool> isOpen24Hours = const Value.absent(),
+                Value<bool> isHidden = const Value.absent(),
+                required DateTime createdAt,
+                required DateTime updatedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => SafetyCircleContactsTableCompanion.insert(
+                id: id,
+                slot: slot,
+                name: name,
+                phoneNumber: phoneNumber,
+                address: address,
+                town: town,
+                lga: lga,
+                isOpen24Hours: isOpen24Hours,
+                isHidden: isHidden,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<
+                    $SafetyCircleContactsTableTable,
+                    SafetyCircleContactsTableData
+                  >(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $SafetyCircleContactsTableTable,
+                    SafetyCircleContactsTableData
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$SafetyCircleContactsTableTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $SafetyCircleContactsTableTable,
+      SafetyCircleContactsTableData,
+      $$SafetyCircleContactsTableTableFilterComposer,
+      $$SafetyCircleContactsTableTableOrderingComposer,
+      $$SafetyCircleContactsTableTableAnnotationComposer,
+      $$SafetyCircleContactsTableTableCreateCompanionBuilder,
+      $$SafetyCircleContactsTableTableUpdateCompanionBuilder,
+      (
+        SafetyCircleContactsTableData,
+        BaseReferences<
+          _$AppDatabase,
+          $SafetyCircleContactsTableTable,
+          SafetyCircleContactsTableData
+        >,
+      ),
+      SafetyCircleContactsTableData,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -11547,4 +12588,9 @@ class $AppDatabaseManager {
       $$PhrRecordsTableTableTableManager(_db, _db.phrRecordsTable);
   $$PhrAttachmentsTableTableTableManager get phrAttachmentsTable =>
       $$PhrAttachmentsTableTableTableManager(_db, _db.phrAttachmentsTable);
+  $$SafetyCircleContactsTableTableTableManager get safetyCircleContactsTable =>
+      $$SafetyCircleContactsTableTableTableManager(
+        _db,
+        _db.safetyCircleContactsTable,
+      );
 }

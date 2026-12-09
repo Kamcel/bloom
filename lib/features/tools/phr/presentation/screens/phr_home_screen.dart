@@ -37,25 +37,27 @@ class PhrHomeScreen extends ConsumerWidget {
             PhrErrorView(onRetry: () => ref.invalidate(phrRecordsProvider)),
         data: (all) => Padding(
           padding: phrScreenInsets,
-          child: ListView(
-            padding: EdgeInsets.symmetric(vertical: AppSpacing.standard),
-            children: [
-              const _TipBanner(),
-              SizedBox(height: AppSpacing.standard),
-              for (final group in PhrRecordGroup.values) ...[
-                PhrCategoryCard(
-                  group: group,
-                  count: all.inGroup(group).length,
-                  onUpload: () => startPhrUpload(context, group),
-                  onViewAll: () => Navigator.of(context).push(
-                    MaterialPageRoute<void>(
-                      builder: (_) => PhrRecordsScreen(group: group),
+          child: SafeArea(
+            child: ListView(
+              padding: EdgeInsets.symmetric(vertical: AppSpacing.standard),
+              children: [
+                const _TipBanner(),
+                SizedBox(height: AppSpacing.standard),
+                for (final group in PhrRecordGroup.values) ...[
+                  PhrCategoryCard(
+                    group: group,
+                    count: all.inGroup(group).length,
+                    onUpload: () => startPhrUpload(context, group),
+                    onViewAll: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => PhrRecordsScreen(group: group),
+                      ),
                     ),
                   ),
-                ),
-                SizedBox(height: AppSpacing.standard),
+                  SizedBox(height: AppSpacing.standard),
+                ],
               ],
-            ],
+            ),
           ),
         ),
       ),

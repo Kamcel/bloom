@@ -23,12 +23,14 @@ import 'package:bloom/features/tools/baby_movement_tracker/presentation/screens/
 import 'package:bloom/features/tools/baby_movement_tracker/presentation/screens/movement_session_details_screen.dart';
 import 'package:bloom/features/tools/contraction_tracker/screens/contraction_tracker_screen.dart';
 import 'package:bloom/features/tools/phr/presentation/screens/phr_home_screen.dart';
+import 'package:bloom/features/tools/safety_circle/presentation/screens/hospital_finder_screen.dart';
+import 'package:bloom/features/tools/safety_circle/presentation/screens/safety_circle_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 GoRouter createRouter({String? initialLocation}) {
   return GoRouter(
-    initialLocation: initialLocation ?? Routes.phrHomeScreen,
+    initialLocation: initialLocation ?? Routes.safetyCircleScreen,
     routes: [
       // Every screen sits inside this shell, so AuthEventListener stays
       // mounted for the whole session. That keeps the auth controller alive
@@ -155,6 +157,10 @@ GoRouter createRouter({String? initialLocation}) {
           GoRoute(
             path: Routes.phrHomeScreen,
             builder: (context, state) => const PhrHomeScreen(),
+          ),
+          GoRoute(
+            path: Routes.safetyCircleScreen,
+            builder: (context, state) => const SafetyCircleScreen(),
           ),
         ],
       ),

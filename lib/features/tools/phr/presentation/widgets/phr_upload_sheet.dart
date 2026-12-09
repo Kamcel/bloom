@@ -29,61 +29,51 @@ class _UploadSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: EdgeInsets.all(AppSpacing.standard),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          SizedBox(height: AppSpacing.standard),
-          Center(
-            child: Container(
-              width: 40,
-              height: 4,
-              decoration: BoxDecoration(
-                color: context.colors.textSecondary.withValues(alpha: 0.25),
-                borderRadius: BorderRadius.circular(2),
+    return SafeArea(
+      child: Padding(
+        padding: EdgeInsets.all(AppSpacing.standard),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('Upload Medical Record', style: context.text.titleLarge),
+            SizedBox(height: AppSpacing.group),
+            Row(
+              children: [
+                _SourceTile(
+                  label: 'Camera',
+                  icon: PhosphorIconsRegular.camera,
+                  color: AppColor.mutedRose,
+                  source: PhrUploadSource.camera,
+                ),
+                SizedBox(width: AppSpacing.standard),
+                _SourceTile(
+                  label: 'Images',
+                  icon: PhosphorIconsRegular.image,
+                  color: AppColor.deepLavender,
+                  source: PhrUploadSource.images,
+                ),
+                SizedBox(width: AppSpacing.standard),
+                _SourceTile(
+                  label: 'PDF',
+                  icon: PhosphorIconsRegular.filePdf,
+                  color: context.colors.success,
+                  source: PhrUploadSource.pdf,
+                ),
+              ],
+            ),
+            SizedBox(height: AppSpacing.group),
+            Center(
+              child: Text(
+                'Supported formats: JPG, PNG and PDF',
+                style: context.text.bodySmall?.copyWith(
+                  color: context.colors.textSecondary,
+                ),
               ),
             ),
-          ),
-          SizedBox(height: AppSpacing.group),
-          Text('Upload Medical Record', style: context.text.titleLarge),
-          SizedBox(height: AppSpacing.group),
-          Row(
-            children: [
-              _SourceTile(
-                label: 'Camera',
-                icon: PhosphorIconsRegular.camera,
-                color: AppColor.mutedRose,
-                source: PhrUploadSource.camera,
-              ),
-              SizedBox(width: AppSpacing.standard),
-              _SourceTile(
-                label: 'Images',
-                icon: PhosphorIconsRegular.image,
-                color: AppColor.deepLavender,
-                source: PhrUploadSource.images,
-              ),
-              SizedBox(width: AppSpacing.standard),
-              _SourceTile(
-                label: 'PDF',
-                icon: PhosphorIconsRegular.filePdf,
-                color: context.colors.success,
-                source: PhrUploadSource.pdf,
-              ),
-            ],
-          ),
-          SizedBox(height: AppSpacing.group),
-          Center(
-            child: Text(
-              'Supported formats: JPG, PNG and PDF',
-              style: context.text.bodySmall?.copyWith(
-                color: context.colors.textSecondary,
-              ),
-            ),
-          ),
-          SizedBox(height: AppSpacing.group),
-        ],
+            SizedBox(height: AppSpacing.group),
+          ],
+        ),
       ),
     );
   }
