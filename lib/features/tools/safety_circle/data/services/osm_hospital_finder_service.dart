@@ -24,7 +24,7 @@ class OsmHospitalFinderService implements HospitalFinderService {
     this.radiusMeters = 15000,
     // Nominatim requires an identifying User-Agent. Put your real app name
     // and a contact address here.
-    this.userAgent = 'BloomApp/1.0',
+    this.userAgent = 'BloomApp/1.0(contact: edmondmarcellinuskamki@gmail.com)',
   }) : _client = client ?? http.Client();
 
   final http.Client _client;
