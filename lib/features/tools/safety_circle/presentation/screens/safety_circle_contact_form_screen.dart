@@ -121,12 +121,14 @@ class _SafetyCircleContactFormScreenState
       }
 
       if (mounted) Navigator.of(context).pop();
-    } catch (_) {
-      if (!mounted) return;
-      setState(() => _saving = false);
-      showScSnack(context, 'Couldn’t save. Please try again.');
-    }
-  }
+    } catch (error, stackTrace) {
+  debugPrint('SAFETY CIRCLE SAVE ERROR: $error');
+  debugPrintStack(stackTrace: stackTrace);
+
+  if (!mounted) return;
+  setState(() => _saving = false);
+  showScSnack(context, 'Couldn’t save. Please try again.');
+}
 
   @override
   Widget build(BuildContext context) {
