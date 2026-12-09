@@ -34,7 +34,7 @@ final class SafetyCircleControllerProvider
 }
 
 String _$safetyCircleControllerHash() =>
-    r'ebc637873a0da3e534fdf1f2424c31f1f498c20f';
+    r'd8750c519333dc2e46b537b38fb7389a717a68aa';
 
 abstract class _$SafetyCircleController extends $AsyncNotifier<void> {
   FutureOr<void> build();

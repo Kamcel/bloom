@@ -8,27 +8,12 @@ part of 'hospital_finder_controller.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Drives the Find a hospital screen.
-///
-/// Auto-dispose on purpose: leaving the screen clears the results.
-/// Nothing here writes to the database. Saving a result goes through
-/// SafetyCircleController.
 
 @ProviderFor(HospitalFinderController)
 final hospitalFinderControllerProvider = HospitalFinderControllerProvider._();
 
-/// Drives the Find a hospital screen.
-///
-/// Auto-dispose on purpose: leaving the screen clears the results.
-/// Nothing here writes to the database. Saving a result goes through
-/// SafetyCircleController.
 final class HospitalFinderControllerProvider
     extends $NotifierProvider<HospitalFinderController, HospitalSearchState> {
-  /// Drives the Find a hospital screen.
-  ///
-  /// Auto-dispose on purpose: leaving the screen clears the results.
-  /// Nothing here writes to the database. Saving a result goes through
-  /// SafetyCircleController.
   HospitalFinderControllerProvider._()
     : super(
         from: null,
@@ -57,13 +42,7 @@ final class HospitalFinderControllerProvider
 }
 
 String _$hospitalFinderControllerHash() =>
-    r'40f800404dc128e71637d806c388adf00195ecdf';
-
-/// Drives the Find a hospital screen.
-///
-/// Auto-dispose on purpose: leaving the screen clears the results.
-/// Nothing here writes to the database. Saving a result goes through
-/// SafetyCircleController.
+    r'67432220c2bd749009074ff4ac6884cfc04865b5';
 
 abstract class _$HospitalFinderController
     extends $Notifier<HospitalSearchState> {
