@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:bloom/core/models/dating_method.dart';
 import 'package:bloom/core/models/dating_result.dart';
 import 'package:bloom/features/my_pregnancy/data/models/pregnancy_record.dart';
-import 'package:bloom/features/my_pregnancy/data/repository/pregnancy_repository.dart';
 import 'package:bloom/features/my_pregnancy/presentation/provider/pregnancy_provider.dart';
 import 'package:bloom/features/tools/due_date_calculator/domain/services/due_date_calculator_service.dart';
 import 'package:bloom/features/tools/due_date_calculator/presentation/providers/due_date_calculator_provider.dart';
@@ -43,7 +42,8 @@ class DueDateCalculatorController extends _$DueDateCalculatorController {
     state = const AsyncLoading();
     try {
       final repository = ref.read(pregnancyRepositoryProvider);
-      final current = await repository.getPregnancy() ??
+      final current =
+          await repository.getPregnancy() ??
           await repository.initializeFromOnboarding();
 
       if (current == null) {
@@ -58,8 +58,7 @@ class DueDateCalculatorController extends _$DueDateCalculatorController {
               draft.providerConfirmedDueDate !=
                   current.providerConfirmedDueDate);
 
-      if (isReplacingConfirmedDate &&
-          !confirmReplacingProviderConfirmedDate) {
+      if (isReplacingConfirmedDate && !confirmReplacingProviderConfirmedDate) {
         throw const ProviderConfirmedDateChangeRequiresConfirmation();
       }
 
@@ -86,7 +85,8 @@ class DueDateCalculatorController extends _$DueDateCalculatorController {
   /// it from onboarding. Useful for an explicit refresh action.
   Future<PregnancyRecord?> refresh() async {
     final repository = ref.read(pregnancyRepositoryProvider);
-    final record = await repository.getPregnancy() ??
+    final record =
+        await repository.getPregnancy() ??
         await repository.initializeFromOnboarding();
     ref.invalidate(dueDateCalculatorPregnancyProvider);
     return record;

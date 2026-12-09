@@ -7,8 +7,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 part 'pregnancy_week_content_controller.g.dart';
 
 @riverpod
-class PregnancyWeekContentController
-    extends _$PregnancyWeekContentController {
+class PregnancyWeekContentController extends _$PregnancyWeekContentController {
   @override
   PregnancyWeekContentState build() {
     unawaited(Future<void>.microtask(loadPregnancyWeeks));
@@ -29,11 +28,9 @@ class PregnancyWeekContentController
       }
 
       state = PregnancyWeekContentState.success(weeks: weeks);
-    } catch (error, stackTrace) {
+    } catch (error) {
       // Keep the stack trace available for debugging.
-      state = PregnancyWeekContentState.error(
-        message: error.toString(),
-      );
+      state = PregnancyWeekContentState.error(message: error.toString());
     }
   }
 

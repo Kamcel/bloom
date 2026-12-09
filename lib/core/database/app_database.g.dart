@@ -7723,6 +7723,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final ContractionDao contractionDao = ContractionDao(
     this as AppDatabase,
   );
+  late final ContractionSessionDao contractionSessionDao =
+      ContractionSessionDao(this as AppDatabase);
   late final BabyMovementDao babyMovementDao = BabyMovementDao(
     this as AppDatabase,
   );

@@ -3,13 +3,13 @@ import 'dart:io';
 import 'package:bloom/core/database/converters/date_only_convert.dart';
 import 'package:bloom/core/database/data/daos/tools/baby_movement_dao.dart';
 import 'package:bloom/core/database/data/daos/mood_dao.dart';
+import 'package:bloom/core/database/data/daos/tools/contraction_session_dao.dart';
 import 'package:bloom/core/database/data/daos/tools/movement_session_dao.dart';
 import 'package:bloom/core/database/data/daos/support/calm_session_dao.dart';
 import 'package:bloom/core/database/data/daos/support/experience_submission_dao.dart';
 import 'package:bloom/core/database/data/daos/support/journal_dao.dart';
 import 'package:bloom/core/database/data/daos/support/shared_experience_dao.dart';
 import 'package:bloom/core/database/data/daos/tools/contraction_dao.dart';
-import 'package:bloom/core/database/data/daos/tools/contraction_session_dao.dart';
 import 'package:bloom/core/database/data/daos/tools/phr_record_dao.dart';
 import 'package:bloom/core/database/data/daos/tools/safety_circle_dao.dart';
 import 'package:bloom/core/database/data/daos/pregnancy_dao.dart';
@@ -73,6 +73,7 @@ part 'app_database.g.dart';
     SharedExperienceDao,
     CalmSessionDao,
     ContractionDao,
+    ContractionSessionDao,
     BabyMovementDao,
     MovementSessionDao,
     PhrRecordDao,

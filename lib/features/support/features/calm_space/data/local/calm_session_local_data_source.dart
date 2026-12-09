@@ -2,7 +2,6 @@ import 'package:bloom/core/database/app_database.dart';
 import 'package:bloom/core/database/data/daos/support/calm_session_dao.dart';
 import 'package:bloom/features/support/features/calm_space/data/models/calm_practice.dart';
 import 'package:bloom/features/support/features/calm_space/data/models/calm_session.dart';
-import 'package:drift/drift.dart';
 
 abstract interface class CalmSessionLocalDataSource {
   Future<void> insertSession(CalmSession session);
