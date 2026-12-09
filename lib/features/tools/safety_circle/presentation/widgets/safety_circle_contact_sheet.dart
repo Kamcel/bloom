@@ -49,115 +49,107 @@ class _ContactSheet extends StatelessWidget {
       contact.lga,
     ].whereType<String>().where((part) => part.trim().isNotEmpty).join(', ');
 
-    return SingleChildScrollView(
-      padding: scScreenInsets,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          SizedBox(height: AppSpacing.standard),
-          Center(
-            child: Container(
-              width: 40,
-              height: 4,
-              decoration: BoxDecoration(
-                color: context.colors.textSecondary.withValues(alpha: 0.25),
-                borderRadius: BorderRadius.circular(2),
-              ),
-            ),
-          ),
-          SizedBox(height: AppSpacing.group),
-          Row(
-            children: [
-              Container(
-                width: 56,
-                height: 56,
-                decoration: BoxDecoration(
-                  color: slot.tint(context),
-                  borderRadius: AppRadius.cardAll,
-                ),
-                child: Center(
-                  child: PhosphorIcon(slot.icon, color: accent, size: 28),
-                ),
-              ),
-              SizedBox(width: AppSpacing.standard),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      slot.label,
-                      style: context.text.labelMedium?.copyWith(
-                        color: context.colors.textSecondary,
-                      ),
-                    ),
-                    Text(contact.name, style: context.text.titleLarge),
-                  ],
-                ),
-              ),
-            ],
-          ),
-          SizedBox(height: AppSpacing.group),
-          if (phone != null)
-            _DetailRow(
-              icon: PhosphorIconsRegular.phone,
-              label: 'Phone',
-              value: phone,
-            ),
-          if (contact.address != null)
-            _DetailRow(
-              icon: PhosphorIconsRegular.mapPin,
-              label: 'Address',
-              value: contact.address!,
-            ),
-          if (place.isNotEmpty)
-            _DetailRow(
-              icon: PhosphorIconsRegular.buildings,
-              label: 'Town / LGA',
-              value: place,
-            ),
-          if (slot.isHospital) ...[
-            if (contact.isOpen24Hours)
-              _DetailRow(
-                icon: PhosphorIconsRegular.clock,
-                label: 'Hours',
-                value: 'Reported to provide 24-hour services',
-              ),
-            Text(
-              'Services can change, so please call to confirm before you '
-              'travel.',
-              style: context.text.bodySmall?.copyWith(
-                color: context.colors.textSecondary,
-              ),
-            ),
+    return SafeArea(
+      child: SingleChildScrollView(
+        padding: scScreenInsets,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
             SizedBox(height: AppSpacing.standard),
-          ],
-          if (phone != null)
+
+            Row(
+              children: [
+                Container(
+                  width: 56,
+                  height: 56,
+                  decoration: BoxDecoration(
+                    color: slot.tint(context),
+                    borderRadius: AppRadius.cardAll,
+                  ),
+                  child: Center(
+                    child: PhosphorIcon(slot.icon, color: accent, size: 28),
+                  ),
+                ),
+                SizedBox(width: AppSpacing.standard),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        slot.label,
+                        style: context.text.labelMedium?.copyWith(
+                          color: context.colors.textSecondary,
+                        ),
+                      ),
+                      Text(contact.name, style: context.text.titleLarge),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+            SizedBox(height: AppSpacing.group),
+            if (phone != null)
+              _DetailRow(
+                icon: PhosphorIconsRegular.phone,
+                label: 'Phone',
+                value: phone,
+              ),
+            if (contact.address != null)
+              _DetailRow(
+                icon: PhosphorIconsRegular.mapPin,
+                label: 'Address',
+                value: contact.address!,
+              ),
+            if (place.isNotEmpty)
+              _DetailRow(
+                icon: PhosphorIconsRegular.buildings,
+                label: 'Town / LGA',
+                value: place,
+              ),
+            if (slot.isHospital) ...[
+              if (contact.isOpen24Hours)
+                _DetailRow(
+                  icon: PhosphorIconsRegular.clock,
+                  label: 'Hours',
+                  value: 'Reported to provide 24-hour services',
+                ),
+              Text(
+                'Services can change, so please call to confirm before you '
+                'travel.',
+                style: context.text.bodySmall?.copyWith(
+                  color: context.colors.textSecondary,
+                ),
+              ),
+              SizedBox(height: AppSpacing.standard),
+            ],
+            if (phone != null)
+              SizedBox(
+                width: double.infinity,
+                height: kScButtonHeight,
+                child: FilledButton.icon(
+                  onPressed: () => callNumber(context, phone),
+                  icon: const PhosphorIcon(PhosphorIconsFill.phone, size: 22),
+                  label: Text(
+                    'Call ${contact.name}',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+              ),
+            SizedBox(height: AppSpacing.tight),
             SizedBox(
               width: double.infinity,
               height: kScButtonHeight,
-              child: FilledButton.icon(
-                onPressed: () => callNumber(context, phone),
-                icon: const PhosphorIcon(PhosphorIconsFill.phone, size: 22),
-                label: Text(
-                  'Call ${contact.name}',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
+              child: OutlinedButton.icon(
+                onPressed: onEdit,
+                icon: const PhosphorIcon(PhosphorIconsRegular.pencilSimple),
+                label: const Text('Edit details'),
               ),
             ),
-          SizedBox(height: AppSpacing.tight),
-          SizedBox(
-            width: double.infinity,
-            height: kScButtonHeight,
-            child: OutlinedButton.icon(
-              onPressed: onEdit,
-              icon: const PhosphorIcon(PhosphorIconsRegular.pencilSimple),
-              label: const Text('Edit details'),
-            ),
-          ),
-          SizedBox(height: AppSpacing.group),
-        ],
+            SizedBox(height: AppSpacing.group),
+          ],
+        ),
       ),
     );
   }

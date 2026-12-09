@@ -72,7 +72,6 @@ part 'app_database.g.dart';
     ExperienceSubmissionDao,
     SharedExperienceDao,
     CalmSessionDao,
-    ContractionSessionDao,
     ContractionDao,
     BabyMovementDao,
     MovementSessionDao,
@@ -142,14 +141,16 @@ class AppDatabase extends _$AppDatabase {
         await m.createTable(safetyCircleContactsTable);
       }
 
-      // v11 -> v12: ensure the Safety Circle slot unique index exists.
-      if (from < 12) {
+      // v11 -> v12: add the missing unique slot index.
+      // Older databases create this index automatically when
+      // the Safety Circle table is first created.
+      if (from == 11) {
         final duplicates = await customSelect('''
               SELECT slot, COUNT(*) AS total
               FROM safety_circle_contacts_table
               GROUP BY slot
               HAVING COUNT(*) > 1
-              ''').get();
+            ''').get();
 
         if (duplicates.isNotEmpty) {
           throw StateError(
