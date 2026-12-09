@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:bloom/features/tools/safety_circle/data/models/safety_circle_contact.dart';
 import 'package:bloom/features/tools/safety_circle/data/models/safety_circle_slot.dart';
 import 'package:bloom/features/tools/safety_circle/presentation/provider/safety_circle_provider.dart';
+import 'package:flutter/foundation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'safety_circle_controller.g.dart';
@@ -12,9 +13,10 @@ class SafetyCircleController extends _$SafetyCircleController {
   @override
   FutureOr<void> build() {}
 
-  /// Saves a contact or replaces the existing entry for the same slot.
-  /// The database's unique slot index enforces the five-slot limit.
   Future<void> saveContact(SafetyCircleContact contact) {
+    debugPrint(
+      '[SafetyCircleCtrl] saveContact id=${contact.id} slot=${contact.slot}',
+    );
     return _execute(() async {
       final repository = ref.read(safetyCircleRepositoryProvider);
       await repository.save(contact);
@@ -23,6 +25,9 @@ class SafetyCircleController extends _$SafetyCircleController {
   }
 
   Future<bool> updateContact(SafetyCircleContact contact) {
+    debugPrint(
+      '[SafetyCircleCtrl] updateContact id=${contact.id} slot=${contact.slot}',
+    );
     return _execute(() async {
       final repository = ref.read(safetyCircleRepositoryProvider);
       final updated = await repository.update(contact);
@@ -85,6 +90,7 @@ class SafetyCircleController extends _$SafetyCircleController {
       state = const AsyncData(null);
       return result;
     } catch (error, stackTrace) {
+      debugPrint('[SafetyCircleCtrl] _execute error=$error\n$stackTrace');
       state = AsyncError(error, stackTrace);
       Error.throwWithStackTrace(error, stackTrace);
     }

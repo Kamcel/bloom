@@ -13,7 +13,6 @@ sealed class HospitalSearchState {
   const HospitalSearchState();
 }
 
-/// Nothing searched yet.
 class HospitalSearchIdle extends HospitalSearchState {
   const HospitalSearchIdle();
 }
@@ -31,13 +30,8 @@ class HospitalSearchLoaded extends HospitalSearchState {
   });
 
   final List<HospitalSearchResult> results;
-
-  /// "near you" or the town / LGA she typed.
   final String areaLabel;
-
-  /// Distance only means "away from you" for a location search.
   final bool showDistance;
-
   final String sourceName;
 }
 
@@ -47,11 +41,6 @@ class HospitalSearchFailed extends HospitalSearchState {
   final HospitalSearchFailure failure;
 }
 
-/// Drives the Find a hospital screen.
-///
-/// Auto-dispose on purpose: leaving the screen clears the results.
-/// Nothing here writes to the database. Saving a result goes through
-/// `SafetyCircleController`.
 @riverpod
 class HospitalFinderController extends _$HospitalFinderController {
   int _latestRequest = 0;
@@ -97,25 +86,19 @@ class HospitalFinderController extends _$HospitalFinderController {
   }
 
   Future<Position> _getCurrentPosition() async {
-    // 1. Check whether device location services are enabled.
     final serviceEnabled = await Geolocator.isLocationServiceEnabled();
-
     if (!serviceEnabled) {
       throw const HospitalSearchException(
         HospitalSearchFailure.locationServiceOff,
       );
     }
 
-    // 2. Check the existing app permission.
     var permission = await Geolocator.checkPermission();
-
-    // 3. Request permission only when it has not already been granted.
     if (permission == LocationPermission.denied ||
         permission == LocationPermission.unableToDetermine) {
       permission = await Geolocator.requestPermission();
     }
 
-    // 4. Handle the final permission status.
     if (permission == LocationPermission.deniedForever) {
       throw const HospitalSearchException(
         HospitalSearchFailure.locationDeniedForever,
@@ -127,7 +110,6 @@ class HospitalFinderController extends _$HospitalFinderController {
       throw const HospitalSearchException(HospitalSearchFailure.locationDenied);
     }
 
-    // 5. Permission is granted. Retrieve the position with a time limit.
     try {
       return await Geolocator.getCurrentPosition(
         locationSettings: const LocationSettings(
@@ -141,13 +123,11 @@ class HospitalFinderController extends _$HospitalFinderController {
       );
     } on PermissionDeniedException {
       final currentPermission = await Geolocator.checkPermission();
-
       if (currentPermission == LocationPermission.deniedForever) {
         throw const HospitalSearchException(
           HospitalSearchFailure.locationDeniedForever,
         );
       }
-
       throw const HospitalSearchException(HospitalSearchFailure.locationDenied);
     } on TimeoutException {
       throw const HospitalSearchException(
@@ -158,17 +138,26 @@ class HospitalFinderController extends _$HospitalFinderController {
 
   Future<void> _run(Future<HospitalSearchLoaded> Function() search) async {
     final request = ++_latestRequest;
+    debugPrint('[FinderCtrl] start req=$request');
     state = const HospitalSearchLoading();
 
     try {
       final loaded = await search();
+      debugPrint(
+        '[FinderCtrl] loaded req=$request count=${loaded.results.length} area=${loaded.areaLabel}',
+      );
       if (request == _latestRequest) state = loaded;
     } on HospitalSearchException catch (error) {
-      if (request == _latestRequest)
+      debugPrint('[FinderCtrl] failed req=$request failure=${error.failure}');
+      if (request == _latestRequest) {
         state = HospitalSearchFailed(error.failure);
+      }
     } catch (error, stackTrace) {
+      debugPrint(
+        '[FinderCtrl] unexpected req=$request error=$error\n$stackTrace',
+      );
       if (kDebugMode) {
-        debugPrint('[HospitalFinder] unexpected: $error$stackTrace');
+        debugPrint('[HospitalFinder] unexpected: $error\n$stackTrace');
       }
       if (request == _latestRequest) {
         state = const HospitalSearchFailed(HospitalSearchFailure.serviceError);

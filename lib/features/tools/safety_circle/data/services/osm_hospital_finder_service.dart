@@ -8,24 +8,12 @@ import 'package:bloom/features/tools/safety_circle/presentation/widgets/hospital
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
-/// Default [HospitalFinderService], backed by free OpenStreetMap services:
-/// Nominatim turns a town / LGA into coordinates, Overpass lists facilities
-/// around a point.
-///
-/// Only tags the map actually carries are used. If a phone number, address or
-/// 24-hour tag is missing, the field stays empty.
-///
-/// Both services have fair-use policies. This is fine for development and
-/// light use. Before launch, either self-host or replace this class with a
-/// service you have an agreement with. Nothing else needs to change.
 class OsmHospitalFinderService implements HospitalFinderService {
   OsmHospitalFinderService({
     http.Client? client,
     this.countryCode = 'ng',
     this.radiusMeters = 15000,
-    // Nominatim requires an identifying User-Agent. Put your real app name
-    // and a contact address here.
-    this.userAgent = 'BloomApp/1.0',
+    this.userAgent = 'BloomApp/1.0 (contact@example.com)',
   }) : _client = client ?? http.Client();
 
   final http.Client _client;
@@ -49,6 +37,7 @@ class OsmHospitalFinderService implements HospitalFinderService {
       'limit': '1',
       'countrycodes': countryCode,
     });
+    debugPrint('[OsmFinder] findPlace uri=$uri');
 
     final body = await _send(
       () => _client.get(
@@ -59,12 +48,15 @@ class OsmHospitalFinderService implements HospitalFinderService {
 
     final decoded = jsonDecode(body);
     if (decoded is! List || decoded.isEmpty) {
+      debugPrint('[OsmFinder] findPlace empty response body=$body');
       throw const HospitalSearchException(HospitalSearchFailure.placeNotFound);
     }
 
     final first = decoded.first as Map<String, dynamic>;
     final latitude = double.tryParse('${first['lat']}');
     final longitude = double.tryParse('${first['lon']}');
+    debugPrint('[OsmFinder] parsed lat=$latitude lon=$longitude first=$first');
+
     if (latitude == null || longitude == null) {
       throw const HospitalSearchException(HospitalSearchFailure.placeNotFound);
     }
@@ -83,17 +75,16 @@ class OsmHospitalFinderService implements HospitalFinderService {
     required double longitude,
   }) async {
     final around = '(around:$radiusMeters,$latitude,$longitude)';
-    final query =
-        '''
+    final query = '''
 [out:json][timeout:25];
 (
   nwr["amenity"="hospital"]$around;
   nwr["healthcare"="hospital"]$around;
-  nwr["healthcare"="birthing_center"]$around;
   nwr["amenity"="clinic"]["name"]$around;
 );
 out center tags 80;
 ''';
+    debugPrint('[OsmFinder] searchNear lat=$latitude lon=$longitude query=$query');
 
     final body = await _send(
       () => _client.post(
@@ -105,6 +96,7 @@ out center tags 80;
 
     final decoded = jsonDecode(body) as Map<String, dynamic>;
     final elements = (decoded['elements'] as List?) ?? const [];
+    debugPrint('[OsmFinder] searchNear raw elements=${elements.length}');
 
     final seen = <String>{};
     final results = <HospitalSearchResult>[];
@@ -139,7 +131,6 @@ out center tags 80;
               _text(tags['addr:suburb']),
           lga: _text(tags['addr:county']) ?? _text(tags['addr:district']),
           phoneNumber: _phone(tags),
-          // Only an explicit "24/7" counts. Anything else stays false.
           isOpen24Hours: _text(tags['opening_hours']) == '24/7',
           distanceKm: _distanceKm(
             latitude,
@@ -158,32 +149,38 @@ out center tags 80;
       ),
     );
 
-    return results.take(_maxResults).toList(growable: false);
+    final limited = results.take(_maxResults).toList(growable: false);
+    debugPrint('[OsmFinder] searchNear parsed results=${limited.length}');
+    return limited;
   }
 
   Future<String> _send(Future<http.Response> Function() request) async {
     try {
       final response = await request().timeout(_timeout);
       if (response.statusCode != 200) {
-        _log('HTTP ${response.statusCode}: ${_preview(response.body)}');
+        final preview = _preview(response.body);
+        debugPrint('[OsmFinder] HTTP ${response.statusCode} body=$preview');
+        _log('HTTP ${response.statusCode}: $preview');
         throw const HospitalSearchException(HospitalSearchFailure.serviceError);
       }
       return utf8.decode(response.bodyBytes);
     } on HospitalSearchException {
       rethrow;
     } on SocketException catch (error) {
+      debugPrint('[OsmFinder] network/timeout error (SocketException): $error');
       _log('SocketException: $error');
       throw const HospitalSearchException(HospitalSearchFailure.offline);
     } on http.ClientException catch (error) {
+      debugPrint('[OsmFinder] network/timeout error (ClientException): $error');
       _log('ClientException: $error');
       throw const HospitalSearchException(HospitalSearchFailure.offline);
-    } on TimeoutException {
+    } on TimeoutException catch (error) {
+      debugPrint('[OsmFinder] network/timeout error (TimeoutException): $error');
       _log('Timed out after $_timeout');
       throw const HospitalSearchException(HospitalSearchFailure.timedOut);
     }
   }
 
-  /// Debug builds only. Shows why a search failed in the console.
   static void _log(String message) {
     if (kDebugMode) debugPrint('[HospitalFinder] $message');
   }
@@ -199,7 +196,6 @@ out center tags 80;
   static String? _phone(Map<String, dynamic> tags) {
     final raw = _text(tags['phone']) ?? _text(tags['contact:phone']);
     if (raw == null) return null;
-    // Some entries list several numbers separated by ";". Take the first.
     return raw.split(';').first.trim();
   }
 

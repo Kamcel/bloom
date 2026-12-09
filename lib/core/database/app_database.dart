@@ -12,6 +12,8 @@ import 'package:bloom/core/database/data/daos/tools/contraction_dao.dart';
 import 'package:bloom/core/database/data/daos/tools/contraction_session_dao.dart';
 import 'package:bloom/core/database/data/daos/tools/phr_record_dao.dart';
 import 'package:bloom/core/database/data/daos/tools/safety_circle_dao.dart';
+import 'package:bloom/core/database/data/daos/pregnancy_dao.dart';
+import 'package:bloom/core/database/data/daos/settings_dao.dart';
 import 'package:bloom/core/database/tables/app_settings_table.dart';
 import 'package:bloom/core/database/tables/baby_movements_table.dart';
 import 'package:bloom/core/database/tables/calm_sessions_table.dart';
@@ -24,8 +26,6 @@ import 'package:bloom/core/database/tables/movement_sessions_table.dart';
 import 'package:bloom/core/database/tables/phr_attachments_table.dart';
 import 'package:bloom/core/database/tables/phr_records_table.dart';
 import 'package:bloom/core/database/tables/pregnancy_table.dart';
-import 'package:bloom/core/database/data/daos/pregnancy_dao.dart';
-import 'package:bloom/core/database/data/daos/settings_dao.dart';
 import 'package:bloom/core/database/tables/safety_circle_contacts_table.dart';
 import 'package:bloom/core/database/tables/shared_experience_table.dart';
 import 'package:bloom/core/models/dating_method.dart';
@@ -40,7 +40,6 @@ import 'package:bloom/features/tools/contraction_tracker/data/models/contraction
 import 'package:bloom/features/tools/contraction_tracker/data/models/contraction_session_status.dart';
 import 'package:bloom/features/tools/phr/data/models/phr_record_category.dart';
 import 'package:bloom/features/tools/safety_circle/data/models/safety_circle_slot.dart';
-
 import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
 import 'package:path/path.dart' as p;
@@ -85,47 +84,82 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? _openConnection());
 
   @override
-  int get schemaVersion => 11;
+  int get schemaVersion => 12;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onCreate: (m) => m.createAll(),
     onUpgrade: (m, from, to) async {
-      // v1 -> v2: add the permanent pregnancy record. Existing tables and
-      // rows (settings, saved onboarding answers) are left untouched.
+      // v1 -> v2: permanent pregnancy record.
       if (from < 2) {
         await m.createTable(pregnancyTable);
       }
-      //v2->v3: add journal entries
+
+      // v2 -> v3: journal entries.
       if (from < 3) {
         await m.createTable(journalEntriesTable);
       }
-      //v3->v4: add journal entries
+
+      // v3 -> v4: mood entries.
       if (from < 4) {
         await m.createTable(moodEntriesTable);
       }
+
+      // v4 -> v5: shared experiences.
       if (from < 5) {
         await m.createTable(experienceSubmissionsTable);
         await m.createTable(sharedExperiencesTable);
       }
+
+      // v5 -> v6: calm sessions.
       if (from < 6) {
         await m.createTable(calmSessionsTable);
       }
+
+      // v6 -> v7: contraction tracking.
       if (from < 7) {
         await m.createTable(contractionSessionsTable);
         await m.createTable(contractionsTable);
       }
+
+      // v7 -> v8: no schema changes.
       if (from < 8) {}
+
+      // v8 -> v9: movement tracking.
       if (from < 9) {
         await m.createTable(movementSessionsTable);
         await m.createTable(babyMovementsTable);
       }
+
+      // v9 -> v10: personal health records.
       if (from < 10) {
         await m.createTable(phrRecordsTable);
         await m.createTable(phrAttachmentsTable);
       }
+
+      // v10 -> v11: Safety Circle contacts.
       if (from < 11) {
         await m.createTable(safetyCircleContactsTable);
+      }
+
+      // v11 -> v12: ensure the Safety Circle slot unique index exists.
+      if (from < 12) {
+        final duplicates = await customSelect('''
+              SELECT slot, COUNT(*) AS total
+              FROM safety_circle_contacts_table
+              GROUP BY slot
+              HAVING COUNT(*) > 1
+              ''').get();
+
+        if (duplicates.isNotEmpty) {
+          throw StateError(
+            'Cannot create the Safety Circle unique slot index: '
+            'duplicate slots exist. Existing contact data must be '
+            'reviewed before migration.',
+          );
+        }
+
+        await m.createIndex(safetyCircleSlotUnique);
       }
     },
     beforeOpen: (details) async {
