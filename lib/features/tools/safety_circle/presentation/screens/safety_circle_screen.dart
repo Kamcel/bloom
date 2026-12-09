@@ -91,34 +91,36 @@ class _Content extends ConsumerWidget {
         ..add(SizedBox(height: AppSpacing.standard));
     }
 
-    return Padding(
-      padding: scScreenInsets,
-      child: ListView(
-        padding: EdgeInsets.symmetric(vertical: AppSpacing.standard),
-        children: [
-          SafetyCircleEmergencyCard(
-            hospital: visibleHospital,
-            onViewHospital: () => _openSheet(context, visibleHospital!),
-            onFindHospital: () => _openFinder(context),
-          ),
-          SizedBox(height: AppSpacing.group),
-          if (all.isEmpty) ...[
-            const SafetyCircleIntroCard(),
-            SizedBox(height: AppSpacing.group),
-          ],
-          Text('Your circle', style: context.text.titleMedium),
-          SizedBox(height: AppSpacing.tight),
-          ...slotWidgets,
-          if (hidden.isNotEmpty) ...[
-            _HiddenSection(
-              contacts: hidden,
-              cardBuilder: (contact) => _contactCard(context, ref, contact),
+    return SafeArea(
+      child: Padding(
+        padding: scScreenInsets,
+        child: ListView(
+          padding: EdgeInsets.symmetric(vertical: AppSpacing.standard),
+          children: [
+            SafetyCircleEmergencyCard(
+              hospital: visibleHospital,
+              onViewHospital: () => _openSheet(context, visibleHospital!),
+              onFindHospital: () => _openFinder(context),
             ),
-            SizedBox(height: AppSpacing.standard),
+            SizedBox(height: AppSpacing.group),
+            if (all.isEmpty) ...[
+              const SafetyCircleIntroCard(),
+              SizedBox(height: AppSpacing.group),
+            ],
+            Text('Your circle', style: context.text.titleMedium),
+            SizedBox(height: AppSpacing.tight),
+            ...slotWidgets,
+            if (hidden.isNotEmpty) ...[
+              _HiddenSection(
+                contacts: hidden,
+                cardBuilder: (contact) => _contactCard(context, ref, contact),
+              ),
+              SizedBox(height: AppSpacing.standard),
+            ],
+            SizedBox(height: AppSpacing.tight),
+            const SafetyCircleSafetyNote(),
           ],
-          SizedBox(height: AppSpacing.tight),
-          const SafetyCircleSafetyNote(),
-        ],
+        ),
       ),
     );
   }
