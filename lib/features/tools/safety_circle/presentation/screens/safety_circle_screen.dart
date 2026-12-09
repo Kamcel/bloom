@@ -4,7 +4,8 @@ import 'package:bloom/core/theme/app_utils.dart';
 import 'package:bloom/features/tools/phr/presentation/widgets/phr_app_bar.dart';
 import 'package:bloom/features/tools/phr/presentation/widgets/phr_state_views.dart';
 import 'package:bloom/features/tools/safety_circle/data/models/safety_circle_contact.dart';
-import 'package:bloom/features/tools/safety_circle/data/models/safety_circle_slot.dart';
+import 'package:bloom/features/tools/safety_circle/data/models/safety_circle_slot.dart'
+    show SafetyCircleSlot;
 import 'package:bloom/features/tools/safety_circle/presentation/controllers/safety_circle_controller.dart';
 import 'package:bloom/features/tools/safety_circle/presentation/provider/safety_circle_provider.dart';
 import 'package:bloom/features/tools/safety_circle/presentation/screens/hospital_finder_screen.dart';
@@ -13,6 +14,7 @@ import 'package:bloom/features/tools/safety_circle/presentation/widgets/safety_c
 import 'package:bloom/features/tools/safety_circle/presentation/widgets/safety_circle_info_cards.dart';
 import 'package:bloom/features/tools/safety_circle/presentation/widgets/safety_circle_slot_cards.dart';
 import 'package:bloom/features/tools/safety_circle/presentation/widgets/safety_circle_ui.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
@@ -91,36 +93,34 @@ class _Content extends ConsumerWidget {
         ..add(SizedBox(height: AppSpacing.standard));
     }
 
-    return SafeArea(
-      child: Padding(
-        padding: scScreenInsets,
-        child: ListView(
-          padding: EdgeInsets.symmetric(vertical: AppSpacing.standard),
-          children: [
-            SafetyCircleEmergencyCard(
-              hospital: visibleHospital,
-              onViewHospital: () => _openSheet(context, visibleHospital!),
-              onFindHospital: () => _openFinder(context),
-            ),
+    return Padding(
+      padding: scScreenInsets,
+      child: ListView(
+        padding: EdgeInsets.symmetric(vertical: AppSpacing.standard),
+        children: [
+          SafetyCircleEmergencyCard(
+            hospital: visibleHospital,
+            onViewHospital: () => _openSheet(context, visibleHospital!),
+            onFindHospital: () => _openFinder(context),
+          ),
+          SizedBox(height: AppSpacing.group),
+          if (all.isEmpty) ...[
+            const SafetyCircleIntroCard(),
             SizedBox(height: AppSpacing.group),
-            if (all.isEmpty) ...[
-              const SafetyCircleIntroCard(),
-              SizedBox(height: AppSpacing.group),
-            ],
-            Text('Your circle', style: context.text.titleMedium),
-            SizedBox(height: AppSpacing.tight),
-            ...slotWidgets,
-            if (hidden.isNotEmpty) ...[
-              _HiddenSection(
-                contacts: hidden,
-                cardBuilder: (contact) => _contactCard(context, ref, contact),
-              ),
-              SizedBox(height: AppSpacing.standard),
-            ],
-            SizedBox(height: AppSpacing.tight),
-            const SafetyCircleSafetyNote(),
           ],
-        ),
+          Text('Your circle', style: context.text.titleMedium),
+          SizedBox(height: AppSpacing.tight),
+          ...slotWidgets,
+          if (hidden.isNotEmpty) ...[
+            _HiddenSection(
+              contacts: hidden,
+              cardBuilder: (contact) => _contactCard(context, ref, contact),
+            ),
+            SizedBox(height: AppSpacing.standard),
+          ],
+          SizedBox(height: AppSpacing.tight),
+          const SafetyCircleSafetyNote(),
+        ],
       ),
     );
   }
@@ -185,7 +185,10 @@ class _Content extends ConsumerWidget {
           );
         }
       }
-    } catch (_) {
+    } catch (error, stackTrace) {
+      if (kDebugMode) {
+        debugPrint('[SafetyCircle] hide/unhide failed: $error$stackTrace');
+      }
       if (context.mounted) {
         showScSnack(context, 'Couldn’t update that contact. Try again.');
       }
@@ -226,7 +229,10 @@ class _Content extends ConsumerWidget {
       await ref
           .read(safetyCircleControllerProvider.notifier)
           .removeContact(id: contact.id, slot: contact.slot);
-    } catch (_) {
+    } catch (error, stackTrace) {
+      if (kDebugMode) {
+        debugPrint('[SafetyCircle] remove failed: $error$stackTrace');
+      }
       if (context.mounted) {
         showScSnack(context, 'Couldn’t remove that contact. Try again.');
       }

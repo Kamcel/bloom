@@ -5,6 +5,7 @@ import 'dart:math' as math;
 
 import 'package:bloom/features/tools/safety_circle/data/services/hospital_finder_service.dart';
 import 'package:bloom/features/tools/safety_circle/presentation/widgets/hospital_search_result.dart';
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
 /// Default [HospitalFinderService], backed by free OpenStreetMap services:
@@ -24,7 +25,7 @@ class OsmHospitalFinderService implements HospitalFinderService {
     this.radiusMeters = 15000,
     // Nominatim requires an identifying User-Agent. Put your real app name
     // and a contact address here.
-    this.userAgent = 'BloomApp/1.0(contact: edmondmarcellinuskamki@gmail.com)',
+    this.userAgent = 'BloomApp/1.0',
   }) : _client = client ?? http.Client();
 
   final http.Client _client;
@@ -164,19 +165,31 @@ out center tags 80;
     try {
       final response = await request().timeout(_timeout);
       if (response.statusCode != 200) {
+        _log('HTTP ${response.statusCode}: ${_preview(response.body)}');
         throw const HospitalSearchException(HospitalSearchFailure.serviceError);
       }
       return utf8.decode(response.bodyBytes);
     } on HospitalSearchException {
       rethrow;
-    } on SocketException {
+    } on SocketException catch (error) {
+      _log('SocketException: $error');
       throw const HospitalSearchException(HospitalSearchFailure.offline);
-    } on http.ClientException {
+    } on http.ClientException catch (error) {
+      _log('ClientException: $error');
       throw const HospitalSearchException(HospitalSearchFailure.offline);
     } on TimeoutException {
-      throw const HospitalSearchException(HospitalSearchFailure.offline);
+      _log('Timed out after $_timeout');
+      throw const HospitalSearchException(HospitalSearchFailure.timedOut);
     }
   }
+
+  /// Debug builds only. Shows why a search failed in the console.
+  static void _log(String message) {
+    if (kDebugMode) debugPrint('[HospitalFinder] $message');
+  }
+
+  static String _preview(String body) =>
+      body.length > 200 ? '${body.substring(0, 200)}...' : body;
 
   static String? _text(Object? value) {
     final text = value?.toString().trim();

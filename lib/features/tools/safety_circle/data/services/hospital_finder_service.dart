@@ -4,6 +4,7 @@ import 'package:bloom/features/tools/safety_circle/presentation/widgets/hospital
 /// can turn into a plain-English message.
 enum HospitalSearchFailure {
   offline,
+  timedOut,
   placeNotFound,
   locationDenied,
   locationDeniedForever,

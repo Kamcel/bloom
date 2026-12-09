@@ -11,6 +11,7 @@ import 'package:bloom/features/tools/safety_circle/presentation/provider/safety_
 import 'package:bloom/features/tools/safety_circle/presentation/widgets/hospital_result_card.dart';
 import 'package:bloom/features/tools/safety_circle/presentation/widgets/hospital_search_result.dart';
 import 'package:bloom/features/tools/safety_circle/presentation/widgets/safety_circle_ui.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
@@ -118,7 +119,10 @@ class _HospitalFinderScreenState extends ConsumerState<HospitalFinderScreen> {
             content: Text('${result.name} saved. It’s on your phone now.'),
           ),
         );
-    } catch (_) {
+    } catch (error, stackTrace) {
+      if (kDebugMode) {
+        debugPrint('[SafetyCircle] hospital save failed: $error$stackTrace');
+      }
       if (mounted) {
         showScSnack(context, 'Couldn’t save that hospital. Please try again.');
       }
@@ -314,6 +318,9 @@ class _Results extends StatelessWidget {
         'We couldn’t reach the search service. Check your internet '
             'connection and try again. Your saved hospital is still '
             'available.',
+      HospitalSearchFailure.timedOut =>
+        'The search is taking too long. Your connection may be slow. Please '
+            'try again.',
       HospitalSearchFailure.placeNotFound =>
         'We couldn’t find that place. Try the name of a nearby town or LGA.',
       HospitalSearchFailure.locationDenied =>
