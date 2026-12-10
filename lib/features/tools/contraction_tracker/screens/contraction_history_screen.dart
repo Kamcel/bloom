@@ -1,4 +1,5 @@
 import 'package:bloom/core/theme/app_dimension.dart';
+import 'package:bloom/core/widgets/states/app_empty_view.dart';
 import 'package:bloom/features/tools/contraction_tracker/data/models/contraction_session.dart';
 import 'package:bloom/features/tools/contraction_tracker/presentation/controllers/contraction_controller.dart';
 import 'package:bloom/features/tools/contraction_tracker/presentation/provider/contraction_provider.dart';
@@ -6,7 +7,6 @@ import 'package:bloom/features/tools/contraction_tracker/screens/contraction_ses
 import 'package:bloom/features/tools/contraction_tracker/widgets/contraction_builder.dart';
 import 'package:bloom/features/tools/contraction_tracker/widgets/contraction_dialogs.dart';
 import 'package:bloom/features/tools/contraction_tracker/widgets/contraction_error_view.dart';
-import 'package:bloom/features/tools/contraction_tracker/widgets/contraction_history_empty_view.dart';
 import 'package:bloom/features/tools/contraction_tracker/widgets/contraction_history_loading_view.dart';
 import 'package:bloom/features/tools/contraction_tracker/widgets/contraction_session_card.dart';
 
@@ -60,8 +60,9 @@ class _ContractionHistoryScreenState
             ),
             data: (sessions) {
               if (sessions.isEmpty) {
-                return ContractionHistoryEmptyView(
-                  onBack: () => Navigator.of(context).pop(),
+                return const AppEmptyView(
+                  title: 'No Sessions Found',
+                  message: 'Your contraction sessions will appear here once you start tracking.',
                 );
               }
 

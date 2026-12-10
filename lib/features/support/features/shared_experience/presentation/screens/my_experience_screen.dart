@@ -1,4 +1,5 @@
 import 'package:bloom/core/theme/app_dimension.dart';
+import 'package:bloom/core/widgets/states/app_empty_view.dart';
 import 'package:bloom/features/support/features/shared_experience/data/models/experience_submission.dart';
 import 'package:bloom/features/support/features/shared_experience/presentation/controllers/experience_submission_controller.dart';
 import 'package:bloom/features/support/features/shared_experience/presentation/provider/shared_experience_provider.dart';
@@ -7,7 +8,6 @@ import 'package:bloom/features/support/features/shared_experience/presentation/s
 import 'package:bloom/features/support/features/shared_experience/presentation/widgets/experience_error_view.dart';
 import 'package:bloom/features/support/features/shared_experience/presentation/widgets/submission_list.dart';
 import 'package:bloom/features/support/features/shared_experience/presentation/widgets/submission_loading_view.dart';
-import 'package:bloom/features/support/features/shared_experience/presentation/widgets/submisssions_empty_view.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -86,8 +86,9 @@ class _MyExperiencesScreenState extends ConsumerState<MyExperiencesScreen> {
             ),
             data: (submissions) {
               if (submissions.isEmpty) {
-                return SubmissionsEmptyView(
-                  onShare: () => ShareExperienceScreen.open(context),
+                return const AppEmptyView(
+                  title: 'No Stories Found',
+                  message: 'Whenever you’re ready, you can share your experience at any time.',
                 );
               }
 

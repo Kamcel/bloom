@@ -1,13 +1,13 @@
 import 'package:bloom/core/theme/app_colors.dart';
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
+import 'package:bloom/core/widgets/states/app_error_view.dart';
 import 'package:bloom/features/tools/phr/presentation/provider/phr_provider.dart';
 import 'package:bloom/features/tools/phr/presentation/screens/phr_records_screen.dart';
 
 import 'package:bloom/features/tools/phr/presentation/widgets/phr_app_bar.dart';
 import 'package:bloom/features/tools/phr/presentation/widgets/phr_category_card.dart';
 import 'package:bloom/features/tools/phr/presentation/widgets/phr_record_group.dart';
-import 'package:bloom/features/tools/phr/presentation/widgets/phr_state_views.dart';
 
 import 'package:bloom/features/tools/phr/presentation/widgets/phr_ui.dart';
 import 'package:bloom/features/tools/phr/presentation/widgets/phr_upload_flow.dart';
@@ -33,8 +33,10 @@ class PhrHomeScreen extends ConsumerWidget {
         // screen instead of flashing a spinner.
         skipLoadingOnReload: true,
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (error, stackTrace) =>
-            PhrErrorView(onRetry: () => ref.invalidate(phrRecordsProvider)),
+        error: (error, stackTrace) => AppErrorView(
+          onRetry: () => ref.invalidate(phrRecordsProvider),
+          message: '$error',
+        ),
         data: (all) => Padding(
           padding: phrScreenInsets,
           child: SafeArea(

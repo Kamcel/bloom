@@ -1,5 +1,7 @@
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
+import 'package:bloom/core/widgets/states/app_empty_view.dart';
+import 'package:bloom/core/widgets/states/app_error_view.dart';
 import 'package:bloom/features/tools/phr/presentation/controllers/phr_controller.dart';
 
 import 'package:bloom/features/tools/phr/presentation/provider/phr_provider.dart';
@@ -10,7 +12,7 @@ import 'package:bloom/features/tools/phr/presentation/widgets/phr_app_bar.dart';
 import 'package:bloom/features/tools/phr/presentation/widgets/phr_record_actions.dart';
 import 'package:bloom/features/tools/phr/presentation/widgets/phr_record_card.dart';
 import 'package:bloom/features/tools/phr/presentation/widgets/phr_record_group.dart';
-import 'package:bloom/features/tools/phr/presentation/widgets/phr_state_views.dart';
+
 import 'package:bloom/features/tools/phr/presentation/widgets/phr_ui.dart';
 import 'package:bloom/features/tools/phr/presentation/widgets/phr_upload_flow.dart';
 
@@ -47,14 +49,15 @@ class PhrRecordsScreen extends ConsumerWidget {
       body: records.when(
         skipLoadingOnReload: true,
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (error, stackTrace) =>
-            PhrErrorView(onRetry: () => ref.invalidate(phrRecordsProvider)),
+        error: (error, stackTrace) => AppErrorView(
+          onRetry: () => ref.invalidate(phrRecordsProvider),
+          message: '$error',
+        ),
         data: (all) {
           final items = all.inGroup(group);
 
           if (items.isEmpty) {
-            return PhrEmptyView(
-              icon: group.icon,
+            return AppEmptyView(
               title: 'No ${group.title.toLowerCase()} yet',
               message: group.subtitle,
               actionLabel: 'Upload a photo or PDF',

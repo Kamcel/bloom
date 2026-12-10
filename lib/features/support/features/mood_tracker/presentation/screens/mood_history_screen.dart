@@ -1,11 +1,12 @@
 import 'package:bloom/core/theme/app_dimension.dart';
+import 'package:bloom/core/widgets/states/app_empty_view.dart';
 import 'package:bloom/features/support/features/mood_tracker/data/models/mood_entry.dart';
 import 'package:bloom/features/support/features/mood_tracker/presentation/provider/mood_controller.dart';
 import 'package:bloom/features/support/features/mood_tracker/presentation/provider/mood_provider.dart';
 import 'package:bloom/features/support/features/mood_tracker/presentation/screens/mood_check_in_screen.dart';
 import 'package:bloom/features/support/features/mood_tracker/presentation/utils/mood_date_range.dart';
 import 'package:bloom/features/support/features/mood_tracker/presentation/widgets/mood_history_content.dart';
-import 'package:bloom/features/support/features/mood_tracker/presentation/widgets/mood_history_empty_view.dart';
+
 import 'package:bloom/features/support/features/mood_tracker/presentation/widgets/mood_history_error_view.dart';
 import 'package:bloom/features/support/features/mood_tracker/presentation/widgets/mood_history_loading_view.dart';
 
@@ -80,7 +81,10 @@ class _MoodHistoryScreenState extends ConsumerState<MoodHistoryScreen> {
             ),
             data: (entries) {
               if (entries.isEmpty) {
-                return MoodHistoryEmptyView(onCheckIn: _openCheckIn);
+                return const AppEmptyView(
+                  title: 'No Check-Ins Found',
+                  message: 'Your check-ins will appear here. There’s no pressure, and you can start whenever you like.',
+                );
               }
 
               return MoodHistoryContent(

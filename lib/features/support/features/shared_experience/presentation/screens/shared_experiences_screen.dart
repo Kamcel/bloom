@@ -1,5 +1,6 @@
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
+import 'package:bloom/core/widgets/states/app_empty_view.dart';
 import 'package:bloom/features/support/features/shared_experience/data/models/experience_category.dart';
 import 'package:bloom/features/support/features/shared_experience/data/models/shared_experience.dart';
 import 'package:bloom/features/support/features/shared_experience/presentation/controllers/shared_experience_controller.dart';
@@ -11,7 +12,7 @@ import 'package:bloom/features/support/features/shared_experience/presentation/s
 import 'package:bloom/features/support/features/shared_experience/presentation/screens/share_experience_screen.dart';
 
 import 'package:bloom/features/support/features/shared_experience/presentation/widgets/experience_category_filters.dart';
-import 'package:bloom/features/support/features/shared_experience/presentation/widgets/experience_empty_view.dart';
+
 import 'package:bloom/features/support/features/shared_experience/presentation/widgets/experience_error_view.dart';
 import 'package:bloom/features/support/features/shared_experience/presentation/widgets/experience_list.dart';
 import 'package:bloom/features/support/features/shared_experience/presentation/widgets/experience_loading_view.dart';
@@ -128,11 +129,9 @@ class _SharedExperiencesScreenState
                     final filtered = _filter.apply(experiences);
 
                     if (filtered.isEmpty) {
-                      return ExperienceEmptyView(
-                        isFiltered: _filter.isActive,
-                        onShowAll: () =>
-                            setState(() => _filter = const ExperienceFilter()),
-                        onShare: _share,
+                      return const AppEmptyView(
+                        title: 'No Experiences Found',
+                        message: 'Check back later for more stories from the community.',
                       );
                     }
 

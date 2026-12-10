@@ -1,12 +1,12 @@
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
+import 'package:bloom/core/widgets/states/app_empty_view.dart';
 import 'package:bloom/features/support/features/journals/data/models/journal_entry.dart';
 import 'package:bloom/features/support/features/journals/data/models/journal_entry_type.dart';
 import 'package:bloom/features/support/features/journals/presentation/controllers/journal_controller.dart';
 import 'package:bloom/features/support/features/journals/presentation/provider/journal_provider.dart';
 import 'package:bloom/features/support/features/journals/presentation/screens/journal_entry_detail_screen.dart';
 import 'package:bloom/features/support/features/journals/presentation/screens/journal_entry_form_screen.dart';
-import 'package:bloom/features/support/features/journals/presentation/widgets/journal_empty_view.dart';
 import 'package:bloom/features/support/features/journals/presentation/widgets/journal_entry_list.dart';
 import 'package:bloom/features/support/features/journals/presentation/widgets/journal_error_view.dart';
 import 'package:bloom/features/support/features/journals/presentation/widgets/journal_filter.dart';
@@ -140,9 +140,9 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                     final filtered = _filter.apply(entries);
 
                     if (filtered.isEmpty) {
-                      return JournalEmptyView(
-                        hasSearch: _filter.isActive,
-                        onCreate: _openEditor,
+                      return const AppEmptyView(
+                        title: 'No Entries Found',
+                        message: 'Start by adding your first journal entry.',
                       );
                     }
 

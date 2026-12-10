@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
+import 'package:bloom/core/widgets/states/app_empty_view.dart';
+import 'package:bloom/core/widgets/states/app_error_view.dart';
 import 'package:bloom/features/tools/learn/domain/models/learn_entry.dart';
 import 'package:bloom/features/tools/learn/presentation/providers/learn_providers.dart';
 import 'package:bloom/features/tools/learn/presentation/screens/learn_screen.dart';
@@ -9,7 +11,6 @@ import 'package:bloom/features/tools/learn/presentation/utils/learn_glossary_uti
 import 'package:bloom/features/tools/learn/presentation/widgets/learn_style.dart';
 import 'package:bloom/features/tools/learn/presentation/widgets/learn_widgets.dart';
 
-import 'package:bloom/features/tools/phr/presentation/widgets/phr_state_views.dart';
 import 'package:bloom/features/tools/phr/presentation/widgets/phr_ui.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -68,12 +69,13 @@ class _LearnGlossaryScreenState extends ConsumerState<LearnGlossaryScreen> {
       body: glossary.when(
         skipLoadingOnReload: true,
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (error, stackTrace) =>
-            PhrErrorView(onRetry: () => ref.invalidate(learnGlossaryProvider)),
+        error: (error, stackTrace) => AppErrorView(
+          onRetry: () => ref.invalidate(learnGlossaryProvider),
+          message: '$error',
+        ),
         data: (entries) {
           if (entries.isEmpty) {
-            return const PhrEmptyView(
-              icon: PhosphorIconsRegular.bookOpenText,
+            return const AppEmptyView(
               title: 'No terms yet',
               message: 'Pregnancy terms will appear here.',
             );
@@ -321,8 +323,9 @@ class _SearchList extends ConsumerWidget {
     return results.when(
       skipLoadingOnReload: true,
       loading: () => const Center(child: CircularProgressIndicator()),
-      error: (error, stackTrace) => PhrErrorView(
+      error: (error, stackTrace) => AppErrorView(
         onRetry: () => ref.invalidate(learnSearchProvider(query)),
+        message: '$error',
       ),
       data: (entries) {
         final terms = GlossarySections.from(
@@ -330,8 +333,7 @@ class _SearchList extends ConsumerWidget {
         ).sections.values.expand((list) => list).toList();
 
         if (terms.isEmpty) {
-          return PhrEmptyView(
-            icon: PhosphorIconsRegular.magnifyingGlass,
+          return AppEmptyView(
             title: 'No terms match “$query”',
             message: 'Try a shorter word, or check the spelling.',
           );

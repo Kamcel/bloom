@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:bloom/core/theme/app_colors.dart';
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
+import 'package:bloom/core/widgets/states/app_empty_view.dart';
+import 'package:bloom/core/widgets/states/app_error_view.dart';
 import 'package:bloom/features/tools/learn/domain/models/learn_entry.dart';
 import 'package:bloom/features/tools/learn/presentation/providers/learn_providers.dart';
 import 'package:bloom/features/tools/learn/presentation/screens/learn_glossary_detail_screen.dart';
@@ -12,7 +14,6 @@ import 'package:bloom/features/tools/learn/presentation/screens/learn_guides_scr
 import 'package:bloom/features/tools/learn/presentation/widgets/learn_style.dart';
 import 'package:bloom/features/tools/learn/presentation/widgets/learn_widgets.dart';
 
-import 'package:bloom/features/tools/phr/presentation/widgets/phr_state_views.dart';
 import 'package:bloom/features/tools/phr/presentation/widgets/phr_ui.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -72,8 +73,7 @@ class _LearnScreenState extends ConsumerState<LearnScreen> {
     AsyncValue<List<LearnEntry>> glossary,
   ) {
     if (guides.hasError || glossary.hasError) {
-      return PhrEmptyView(
-        icon: PhosphorIconsRegular.warningCircle,
+      return AppEmptyView(
         title: 'Couldn’t load Learn',
         message: 'Please try again.',
         actionLabel: 'Try again',
@@ -126,8 +126,7 @@ class _LearnScreenState extends ConsumerState<LearnScreen> {
   ) {
     if (guides.isEmpty && glossary.isEmpty) {
       return [
-        const PhrEmptyView(
-          icon: PhosphorIconsRegular.bookOpenText,
+        const AppEmptyView(
           title: 'Nothing here yet',
           message: 'New guides and terms will appear here.',
         ),
@@ -428,15 +427,15 @@ class _SearchResults extends ConsumerWidget {
         padding: EdgeInsets.symmetric(vertical: 32),
         child: Center(child: CircularProgressIndicator()),
       ),
-      error: (error, stackTrace) => PhrErrorView(
+      error: (error, stackTrace) => AppErrorView(
         onRetry: () => ref.invalidate(learnSearchProvider(query)),
+        message: '$error',
       ),
       data: (entries) {
         if (entries.isEmpty) {
           return Padding(
             padding: EdgeInsets.only(top: AppSpacing.group),
-            child: PhrEmptyView(
-              icon: PhosphorIconsRegular.magnifyingGlass,
+            child: AppEmptyView(
               title: 'Nothing found for “$query”',
               message: 'Try a shorter word, like “due date” or “scan”.',
             ),

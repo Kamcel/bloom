@@ -4,8 +4,8 @@ import 'package:bloom/features/my_pregnancy/data/models/pregnancy_state.dart';
 import 'package:bloom/features/my_pregnancy/data/models/pregnancy_week_content_state.dart';
 import 'package:bloom/features/my_pregnancy/presentation/provider/pregnancy_controller.dart';
 import 'package:bloom/features/my_pregnancy/presentation/provider/pregnancy_week_content_controller.dart';
-import 'package:bloom/features/my_pregnancy/presentation/widgets/pregnancy_empty_view.dart';
-import 'package:bloom/features/my_pregnancy/presentation/widgets/pregnancy_error_view.dart';
+import 'package:bloom/core/widgets/states/app_empty_view.dart';
+import 'package:bloom/core/widgets/states/app_error_view.dart';
 import 'package:bloom/features/my_pregnancy/presentation/widgets/pregnancy_loading_view.dart';
 import 'package:bloom/features/my_pregnancy/presentation/widgets/pregnancy_success_view.dart';
 import 'package:flutter/material.dart';
@@ -36,8 +36,12 @@ class MyPregnancyScreen extends ConsumerWidget {
       body: pregnancyState.when(
         initial: () => const PregnancyLoadingView(),
         loading: () => const PregnancyLoadingView(),
-        empty: () => const PregnancyEmptyView.setupIncomplete(),
-        error: (message) => PregnancyErrorView(
+        empty: () => const AppEmptyView(
+          title: 'Pregnancy Not Found',
+          message:
+              'It seems you don\'t have any pregnancy information available.',
+        ),
+        error: (message) => AppErrorView(
           message: message,
           onRetry: () =>
               ref.read(pregnancyControllerProvider.notifier).refreshPregnancy(),
@@ -45,15 +49,21 @@ class MyPregnancyScreen extends ConsumerWidget {
         success: (record) => contentState.when(
           initial: () => const PregnancyLoadingView(),
           loading: () => const PregnancyLoadingView(),
-          empty: () => const PregnancyEmptyView.contentUnavailable(),
-          error: (message) => PregnancyErrorView(
+          empty: () => const AppEmptyView(
+            title: 'No Content Available',
+            message: 'There is no content available for your current pregnancy status.',
+          ),
+          error: (message) => AppErrorView(
             message: message,
             onRetry: () => ref
                 .read(pregnancyWeekContentControllerProvider.notifier)
                 .refresh(),
           ),
           success: (weeks) => weeks.isEmpty
-              ? const PregnancyEmptyView.contentUnavailable()
+              ? const AppEmptyView(
+                  title: 'No Content Available',
+                  message: 'There is no content available for your current pregnancy status.',
+                )
               : PregnancySuccessView(record: record, weeks: weeks),
         ),
       ),

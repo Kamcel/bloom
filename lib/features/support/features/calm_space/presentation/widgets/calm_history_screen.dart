@@ -1,8 +1,8 @@
 import 'package:bloom/core/theme/app_dimension.dart';
+import 'package:bloom/core/widgets/states/app_empty_view.dart';
 import 'package:bloom/features/support/features/calm_space/data/models/calm_session.dart';
 import 'package:bloom/features/support/features/calm_space/presentation/controllers/calm_session_controller.dart';
 import 'package:bloom/features/support/features/calm_space/presentation/provider/calm_space_provider.dart';
-import 'package:bloom/features/support/features/calm_space/presentation/widgets/calm_history_empty_view.dart';
 import 'package:bloom/features/support/features/calm_space/presentation/widgets/calm_history_error_view.dart';
 import 'package:bloom/features/support/features/calm_space/presentation/widgets/calm_history_loading_view.dart';
 import 'package:bloom/features/support/features/calm_space/presentation/widgets/calm_session_list.dart';
@@ -73,8 +73,9 @@ class _CalmHistoryScreenState extends ConsumerState<CalmHistoryScreen> {
             ),
             data: (sessions) {
               if (sessions.isEmpty) {
-                return CalmHistoryEmptyView(
-                  onBrowse: () => Navigator.of(context).pop(),
+                return const AppEmptyView(
+                  title: 'No Sessions Found',
+                  message: 'Whenever you’re ready, Calm space is here. There’s no pressure.',
                 );
               }
 

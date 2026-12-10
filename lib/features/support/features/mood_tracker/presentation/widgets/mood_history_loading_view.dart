@@ -1,6 +1,5 @@
 import 'package:bloom/core/theme/app_dimension.dart';
-import 'package:bloom/features/support/features/journals/presentation/widgets/blank_box.dart';
-
+import 'package:bloom/core/widgets/blank_box.dart';
 import 'package:flutter/material.dart';
 
 /// Mirrors MoodHistoryContent with plain blank boxes (no shimmer).

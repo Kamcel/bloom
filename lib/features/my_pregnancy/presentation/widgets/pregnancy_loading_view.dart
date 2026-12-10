@@ -1,5 +1,6 @@
 import 'package:bloom/core/theme/app_dimension.dart';
-import 'package:bloom/features/my_pregnancy/presentation/widgets/blank_box.dart';
+import 'package:bloom/core/widgets/blank_box.dart';
+
 import 'package:bloom/features/my_pregnancy/presentation/widgets/stat_grid.dart';
 import 'package:flutter/material.dart';
 

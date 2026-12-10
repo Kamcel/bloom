@@ -1,5 +1,7 @@
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
+import 'package:bloom/core/widgets/states/app_empty_view.dart';
+import 'package:bloom/core/widgets/states/app_error_view.dart';
 import 'package:bloom/features/tools/phr/data/models/phr_attachment.dart';
 import 'package:bloom/features/tools/phr/data/models/phr_record.dart';
 
@@ -12,7 +14,7 @@ import 'package:bloom/features/tools/phr/presentation/widgets/phr_attachment_thu
 import 'package:bloom/features/tools/phr/presentation/widgets/phr_record_actions.dart';
 import 'package:bloom/features/tools/phr/presentation/widgets/phr_record_card.dart';
 import 'package:bloom/features/tools/phr/presentation/widgets/phr_record_group.dart';
-import 'package:bloom/features/tools/phr/presentation/widgets/phr_state_views.dart';
+
 import 'package:bloom/features/tools/phr/presentation/widgets/phr_ui.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -59,13 +61,13 @@ class PhrRecordDetailScreen extends ConsumerWidget {
       body: async.when(
         skipLoadingOnReload: true,
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (error, stackTrace) => PhrErrorView(
+        error: (error, stackTrace) => AppErrorView(
           onRetry: () => ref.invalidate(phrRecordByIdProvider(recordId)),
+          message: '$error',
         ),
         data: (record) {
           if (record == null) {
-            return const PhrEmptyView(
-              icon: PhosphorIconsRegular.fileDashed,
+            return const AppEmptyView(
               title: 'Record not found',
               message: 'It may have been deleted.',
             );

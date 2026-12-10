@@ -1,8 +1,9 @@
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
+import 'package:bloom/core/widgets/states/app_empty_view.dart';
 
 import 'package:bloom/features/tools/phr/presentation/widgets/phr_app_bar.dart';
-import 'package:bloom/features/tools/phr/presentation/widgets/phr_state_views.dart';
+
 import 'package:bloom/features/tools/safety_circle/data/models/safety_circle_contact.dart';
 import 'package:bloom/features/tools/safety_circle/data/models/safety_circle_slot.dart'
     show SafetyCircleSlot;
@@ -17,7 +18,6 @@ import 'package:bloom/features/tools/safety_circle/presentation/widgets/safety_c
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 /// Safety Circle home.
 ///
@@ -39,8 +39,7 @@ class SafetyCircleScreen extends ConsumerWidget {
       body: contacts.when(
         skipLoadingOnReload: true,
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (error, stackTrace) => PhrEmptyView(
-          icon: PhosphorIconsRegular.warningCircle,
+        error: (error, stackTrace) => AppEmptyView(
           title: 'Couldn’t load your Safety Circle',
           message: 'Please try again.',
           actionLabel: 'Try again',
