@@ -33,4 +33,6 @@ class Routes {
       '/movementSessionDetailsScreen/:sessionId';
   static const String phrHomeScreen = '/phrHomeScreen';
   static const String safetyCircleScreen = '/safetyCircleScreen';
+  static const String dueDateCalculatorScreen = '/dueDateCalculatorScreen';
+  static const String learnScreen = '/learnScreen';
 }

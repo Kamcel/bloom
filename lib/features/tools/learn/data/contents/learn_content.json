@@ -1,0 +1,541 @@
+{
+  "version": 3,
+  "entries": [
+    {
+      "id": "due-date-calculator",
+      "type": "tool_guide",
+      "title": "Due Date Calculator",
+      "summary": "Learn how to enter your pregnancy dating details and understand your estimated due date.",
+      "body": "The Due Date Calculator provides an estimate based on the dating information you enter. It is a planning estimate, not a promise of the exact day your baby will arrive.",
+      "category": "How to use Bloom",
+      "related_tool_id": "due-date-calculator",
+      "when_to_use": "Use it when setting up your pregnancy details or reviewing the date Bloom has saved.",
+      "steps": [
+        {
+          "title": "Open the calculator",
+          "description": "Go to the Due Date Calculator from the relevant pregnancy tools area."
+        },
+        {
+          "title": "Enter your dating information",
+          "description": "Follow the fields shown in Bloom. Check the date carefully before continuing."
+        },
+        {
+          "title": "Review the estimate",
+          "description": "Read the estimated due date and any confidence or dating guidance shown."
+        },
+        {
+          "title": "Confirm before saving",
+          "description": "Review the information and confirm only when it is correct."
+        }
+      ],
+      "understanding_results": "An estimated due date is a reference point. Bloom's trimester ranges are first trimester 0w0d–13w6d, second trimester 14w0d–27w6d, and third trimester from 28w0d until birth.",
+      "important_note": "If your cycles are irregular, your dates are uncertain, or a clinician has given you an ultrasound-based or otherwise confirmed due date, follow your maternity professional's dating advice. Do not use Bloom to resolve conflicting clinical dates.",
+      "related_entry_ids": [],
+      "search_keywords": [
+        "EDD",
+        "LMP",
+        "last menstrual period",
+        "cycle length",
+        "pregnancy dating",
+        "trimester"
+      ]
+    },
+    {
+      "id": "mood-tracker",
+      "type": "tool_guide",
+      "title": "Mood Tracker",
+      "summary": "Record how you feel and find optional emotional support when you want it.",
+      "body": "The Mood Tracker helps you notice and record emotional patterns. It is not a diagnosis and does not judge how you should feel.",
+      "category": "How to use Bloom",
+      "related_tool_id": "mood-tracker",
+      "when_to_use": "Use it whenever you want to check in with yourself. You can record a mood without choosing extra support.",
+      "steps": [
+        {
+          "title": "Open Mood Tracker",
+          "description": "Choose Mood Tracker from Bloom."
+        },
+        {
+          "title": "Choose the closest mood",
+          "description": "Select the option that best describes how you feel right now. There is no right or wrong answer."
+        },
+        {
+          "title": "Add optional context",
+          "description": "If Bloom offers a note or context field, use it only if you want to."
+        },
+        {
+          "title": "Choose whether to explore support",
+          "description": "If an optional support suggestion appears, open it only if it feels useful to you."
+        }
+      ],
+      "understanding_results": "A mood entry is a snapshot of how you felt when you recorded it. Looking at entries over time may help you notice patterns.",
+      "important_note": "If you feel unsafe, might harm yourself, or need urgent emotional or medical help, contact local emergency services or a trusted healthcare professional. The tracker is not crisis care.",
+      "related_entry_ids": [],
+      "search_keywords": [
+        "mood",
+        "feelings",
+        "emotional wellbeing",
+        "anxiety",
+        "sadness"
+      ]
+    },
+    {
+      "id": "pregnancy-assessment",
+      "type": "tool_guide",
+      "title": "Pregnancy Assessment",
+      "summary": "Understand the purpose of the assessment and how to answer its questions.",
+      "body": "The Pregnancy Assessment collects answers to help Bloom present relevant educational guidance and support pathways. It does not diagnose a condition or determine whether a pregnancy is medically safe.",
+      "category": "How to use Bloom",
+      "related_tool_id": "pregnancy-assessment",
+      "when_to_use": "Use it when Bloom invites you to complete or review an assessment.",
+      "steps": [
+        {
+          "title": "Read each question",
+          "description": "Take your time and make sure you understand what is being asked."
+        },
+        {
+          "title": "Answer as accurately as you can",
+          "description": "Choose the answer that best reflects your current experience. Do not guess if you are unsure."
+        },
+        {
+          "title": "Review the result",
+          "description": "Read the information and any suggested next steps carefully."
+        },
+        {
+          "title": "Choose whether to continue",
+          "description": "Follow an optional support link if it is relevant to you."
+        }
+      ],
+      "understanding_results": "Assessment feedback is informational and should help you find relevant Bloom resources. It is not a medical diagnosis or a substitute for antenatal assessment.",
+      "important_note": "If you have a worrying symptom or think something may be wrong, contact your midwife, doctor, or maternity unit directly rather than waiting for an app assessment.",
+      "related_entry_ids": [],
+      "search_keywords": [
+        "assessment",
+        "screening",
+        "symptoms",
+        "wellbeing",
+        "risk"
+      ]
+    },
+    {
+      "id": "growth-tracker",
+      "type": "tool_guide",
+      "title": "Growth Tracker",
+      "summary": "Explore pregnancy milestones and learn how your baby develops.",
+      "body": "The Growth Tracker presents general educational information about pregnancy development and milestones.",
+      "category": "How to use Bloom",
+      "related_tool_id": "growth-tracker",
+      "when_to_use": "Use it to explore the current stage of pregnancy and learn about development over time.",
+      "steps": [
+        {
+          "title": "Open Growth Tracker",
+          "description": "Choose the Growth Tracker from Bloom."
+        },
+        {
+          "title": "Select a week or milestone",
+          "description": "Browse the week or milestone available for your pregnancy stage."
+        },
+        {
+          "title": "Explore the information",
+          "description": "Read the development summary and view any educational illustration."
+        },
+        {
+          "title": "Continue learning",
+          "description": "Open related Learn content when you want more detail."
+        }
+      ],
+      "understanding_results": "Week-by-week descriptions and size comparisons are approximate illustrations of typical development, not measurements of your individual baby.",
+      "important_note": "Only ultrasound and clinical assessment can evaluate an individual baby's growth. Contact your maternity professional with concerns about your baby's development.",
+      "related_entry_ids": [],
+      "search_keywords": [
+        "baby growth",
+        "fetal development",
+        "milestones",
+        "pregnancy week"
+      ]
+    },
+    {
+      "id": "calm-space",
+      "type": "tool_guide",
+      "title": "Calm Space",
+      "summary": "Find guided calming activities designed to support moments of stress or worry.",
+      "body": "Calm Space offers optional wellbeing activities such as breathing or grounding exercises. It is a self-support tool, not therapy or medical treatment.",
+      "category": "How to use Bloom",
+      "related_tool_id": "calm-space",
+      "when_to_use": "Use it when you want a quiet moment, a grounding exercise, or a short pause in your day.",
+      "steps": [
+        {
+          "title": "Open Calm Space",
+          "description": "Choose Calm Space from Bloom."
+        },
+        {
+          "title": "Choose an activity",
+          "description": "Select an exercise that feels comfortable for you."
+        },
+        {
+          "title": "Follow the guidance gently",
+          "description": "Move at your own pace. You can pause or stop at any time."
+        },
+        {
+          "title": "Check in with yourself",
+          "description": "Notice how you feel afterwards. You do not need to feel a particular way."
+        }
+      ],
+      "understanding_results": "Activities are intended to offer a moment of support. Your response may vary from day to day.",
+      "important_note": "Stop any breathing or movement exercise that makes you uncomfortable, dizzy, or unwell. Seek professional support when distress is persistent or overwhelming.",
+      "related_entry_ids": [],
+      "search_keywords": [
+        "breathing",
+        "grounding",
+        "relaxation",
+        "stress",
+        "calming"
+      ]
+    },
+    {
+      "id": "care-circle",
+      "type": "tool_guide",
+      "title": "Care Circle",
+      "summary": "Add trusted people and find maternity-care information when you need it.",
+      "body": "Care Circle helps you organise the people you may want to contact and access maternity-care location information where available.",
+      "category": "How to use Bloom",
+      "related_tool_id": "care-circle",
+      "when_to_use": "Set it up ahead of time so important contact details are easier to find.",
+      "steps": [
+        {
+          "title": "Open Care Circle",
+          "description": "Go to Care Circle from Bloom."
+        },
+        {
+          "title": "Add trusted contacts",
+          "description": "Enter the details of people you choose to include. Check phone numbers carefully."
+        },
+        {
+          "title": "Review your contacts",
+          "description": "Make sure the details are current and that the people listed agree to be your contacts."
+        },
+        {
+          "title": "Use care-location tools",
+          "description": "If hospital or maternity-facility lookup is available, verify details directly with the facility before travelling."
+        }
+      ],
+      "understanding_results": "Saved contacts are the people you selected. A place shown in a finder may have changed its services or availability.",
+      "important_note": "Care Circle does not dispatch emergency help. For an emergency, contact local emergency services or go to an appropriate maternity facility.",
+      "related_entry_ids": [],
+      "search_keywords": [
+        "contacts",
+        "trusted people",
+        "hospital finder",
+        "maternity care",
+        "emergency contacts"
+      ]
+    },
+    {
+      "id": "care-library",
+      "type": "tool_guide",
+      "title": "Care Library",
+      "summary": "Find pregnancy information organised into topics you can explore at your own pace.",
+      "body": "Care Library contains educational articles and resources intended to help you understand common pregnancy topics.",
+      "category": "How to use Bloom",
+      "related_tool_id": "care-library",
+      "when_to_use": "Use it when you have a question or want to read more about a topic discussed elsewhere in Bloom.",
+      "steps": [
+        {
+          "title": "Open Care Library",
+          "description": "Choose Care Library from Bloom."
+        },
+        {
+          "title": "Search or browse",
+          "description": "Enter a topic in search or browse the available categories."
+        },
+        {
+          "title": "Open a resource",
+          "description": "Read the summary and the full content."
+        },
+        {
+          "title": "Check the source",
+          "description": "Use the cited source or Learn More link when you want to review the original guidance."
+        }
+      ],
+      "understanding_results": "Articles explain general information. They may not apply to every pregnancy or individual medical history.",
+      "important_note": "For personal medical decisions, ask your doctor or midwife. Check the publication or review date when reading health information.",
+      "related_entry_ids": [],
+      "search_keywords": [
+        "articles",
+        "education",
+        "pregnancy information",
+        "search",
+        "health resources"
+      ]
+    },
+    {
+      "id": "contraction-tracker",
+      "type": "tool_guide",
+      "title": "Contraction Tracker",
+      "summary": "Learn how to record contraction start times, duration, and intervals.",
+      "body": "The Contraction Tracker helps you record patterns in contractions. It is a tracking aid and cannot determine whether you are in labour or whether it is safe to stay at home.",
+      "category": "How to use Bloom",
+      "related_tool_id": "contraction-tracker",
+      "when_to_use": "Use it if you have been advised to track contractions or want to record what you are experiencing while following your maternity care plan.",
+      "steps": [
+        {
+          "title": "Open Contraction Tracker",
+          "description": "Choose Contraction Tracker from Bloom."
+        },
+        {
+          "title": "Start timing",
+          "description": "When a contraction begins, use the start control. Follow the app's on-screen instructions."
+        },
+        {
+          "title": "End the contraction",
+          "description": "Use the end control when the contraction finishes."
+        },
+        {
+          "title": "Review the pattern",
+          "description": "Look at the recorded duration and interval, and share the information with your maternity professional if useful."
+        }
+      ],
+      "understanding_results": "Duration is how long one contraction lasts. The interval is the time from the start of one contraction to the start of the next.",
+      "important_note": "Do not wait for a particular app pattern if you have warning signs, reduced baby movements, bleeding, severe pain, fluid leakage, or feel something is wrong. Follow your maternity team's instructions and seek care promptly.",
+      "related_entry_ids": [],
+      "search_keywords": [
+        "labour",
+        "contractions",
+        "duration",
+        "interval",
+        "timing"
+      ]
+    },
+    {
+      "id": "baby-movement-tracker",
+      "type": "tool_guide",
+      "title": "Baby Movement Tracker",
+      "summary": "Understand how to record your baby's movements and why changes matter.",
+      "body": "The Baby Movement Tracker helps you record movements and reflect on your baby's usual pattern, where this feature is recommended by your maternity team.",
+      "category": "How to use Bloom",
+      "related_tool_id": "baby-movement-tracker",
+      "when_to_use": "Use it according to the guidance given by your midwife or doctor. It is not a replacement for professional advice about fetal movements.",
+      "steps": [
+        {
+          "title": "Open Baby Movement Tracker",
+          "description": "Choose the tracker from Bloom."
+        },
+        {
+          "title": "Follow the instructions",
+          "description": "Use the recording method and time period described in the app and by your maternity professional."
+        },
+        {
+          "title": "Record movements",
+          "description": "Log movements as instructed. Do not compare your baby with another person's baby."
+        },
+        {
+          "title": "Review your record",
+          "description": "Use the record to support conversations with your maternity team."
+        }
+      ],
+      "understanding_results": "The record is a log of what you entered. It cannot confirm that your baby is well.",
+      "important_note": "If your baby's movements are reduced, weaker, or different from their usual pattern, contact your maternity unit or healthcare professional immediately. Do not delay seeking advice to complete a tracker or wait for a target count.",
+      "related_entry_ids": [],
+      "search_keywords": [
+        "fetal movement",
+        "baby kicks",
+        "movement count",
+        "reduced movements"
+      ]
+    },
+    {
+      "id": "birth-preparation-checklist",
+      "type": "tool_guide",
+      "title": "Birth Preparation Checklist",
+      "summary": "Organise the practical things to prepare before your baby arrives.",
+      "body": "The Birth Preparation Checklist helps you plan ahead for birth, your stay at a maternity facility, and the first days with your baby. It is a planning aid; your own needs may differ.",
+      "category": "How to use Bloom",
+      "related_tool_id": "birth-preparation-checklist",
+      "when_to_use": "Use it during pregnancy and revisit it as your due date approaches. You can prepare gradually rather than trying to do everything at once.",
+      "steps": [
+        {
+          "title": "Open the checklist",
+          "description": "Choose Birth Preparation Checklist from Bloom."
+        },
+        {
+          "title": "Review the categories",
+          "description": "Work through the preparation areas, such as documents, maternity-bag items, baby essentials, transport, and home arrangements."
+        },
+        {
+          "title": "Mark items as prepared",
+          "description": "Tick off items as you obtain or organise them. Check quantities and facility-specific requirements."
+        },
+        {
+          "title": "Review with your support person",
+          "description": "Share relevant tasks with the people supporting you and confirm your transport and contact plan."
+        },
+        {
+          "title": "Check with your maternity facility",
+          "description": "Ask what documents and supplies are required and whether there are any local instructions."
+        }
+      ],
+      "understanding_results": "Checklist progress shows which tasks you have marked as complete. It does not indicate medical readiness for birth.",
+      "important_note": "The list is a general guide, not a universal packing prescription. Follow your maternity facility's instructions and your clinician's advice. Seek urgent care for pregnancy warning signs rather than focusing on checklist completion.",
+      "related_entry_ids": [],
+      "search_keywords": [
+        "birth preparation",
+        "hospital bag",
+        "maternity bag",
+        "baby essentials",
+        "delivery",
+        "newborn"
+      ]
+    },
+    {
+      "id": "amniotic-fluid",
+      "type": "glossary",
+      "title": "Amniotic fluid",
+      "summary": "The fluid surrounding the baby inside the uterus.",
+      "body": "Amniotic fluid surrounds and cushions the developing baby inside the amniotic sac. It also supports movement and development. The amount and appearance can be assessed by healthcare professionals when needed.",
+      "category": "Pregnancy",
+      "initial": "A",
+      "related_entry_ids": [
+        "placenta"
+      ],
+      "search_keywords": [
+        "waters",
+        "amniotic sac"
+      ]
+    },
+    {
+      "id": "braxton-hicks",
+      "type": "glossary",
+      "title": "Braxton Hicks",
+      "summary": "Practice contractions that can happen during pregnancy.",
+      "body": "Braxton Hicks contractions are tightening sensations of the uterus that can occur during pregnancy. They are often irregular, but it is not always possible to distinguish them from labour contractions by sensation alone.",
+      "category": "Labour",
+      "initial": "B",
+      "related_entry_ids": [
+        "contractions",
+        "cervix"
+      ],
+      "search_keywords": [
+        "practice contractions",
+        "tightening"
+      ]
+    },
+    {
+      "id": "cervix",
+      "type": "glossary",
+      "title": "Cervix",
+      "summary": "The lower, narrow part of the uterus that opens into the vagina.",
+      "body": "The cervix is the lower part of the uterus. During labour it softens, thins, and opens (dilates) to allow the baby to pass through.",
+      "category": "Anatomy",
+      "initial": "C",
+      "related_entry_ids": [
+        "contractions",
+        "braxton-hicks"
+      ],
+      "search_keywords": [
+        "dilation",
+        "dilatation"
+      ]
+    },
+    {
+      "id": "contractions",
+      "type": "glossary",
+      "title": "Contractions",
+      "summary": "Tightening and relaxing of the uterine muscles.",
+      "body": "Contractions are tightenings of the uterus. They can occur at different stages of pregnancy and labour. A maternity professional can help assess what they mean in your situation.",
+      "category": "Labour",
+      "initial": "C",
+      "related_entry_ids": [
+        "braxton-hicks",
+        "cervix"
+      ],
+      "search_keywords": [
+        "uterine contractions",
+        "labour"
+      ]
+    },
+    {
+      "id": "estimated-due-date",
+      "type": "glossary",
+      "title": "Estimated Due Date (EDD)",
+      "summary": "The estimated date when a pregnancy reaches about 40 weeks.",
+      "body": "An estimated due date is a calculated or clinically assigned estimate of when a baby may be born. Many babies are not born on the exact estimated date. Your maternity team may revise dating based on clinical assessment or ultrasound.",
+      "category": "Pregnancy dating",
+      "initial": "E",
+      "related_entry_ids": [
+        "gestational-age",
+        "last-menstrual-period",
+        "ultrasound"
+      ],
+      "search_keywords": [
+        "due date",
+        "EDD"
+      ]
+    },
+    {
+      "id": "gestational-age",
+      "type": "glossary",
+      "title": "Gestational age",
+      "summary": "How far along a pregnancy is, usually counted in weeks and days.",
+      "body": "Gestational age is the duration of pregnancy, commonly expressed in completed weeks and additional days. It is generally dated from the first day of the last menstrual period unless clinical dating indicates otherwise.",
+      "category": "Pregnancy dating",
+      "initial": "G",
+      "related_entry_ids": [
+        "estimated-due-date",
+        "last-menstrual-period",
+        "ultrasound"
+      ],
+      "search_keywords": [
+        "pregnancy weeks",
+        "weeks pregnant"
+      ]
+    },
+    {
+      "id": "last-menstrual-period",
+      "type": "glossary",
+      "title": "Last Menstrual Period (LMP)",
+      "summary": "The first day of the last menstrual period before pregnancy.",
+      "body": "LMP usually refers to the first day of the last menstrual period. It can help estimate pregnancy dating, but the estimate may be less reliable when cycles are irregular or the date is uncertain.",
+      "category": "Pregnancy dating",
+      "initial": "L",
+      "related_entry_ids": [
+        "estimated-due-date",
+        "gestational-age"
+      ],
+      "search_keywords": [
+        "period",
+        "menstrual cycle"
+      ]
+    },
+    {
+      "id": "placenta",
+      "type": "glossary",
+      "title": "Placenta",
+      "summary": "An organ that develops during pregnancy to support the baby.",
+      "body": "The placenta develops in the uterus and transfers oxygen and nutrients from the pregnant person's blood to the baby while helping remove waste products. It also produces hormones that support pregnancy.",
+      "category": "Anatomy",
+      "initial": "P",
+      "related_entry_ids": [
+        "amniotic-fluid"
+      ],
+      "search_keywords": [
+        "afterbirth"
+      ]
+    },
+    {
+      "id": "ultrasound",
+      "type": "glossary",
+      "title": "Ultrasound",
+      "summary": "An imaging scan that uses sound waves to create pictures inside the body.",
+      "body": "During pregnancy, ultrasound can be used for purposes such as assessing pregnancy dating, the baby's development, and the position of the placenta. The timing and type of scan depend on clinical guidance.",
+      "category": "Care",
+      "initial": "U",
+      "related_entry_ids": [
+        "estimated-due-date",
+        "gestational-age"
+      ],
+      "search_keywords": [
+        "scan",
+        "sonography"
+      ]
+    }
+  ]
+}

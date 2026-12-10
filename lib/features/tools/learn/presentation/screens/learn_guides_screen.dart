@@ -1,0 +1,73 @@
+import 'package:bloom/core/theme/app_dimension.dart';
+import 'package:bloom/core/theme/app_utils.dart';
+import 'package:bloom/features/tools/learn/presentation/providers/learn_providers.dart';
+import 'package:bloom/features/tools/learn/presentation/screens/learn_screen.dart';
+import 'package:bloom/features/tools/learn/presentation/widgets/learn_style.dart';
+import 'package:bloom/features/tools/learn/presentation/widgets/learn_widgets.dart';
+
+import 'package:bloom/features/tools/phr/presentation/widgets/phr_state_views.dart';
+import 'package:bloom/features/tools/phr/presentation/widgets/phr_ui.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
+
+/// "How to use Bloom": every tool guide in one card.
+class LearnGuidesScreen extends ConsumerWidget {
+  const LearnGuidesScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final guides = ref.watch(learnToolGuidesProvider);
+
+    return Scaffold(
+      backgroundColor: context.colors.background,
+      appBar: const LearnTopBar(),
+      body: guides.when(
+        skipLoadingOnReload: true,
+        loading: () => const Center(child: CircularProgressIndicator()),
+        error: (error, stackTrace) => PhrErrorView(
+          onRetry: () => ref.invalidate(learnToolGuidesProvider),
+        ),
+        data: (list) {
+          if (list.isEmpty) {
+            return const PhrEmptyView(
+              icon: PhosphorIconsRegular.compass,
+              title: 'No guides yet',
+              message: 'Guides for Bloom’s tools will appear here.',
+            );
+          }
+
+          return ListView(
+            padding:
+                phrScreenInsets + EdgeInsets.only(bottom: AppSpacing.section),
+            children: [
+              LearnPageHeader(
+                icon: PhosphorIconsRegular.compass,
+                color: LearnAccent.lavender.resolve(context),
+                title: 'How to use Bloom',
+                subtitle: list.length == 1
+                    ? '1 guide'
+                    : '${list.length} guides',
+              ),
+              SizedBox(height: AppSpacing.group),
+              LearnGroupedCard(
+                rows: [
+                  for (final guide in list)
+                    LearnRow(
+                      icon: guide.visual.icon,
+                      color: guide.visual.accent.resolve(context),
+                      title: guide.title,
+                      subtitle: guide.summary,
+                      onTap: () => openLearnEntry(context, guide),
+                    ),
+                ],
+              ),
+              SizedBox(height: AppSpacing.section),
+              const LearnFootnote(),
+            ],
+          );
+        },
+      ),
+    );
+  }
+}
