@@ -97,14 +97,14 @@ flutter:
     - .env
     - assets/images/bloom_illustruation.png
     - assets/images/bloom_logo.svg
-    - assets/images/bloom_bg.jpg
-    - assets/images/bloom_illustration_no_mask.png
+    - assets/images/bloom_bg.webp
+    - assets/images/bloom_illustration_no_mask.webp
     - assets/images/fetal_images/
     - assets/images/fruit_images/
     - lib/features/my_pregnancy/data/content/
     - assets/images/mood_images/
     - assets/images/state_images/
-    - assets/images/assessment.png
+    - assets/images/assessment.webp
     - assets/images/calm_space_images/
     - lib/features/tools/learn/data/contents/
 

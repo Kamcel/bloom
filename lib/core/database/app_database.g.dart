@@ -8054,6 +8054,35 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     'safety_circle_slot_unique',
     'CREATE UNIQUE INDEX safety_circle_slot_unique ON safety_circle_contacts_table (slot)',
   );
+  late final SettingsDao settingsDao = SettingsDao(this as AppDatabase);
+  late final PregnancyDao pregnancyDao = PregnancyDao(this as AppDatabase);
+  late final JournalDao journalDao = JournalDao(this as AppDatabase);
+  late final MoodDao moodDao = MoodDao(this as AppDatabase);
+  late final ExperienceSubmissionDao experienceSubmissionDao =
+      ExperienceSubmissionDao(this as AppDatabase);
+  late final SharedExperienceDao sharedExperienceDao = SharedExperienceDao(
+    this as AppDatabase,
+  );
+  late final CalmSessionDao calmSessionDao = CalmSessionDao(
+    this as AppDatabase,
+  );
+  late final ContractionDao contractionDao = ContractionDao(
+    this as AppDatabase,
+  );
+  late final ContractionSessionDao contractionSessionDao =
+      ContractionSessionDao(this as AppDatabase);
+  late final BabyMovementDao babyMovementDao = BabyMovementDao(
+    this as AppDatabase,
+  );
+  late final MovementSessionDao movementSessionDao = MovementSessionDao(
+    this as AppDatabase,
+  );
+  late final PhrRecordDao phrRecordDao = PhrRecordDao(this as AppDatabase);
+  late final SafetyCircleDao safetyCircleDao = SafetyCircleDao(
+    this as AppDatabase,
+  );
+  late final PreparationChecklistDao preparationChecklistDao =
+      PreparationChecklistDao(this as AppDatabase);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
