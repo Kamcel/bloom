@@ -25,7 +25,7 @@ class JournalEmptyView extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Image.asset(
-              'assets/images/state_images/bloom_empty.png',
+              'assets/images/state_images/bloom_empty.webp',
               fit: BoxFit.contain,
               height: 200,
               width: 400,
