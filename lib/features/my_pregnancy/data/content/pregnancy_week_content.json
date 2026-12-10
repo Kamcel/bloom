@@ -3,8 +3,8 @@
         "weekNumber": 1,
         "trimester": "first",
         "fruitName": "No size comparison yet",
-        "fruitAssetPath": "assets/images/bloom_illustruation.png",
-        "fetalAssetPath": "assets/images/bloom_illustruation.png",
+        "fruitAssetPath": "assets/images/bloom_illustruation.webp",
+        "fetalAssetPath": "assets/images/bloom_illustruation.webp",
         "fetalStageLabel": "Getting ready: your cycle begins",
         "babyDevelopment": {
             "title": "Your body is getting ready",
@@ -67,8 +67,8 @@
         "weekNumber": 2,
         "trimester": "first",
         "fruitName": "No size comparison yet",
-        "fruitAssetPath": "assets/images/bloom_illustruation.png",
-        "fetalAssetPath": "assets/images/bloom_illustruation.png",
+        "fruitAssetPath": "assets/images/bloom_illustruation.webp",
+        "fetalAssetPath": "assets/images/bloom_illustruation.webp",
         "fetalStageLabel": "Getting ready: preparing for ovulation",
         "babyDevelopment": {
             "title": "Preparing for ovulation",
@@ -131,8 +131,8 @@
         "weekNumber": 3,
         "trimester": "first",
         "fruitName": "Poppy seed",
-        "fruitAssetPath": "assets/images/fruit_images/fr-wk-03t04.png",
-        "fetalAssetPath": "assets/images/fetal_images/fd-wk-03t04.png",
+        "fruitAssetPath": "assets/images/fruit_images/fr-wk-03t04.webp",
+        "fetalAssetPath": "assets/images/fetal_images/fd-wk-03t04.webp",
         "fetalStageLabel": "Fertilization and early cell division",
         "babyDevelopment": {
             "title": "Fertilization and early cell division",
@@ -193,8 +193,8 @@
         "weekNumber": 4,
         "trimester": "first",
         "fruitName": "Poppy seed",
-        "fruitAssetPath": "assets/images/fruit_images/fr-wk-03t04.png",
-        "fetalAssetPath": "assets/images/fetal_images/fd-wk-03t04.png",
+        "fruitAssetPath": "assets/images/fruit_images/fr-wk-03t04.webp",
+        "fetalAssetPath": "assets/images/fetal_images/fd-wk-03t04.webp",
         "fetalStageLabel": "Blastocyst implantation and early placenta",
         "babyDevelopment": {
             "title": "Implantation and early placental growth",
@@ -255,8 +255,8 @@
         "weekNumber": 5,
         "trimester": "first",
         "fruitName": "Apple seed",
-        "fruitAssetPath": "assets/images/fruit_images/fr-wk-05.png",
-        "fetalAssetPath": "assets/images/fetal_images/fd-wk-05.png",
+        "fruitAssetPath": "assets/images/fruit_images/fr-wk-05.webp",
+        "fetalAssetPath": "assets/images/fetal_images/fd-wk-05.webp",
         "fetalStageLabel": "Early embryonic development",
         "babyDevelopment": {
             "title": "Neural tube formation and early heart activity",
@@ -327,8 +327,8 @@
         "weekNumber": 6,
         "trimester": "first",
         "fruitName": "Pea",
-        "fruitAssetPath": "assets/images/fruit_images/fr-wk-06.png",
-        "fetalAssetPath": "assets/images/fetal_images/fd-wk-06.png",
+        "fruitAssetPath": "assets/images/fruit_images/fr-wk-06.webp",
+        "fetalAssetPath": "assets/images/fetal_images/fd-wk-06.webp",
         "fetalStageLabel": "Embryonic organ formation",
         "babyDevelopment": {
             "title": "Limb buds, circulation, and facial structures",
@@ -399,8 +399,8 @@
         "weekNumber": 7,
         "trimester": "first",
         "fruitName": "Blueberry",
-        "fruitAssetPath": "assets/images/fruit_images/fr-wk-07.png",
-        "fetalAssetPath": "assets/images/fetal_images/fd-wk-07.png",
+        "fruitAssetPath": "assets/images/fruit_images/fr-wk-07.webp",
+        "fetalAssetPath": "assets/images/fetal_images/fd-wk-07.webp",
         "fetalStageLabel": "Embryonic growth and head development",
         "babyDevelopment": {
             "title": "Growing head, early cartilage-to-bone shifts, and organ growth",
@@ -496,8 +496,8 @@
             }
         },
         "fruitName": "Raspberry",
-        "fruitAssetPath": "assets/images/fruit_images/fr-wk-08.png",
-        "fetalAssetPath": "assets/images/fetal_images/fd-wk-08.png",
+        "fruitAssetPath": "assets/images/fruit_images/fr-wk-08.webp",
+        "fetalAssetPath": "assets/images/fetal_images/fd-wk-08.webp",
         "fetalStageLabel": "Late embryonic development",
         "babyDevelopment": {
             "title": "Webbed hands and feet, early facial features, and organ growth",
@@ -568,8 +568,8 @@
         "weekNumber": 9,
         "trimester": "first",
         "fruitName": "Strawberry",
-        "fruitAssetPath": "assets/images/fruit_images/fr-wk-09.png",
-        "fetalAssetPath": "assets/images/fetal_images/fd-wk-09.png",
+        "fruitAssetPath": "assets/images/fruit_images/fr-wk-09.webp",
+        "fetalAssetPath": "assets/images/fetal_images/fd-wk-09.webp",
         "fetalStageLabel": "Transition toward the fetal stage",
         "babyDevelopment": {
             "title": "More human proportions, early tooth and taste buds, and muscle growth",
@@ -665,8 +665,8 @@
             }
         },
         "fruitName": "Apricot",
-        "fruitAssetPath": "assets/images/fruit_images/fr-wk-10.png",
-        "fetalAssetPath": "assets/images/fetal_images/fd-wk-10.png",
+        "fruitAssetPath": "assets/images/fruit_images/fr-wk-10.webp",
+        "fetalAssetPath": "assets/images/fetal_images/fd-wk-10.webp",
         "fetalStageLabel": "Early fetal stage",
         "babyDevelopment": {
             "title": "Distinct fingers and toes, external ears, and early nails",
@@ -737,8 +737,8 @@
         "weekNumber": 11,
         "trimester": "first",
         "fruitName": "Lime",
-        "fruitAssetPath": "assets/images/fruit_images/fr-wk-11.png",
-        "fetalAssetPath": "assets/images/fetal_images/fd-wk-11.png",
+        "fruitAssetPath": "assets/images/fruit_images/fr-wk-11.webp",
+        "fetalAssetPath": "assets/images/fetal_images/fd-wk-11.webp",
         "fetalStageLabel": "Early fetal development",
         "babyDevelopment": {
             "title": "Small movements, hardening bones, and growing body proportions",
@@ -844,8 +844,8 @@
             }
         },
         "fruitName": "Plum",
-        "fruitAssetPath": "assets/images/fruit_images/fr-wk-12.png",
-        "fetalAssetPath": "assets/images/fetal_images/fd-wk-12.png",
+        "fruitAssetPath": "assets/images/fruit_images/fr-wk-12.webp",
+        "fetalAssetPath": "assets/images/fetal_images/fd-wk-12.webp",
         "fetalStageLabel": "Late first trimester fetal growth",
         "babyDevelopment": {
             "title": "All major organs formed and continuing to mature",
@@ -926,8 +926,8 @@
         "weekNumber": 13,
         "trimester": "first",
         "fruitName": "Peach",
-        "fruitAssetPath": "assets/images/fruit_images/fr-wk-13.png",
-        "fetalAssetPath": "assets/images/fetal_images/fd-wk-13.png",
+        "fruitAssetPath": "assets/images/fruit_images/fr-wk-13.webp",
+        "fetalAssetPath": "assets/images/fetal_images/fd-wk-13.webp",
         "fetalStageLabel": "End of first trimester fetal growth",
         "babyDevelopment": {
             "title": "Vocal cords forming and head-to-body proportions shifting",
@@ -1033,8 +1033,8 @@
             }
         },
         "fruitName": "Lemon",
-        "fruitAssetPath": "assets/images/fruit_images/fr-wk-14.png",
-        "fetalAssetPath": "assets/images/fetal_images/fd-wk-14.png",
+        "fruitAssetPath": "assets/images/fruit_images/fr-wk-14.webp",
+        "fetalAssetPath": "assets/images/fetal_images/fd-wk-14.webp",
         "fetalStageLabel": "Second trimester growth",
         "babyDevelopment": {
             "title": "Thickening skin, fine hair, and forming fingerprints",
@@ -1115,8 +1115,8 @@
         "weekNumber": 15,
         "trimester": "second",
         "fruitName": "Orange",
-        "fruitAssetPath": "assets/images/fruit_images/fr-wk-15.png",
-        "fetalAssetPath": "assets/images/fetal_images/fd-wk-15.png",
+        "fruitAssetPath": "assets/images/fruit_images/fr-wk-15.webp",
+        "fetalAssetPath": "assets/images/fetal_images/fd-wk-15.webp",
         "fetalStageLabel": "Second trimester growth",
         "babyDevelopment": {
             "title": "Continuing bone growth, lung development, and coordinated movements",
@@ -1222,8 +1222,8 @@
             }
         },
         "fruitName": "Avocado",
-        "fruitAssetPath": "assets/images/fruit_images/fr-wk-16t17.png",
-        "fetalAssetPath": "assets/images/fetal_images/fd-wk-16t17.png",
+        "fruitAssetPath": "assets/images/fruit_images/fr-wk-16t17.webp",
+        "fetalAssetPath": "assets/images/fetal_images/fd-wk-16t17.webp",
         "fetalStageLabel": "Second trimester sensory and limb growth",
         "babyDevelopment": {
             "title": "Upright head posture, eye movement, and early sound sensitivity",
@@ -1304,8 +1304,8 @@
         "weekNumber": 17,
         "trimester": "second",
         "fruitName": "Avocado",
-        "fruitAssetPath": "assets/images/fruit_images/fr-wk-16t17.png",
-        "fetalAssetPath": "assets/images/fetal_images/fd-wk-16t17.png",
+        "fruitAssetPath": "assets/images/fruit_images/fr-wk-16t17.webp",
+        "fetalAssetPath": "assets/images/fetal_images/fd-wk-16t17.webp",
         "fetalStageLabel": "Second trimester active growth",
         "babyDevelopment": {
             "title": "Developing toenails, rolling and flipping, and growing strength",
@@ -1411,8 +1411,8 @@
             }
         },
         "fruitName": "Sweet potato",
-        "fruitAssetPath": "assets/images/fruit_images/fr-wk-18.png",
-        "fetalAssetPath": "assets/images/fetal_images/fd-wk-18.png",
+        "fruitAssetPath": "assets/images/fruit_images/fr-wk-18.webp",
+        "fetalAssetPath": "assets/images/fetal_images/fd-wk-18.webp",
         "fetalStageLabel": "Second trimester hearing and growth",
         "babyDevelopment": {
             "title": "Developing hearing and active digestive function",
@@ -1514,8 +1514,8 @@
             }
         },
         "fruitName": "Mango",
-        "fruitAssetPath": "assets/images/fruit_images/fr-wk-19.png",
-        "fetalAssetPath": "assets/images/fetal_images/fd-wk-19.png",
+        "fruitAssetPath": "assets/images/fruit_images/fr-wk-19.webp",
+        "fetalAssetPath": "assets/images/fetal_images/fd-wk-19.webp",
         "fetalStageLabel": "Second trimester skin protection and growth",
         "babyDevelopment": {
             "title": "Protective skin coating and ongoing organ maturation",
@@ -1621,8 +1621,8 @@
             }
         },
         "fruitName": "Papaya",
-        "fruitAssetPath": "assets/images/fruit_images/fr-wk-20t24.png",
-        "fetalAssetPath": "assets/images/fetal_images/fd-wk-20t24.png",
+        "fruitAssetPath": "assets/images/fruit_images/fr-wk-20t24.webp",
+        "fetalAssetPath": "assets/images/fetal_images/fd-wk-20t24.webp",
         "fetalStageLabel": "Mid-pregnancy milestone",
         "babyDevelopment": {
             "title": "Halfway point, sleep-wake cycles, and growing responsiveness",
@@ -1703,8 +1703,8 @@
         "weekNumber": 21,
         "trimester": "second",
         "fruitName": "Papaya",
-        "fruitAssetPath": "assets/images/fruit_images/fr-wk-20t24.png",
-        "fetalAssetPath": "assets/images/fetal_images/fd-wk-20t24.png",
+        "fruitAssetPath": "assets/images/fruit_images/fr-wk-20t24.webp",
+        "fetalAssetPath": "assets/images/fetal_images/fd-wk-20t24.webp",
         "fetalStageLabel": "Second trimester growth and reflexes",
         "babyDevelopment": {
             "title": "Lanugo covering skin, blood cell production, and sucking reflexes",
@@ -1810,8 +1810,8 @@
             }
         },
         "fruitName": "Papaya",
-        "fruitAssetPath": "assets/images/fruit_images/fr-wk-20t24.png",
-        "fetalAssetPath": "assets/images/fetal_images/fd-wk-20t24.png",
+        "fruitAssetPath": "assets/images/fruit_images/fr-wk-20t24.webp",
+        "fetalAssetPath": "assets/images/fetal_images/fd-wk-20t24.webp",
         "fetalStageLabel": "Second trimester sensory and motor growth",
         "babyDevelopment": {
             "title": "Stronger grasp, internal sound awareness, and ongoing growth",
@@ -1892,8 +1892,8 @@
         "weekNumber": 23,
         "trimester": "second",
         "fruitName": "Papaya",
-        "fruitAssetPath": "assets/images/fruit_images/fr-wk-20t24.png",
-        "fetalAssetPath": "assets/images/fetal_images/fd-wk-20t24.png",
+        "fruitAssetPath": "assets/images/fruit_images/fr-wk-20t24.webp",
+        "fetalAssetPath": "assets/images/fetal_images/fd-wk-20t24.webp",
         "fetalStageLabel": "Second trimester fat accumulation and growth",
         "babyDevelopment": {
             "title": "Early body fat gain and ongoing organ maturation",
@@ -1999,8 +1999,8 @@
             }
         },
         "fruitName": "Papaya",
-        "fruitAssetPath": "assets/images/fruit_images/fr-wk-20t24.png",
-        "fetalAssetPath": "assets/images/fetal_images/fd-wk-20t24.png",
+        "fruitAssetPath": "assets/images/fruit_images/fr-wk-20t24.webp",
+        "fetalAssetPath": "assets/images/fetal_images/fd-wk-20t24.webp",
         "fetalStageLabel": "Second trimester lung and skin growth",
         "babyDevelopment": {
             "title": "Lung structures forming and skin still thin without much fat",
@@ -2081,8 +2081,8 @@
         "weekNumber": 25,
         "trimester": "second",
         "fruitName": "Eggplant",
-        "fruitAssetPath": "assets/images/fruit_images/fr-wk-25t28.png",
-        "fetalAssetPath": "assets/images/fetal_images/fd-wk-25t28.png",
+        "fruitAssetPath": "assets/images/fruit_images/fr-wk-25t28.webp",
+        "fetalAssetPath": "assets/images/fetal_images/fd-wk-25t28.webp",
         "fetalStageLabel": "Late second trimester growth",
         "babyDevelopment": {
             "title": "Rapid brain growth and developing nervous system control",
@@ -2203,8 +2203,8 @@
             }
         },
         "fruitName": "Eggplant",
-        "fruitAssetPath": "assets/images/fruit_images/fr-wk-25t28.png",
-        "fetalAssetPath": "assets/images/fetal_images/fd-wk-25t28.png",
+        "fruitAssetPath": "assets/images/fruit_images/fr-wk-25t28.webp",
+        "fetalAssetPath": "assets/images/fetal_images/fd-wk-25t28.webp",
         "fetalStageLabel": "Late second trimester sensory growth",
         "babyDevelopment": {
             "title": "Growing sound awareness, breathing practice, and weight gain",
@@ -2295,8 +2295,8 @@
         "weekNumber": 27,
         "trimester": "second",
         "fruitName": "Eggplant",
-        "fruitAssetPath": "assets/images/fruit_images/fr-wk-25t28.png",
-        "fetalAssetPath": "assets/images/fetal_images/fd-wk-25t28.png",
+        "fruitAssetPath": "assets/images/fruit_images/fr-wk-25t28.webp",
+        "fetalAssetPath": "assets/images/fetal_images/fd-wk-25t28.webp",
         "fetalStageLabel": "End of second trimester growth",
         "babyDevelopment": {
             "title": "Developing sleep patterns, brain growth, and lung preparation",
@@ -2417,8 +2417,8 @@
             }
         },
         "fruitName": "Eggplant",
-        "fruitAssetPath": "assets/images/fruit_images/fr-wk-25t28.png",
-        "fetalAssetPath": "assets/images/fetal_images/fd-wk-25t28.png",
+        "fruitAssetPath": "assets/images/fruit_images/fr-wk-25t28.webp",
+        "fetalAssetPath": "assets/images/fetal_images/fd-wk-25t28.webp",
         "fetalStageLabel": "Third trimester eye opening and nervous system growth",
         "babyDevelopment": {
             "title": "Eyelids partially opening, temperature control, and breathing movements",
@@ -2509,8 +2509,8 @@
         "weekNumber": 29,
         "trimester": "third",
         "fruitName": "Small pumpkin",
-        "fruitAssetPath": "assets/images/fruit_images/fr-wk-29t32.png",
-        "fetalAssetPath": "assets/images/fetal_images/fd-wk-29t32.png",
+        "fruitAssetPath": "assets/images/fruit_images/fr-wk-29t32.webp",
+        "fetalAssetPath": "assets/images/fetal_images/fd-wk-29t32.webp",
         "fetalStageLabel": "Third trimester active movement and growth",
         "babyDevelopment": {
             "title": "Stretching, kicking, grasping, and continuing brain growth",
@@ -2626,8 +2626,8 @@
             }
         },
         "fruitName": "Small pumpkin",
-        "fruitAssetPath": "assets/images/fruit_images/fr-wk-29t32.png",
-        "fetalAssetPath": "assets/images/fetal_images/fd-wk-29t32.png",
+        "fruitAssetPath": "assets/images/fruit_images/fr-wk-29t32.webp",
+        "fetalAssetPath": "assets/images/fetal_images/fd-wk-29t32.webp",
         "fetalStageLabel": "Third trimester brain and weight growth",
         "babyDevelopment": {
             "title": "Opening eyes, growing hair, and bone marrow blood cell production",
@@ -2718,8 +2718,8 @@
         "weekNumber": 31,
         "trimester": "third",
         "fruitName": "Small pumpkin",
-        "fruitAssetPath": "assets/images/fruit_images/fr-wk-29t32.png",
-        "fetalAssetPath": "assets/images/fetal_images/fd-wk-29t32.png",
+        "fruitAssetPath": "assets/images/fruit_images/fr-wk-29t32.webp",
+        "fetalAssetPath": "assets/images/fetal_images/fd-wk-29t32.webp",
         "fetalStageLabel": "Third trimester weight gain phase",
         "babyDevelopment": {
             "title": "Steadier weight gain and continuing lung and nervous system growth",
@@ -2835,8 +2835,8 @@
             }
         },
         "fruitName": "Small pumpkin",
-        "fruitAssetPath": "assets/images/fruit_images/fr-wk-29t32.png",
-        "fetalAssetPath": "assets/images/fetal_images/fd-wk-29t32.png",
+        "fruitAssetPath": "assets/images/fruit_images/fr-wk-29t32.webp",
+        "fetalAssetPath": "assets/images/fetal_images/fd-wk-29t32.webp",
         "fetalStageLabel": "Third trimester toenails and weight growth",
         "babyDevelopment": {
             "title": "Visible toenails, shedding lanugo, and continuing weight gain",
@@ -2937,8 +2937,8 @@
             }
         },
         "fruitName": "Honeydew melon",
-        "fruitAssetPath": "assets/images/fruit_images/fr-wk-33t38.png",
-        "fetalAssetPath": "assets/images/fetal_images/fd-wk-33t39.png",
+        "fruitAssetPath": "assets/images/fruit_images/fr-wk-33t38.webp",
+        "fetalAssetPath": "assets/images/fetal_images/fd-wk-33t39.webp",
         "fetalStageLabel": "Third trimester light response and bone hardening",
         "babyDevelopment": {
             "title": "Pupil response to light and continuing bone hardening",
@@ -3054,8 +3054,8 @@
             }
         },
         "fruitName": "Honeydew melon",
-        "fruitAssetPath": "assets/images/fruit_images/fr-wk-33t38.png",
-        "fetalAssetPath": "assets/images/fetal_images/fd-wk-33t39.png",
+        "fruitAssetPath": "assets/images/fruit_images/fr-wk-33t38.webp",
+        "fetalAssetPath": "assets/images/fetal_images/fd-wk-33t39.webp",
         "fetalStageLabel": "Third trimester nail and weight growth",
         "babyDevelopment": {
             "title": "Fingernails reaching fingertips and ongoing weight gain",
@@ -3146,8 +3146,8 @@
         "weekNumber": 35,
         "trimester": "third",
         "fruitName": "Honeydew melon",
-        "fruitAssetPath": "assets/images/fruit_images/fr-wk-33t38.png",
-        "fetalAssetPath": "assets/images/fetal_images/fd-wk-33t39.png",
+        "fruitAssetPath": "assets/images/fruit_images/fr-wk-33t38.webp",
+        "fetalAssetPath": "assets/images/fetal_images/fd-wk-33t39.webp",
         "fetalStageLabel": "Third trimester space and weight growth",
         "babyDevelopment": {
             "title": "Filling more space and continuing weight gain",
@@ -3263,8 +3263,8 @@
             }
         },
         "fruitName": "Honeydew melon",
-        "fruitAssetPath": "assets/images/fruit_images/fr-wk-33t38.png",
-        "fetalAssetPath": "assets/images/fetal_images/fd-wk-33t39.png",
+        "fruitAssetPath": "assets/images/fruit_images/fr-wk-33t38.webp",
+        "fetalAssetPath": "assets/images/fetal_images/fd-wk-33t39.webp",
         "fetalStageLabel": "Late third trimester fat gain and positioning",
         "babyDevelopment": {
             "title": "Smoother skin from body fat and head-down positioning",
@@ -3355,8 +3355,8 @@
         "weekNumber": 37,
         "trimester": "third",
         "fruitName": "Honeydew melon",
-        "fruitAssetPath": "assets/images/fruit_images/fr-wk-33t38.png",
-        "fetalAssetPath": "assets/images/fetal_images/fd-wk-33t39.png",
+        "fruitAssetPath": "assets/images/fruit_images/fr-wk-33t38.webp",
+        "fetalAssetPath": "assets/images/fetal_images/fd-wk-33t39.webp",
         "fetalStageLabel": "Early-term readiness",
         "babyDevelopment": {
             "title": "Entering early term and preparing for birth",
@@ -3472,8 +3472,8 @@
             }
         },
         "fruitName": "Honeydew melon",
-        "fruitAssetPath": "assets/images/fruit_images/fr-wk-33t38.png",
-        "fetalAssetPath": "assets/images/fetal_images/fd-wk-33t39.png",
+        "fruitAssetPath": "assets/images/fruit_images/fr-wk-33t38.webp",
+        "fetalAssetPath": "assets/images/fetal_images/fd-wk-33t39.webp",
         "fetalStageLabel": "Early-term growth and preparation",
         "babyDevelopment": {
             "title": "Toenails reaching toe tips and continuing late-pregnancy growth",
@@ -3564,8 +3564,8 @@
         "weekNumber": 39,
         "trimester": "third",
         "fruitName": "Watermelon",
-        "fruitAssetPath": "assets/images/fruit_images/fr-wk-39t40.png",
-        "fetalAssetPath": "assets/images/fetal_images/fd-wk-33t39.png",
+        "fruitAssetPath": "assets/images/fruit_images/fr-wk-39t40.webp",
+        "fetalAssetPath": "assets/images/fetal_images/fd-wk-33t39.webp",
         "fetalStageLabel": "Full-term growth and birth readiness",
         "babyDevelopment": {
             "title": "Entering full term with continuing fat and lung maturation",
@@ -3681,8 +3681,8 @@
             }
         },
         "fruitName": "Watermelon",
-        "fruitAssetPath": "assets/images/fruit_images/fr-wk-39t40.png",
-        "fetalAssetPath": "assets/images/fetal_images/fd-wk-40.png",
+        "fruitAssetPath": "assets/images/fruit_images/fr-wk-39t40.webp",
+        "fetalAssetPath": "assets/images/fetal_images/fd-wk-40.webp",
         "fetalStageLabel": "Full-term due-date week",
         "babyDevelopment": {
             "title": "Full-term readiness around your estimated due date",
