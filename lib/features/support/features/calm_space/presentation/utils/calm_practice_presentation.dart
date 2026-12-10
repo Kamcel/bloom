@@ -8,15 +8,15 @@ import 'package:flutter/material.dart';
 extension CalmPracticeIdPresentation on CalmPracticeId {
   String? get imageAsset => switch (this) {
     CalmPracticeId.deepBellyBreathing =>
-      'assets/images/calm_space_images/deep_belly_breathing.png',
+      'assets/images/calm_space_images/deep_belly_breathing.webp',
     CalmPracticeId.bodyScanRelaxation =>
-      'assets/images/calm_space_images/body_scan_relaxation.png',
+      'assets/images/calm_space_images/body_scan_relaxation.webp',
     CalmPracticeId.selfCompassion =>
-      'assets/images/calm_space_images/self_compassion.png',
+      'assets/images/calm_space_images/self_compassion.webp',
     CalmPracticeId.prenatalYogaNidra =>
-      'assets/images/calm_space_images/prenatal_yoga_nidra.png',
+      'assets/images/calm_space_images/prenatal_yoga_nidra.webp',
     CalmPracticeId.progressiveMuscleRelaxation =>
-      'assets/images/calm_space_images/progressive_muscle_relaxation.png',
+      'assets/images/calm_space_images/progressive_muscle_relaxation.webp',
   };
 
   /// The placeholder icon.

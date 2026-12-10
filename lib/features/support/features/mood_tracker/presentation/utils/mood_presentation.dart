@@ -12,15 +12,15 @@ extension MoodTypePresentation on MoodType {
     MoodType.sad => 'Sad',
   };
 
-  /// ASSUMPTION: files are named after the enum value, as .png, e.g.
-  /// assets/images/mood_images/worried.png. Change this one line if yours differ.
+  /// ASSUMPTION: files are named after the enum value, as .webp, e.g.
+  /// assets/images/mood_images/worried.webp. Change this one line if yours differ.
   String get imageAsset => switch (this) {
-    MoodType.good => 'assets/images/mood_images/happy.png',
-    MoodType.calm => 'assets/images/mood_images/calm.png',
-    MoodType.okay => 'assets/images/mood_images/okay.png',
-    MoodType.worried => 'assets/images/mood_images/overwhelmed.png',
-    MoodType.anxious => 'assets/images/mood_images/anxious.png',
-    MoodType.sad => 'assets/images/mood_images/sad.png',
+    MoodType.good => 'assets/images/mood_images/happy.webp',
+    MoodType.calm => 'assets/images/mood_images/calm.webp',
+    MoodType.okay => 'assets/images/mood_images/okay.webp',
+    MoodType.worried => 'assets/images/mood_images/overwhelmed.webp',
+    MoodType.anxious => 'assets/images/mood_images/anxious.webp',
+    MoodType.sad => 'assets/images/mood_images/sad.webp',
   };
 
   /// The mood's colour, used by the heatmap, calendar, chart and tiles.

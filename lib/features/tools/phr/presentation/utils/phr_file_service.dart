@@ -26,6 +26,7 @@ class PhrFileService {
     '.jpg': 'image/jpeg',
     '.jpeg': 'image/jpeg',
     '.png': 'image/png',
+    '.webp': 'image/webp',
     '.pdf': 'application/pdf',
   };
 
@@ -57,9 +58,8 @@ class PhrFileService {
       }
 
       final id = _uuid.v4();
-      final saved = await File(file.path).copy(
-        p.join(folder.path, '$id$extension'),
-      );
+      final saved = await File(file.path)
+          .copy(p.join(folder.path, '$id$extension'));
 
       attachments.add(
         PhrAttachment(

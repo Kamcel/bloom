@@ -69,7 +69,7 @@ class SupportScreen extends StatelessWidget {
           children: [
             SupportAssessmentCard(
               onTap: () => _openAssessment(context),
-              imageUrl: 'assets/images/assessment.png',
+              imageUrl: 'assets/images/assessment.webp',
             ),
             const SizedBox(height: AppSpacing.group),
             Text(

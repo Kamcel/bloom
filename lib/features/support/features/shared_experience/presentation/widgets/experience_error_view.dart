@@ -22,7 +22,7 @@ class ExperienceErrorView extends StatelessWidget {
           children: [
             // const Icon(Icons.error_outline_rounded, size: 40),
             Image.asset(
-              'assets/images/state_images/bloom_error.png',
+              'assets/images/state_images/bloom_error.webp',
               fit: BoxFit.cover,
               height: 300,
               width: 150,

@@ -16,7 +16,7 @@ class JournalErrorView extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Image.asset(
-              'assets/images/state_images/bloom_error.png',
+              'assets/images/state_images/bloom_error.webp',
               fit: BoxFit.contain,
               height: 200,
               width: 400,

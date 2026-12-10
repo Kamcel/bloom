@@ -29,7 +29,7 @@ class ExperienceEmptyView extends StatelessWidget {
             //   color: context.colors.secondary,
             // ),
             Image.asset(
-              'assets/images/state_images/bloom_empty.png',
+              'assets/images/state_images/bloom_empty.webp',
               fit: BoxFit.cover,
               height: 300,
               width: 150,

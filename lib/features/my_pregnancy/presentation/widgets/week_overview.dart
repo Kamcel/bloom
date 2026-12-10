@@ -12,7 +12,7 @@ class WeekOverview extends StatelessWidget {
   Widget build(BuildContext context) {
     final isBeforeConception = week.weekNumber <= 2;
     final imagePath = isBeforeConception
-        ? 'assets/images/bloom_illustration_no_mask.png'
+        ? 'assets/images/bloom_illustration_no_mask.webp'
         : week.fetalAssetPath;
 
     return Padding(

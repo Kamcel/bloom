@@ -81,7 +81,7 @@ class WelcomeScreen2 extends StatelessWidget {
             bottom: 0,
             right: 0,
             child: Image.asset(
-              'assets/images/bloom_illustration_no_mask.png',
+              'assets/images/bloom_illustration_no_mask.webp',
               height: 600,
             ),
           ),
