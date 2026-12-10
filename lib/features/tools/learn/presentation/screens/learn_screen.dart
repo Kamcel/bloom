@@ -90,30 +90,32 @@ class _LearnScreenState extends ConsumerState<LearnScreen> {
       return const Center(child: CircularProgressIndicator());
     }
 
-    return ListView(
-      padding: phrScreenInsets + EdgeInsets.only(bottom: AppSpacing.section),
-      children: [
-        Text('Learn', style: context.text.headlineLarge),
-        SizedBox(height: AppSpacing.tight),
-        Text(
-          'Simple guides and plain-language explanations to help you feel '
-          'confident with Bloom and your pregnancy.',
-          style: context.text.bodyLarge?.copyWith(
-            color: context.colors.textSecondary,
+    return SafeArea(
+      child: ListView(
+        padding: phrScreenInsets + EdgeInsets.only(bottom: AppSpacing.section),
+        children: [
+          Text('Learn', style: context.text.headlineLarge),
+          SizedBox(height: AppSpacing.tight),
+          Text(
+            'Simple guides and plain-language explanations to help you feel '
+            'confident with Bloom and your pregnancy.',
+            style: context.text.bodyLarge?.copyWith(
+              color: context.colors.textSecondary,
+            ),
           ),
-        ),
-        SizedBox(height: AppSpacing.group),
-        LearnSearchField(
-          controller: _controller,
-          hint: 'Search guides and pregnancy terms',
-          onChanged: _onQueryChanged,
-        ),
-        SizedBox(height: AppSpacing.group),
-        if (_query.isNotEmpty)
-          _SearchResults(query: _query)
-        else
-          ..._browse(context, guideList, glossaryList),
-      ],
+          SizedBox(height: AppSpacing.group),
+          LearnSearchField(
+            controller: _controller,
+            hint: 'Search guides and pregnancy terms',
+            onChanged: _onQueryChanged,
+          ),
+          SizedBox(height: AppSpacing.group),
+          if (_query.isNotEmpty)
+            _SearchResults(query: _query)
+          else
+            ..._browse(context, guideList, glossaryList),
+        ],
+      ),
     );
   }
 
@@ -156,7 +158,7 @@ class _LearnScreenState extends ConsumerState<LearnScreen> {
         SizedBox(height: AppSpacing.group),
       ],
       Row(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           Expanded(
             child: _ExploreCard(

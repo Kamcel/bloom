@@ -8,7 +8,8 @@ import 'learn_content_data_source.dart';
 class AssetLearnContentDataSource implements LearnContentDataSource {
   AssetLearnContentDataSource({
     AssetBundle? bundle,
-    this.assetPath = 'lib/features/tools/learn/data/contents/',
+    this.assetPath =
+        'lib/features/tools/learn/data/contents/learn_content.json',
   }) : _bundle = bundle ?? rootBundle;
 
   final AssetBundle _bundle;

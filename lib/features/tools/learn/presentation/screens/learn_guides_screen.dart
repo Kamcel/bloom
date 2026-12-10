@@ -37,34 +37,36 @@ class LearnGuidesScreen extends ConsumerWidget {
             );
           }
 
-          return ListView(
-            padding:
-                phrScreenInsets + EdgeInsets.only(bottom: AppSpacing.section),
-            children: [
-              LearnPageHeader(
-                icon: PhosphorIconsRegular.compass,
-                color: LearnAccent.lavender.resolve(context),
-                title: 'How to use Bloom',
-                subtitle: list.length == 1
-                    ? '1 guide'
-                    : '${list.length} guides',
-              ),
-              SizedBox(height: AppSpacing.group),
-              LearnGroupedCard(
-                rows: [
-                  for (final guide in list)
-                    LearnRow(
-                      icon: guide.visual.icon,
-                      color: guide.visual.accent.resolve(context),
-                      title: guide.title,
-                      subtitle: guide.summary,
-                      onTap: () => openLearnEntry(context, guide),
-                    ),
-                ],
-              ),
-              SizedBox(height: AppSpacing.section),
-              const LearnFootnote(),
-            ],
+          return SafeArea(
+            child: ListView(
+              padding:
+                  phrScreenInsets + EdgeInsets.only(bottom: AppSpacing.section),
+              children: [
+                LearnPageHeader(
+                  icon: PhosphorIconsRegular.compass,
+                  color: LearnAccent.lavender.resolve(context),
+                  title: 'How to use Bloom',
+                  subtitle: list.length == 1
+                      ? '1 guide'
+                      : '${list.length} guides',
+                ),
+                SizedBox(height: AppSpacing.group),
+                LearnGroupedCard(
+                  rows: [
+                    for (final guide in list)
+                      LearnRow(
+                        icon: guide.visual.icon,
+                        color: guide.visual.accent.resolve(context),
+                        title: guide.title,
+                        subtitle: guide.summary,
+                        onTap: () => openLearnEntry(context, guide),
+                      ),
+                  ],
+                ),
+                SizedBox(height: AppSpacing.section),
+                const LearnFootnote(),
+              ],
+            ),
           );
         },
       ),

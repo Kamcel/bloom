@@ -88,66 +88,68 @@ class _LearnGlossaryScreenState extends ConsumerState<LearnGlossaryScreen> {
     final searching = _query.isNotEmpty;
     final rose = LearnAccent.rose.resolve(context);
 
-    return Column(
-      children: [
-        Padding(
-          padding: phrScreenInsets,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  LearnIconTile(
-                    icon: PhosphorIconsRegular.bookOpenText,
-                    color: rose,
-                    size: 52,
-                  ),
-                  SizedBox(width: AppSpacing.standard),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          'Pregnancy glossary',
-                          style: context.text.headlineSmall,
-                        ),
-                        Text(
-                          sections.termCount == 1
-                              ? '1 term'
-                              : '${sections.termCount} terms',
-                          style: context.text.bodyMedium?.copyWith(
-                            color: context.colors.textSecondary,
-                          ),
-                        ),
-                      ],
+    return SafeArea(
+      child: Column(
+        children: [
+          Padding(
+            padding: phrScreenInsets,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    LearnIconTile(
+                      icon: PhosphorIconsRegular.bookOpenText,
+                      color: rose,
+                      size: 52,
                     ),
-                  ),
-                ],
-              ),
-              SizedBox(height: AppSpacing.standard),
-              LearnSearchField(
-                controller: _controller,
-                hint: 'Search pregnancy terms',
-                onChanged: _onQueryChanged,
-              ),
-              if (!searching) ...[
-                SizedBox(height: AppSpacing.standard),
-                _LetterStrip(sections: sections, onTap: _jumpTo),
-              ],
-              SizedBox(height: AppSpacing.standard),
-            ],
-          ),
-        ),
-        Expanded(
-          child: searching
-              ? _SearchList(query: _query)
-              : _SectionList(
-                  sections: sections,
-                  keyFor: (letter) =>
-                      _sectionKeys.putIfAbsent(letter, GlobalKey.new),
+                    SizedBox(width: AppSpacing.standard),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Pregnancy glossary',
+                            style: context.text.headlineSmall,
+                          ),
+                          Text(
+                            sections.termCount == 1
+                                ? '1 term'
+                                : '${sections.termCount} terms',
+                            style: context.text.bodyMedium?.copyWith(
+                              color: context.colors.textSecondary,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
                 ),
-        ),
-      ],
+                SizedBox(height: AppSpacing.standard),
+                LearnSearchField(
+                  controller: _controller,
+                  hint: 'Search pregnancy terms',
+                  onChanged: _onQueryChanged,
+                ),
+                if (!searching) ...[
+                  SizedBox(height: AppSpacing.standard),
+                  _LetterStrip(sections: sections, onTap: _jumpTo),
+                ],
+                SizedBox(height: AppSpacing.standard),
+              ],
+            ),
+          ),
+          Expanded(
+            child: searching
+                ? _SearchList(query: _query)
+                : _SectionList(
+                    sections: sections,
+                    keyFor: (letter) =>
+                        _sectionKeys.putIfAbsent(letter, GlobalKey.new),
+                  ),
+          ),
+        ],
+      ),
     );
   }
 }

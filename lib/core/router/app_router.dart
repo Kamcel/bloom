@@ -170,7 +170,7 @@ GoRouter createRouter({String? initialLocation}) {
           ),
           GoRoute(
             path: Routes.learnScreen,
-            builder: (context, state) => const LearnGuidesScreen(),
+            builder: (context, state) => const LearnScreen(),
           ),
         ],
       ),

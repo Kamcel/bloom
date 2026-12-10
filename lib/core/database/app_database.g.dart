@@ -7671,6 +7671,348 @@ class SafetyCircleContactsTableCompanion
   }
 }
 
+class $PreparationChecklistProgressTableTable
+    extends PreparationChecklistProgressTable
+    with
+        TableInfo<
+          $PreparationChecklistProgressTableTable,
+          PreparationChecklistProgressTableData
+        > {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $PreparationChecklistProgressTableTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _itemIdMeta = const VerificationMeta('itemId');
+  @override
+  late final GeneratedColumn<String> itemId = GeneratedColumn<String>(
+    'item_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _isCompletedMeta = const VerificationMeta(
+    'isCompleted',
+  );
+  @override
+  late final GeneratedColumn<bool> isCompleted = GeneratedColumn<bool>(
+    'is_completed',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_completed" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _completedAtMeta = const VerificationMeta(
+    'completedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> completedAt = GeneratedColumn<DateTime>(
+    'completed_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    itemId,
+    isCompleted,
+    completedAt,
+    updatedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'preparation_checklist_progress_table';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<PreparationChecklistProgressTableData> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('item_id')) {
+      context.handle(
+        _itemIdMeta,
+        itemId.isAcceptableOrUnknown(data['item_id']!, _itemIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_itemIdMeta);
+    }
+    if (data.containsKey('is_completed')) {
+      context.handle(
+        _isCompletedMeta,
+        isCompleted.isAcceptableOrUnknown(
+          data['is_completed']!,
+          _isCompletedMeta,
+        ),
+      );
+    }
+    if (data.containsKey('completed_at')) {
+      context.handle(
+        _completedAtMeta,
+        completedAt.isAcceptableOrUnknown(
+          data['completed_at']!,
+          _completedAtMeta,
+        ),
+      );
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {itemId};
+  @override
+  PreparationChecklistProgressTableData map(
+    Map<String, dynamic> data, {
+    String? tablePrefix,
+  }) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return PreparationChecklistProgressTableData(
+      itemId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}item_id'],
+      )!,
+      isCompleted: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_completed'],
+      )!,
+      completedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}completed_at'],
+      ),
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $PreparationChecklistProgressTableTable createAlias(String alias) {
+    return $PreparationChecklistProgressTableTable(attachedDatabase, alias);
+  }
+}
+
+class PreparationChecklistProgressTableData extends DataClass
+    implements Insertable<PreparationChecklistProgressTableData> {
+  final String itemId;
+  final bool isCompleted;
+  final DateTime? completedAt;
+  final DateTime updatedAt;
+  const PreparationChecklistProgressTableData({
+    required this.itemId,
+    required this.isCompleted,
+    this.completedAt,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['item_id'] = Variable<String>(itemId);
+    map['is_completed'] = Variable<bool>(isCompleted);
+    if (!nullToAbsent || completedAt != null) {
+      map['completed_at'] = Variable<DateTime>(completedAt);
+    }
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    return map;
+  }
+
+  PreparationChecklistProgressTableCompanion toCompanion(bool nullToAbsent) {
+    return PreparationChecklistProgressTableCompanion(
+      itemId: Value(itemId),
+      isCompleted: Value(isCompleted),
+      completedAt: completedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(completedAt),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory PreparationChecklistProgressTableData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return PreparationChecklistProgressTableData(
+      itemId: serializer.fromJson<String>(json['itemId']),
+      isCompleted: serializer.fromJson<bool>(json['isCompleted']),
+      completedAt: serializer.fromJson<DateTime?>(json['completedAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'itemId': serializer.toJson<String>(itemId),
+      'isCompleted': serializer.toJson<bool>(isCompleted),
+      'completedAt': serializer.toJson<DateTime?>(completedAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+    };
+  }
+
+  PreparationChecklistProgressTableData copyWith({
+    String? itemId,
+    bool? isCompleted,
+    Value<DateTime?> completedAt = const Value.absent(),
+    DateTime? updatedAt,
+  }) => PreparationChecklistProgressTableData(
+    itemId: itemId ?? this.itemId,
+    isCompleted: isCompleted ?? this.isCompleted,
+    completedAt: completedAt.present ? completedAt.value : this.completedAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  PreparationChecklistProgressTableData copyWithCompanion(
+    PreparationChecklistProgressTableCompanion data,
+  ) {
+    return PreparationChecklistProgressTableData(
+      itemId: data.itemId.present ? data.itemId.value : this.itemId,
+      isCompleted: data.isCompleted.present
+          ? data.isCompleted.value
+          : this.isCompleted,
+      completedAt: data.completedAt.present
+          ? data.completedAt.value
+          : this.completedAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PreparationChecklistProgressTableData(')
+          ..write('itemId: $itemId, ')
+          ..write('isCompleted: $isCompleted, ')
+          ..write('completedAt: $completedAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(itemId, isCompleted, completedAt, updatedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is PreparationChecklistProgressTableData &&
+          other.itemId == this.itemId &&
+          other.isCompleted == this.isCompleted &&
+          other.completedAt == this.completedAt &&
+          other.updatedAt == this.updatedAt);
+}
+
+class PreparationChecklistProgressTableCompanion
+    extends UpdateCompanion<PreparationChecklistProgressTableData> {
+  final Value<String> itemId;
+  final Value<bool> isCompleted;
+  final Value<DateTime?> completedAt;
+  final Value<DateTime> updatedAt;
+  final Value<int> rowid;
+  const PreparationChecklistProgressTableCompanion({
+    this.itemId = const Value.absent(),
+    this.isCompleted = const Value.absent(),
+    this.completedAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  PreparationChecklistProgressTableCompanion.insert({
+    required String itemId,
+    this.isCompleted = const Value.absent(),
+    this.completedAt = const Value.absent(),
+    required DateTime updatedAt,
+    this.rowid = const Value.absent(),
+  }) : itemId = Value(itemId),
+       updatedAt = Value(updatedAt);
+  static Insertable<PreparationChecklistProgressTableData> custom({
+    Expression<String>? itemId,
+    Expression<bool>? isCompleted,
+    Expression<DateTime>? completedAt,
+    Expression<DateTime>? updatedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (itemId != null) 'item_id': itemId,
+      if (isCompleted != null) 'is_completed': isCompleted,
+      if (completedAt != null) 'completed_at': completedAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  PreparationChecklistProgressTableCompanion copyWith({
+    Value<String>? itemId,
+    Value<bool>? isCompleted,
+    Value<DateTime?>? completedAt,
+    Value<DateTime>? updatedAt,
+    Value<int>? rowid,
+  }) {
+    return PreparationChecklistProgressTableCompanion(
+      itemId: itemId ?? this.itemId,
+      isCompleted: isCompleted ?? this.isCompleted,
+      completedAt: completedAt ?? this.completedAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (itemId.present) {
+      map['item_id'] = Variable<String>(itemId.value);
+    }
+    if (isCompleted.present) {
+      map['is_completed'] = Variable<bool>(isCompleted.value);
+    }
+    if (completedAt.present) {
+      map['completed_at'] = Variable<DateTime>(completedAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PreparationChecklistProgressTableCompanion(')
+          ..write('itemId: $itemId, ')
+          ..write('isCompleted: $isCompleted, ')
+          ..write('completedAt: $completedAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -7704,36 +8046,13 @@ abstract class _$AppDatabase extends GeneratedDatabase {
       $PhrAttachmentsTableTable(this);
   late final $SafetyCircleContactsTableTable safetyCircleContactsTable =
       $SafetyCircleContactsTableTable(this);
+  late final $PreparationChecklistProgressTableTable
+  preparationChecklistProgressTable = $PreparationChecklistProgressTableTable(
+    this,
+  );
   late final Index safetyCircleSlotUnique = Index(
     'safety_circle_slot_unique',
     'CREATE UNIQUE INDEX safety_circle_slot_unique ON safety_circle_contacts_table (slot)',
-  );
-  late final SettingsDao settingsDao = SettingsDao(this as AppDatabase);
-  late final PregnancyDao pregnancyDao = PregnancyDao(this as AppDatabase);
-  late final JournalDao journalDao = JournalDao(this as AppDatabase);
-  late final MoodDao moodDao = MoodDao(this as AppDatabase);
-  late final ExperienceSubmissionDao experienceSubmissionDao =
-      ExperienceSubmissionDao(this as AppDatabase);
-  late final SharedExperienceDao sharedExperienceDao = SharedExperienceDao(
-    this as AppDatabase,
-  );
-  late final CalmSessionDao calmSessionDao = CalmSessionDao(
-    this as AppDatabase,
-  );
-  late final ContractionDao contractionDao = ContractionDao(
-    this as AppDatabase,
-  );
-  late final ContractionSessionDao contractionSessionDao =
-      ContractionSessionDao(this as AppDatabase);
-  late final BabyMovementDao babyMovementDao = BabyMovementDao(
-    this as AppDatabase,
-  );
-  late final MovementSessionDao movementSessionDao = MovementSessionDao(
-    this as AppDatabase,
-  );
-  late final PhrRecordDao phrRecordDao = PhrRecordDao(this as AppDatabase);
-  late final SafetyCircleDao safetyCircleDao = SafetyCircleDao(
-    this as AppDatabase,
   );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
@@ -7754,6 +8073,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     phrRecordsTable,
     phrAttachmentsTable,
     safetyCircleContactsTable,
+    preparationChecklistProgressTable,
     safetyCircleSlotUnique,
   ];
   @override
@@ -12548,6 +12868,222 @@ typedef $$SafetyCircleContactsTableTableProcessedTableManager =
       SafetyCircleContactsTableData,
       PrefetchHooks Function()
     >;
+typedef $$PreparationChecklistProgressTableTableCreateCompanionBuilder =
+    PreparationChecklistProgressTableCompanion Function({
+      required String itemId,
+      Value<bool> isCompleted,
+      Value<DateTime?> completedAt,
+      required DateTime updatedAt,
+      Value<int> rowid,
+    });
+typedef $$PreparationChecklistProgressTableTableUpdateCompanionBuilder =
+    PreparationChecklistProgressTableCompanion Function({
+      Value<String> itemId,
+      Value<bool> isCompleted,
+      Value<DateTime?> completedAt,
+      Value<DateTime> updatedAt,
+      Value<int> rowid,
+    });
+
+class $$PreparationChecklistProgressTableTableFilterComposer
+    extends Composer<_$AppDatabase, $PreparationChecklistProgressTableTable> {
+  $$PreparationChecklistProgressTableTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get itemId => $composableBuilder(
+    column: $table.itemId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isCompleted => $composableBuilder(
+    column: $table.isCompleted,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get completedAt => $composableBuilder(
+    column: $table.completedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$PreparationChecklistProgressTableTableOrderingComposer
+    extends Composer<_$AppDatabase, $PreparationChecklistProgressTableTable> {
+  $$PreparationChecklistProgressTableTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get itemId => $composableBuilder(
+    column: $table.itemId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isCompleted => $composableBuilder(
+    column: $table.isCompleted,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get completedAt => $composableBuilder(
+    column: $table.completedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$PreparationChecklistProgressTableTableAnnotationComposer
+    extends Composer<_$AppDatabase, $PreparationChecklistProgressTableTable> {
+  $$PreparationChecklistProgressTableTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get itemId =>
+      $composableBuilder(column: $table.itemId, builder: (column) => column);
+
+  GeneratedColumn<bool> get isCompleted => $composableBuilder(
+    column: $table.isCompleted,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get completedAt => $composableBuilder(
+    column: $table.completedAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+}
+
+class $$PreparationChecklistProgressTableTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $PreparationChecklistProgressTableTable,
+          PreparationChecklistProgressTableData,
+          $$PreparationChecklistProgressTableTableFilterComposer,
+          $$PreparationChecklistProgressTableTableOrderingComposer,
+          $$PreparationChecklistProgressTableTableAnnotationComposer,
+          $$PreparationChecklistProgressTableTableCreateCompanionBuilder,
+          $$PreparationChecklistProgressTableTableUpdateCompanionBuilder,
+          (
+            PreparationChecklistProgressTableData,
+            BaseReferences<
+              _$AppDatabase,
+              $PreparationChecklistProgressTableTable,
+              PreparationChecklistProgressTableData
+            >,
+          ),
+          PreparationChecklistProgressTableData,
+          PrefetchHooks Function()
+        > {
+  $$PreparationChecklistProgressTableTableTableManager(
+    _$AppDatabase db,
+    $PreparationChecklistProgressTableTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$PreparationChecklistProgressTableTableFilterComposer(
+                $db: db,
+                $table: table,
+              ),
+          createOrderingComposer: () =>
+              $$PreparationChecklistProgressTableTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$PreparationChecklistProgressTableTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> itemId = const Value.absent(),
+                Value<bool> isCompleted = const Value.absent(),
+                Value<DateTime?> completedAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => PreparationChecklistProgressTableCompanion(
+                itemId: itemId,
+                isCompleted: isCompleted,
+                completedAt: completedAt,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String itemId,
+                Value<bool> isCompleted = const Value.absent(),
+                Value<DateTime?> completedAt = const Value.absent(),
+                required DateTime updatedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => PreparationChecklistProgressTableCompanion.insert(
+                itemId: itemId,
+                isCompleted: isCompleted,
+                completedAt: completedAt,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<
+                    $PreparationChecklistProgressTableTable,
+                    PreparationChecklistProgressTableData
+                  >(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $PreparationChecklistProgressTableTable,
+                    PreparationChecklistProgressTableData
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$PreparationChecklistProgressTableTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $PreparationChecklistProgressTableTable,
+      PreparationChecklistProgressTableData,
+      $$PreparationChecklistProgressTableTableFilterComposer,
+      $$PreparationChecklistProgressTableTableOrderingComposer,
+      $$PreparationChecklistProgressTableTableAnnotationComposer,
+      $$PreparationChecklistProgressTableTableCreateCompanionBuilder,
+      $$PreparationChecklistProgressTableTableUpdateCompanionBuilder,
+      (
+        PreparationChecklistProgressTableData,
+        BaseReferences<
+          _$AppDatabase,
+          $PreparationChecklistProgressTableTable,
+          PreparationChecklistProgressTableData
+        >,
+      ),
+      PreparationChecklistProgressTableData,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -12592,5 +13128,11 @@ class $AppDatabaseManager {
       $$SafetyCircleContactsTableTableTableManager(
         _db,
         _db.safetyCircleContactsTable,
+      );
+  $$PreparationChecklistProgressTableTableTableManager
+  get preparationChecklistProgressTable =>
+      $$PreparationChecklistProgressTableTableTableManager(
+        _db,
+        _db.preparationChecklistProgressTable,
       );
 }

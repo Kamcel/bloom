@@ -11,6 +11,7 @@ import 'package:bloom/core/database/data/daos/support/journal_dao.dart';
 import 'package:bloom/core/database/data/daos/support/shared_experience_dao.dart';
 import 'package:bloom/core/database/data/daos/tools/contraction_dao.dart';
 import 'package:bloom/core/database/data/daos/tools/phr_record_dao.dart';
+import 'package:bloom/core/database/data/daos/tools/preparation_checklist_dao.dart';
 import 'package:bloom/core/database/data/daos/tools/safety_circle_dao.dart';
 import 'package:bloom/core/database/data/daos/pregnancy_dao.dart';
 import 'package:bloom/core/database/data/daos/settings_dao.dart';
@@ -26,6 +27,7 @@ import 'package:bloom/core/database/tables/movement_sessions_table.dart';
 import 'package:bloom/core/database/tables/phr_attachments_table.dart';
 import 'package:bloom/core/database/tables/phr_records_table.dart';
 import 'package:bloom/core/database/tables/pregnancy_table.dart';
+import 'package:bloom/core/database/tables/preparation_checklist_progress_table.dart';
 import 'package:bloom/core/database/tables/safety_circle_contacts_table.dart';
 import 'package:bloom/core/database/tables/shared_experience_table.dart';
 import 'package:bloom/core/models/dating_method.dart';
@@ -63,6 +65,7 @@ part 'app_database.g.dart';
     PhrAttachmentsTable,
     PhrRecordsTable,
     SafetyCircleContactsTable,
+    PreparationChecklistProgressTable,
   ],
   daos: [
     SettingsDao,
@@ -78,13 +81,14 @@ part 'app_database.g.dart';
     MovementSessionDao,
     PhrRecordDao,
     SafetyCircleDao,
+    PreparationChecklistDao,
   ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? _openConnection());
 
   @override
-  int get schemaVersion => 12;
+  int get schemaVersion => 13;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -162,6 +166,9 @@ class AppDatabase extends _$AppDatabase {
         }
 
         await m.createIndex(safetyCircleSlotUnique);
+      }
+      if (from < 13) {
+        await m.createTable(preparationChecklistProgressTable);
       }
     },
     beforeOpen: (details) async {
