@@ -13,6 +13,8 @@ import 'package:bloom/features/onboarding/presentation/screens/welcome_screen_1.
 import 'package:bloom/features/onboarding/presentation/screens/welcome_screen.dart';
 import 'package:bloom/features/onboarding/presentation/screens/welcome_screen_2.dart';
 import 'package:bloom/features/onboarding/presentation/screens/welcome_screen_3.dart';
+import 'package:bloom/features/profile/presentation/screens/profile_screen.dart';
+import 'package:bloom/features/profile/presentation/screens/settings_screen.dart';
 import 'package:bloom/features/support/features/journals/presentation/screens/journal_screen.dart';
 import 'package:bloom/features/support/features/mood_tracker/presentation/screens/mood_check_in_screen.dart';
 import 'package:bloom/features/support/features/mood_tracker/presentation/screens/mood_history_screen.dart';
@@ -32,7 +34,7 @@ import 'package:go_router/go_router.dart';
 
 GoRouter createRouter({String? initialLocation}) {
   return GoRouter(
-    initialLocation: initialLocation ?? Routes.preparationCheckListScreen,
+    initialLocation: initialLocation ?? Routes.profileScreen,
     routes: [
       // Every screen sits inside this shell, so AuthEventListener stays
       // mounted for the whole session. That keeps the auth controller alive
@@ -175,6 +177,10 @@ GoRouter createRouter({String? initialLocation}) {
           GoRoute(
             path: Routes.preparationCheckListScreen,
             builder: (context, state) => const PreparationChecklistScreen(),
+          ),
+          GoRoute(
+            path: Routes.profileScreen,
+            builder: (context, state) => const SettingsScreen(userId: ''),
           ),
         ],
       ),

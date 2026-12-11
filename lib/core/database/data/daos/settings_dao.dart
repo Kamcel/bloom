@@ -1,5 +1,6 @@
 import 'package:bloom/core/database/app_database.dart';
 import 'package:bloom/core/database/tables/app_settings_table.dart';
+import 'package:bloom/core/models/app_language.dart';
 import 'package:drift/drift.dart';
 
 part 'settings_dao.g.dart';
@@ -17,13 +18,46 @@ class SettingsDao extends DatabaseAccessor<AppDatabase>
     )..where((tbl) => tbl.id.equals(_defaultRowId))).getSingleOrNull();
   }
 
-  Future<void> upsertThemeMode(String themeMode) {
-    return into(appSettingsTable).insertOnConflictUpdate(
-      AppSettingsTableCompanion.insert(
-        id: const Value(_defaultRowId),
-        themeMode: Value(themeMode),
-      ),
-    );
+  Future<void> upsertThemeMode(String themeMode) async {
+    final settings = await getSettings();
+
+    if (settings == null) {
+      await into(appSettingsTable).insert(
+        AppSettingsTableCompanion.insert(
+          id: const Value(_defaultRowId),
+          themeMode: Value(themeMode),
+        ),
+      );
+      return;
+    }
+
+    await (update(appSettingsTable)
+          ..where((tbl) => tbl.id.equals(_defaultRowId)))
+        .write(AppSettingsTableCompanion(themeMode: Value(themeMode)));
+  }
+
+  Future<void> upsertLanguage(AppLanguage language) async {
+    final settings = await getSettings();
+
+    if (settings == null) {
+      await into(appSettingsTable).insert(
+        AppSettingsTableCompanion.insert(
+          id: const Value(_defaultRowId),
+          languageCode: Value(language.code),
+        ),
+      );
+      return;
+    }
+
+    await (update(appSettingsTable)
+          ..where((tbl) => tbl.id.equals(_defaultRowId)))
+        .write(AppSettingsTableCompanion(languageCode: Value(language.code)));
+  }
+
+  Future<AppLanguage> getLanguage() async {
+    final settings = await getSettings();
+
+    return AppLanguage.fromCode(settings?.languageCode);
   }
 
   Future<void> saveOnboardingProgress({
@@ -35,7 +69,7 @@ class SettingsDao extends DatabaseAccessor<AppDatabase>
     if (settings == null) {
       await into(appSettingsTable).insert(
         AppSettingsTableCompanion.insert(
-          id: Value(_defaultRowId),
+          id: const Value(_defaultRowId),
           partialData: Value(partialData),
           currentStep: Value(currentStep),
         ),
@@ -59,7 +93,7 @@ class SettingsDao extends DatabaseAccessor<AppDatabase>
     if (settings == null) {
       await into(appSettingsTable).insert(
         AppSettingsTableCompanion.insert(
-          id: Value(_defaultRowId),
+          id: const Value(_defaultRowId),
           onboardingCompleted: const Value(true),
         ),
       );
@@ -69,9 +103,6 @@ class SettingsDao extends DatabaseAccessor<AppDatabase>
     await (update(
       appSettingsTable,
     )..where((tbl) => tbl.id.equals(_defaultRowId))).write(
-      // partialData is deliberately kept: sign-up reads the user's name from
-      // it, and the other answers have to survive until they are saved to the
-      // user's account. Clear it with clearOnboardingProgress() once they are.
       const AppSettingsTableCompanion(
         onboardingCompleted: Value(true),
         currentStep: Value(0),

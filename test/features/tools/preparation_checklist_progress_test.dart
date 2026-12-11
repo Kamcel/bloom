@@ -1,6 +1,7 @@
 import 'package:bloom/features/tools/preparation_checklist/data/models/preparation_checklist_category.dart';
 import 'package:bloom/features/tools/preparation_checklist/data/models/preparation_checklist_item.dart';
-import 'package:bloom/features/tools/preparation_checklist/presentation/utils/preparation_checklist_progress.dart';
+
+import 'package:bloom/features/tools/preparation_checklist/presentation/widgets/preparation_checklist_progress.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 PreparationChecklistItem item(
@@ -73,8 +74,10 @@ void main() {
       ]);
 
       expect(grouped.keys, [PreparationChecklistCategory.mothersBag]);
-      expect(grouped.containsKey(PreparationChecklistCategory.homePreparation),
-          isFalse);
+      expect(
+        grouped.containsKey(PreparationChecklistCategory.homePreparation),
+        isFalse,
+      );
     });
 
     test('keeps items in their original order within a category', () {
@@ -83,10 +86,10 @@ void main() {
         item('first', PreparationChecklistCategory.babysBag),
       ]);
 
-      expect(
-        grouped[PreparationChecklistCategory.babysBag]!.map((i) => i.id),
-        ['second', 'first'],
-      );
+      expect(grouped[PreparationChecklistCategory.babysBag]!.map((i) => i.id), [
+        'second',
+        'first',
+      ]);
     });
   });
 

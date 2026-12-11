@@ -30,6 +30,18 @@ class $AppSettingsTableTable extends AppSettingsTable
     requiredDuringInsert: false,
     defaultValue: const Constant('system'),
   );
+  static const VerificationMeta _languageCodeMeta = const VerificationMeta(
+    'languageCode',
+  );
+  @override
+  late final GeneratedColumn<String> languageCode = GeneratedColumn<String>(
+    'language_code',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('en'),
+  );
   static const VerificationMeta _onboardingCompletedMeta =
       const VerificationMeta('onboardingCompleted');
   @override
@@ -71,6 +83,7 @@ class $AppSettingsTableTable extends AppSettingsTable
   List<GeneratedColumn> get $columns => [
     id,
     themeMode,
+    languageCode,
     onboardingCompleted,
     currentStep,
     partialData,
@@ -94,6 +107,15 @@ class $AppSettingsTableTable extends AppSettingsTable
       context.handle(
         _themeModeMeta,
         themeMode.isAcceptableOrUnknown(data['theme_mode']!, _themeModeMeta),
+      );
+    }
+    if (data.containsKey('language_code')) {
+      context.handle(
+        _languageCodeMeta,
+        languageCode.isAcceptableOrUnknown(
+          data['language_code']!,
+          _languageCodeMeta,
+        ),
       );
     }
     if (data.containsKey('onboarding_completed')) {
@@ -140,6 +162,10 @@ class $AppSettingsTableTable extends AppSettingsTable
         DriftSqlType.string,
         data['${effectivePrefix}theme_mode'],
       )!,
+      languageCode: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}language_code'],
+      )!,
       onboardingCompleted: attachedDatabase.typeMapping.read(
         DriftSqlType.bool,
         data['${effectivePrefix}onboarding_completed'],
@@ -165,12 +191,14 @@ class AppSettingsTableData extends DataClass
     implements Insertable<AppSettingsTableData> {
   final int id;
   final String themeMode;
+  final String languageCode;
   final bool onboardingCompleted;
   final int currentStep;
   final String? partialData;
   const AppSettingsTableData({
     required this.id,
     required this.themeMode,
+    required this.languageCode,
     required this.onboardingCompleted,
     required this.currentStep,
     this.partialData,
@@ -180,6 +208,7 @@ class AppSettingsTableData extends DataClass
     final map = <String, Expression>{};
     map['id'] = Variable<int>(id);
     map['theme_mode'] = Variable<String>(themeMode);
+    map['language_code'] = Variable<String>(languageCode);
     map['onboarding_completed'] = Variable<bool>(onboardingCompleted);
     map['current_step'] = Variable<int>(currentStep);
     if (!nullToAbsent || partialData != null) {
@@ -192,6 +221,7 @@ class AppSettingsTableData extends DataClass
     return AppSettingsTableCompanion(
       id: Value(id),
       themeMode: Value(themeMode),
+      languageCode: Value(languageCode),
       onboardingCompleted: Value(onboardingCompleted),
       currentStep: Value(currentStep),
       partialData: partialData == null && nullToAbsent
@@ -208,6 +238,7 @@ class AppSettingsTableData extends DataClass
     return AppSettingsTableData(
       id: serializer.fromJson<int>(json['id']),
       themeMode: serializer.fromJson<String>(json['themeMode']),
+      languageCode: serializer.fromJson<String>(json['languageCode']),
       onboardingCompleted: serializer.fromJson<bool>(
         json['onboardingCompleted'],
       ),
@@ -221,6 +252,7 @@ class AppSettingsTableData extends DataClass
     return <String, dynamic>{
       'id': serializer.toJson<int>(id),
       'themeMode': serializer.toJson<String>(themeMode),
+      'languageCode': serializer.toJson<String>(languageCode),
       'onboardingCompleted': serializer.toJson<bool>(onboardingCompleted),
       'currentStep': serializer.toJson<int>(currentStep),
       'partialData': serializer.toJson<String?>(partialData),
@@ -230,12 +262,14 @@ class AppSettingsTableData extends DataClass
   AppSettingsTableData copyWith({
     int? id,
     String? themeMode,
+    String? languageCode,
     bool? onboardingCompleted,
     int? currentStep,
     Value<String?> partialData = const Value.absent(),
   }) => AppSettingsTableData(
     id: id ?? this.id,
     themeMode: themeMode ?? this.themeMode,
+    languageCode: languageCode ?? this.languageCode,
     onboardingCompleted: onboardingCompleted ?? this.onboardingCompleted,
     currentStep: currentStep ?? this.currentStep,
     partialData: partialData.present ? partialData.value : this.partialData,
@@ -244,6 +278,9 @@ class AppSettingsTableData extends DataClass
     return AppSettingsTableData(
       id: data.id.present ? data.id.value : this.id,
       themeMode: data.themeMode.present ? data.themeMode.value : this.themeMode,
+      languageCode: data.languageCode.present
+          ? data.languageCode.value
+          : this.languageCode,
       onboardingCompleted: data.onboardingCompleted.present
           ? data.onboardingCompleted.value
           : this.onboardingCompleted,
@@ -261,6 +298,7 @@ class AppSettingsTableData extends DataClass
     return (StringBuffer('AppSettingsTableData(')
           ..write('id: $id, ')
           ..write('themeMode: $themeMode, ')
+          ..write('languageCode: $languageCode, ')
           ..write('onboardingCompleted: $onboardingCompleted, ')
           ..write('currentStep: $currentStep, ')
           ..write('partialData: $partialData')
@@ -269,14 +307,21 @@ class AppSettingsTableData extends DataClass
   }
 
   @override
-  int get hashCode =>
-      Object.hash(id, themeMode, onboardingCompleted, currentStep, partialData);
+  int get hashCode => Object.hash(
+    id,
+    themeMode,
+    languageCode,
+    onboardingCompleted,
+    currentStep,
+    partialData,
+  );
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       (other is AppSettingsTableData &&
           other.id == this.id &&
           other.themeMode == this.themeMode &&
+          other.languageCode == this.languageCode &&
           other.onboardingCompleted == this.onboardingCompleted &&
           other.currentStep == this.currentStep &&
           other.partialData == this.partialData);
@@ -285,12 +330,14 @@ class AppSettingsTableData extends DataClass
 class AppSettingsTableCompanion extends UpdateCompanion<AppSettingsTableData> {
   final Value<int> id;
   final Value<String> themeMode;
+  final Value<String> languageCode;
   final Value<bool> onboardingCompleted;
   final Value<int> currentStep;
   final Value<String?> partialData;
   const AppSettingsTableCompanion({
     this.id = const Value.absent(),
     this.themeMode = const Value.absent(),
+    this.languageCode = const Value.absent(),
     this.onboardingCompleted = const Value.absent(),
     this.currentStep = const Value.absent(),
     this.partialData = const Value.absent(),
@@ -298,6 +345,7 @@ class AppSettingsTableCompanion extends UpdateCompanion<AppSettingsTableData> {
   AppSettingsTableCompanion.insert({
     this.id = const Value.absent(),
     this.themeMode = const Value.absent(),
+    this.languageCode = const Value.absent(),
     this.onboardingCompleted = const Value.absent(),
     this.currentStep = const Value.absent(),
     this.partialData = const Value.absent(),
@@ -305,6 +353,7 @@ class AppSettingsTableCompanion extends UpdateCompanion<AppSettingsTableData> {
   static Insertable<AppSettingsTableData> custom({
     Expression<int>? id,
     Expression<String>? themeMode,
+    Expression<String>? languageCode,
     Expression<bool>? onboardingCompleted,
     Expression<int>? currentStep,
     Expression<String>? partialData,
@@ -312,6 +361,7 @@ class AppSettingsTableCompanion extends UpdateCompanion<AppSettingsTableData> {
     return RawValuesInsertable({
       if (id != null) 'id': id,
       if (themeMode != null) 'theme_mode': themeMode,
+      if (languageCode != null) 'language_code': languageCode,
       if (onboardingCompleted != null)
         'onboarding_completed': onboardingCompleted,
       if (currentStep != null) 'current_step': currentStep,
@@ -322,6 +372,7 @@ class AppSettingsTableCompanion extends UpdateCompanion<AppSettingsTableData> {
   AppSettingsTableCompanion copyWith({
     Value<int>? id,
     Value<String>? themeMode,
+    Value<String>? languageCode,
     Value<bool>? onboardingCompleted,
     Value<int>? currentStep,
     Value<String?>? partialData,
@@ -329,6 +380,7 @@ class AppSettingsTableCompanion extends UpdateCompanion<AppSettingsTableData> {
     return AppSettingsTableCompanion(
       id: id ?? this.id,
       themeMode: themeMode ?? this.themeMode,
+      languageCode: languageCode ?? this.languageCode,
       onboardingCompleted: onboardingCompleted ?? this.onboardingCompleted,
       currentStep: currentStep ?? this.currentStep,
       partialData: partialData ?? this.partialData,
@@ -343,6 +395,9 @@ class AppSettingsTableCompanion extends UpdateCompanion<AppSettingsTableData> {
     }
     if (themeMode.present) {
       map['theme_mode'] = Variable<String>(themeMode.value);
+    }
+    if (languageCode.present) {
+      map['language_code'] = Variable<String>(languageCode.value);
     }
     if (onboardingCompleted.present) {
       map['onboarding_completed'] = Variable<bool>(onboardingCompleted.value);
@@ -361,6 +416,7 @@ class AppSettingsTableCompanion extends UpdateCompanion<AppSettingsTableData> {
     return (StringBuffer('AppSettingsTableCompanion(')
           ..write('id: $id, ')
           ..write('themeMode: $themeMode, ')
+          ..write('languageCode: $languageCode, ')
           ..write('onboardingCompleted: $onboardingCompleted, ')
           ..write('currentStep: $currentStep, ')
           ..write('partialData: $partialData')
@@ -8013,6 +8069,572 @@ class PreparationChecklistProgressTableCompanion
   }
 }
 
+class $UserProfilesTableTable extends UserProfilesTable
+    with TableInfo<$UserProfilesTableTable, UserProfilesTableData> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $UserProfilesTableTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _userIdMeta = const VerificationMeta('userId');
+  @override
+  late final GeneratedColumn<String> userId = GeneratedColumn<String>(
+    'user_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<DateTime?, String> dateOfBirth =
+      GeneratedColumn<String>(
+        'date_of_birth',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      ).withConverter<DateTime?>(
+        $UserProfilesTableTable.$converterdateOfBirthn,
+      );
+  static const VerificationMeta _countryMeta = const VerificationMeta(
+    'country',
+  );
+  @override
+  late final GeneratedColumn<String> country = GeneratedColumn<String>(
+    'country',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _stateMeta = const VerificationMeta('state');
+  @override
+  late final GeneratedColumn<String> state = GeneratedColumn<String>(
+    'state',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _cityMeta = const VerificationMeta('city');
+  @override
+  late final GeneratedColumn<String> city = GeneratedColumn<String>(
+    'city',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _avatarUrlMeta = const VerificationMeta(
+    'avatarUrl',
+  );
+  @override
+  late final GeneratedColumn<String> avatarUrl = GeneratedColumn<String>(
+    'avatar_url',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    userId,
+    name,
+    dateOfBirth,
+    country,
+    state,
+    city,
+    avatarUrl,
+    createdAt,
+    updatedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'user_profiles_table';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<UserProfilesTableData> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('user_id')) {
+      context.handle(
+        _userIdMeta,
+        userId.isAcceptableOrUnknown(data['user_id']!, _userIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_userIdMeta);
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('country')) {
+      context.handle(
+        _countryMeta,
+        country.isAcceptableOrUnknown(data['country']!, _countryMeta),
+      );
+    }
+    if (data.containsKey('state')) {
+      context.handle(
+        _stateMeta,
+        state.isAcceptableOrUnknown(data['state']!, _stateMeta),
+      );
+    }
+    if (data.containsKey('city')) {
+      context.handle(
+        _cityMeta,
+        city.isAcceptableOrUnknown(data['city']!, _cityMeta),
+      );
+    }
+    if (data.containsKey('avatar_url')) {
+      context.handle(
+        _avatarUrlMeta,
+        avatarUrl.isAcceptableOrUnknown(data['avatar_url']!, _avatarUrlMeta),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {userId};
+  @override
+  UserProfilesTableData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return UserProfilesTableData(
+      userId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}user_id'],
+      )!,
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      )!,
+      dateOfBirth: $UserProfilesTableTable.$converterdateOfBirthn.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}date_of_birth'],
+        ),
+      ),
+      country: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}country'],
+      ),
+      state: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}state'],
+      ),
+      city: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}city'],
+      ),
+      avatarUrl: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}avatar_url'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $UserProfilesTableTable createAlias(String alias) {
+    return $UserProfilesTableTable(attachedDatabase, alias);
+  }
+
+  static TypeConverter<DateTime, String> $converterdateOfBirth =
+      const DateOnlyConverter();
+  static TypeConverter<DateTime?, String?> $converterdateOfBirthn =
+      NullAwareTypeConverter.wrap($converterdateOfBirth);
+}
+
+class UserProfilesTableData extends DataClass
+    implements Insertable<UserProfilesTableData> {
+  /// Supabase authenticated user ID.
+  final String userId;
+  final String name;
+  final DateTime? dateOfBirth;
+  final String? country;
+  final String? state;
+  final String? city;
+  final String? avatarUrl;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  const UserProfilesTableData({
+    required this.userId,
+    required this.name,
+    this.dateOfBirth,
+    this.country,
+    this.state,
+    this.city,
+    this.avatarUrl,
+    required this.createdAt,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['user_id'] = Variable<String>(userId);
+    map['name'] = Variable<String>(name);
+    if (!nullToAbsent || dateOfBirth != null) {
+      map['date_of_birth'] = Variable<String>(
+        $UserProfilesTableTable.$converterdateOfBirthn.toSql(dateOfBirth),
+      );
+    }
+    if (!nullToAbsent || country != null) {
+      map['country'] = Variable<String>(country);
+    }
+    if (!nullToAbsent || state != null) {
+      map['state'] = Variable<String>(state);
+    }
+    if (!nullToAbsent || city != null) {
+      map['city'] = Variable<String>(city);
+    }
+    if (!nullToAbsent || avatarUrl != null) {
+      map['avatar_url'] = Variable<String>(avatarUrl);
+    }
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    return map;
+  }
+
+  UserProfilesTableCompanion toCompanion(bool nullToAbsent) {
+    return UserProfilesTableCompanion(
+      userId: Value(userId),
+      name: Value(name),
+      dateOfBirth: dateOfBirth == null && nullToAbsent
+          ? const Value.absent()
+          : Value(dateOfBirth),
+      country: country == null && nullToAbsent
+          ? const Value.absent()
+          : Value(country),
+      state: state == null && nullToAbsent
+          ? const Value.absent()
+          : Value(state),
+      city: city == null && nullToAbsent ? const Value.absent() : Value(city),
+      avatarUrl: avatarUrl == null && nullToAbsent
+          ? const Value.absent()
+          : Value(avatarUrl),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory UserProfilesTableData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return UserProfilesTableData(
+      userId: serializer.fromJson<String>(json['userId']),
+      name: serializer.fromJson<String>(json['name']),
+      dateOfBirth: serializer.fromJson<DateTime?>(json['dateOfBirth']),
+      country: serializer.fromJson<String?>(json['country']),
+      state: serializer.fromJson<String?>(json['state']),
+      city: serializer.fromJson<String?>(json['city']),
+      avatarUrl: serializer.fromJson<String?>(json['avatarUrl']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'userId': serializer.toJson<String>(userId),
+      'name': serializer.toJson<String>(name),
+      'dateOfBirth': serializer.toJson<DateTime?>(dateOfBirth),
+      'country': serializer.toJson<String?>(country),
+      'state': serializer.toJson<String?>(state),
+      'city': serializer.toJson<String?>(city),
+      'avatarUrl': serializer.toJson<String?>(avatarUrl),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+    };
+  }
+
+  UserProfilesTableData copyWith({
+    String? userId,
+    String? name,
+    Value<DateTime?> dateOfBirth = const Value.absent(),
+    Value<String?> country = const Value.absent(),
+    Value<String?> state = const Value.absent(),
+    Value<String?> city = const Value.absent(),
+    Value<String?> avatarUrl = const Value.absent(),
+    DateTime? createdAt,
+    DateTime? updatedAt,
+  }) => UserProfilesTableData(
+    userId: userId ?? this.userId,
+    name: name ?? this.name,
+    dateOfBirth: dateOfBirth.present ? dateOfBirth.value : this.dateOfBirth,
+    country: country.present ? country.value : this.country,
+    state: state.present ? state.value : this.state,
+    city: city.present ? city.value : this.city,
+    avatarUrl: avatarUrl.present ? avatarUrl.value : this.avatarUrl,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  UserProfilesTableData copyWithCompanion(UserProfilesTableCompanion data) {
+    return UserProfilesTableData(
+      userId: data.userId.present ? data.userId.value : this.userId,
+      name: data.name.present ? data.name.value : this.name,
+      dateOfBirth: data.dateOfBirth.present
+          ? data.dateOfBirth.value
+          : this.dateOfBirth,
+      country: data.country.present ? data.country.value : this.country,
+      state: data.state.present ? data.state.value : this.state,
+      city: data.city.present ? data.city.value : this.city,
+      avatarUrl: data.avatarUrl.present ? data.avatarUrl.value : this.avatarUrl,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('UserProfilesTableData(')
+          ..write('userId: $userId, ')
+          ..write('name: $name, ')
+          ..write('dateOfBirth: $dateOfBirth, ')
+          ..write('country: $country, ')
+          ..write('state: $state, ')
+          ..write('city: $city, ')
+          ..write('avatarUrl: $avatarUrl, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    userId,
+    name,
+    dateOfBirth,
+    country,
+    state,
+    city,
+    avatarUrl,
+    createdAt,
+    updatedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is UserProfilesTableData &&
+          other.userId == this.userId &&
+          other.name == this.name &&
+          other.dateOfBirth == this.dateOfBirth &&
+          other.country == this.country &&
+          other.state == this.state &&
+          other.city == this.city &&
+          other.avatarUrl == this.avatarUrl &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt);
+}
+
+class UserProfilesTableCompanion
+    extends UpdateCompanion<UserProfilesTableData> {
+  final Value<String> userId;
+  final Value<String> name;
+  final Value<DateTime?> dateOfBirth;
+  final Value<String?> country;
+  final Value<String?> state;
+  final Value<String?> city;
+  final Value<String?> avatarUrl;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  final Value<int> rowid;
+  const UserProfilesTableCompanion({
+    this.userId = const Value.absent(),
+    this.name = const Value.absent(),
+    this.dateOfBirth = const Value.absent(),
+    this.country = const Value.absent(),
+    this.state = const Value.absent(),
+    this.city = const Value.absent(),
+    this.avatarUrl = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  UserProfilesTableCompanion.insert({
+    required String userId,
+    required String name,
+    this.dateOfBirth = const Value.absent(),
+    this.country = const Value.absent(),
+    this.state = const Value.absent(),
+    this.city = const Value.absent(),
+    this.avatarUrl = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : userId = Value(userId),
+       name = Value(name);
+  static Insertable<UserProfilesTableData> custom({
+    Expression<String>? userId,
+    Expression<String>? name,
+    Expression<String>? dateOfBirth,
+    Expression<String>? country,
+    Expression<String>? state,
+    Expression<String>? city,
+    Expression<String>? avatarUrl,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (userId != null) 'user_id': userId,
+      if (name != null) 'name': name,
+      if (dateOfBirth != null) 'date_of_birth': dateOfBirth,
+      if (country != null) 'country': country,
+      if (state != null) 'state': state,
+      if (city != null) 'city': city,
+      if (avatarUrl != null) 'avatar_url': avatarUrl,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  UserProfilesTableCompanion copyWith({
+    Value<String>? userId,
+    Value<String>? name,
+    Value<DateTime?>? dateOfBirth,
+    Value<String?>? country,
+    Value<String?>? state,
+    Value<String?>? city,
+    Value<String?>? avatarUrl,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+    Value<int>? rowid,
+  }) {
+    return UserProfilesTableCompanion(
+      userId: userId ?? this.userId,
+      name: name ?? this.name,
+      dateOfBirth: dateOfBirth ?? this.dateOfBirth,
+      country: country ?? this.country,
+      state: state ?? this.state,
+      city: city ?? this.city,
+      avatarUrl: avatarUrl ?? this.avatarUrl,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (userId.present) {
+      map['user_id'] = Variable<String>(userId.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (dateOfBirth.present) {
+      map['date_of_birth'] = Variable<String>(
+        $UserProfilesTableTable.$converterdateOfBirthn.toSql(dateOfBirth.value),
+      );
+    }
+    if (country.present) {
+      map['country'] = Variable<String>(country.value);
+    }
+    if (state.present) {
+      map['state'] = Variable<String>(state.value);
+    }
+    if (city.present) {
+      map['city'] = Variable<String>(city.value);
+    }
+    if (avatarUrl.present) {
+      map['avatar_url'] = Variable<String>(avatarUrl.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('UserProfilesTableCompanion(')
+          ..write('userId: $userId, ')
+          ..write('name: $name, ')
+          ..write('dateOfBirth: $dateOfBirth, ')
+          ..write('country: $country, ')
+          ..write('state: $state, ')
+          ..write('city: $city, ')
+          ..write('avatarUrl: $avatarUrl, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -8050,6 +8672,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   preparationChecklistProgressTable = $PreparationChecklistProgressTableTable(
     this,
   );
+  late final $UserProfilesTableTable userProfilesTable =
+      $UserProfilesTableTable(this);
   late final Index safetyCircleSlotUnique = Index(
     'safety_circle_slot_unique',
     'CREATE UNIQUE INDEX safety_circle_slot_unique ON safety_circle_contacts_table (slot)',
@@ -8083,6 +8707,9 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   );
   late final PreparationChecklistDao preparationChecklistDao =
       PreparationChecklistDao(this as AppDatabase);
+  late final UserProfileDao userProfileDao = UserProfileDao(
+    this as AppDatabase,
+  );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -8103,6 +8730,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     phrAttachmentsTable,
     safetyCircleContactsTable,
     preparationChecklistProgressTable,
+    userProfilesTable,
     safetyCircleSlotUnique,
   ];
   @override
@@ -8135,6 +8763,7 @@ typedef $$AppSettingsTableTableCreateCompanionBuilder =
     AppSettingsTableCompanion Function({
       Value<int> id,
       Value<String> themeMode,
+      Value<String> languageCode,
       Value<bool> onboardingCompleted,
       Value<int> currentStep,
       Value<String?> partialData,
@@ -8143,6 +8772,7 @@ typedef $$AppSettingsTableTableUpdateCompanionBuilder =
     AppSettingsTableCompanion Function({
       Value<int> id,
       Value<String> themeMode,
+      Value<String> languageCode,
       Value<bool> onboardingCompleted,
       Value<int> currentStep,
       Value<String?> partialData,
@@ -8164,6 +8794,11 @@ class $$AppSettingsTableTableFilterComposer
 
   ColumnFilters<String> get themeMode => $composableBuilder(
     column: $table.themeMode,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get languageCode => $composableBuilder(
+    column: $table.languageCode,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -8202,6 +8837,11 @@ class $$AppSettingsTableTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get languageCode => $composableBuilder(
+    column: $table.languageCode,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<bool> get onboardingCompleted => $composableBuilder(
     column: $table.onboardingCompleted,
     builder: (column) => ColumnOrderings(column),
@@ -8232,6 +8872,11 @@ class $$AppSettingsTableTableAnnotationComposer
 
   GeneratedColumn<String> get themeMode =>
       $composableBuilder(column: $table.themeMode, builder: (column) => column);
+
+  GeneratedColumn<String> get languageCode => $composableBuilder(
+    column: $table.languageCode,
+    builder: (column) => column,
+  );
 
   GeneratedColumn<bool> get onboardingCompleted => $composableBuilder(
     column: $table.onboardingCompleted,
@@ -8288,12 +8933,14 @@ class $$AppSettingsTableTableTableManager
               ({
                 Value<int> id = const Value.absent(),
                 Value<String> themeMode = const Value.absent(),
+                Value<String> languageCode = const Value.absent(),
                 Value<bool> onboardingCompleted = const Value.absent(),
                 Value<int> currentStep = const Value.absent(),
                 Value<String?> partialData = const Value.absent(),
               }) => AppSettingsTableCompanion(
                 id: id,
                 themeMode: themeMode,
+                languageCode: languageCode,
                 onboardingCompleted: onboardingCompleted,
                 currentStep: currentStep,
                 partialData: partialData,
@@ -8302,12 +8949,14 @@ class $$AppSettingsTableTableTableManager
               ({
                 Value<int> id = const Value.absent(),
                 Value<String> themeMode = const Value.absent(),
+                Value<String> languageCode = const Value.absent(),
                 Value<bool> onboardingCompleted = const Value.absent(),
                 Value<int> currentStep = const Value.absent(),
                 Value<String?> partialData = const Value.absent(),
               }) => AppSettingsTableCompanion.insert(
                 id: id,
                 themeMode: themeMode,
+                languageCode: languageCode,
                 onboardingCompleted: onboardingCompleted,
                 currentStep: currentStep,
                 partialData: partialData,
@@ -13113,6 +13762,310 @@ typedef $$PreparationChecklistProgressTableTableProcessedTableManager =
       PreparationChecklistProgressTableData,
       PrefetchHooks Function()
     >;
+typedef $$UserProfilesTableTableCreateCompanionBuilder =
+    UserProfilesTableCompanion Function({
+      required String userId,
+      required String name,
+      Value<DateTime?> dateOfBirth,
+      Value<String?> country,
+      Value<String?> state,
+      Value<String?> city,
+      Value<String?> avatarUrl,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<int> rowid,
+    });
+typedef $$UserProfilesTableTableUpdateCompanionBuilder =
+    UserProfilesTableCompanion Function({
+      Value<String> userId,
+      Value<String> name,
+      Value<DateTime?> dateOfBirth,
+      Value<String?> country,
+      Value<String?> state,
+      Value<String?> city,
+      Value<String?> avatarUrl,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<int> rowid,
+    });
+
+class $$UserProfilesTableTableFilterComposer
+    extends Composer<_$AppDatabase, $UserProfilesTableTable> {
+  $$UserProfilesTableTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get userId => $composableBuilder(
+    column: $table.userId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<DateTime?, DateTime, String> get dateOfBirth =>
+      $composableBuilder(
+        column: $table.dateOfBirth,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+
+  ColumnFilters<String> get country => $composableBuilder(
+    column: $table.country,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get state => $composableBuilder(
+    column: $table.state,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get city => $composableBuilder(
+    column: $table.city,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get avatarUrl => $composableBuilder(
+    column: $table.avatarUrl,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$UserProfilesTableTableOrderingComposer
+    extends Composer<_$AppDatabase, $UserProfilesTableTable> {
+  $$UserProfilesTableTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get userId => $composableBuilder(
+    column: $table.userId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get dateOfBirth => $composableBuilder(
+    column: $table.dateOfBirth,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get country => $composableBuilder(
+    column: $table.country,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get state => $composableBuilder(
+    column: $table.state,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get city => $composableBuilder(
+    column: $table.city,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get avatarUrl => $composableBuilder(
+    column: $table.avatarUrl,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$UserProfilesTableTableAnnotationComposer
+    extends Composer<_$AppDatabase, $UserProfilesTableTable> {
+  $$UserProfilesTableTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get userId =>
+      $composableBuilder(column: $table.userId, builder: (column) => column);
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<DateTime?, String> get dateOfBirth =>
+      $composableBuilder(
+        column: $table.dateOfBirth,
+        builder: (column) => column,
+      );
+
+  GeneratedColumn<String> get country =>
+      $composableBuilder(column: $table.country, builder: (column) => column);
+
+  GeneratedColumn<String> get state =>
+      $composableBuilder(column: $table.state, builder: (column) => column);
+
+  GeneratedColumn<String> get city =>
+      $composableBuilder(column: $table.city, builder: (column) => column);
+
+  GeneratedColumn<String> get avatarUrl =>
+      $composableBuilder(column: $table.avatarUrl, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+}
+
+class $$UserProfilesTableTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $UserProfilesTableTable,
+          UserProfilesTableData,
+          $$UserProfilesTableTableFilterComposer,
+          $$UserProfilesTableTableOrderingComposer,
+          $$UserProfilesTableTableAnnotationComposer,
+          $$UserProfilesTableTableCreateCompanionBuilder,
+          $$UserProfilesTableTableUpdateCompanionBuilder,
+          (
+            UserProfilesTableData,
+            BaseReferences<
+              _$AppDatabase,
+              $UserProfilesTableTable,
+              UserProfilesTableData
+            >,
+          ),
+          UserProfilesTableData,
+          PrefetchHooks Function()
+        > {
+  $$UserProfilesTableTableTableManager(
+    _$AppDatabase db,
+    $UserProfilesTableTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$UserProfilesTableTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$UserProfilesTableTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$UserProfilesTableTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> userId = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<DateTime?> dateOfBirth = const Value.absent(),
+                Value<String?> country = const Value.absent(),
+                Value<String?> state = const Value.absent(),
+                Value<String?> city = const Value.absent(),
+                Value<String?> avatarUrl = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => UserProfilesTableCompanion(
+                userId: userId,
+                name: name,
+                dateOfBirth: dateOfBirth,
+                country: country,
+                state: state,
+                city: city,
+                avatarUrl: avatarUrl,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String userId,
+                required String name,
+                Value<DateTime?> dateOfBirth = const Value.absent(),
+                Value<String?> country = const Value.absent(),
+                Value<String?> state = const Value.absent(),
+                Value<String?> city = const Value.absent(),
+                Value<String?> avatarUrl = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => UserProfilesTableCompanion.insert(
+                userId: userId,
+                name: name,
+                dateOfBirth: dateOfBirth,
+                country: country,
+                state: state,
+                city: city,
+                avatarUrl: avatarUrl,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$UserProfilesTableTable, UserProfilesTableData>(
+                    table,
+                  ),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $UserProfilesTableTable,
+                    UserProfilesTableData
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$UserProfilesTableTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $UserProfilesTableTable,
+      UserProfilesTableData,
+      $$UserProfilesTableTableFilterComposer,
+      $$UserProfilesTableTableOrderingComposer,
+      $$UserProfilesTableTableAnnotationComposer,
+      $$UserProfilesTableTableCreateCompanionBuilder,
+      $$UserProfilesTableTableUpdateCompanionBuilder,
+      (
+        UserProfilesTableData,
+        BaseReferences<
+          _$AppDatabase,
+          $UserProfilesTableTable,
+          UserProfilesTableData
+        >,
+      ),
+      UserProfilesTableData,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -13164,4 +14117,6 @@ class $AppDatabaseManager {
         _db,
         _db.preparationChecklistProgressTable,
       );
+  $$UserProfilesTableTableTableManager get userProfilesTable =>
+      $$UserProfilesTableTableTableManager(_db, _db.userProfilesTable);
 }

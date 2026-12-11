@@ -15,6 +15,7 @@ import 'package:bloom/core/database/data/daos/tools/preparation_checklist_dao.da
 import 'package:bloom/core/database/data/daos/tools/safety_circle_dao.dart';
 import 'package:bloom/core/database/data/daos/pregnancy_dao.dart';
 import 'package:bloom/core/database/data/daos/settings_dao.dart';
+import 'package:bloom/core/database/data/daos/user_profile_dao.dart';
 import 'package:bloom/core/database/tables/app_settings_table.dart';
 import 'package:bloom/core/database/tables/baby_movements_table.dart';
 import 'package:bloom/core/database/tables/calm_sessions_table.dart';
@@ -30,6 +31,7 @@ import 'package:bloom/core/database/tables/pregnancy_table.dart';
 import 'package:bloom/core/database/tables/preparation_checklist_progress_table.dart';
 import 'package:bloom/core/database/tables/safety_circle_contacts_table.dart';
 import 'package:bloom/core/database/tables/shared_experience_table.dart';
+import 'package:bloom/core/database/tables/user_profiles_table.dart';
 import 'package:bloom/core/models/dating_method.dart';
 import 'package:bloom/features/support/features/calm_space/data/models/calm_practice.dart';
 import 'package:bloom/features/support/features/mood_tracker/data/models/mood_type.dart';
@@ -66,6 +68,7 @@ part 'app_database.g.dart';
     PhrRecordsTable,
     SafetyCircleContactsTable,
     PreparationChecklistProgressTable,
+    UserProfilesTable,
   ],
   daos: [
     SettingsDao,
@@ -82,13 +85,14 @@ part 'app_database.g.dart';
     PhrRecordDao,
     SafetyCircleDao,
     PreparationChecklistDao,
+    UserProfileDao,
   ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? _openConnection());
 
   @override
-  int get schemaVersion => 13;
+  int get schemaVersion => 15;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -169,6 +173,12 @@ class AppDatabase extends _$AppDatabase {
       }
       if (from < 13) {
         await m.createTable(preparationChecklistProgressTable);
+      }
+      if (from < 14) {
+        await m.createTable(userProfilesTable);
+      }
+      if (from < 15) {
+        await m.addColumn(appSettingsTable, appSettingsTable.languageCode);
       }
     },
     beforeOpen: (details) async {
