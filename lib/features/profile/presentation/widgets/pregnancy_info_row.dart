@@ -13,6 +13,7 @@ class PregnancyInfoRow extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Expanded(
+          flex: 5,
           child: Text(
             label,
             style: context.text.bodyMedium?.copyWith(
@@ -21,7 +22,8 @@ class PregnancyInfoRow extends StatelessWidget {
           ),
         ),
         const SizedBox(width: 12),
-        Flexible(
+        Expanded(
+          flex: 4,
           child: Text(
             value,
             textAlign: TextAlign.end,

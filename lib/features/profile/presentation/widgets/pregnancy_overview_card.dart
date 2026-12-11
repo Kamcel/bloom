@@ -3,7 +3,7 @@ import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
 import 'package:bloom/core/utils/date_util.dart';
 import 'package:bloom/features/my_pregnancy/data/models/pregnancy_record.dart';
-import 'package:bloom/features/profile/presentation/screens/profile_screen.dart';
+import 'package:bloom/features/profile/presentation/providers/profile_pregnancy_provider.dart';
 import 'package:bloom/features/profile/presentation/widgets/pregnancy_info_row.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

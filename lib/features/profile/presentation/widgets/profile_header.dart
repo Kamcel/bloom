@@ -1,7 +1,7 @@
 import 'package:bloom/core/theme/app_colors.dart';
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
-import 'package:bloom/features/profile/presentation/widgets/bubble.dart';
+import 'package:bloom/features/profile/presentation/widgets/profile_bubble.dart';
 import 'package:bloom/features/profile/presentation/widgets/profile_avatar.dart';
 import 'package:flutter/material.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';

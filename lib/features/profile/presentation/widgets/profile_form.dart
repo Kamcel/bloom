@@ -4,8 +4,9 @@ import 'package:bloom/features/profile/data/models/user_profile.dart';
 import 'package:bloom/features/profile/presentation/providers/user_profile_providers.dart';
 import 'package:bloom/features/profile/presentation/screens/profile_screen.dart';
 import 'package:bloom/features/profile/presentation/widgets/date_field.dart';
-import 'package:bloom/features/profile/presentation/widgets/field_card.dart';
-import 'package:bloom/features/profile/presentation/widgets/header.dart';
+import 'package:bloom/features/profile/presentation/widgets/pregnancy_overview_card.dart';
+import 'package:bloom/features/profile/presentation/widgets/profile_field_card.dart';
+import 'package:bloom/features/profile/presentation/widgets/profile_header.dart';
 import 'package:bloom/features/profile/presentation/widgets/label.dart';
 import 'package:bloom/features/profile/presentation/widgets/note.dart';
 import 'package:bloom/features/tools/phr/presentation/widgets/phr_ui.dart';
@@ -197,6 +198,8 @@ class ProfileFormState extends ConsumerState<ProfileForm> {
                         ? null
                         : _changeAvatar,
                   ),
+                  SizedBox(height: AppSpacing.group),
+                  PregnancyOverviewCard(),
                   SizedBox(height: AppSpacing.group),
 
                   if (isNew) ...[

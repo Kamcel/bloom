@@ -1,6 +1,5 @@
 import 'package:bloom/core/theme/app_utils.dart';
 import 'package:bloom/core/widgets/states/app_error_view.dart';
-import 'package:bloom/features/my_pregnancy/presentation/provider/pregnancy_provider.dart';
 import 'package:bloom/features/profile/presentation/providers/user_profile_providers.dart';
 
 import 'package:bloom/features/profile/presentation/widgets/profile_form.dart';
@@ -16,11 +15,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 /// null if she cancelled. The profile only ever stores that URL, never a
 /// temporary picker path. Without this, the camera badge is hidden.
 typedef AvatarPicker = Future<String?> Function();
-
-final profilePregnancyProvider = StreamProvider.autoDispose((ref) {
-  final repository = ref.watch(pregnancyRepositoryProvider);
-  return repository.watchPregnancy();
-});
 
 /// Profile page.
 ///
