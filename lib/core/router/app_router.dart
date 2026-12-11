@@ -34,7 +34,7 @@ import 'package:go_router/go_router.dart';
 
 GoRouter createRouter({String? initialLocation}) {
   return GoRouter(
-    initialLocation: initialLocation ?? Routes.profileScreen,
+    initialLocation: initialLocation ?? Routes.supportScreen,
     routes: [
       // Every screen sits inside this shell, so AuthEventListener stays
       // mounted for the whole session. That keeps the auth controller alive
@@ -108,15 +108,6 @@ GoRouter createRouter({String? initialLocation}) {
           // TODO: replace with the real home screen. The splash screen sends
           // signed-in users here, so the route has to exist.
           GoRoute(
-            path: Routes.homeScreen,
-            builder: (context, state) =>
-                const Scaffold(body: Center(child: Text('Home'))),
-          ),
-          GoRoute(
-            path: Routes.myPregnancyScreen,
-            builder: (context, state) => const MyPregnancyScreen(),
-          ),
-          GoRoute(
             path: Routes.journalScreen,
             builder: (context, state) => const JournalScreen(),
           ),
@@ -132,10 +123,7 @@ GoRouter createRouter({String? initialLocation}) {
             path: Routes.sharedExperiencesScreen,
             builder: (context, state) => const SharedExperiencesScreen(),
           ),
-          GoRoute(
-            path: Routes.supportScreen,
-            builder: (context, state) => const SupportScreen(),
-          ),
+
           GoRoute(
             path: Routes.contractionTrackerScreen,
             builder: (context, state) => const ContractionTrackerScreen(),
@@ -170,21 +158,38 @@ GoRouter createRouter({String? initialLocation}) {
             path: Routes.dueDateCalculatorScreen,
             builder: (context, state) => const DueDateCalculatorScreen(),
           ),
+
+          GoRoute(
+            path: Routes.preparationCheckListScreen,
+            builder: (context, state) => const PreparationChecklistScreen(),
+          ),
+
+          GoRoute(
+            path: Routes.settingsScreen,
+            builder: (context, state) => const SettingsScreen(userId: ''),
+          ),
+
+          //App Navigation:
+          GoRoute(
+            path: Routes.homeScreen,
+            builder: (context, state) =>
+                const Scaffold(body: Center(child: Text('Home'))),
+          ),
+          GoRoute(
+            path: Routes.myPregnancyScreen,
+            builder: (context, state) => const MyPregnancyScreen(),
+          ),
+          GoRoute(
+            path: Routes.supportScreen,
+            builder: (context, state) => const SupportScreen(),
+          ),
           GoRoute(
             path: Routes.learnScreen,
             builder: (context, state) => const LearnScreen(),
           ),
           GoRoute(
-            path: Routes.preparationCheckListScreen,
-            builder: (context, state) => const PreparationChecklistScreen(),
-          ),
-          GoRoute(
             path: Routes.profileScreen,
             builder: (context, state) => const ProfileScreen(userId: ''),
-          ),
-          GoRoute(
-            path: Routes.settingsScreen,
-            builder: (context, state) => const SettingsScreen(userId: ''),
           ),
         ],
       ),

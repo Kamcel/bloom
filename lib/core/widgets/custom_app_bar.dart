@@ -41,6 +41,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
       title: title != null ? Text(title!, style: textTheme.titleLarge) : null,
       actions: allActions.isNotEmpty ? allActions : null,
       leadingWidth: 100,
+      centerTitle: true,
     );
   }
 
@@ -55,7 +56,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
             if (context.canPop()) {
               context.pop();
             } else {
-              context.go(Routes.welcome);
+              context.go(Routes.homeScreen);
             }
           },
       child: Row(

@@ -1,5 +1,7 @@
+import 'package:bloom/core/router/routes.dart';
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
+import 'package:bloom/core/widgets/app_nav_bar.dart';
 import 'package:bloom/features/support/features/calm_space/presentation/screens/calm_space_screen.dart';
 import 'package:bloom/features/support/features/journals/data/models/journal_entry_type.dart';
 import 'package:bloom/features/support/features/journals/presentation/screens/journal_screen.dart';
@@ -11,6 +13,7 @@ import 'package:bloom/features/support/widgets/support_destination.dart';
 import 'package:bloom/features/support/widgets/support_feature_card.dart';
 import 'package:bloom/features/support/widgets/support_feature_grid.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 /// The Support hub: the assessment up top, then four doors in a 2 x 2 grid.
 /// It holds no state. It only decides where each card goes.
@@ -56,6 +59,30 @@ class SupportScreen extends StatelessWidget {
               style: context.text.bodySmall,
             ),
           ],
+        ),
+      ),
+      bottomNavigationBar: SafeArea(
+        child: AppNavBar(
+          currentIndex: 2,
+          onTap: (index) {
+            switch (index) {
+              case 0:
+                context.go(Routes.homeScreen);
+                break;
+              case 1:
+                context.go(Routes.myPregnancyScreen);
+                break;
+              case 2:
+                context.go(Routes.supportScreen);
+                break;
+              case 3:
+                context.go(Routes.learnScreen);
+                break;
+              case 4:
+                context.go(Routes.profileScreen);
+                break;
+            }
+          },
         ),
       ),
       body: SafeArea(

@@ -1,8 +1,10 @@
 import 'dart:async';
 
+import 'package:bloom/core/router/routes.dart';
 import 'package:bloom/core/theme/app_colors.dart';
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
+import 'package:bloom/core/widgets/app_nav_bar.dart';
 import 'package:bloom/core/widgets/states/app_empty_view.dart';
 import 'package:bloom/core/widgets/states/app_error_view.dart';
 import 'package:bloom/features/tools/learn/domain/models/learn_entry.dart';
@@ -17,6 +19,7 @@ import 'package:bloom/features/tools/learn/presentation/widgets/learn_widgets.da
 import 'package:bloom/features/tools/phr/presentation/widgets/phr_ui.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 /// Learn landing page.
@@ -63,6 +66,28 @@ class _LearnScreenState extends ConsumerState<LearnScreen> {
     return Scaffold(
       backgroundColor: context.colors.background,
       appBar: LearnTopBar(showBack: widget.showBack),
+      bottomNavigationBar: AppNavBar(
+        currentIndex: 3,
+        onTap: (index) {
+          switch (index) {
+            case 0:
+              context.go(Routes.homeScreen);
+              break;
+            case 1:
+              context.go(Routes.myPregnancyScreen);
+              break;
+            case 2:
+              context.go(Routes.supportScreen);
+              break;
+            case 3:
+              context.go(Routes.learnScreen);
+              break;
+            case 4:
+              context.go(Routes.profileScreen);
+              break;
+          }
+        },
+      ),
       body: _body(context, guides, glossary),
     );
   }

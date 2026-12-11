@@ -1,5 +1,6 @@
 import 'package:bloom/core/router/routes.dart';
 import 'package:bloom/core/theme/app_utils.dart';
+import 'package:bloom/core/widgets/app_nav_bar.dart';
 import 'package:bloom/core/widgets/custom_app_bar.dart';
 import 'package:bloom/core/widgets/states/app_error_view.dart';
 import 'package:bloom/features/profile/presentation/providers/user_profile_providers.dart';
@@ -41,10 +42,32 @@ class ProfileScreen extends ConsumerWidget {
         showSkip: false,
         actions: [
           IconButton(
-            onPressed: () => context.go(Routes.settingsScreen),
+            onPressed: () => context.push(Routes.settingsScreen),
             icon: const PhosphorIcon(PhosphorIconsRegular.gearSix),
           ),
         ],
+      ),
+      bottomNavigationBar: AppNavBar(
+        currentIndex: 4,
+        onTap: (index) {
+          switch (index) {
+            case 0:
+              context.go(Routes.homeScreen);
+              break;
+            case 1:
+              context.go(Routes.myPregnancyScreen);
+              break;
+            case 2:
+              context.go(Routes.supportScreen);
+              break;
+            case 3:
+              context.go(Routes.learnScreen);
+              break;
+            case 4:
+              context.go(Routes.profileScreen);
+              break;
+          }
+        },
       ),
       body: profile.when(
         skipLoadingOnReload: true,
