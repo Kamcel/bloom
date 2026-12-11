@@ -23,16 +23,16 @@ import 'package:bloom/features/tools/baby_movement_tracker/presentation/screens/
 import 'package:bloom/features/tools/baby_movement_tracker/presentation/screens/movement_session_details_screen.dart';
 import 'package:bloom/features/tools/contraction_tracker/screens/contraction_tracker_screen.dart';
 import 'package:bloom/features/tools/due_date_calculator/presentation/screens/due_date_calculator_screen.dart';
-import 'package:bloom/features/tools/learn/presentation/screens/learn_guides_screen.dart';
 import 'package:bloom/features/tools/learn/presentation/screens/learn_screen.dart';
 import 'package:bloom/features/tools/phr/presentation/screens/phr_home_screen.dart';
+import 'package:bloom/features/tools/preparation_checklist/presentation/screens/preparation_checklist_screen.dart';
 import 'package:bloom/features/tools/safety_circle/presentation/screens/safety_circle_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 GoRouter createRouter({String? initialLocation}) {
   return GoRouter(
-    initialLocation: initialLocation ?? Routes.learnScreen,
+    initialLocation: initialLocation ?? Routes.preparationCheckListScreen,
     routes: [
       // Every screen sits inside this shell, so AuthEventListener stays
       // mounted for the whole session. That keeps the auth controller alive
@@ -171,6 +171,10 @@ GoRouter createRouter({String? initialLocation}) {
           GoRoute(
             path: Routes.learnScreen,
             builder: (context, state) => const LearnScreen(),
+          ),
+          GoRoute(
+            path: Routes.preparationCheckListScreen,
+            builder: (context, state) => const PreparationChecklistScreen(),
           ),
         ],
       ),

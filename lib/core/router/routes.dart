@@ -35,4 +35,6 @@ class Routes {
   static const String safetyCircleScreen = '/safetyCircleScreen';
   static const String dueDateCalculatorScreen = '/dueDateCalculatorScreen';
   static const String learnScreen = '/learnScreen';
+  static const String preparationCheckListScreen =
+      '/preparationCheckListScreen';
 }

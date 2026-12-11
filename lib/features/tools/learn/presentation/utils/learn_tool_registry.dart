@@ -5,6 +5,8 @@ import 'package:bloom/features/support/features/mood_tracker/presentation/screen
 import 'package:bloom/features/tools/baby_movement_tracker/presentation/screens/movement_home_screen.dart';
 import 'package:bloom/features/tools/contraction_tracker/screens/contraction_tracker_screen.dart';
 import 'package:bloom/features/tools/due_date_calculator/presentation/screens/due_date_calculator_screen.dart';
+import 'package:bloom/features/tools/phr/presentation/screens/phr_home_screen.dart';
+import 'package:bloom/features/tools/preparation_checklist/presentation/screens/preparation_checklist_screen.dart';
 import 'package:bloom/features/tools/safety_circle/presentation/screens/safety_circle_screen.dart';
 import 'package:flutter/widgets.dart';
 
@@ -28,7 +30,8 @@ final Map<String, WidgetBuilder> learnToolRoutes = {
   // 'care-library': (_) => const CareLibraryScreen(),
   'contraction-tracker': (_) => const ContractionTrackerScreen(),
   'baby-movement-tracker': (_) => const MovementHomeScreen(),
-  // 'birth-preparation-checklist': (_) => const BirthChecklistScreen(),
+  'birth-preparation-checklist': (_) => const PreparationChecklistScreen(),
+  'personal-health-record': (_) => const PhrHomeScreen(),
 };
 
 //TODO: Comeback and add screens

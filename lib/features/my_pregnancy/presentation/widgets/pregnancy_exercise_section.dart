@@ -1,4 +1,3 @@
-
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
 import 'package:bloom/features/my_pregnancy/data/models/pregnancy_exercise.dart';
@@ -7,10 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class PregnancyExerciseSection extends ConsumerWidget {
-  const PregnancyExerciseSection({
-    super.key,
-    required this.weekNumber,
-  });
+  const PregnancyExerciseSection({super.key, required this.weekNumber});
 
   final int weekNumber;
 
@@ -21,9 +17,7 @@ class PregnancyExerciseSection extends ConsumerWidget {
     return exerciseState.when(
       loading: () => const _ExerciseLoadingState(),
       error: (_, __) => _ExerciseErrorState(
-        onRetry: () => ref.invalidate(
-          pregnancyExerciseContentProvider,
-        ),
+        onRetry: () => ref.invalidate(pregnancyExerciseContentProvider),
       ),
       data: (exercises) {
         final matches = exercises
@@ -109,19 +103,13 @@ class _ExerciseErrorState extends StatelessWidget {
   Widget build(BuildContext context) {
     return _ExerciseMessage(
       message: 'We could not load this exercise suggestion.',
-      action: TextButton(
-        onPressed: onRetry,
-        child: const Text('Try again'),
-      ),
+      action: TextButton(onPressed: onRetry, child: const Text('Try again')),
     );
   }
 }
 
 class _ExerciseMessage extends StatelessWidget {
-  const _ExerciseMessage({
-    required this.message,
-    this.action,
-  });
+  const _ExerciseMessage({required this.message, this.action});
 
   final String message;
   final Widget? action;
@@ -170,14 +158,8 @@ class _ExerciseSuccessState extends StatelessWidget {
           Icons.directions_walk_rounded,
           color: context.colors.primary,
         ),
-        title: Text(
-          exercise.name,
-          style: context.text.titleSmall,
-        ),
-        subtitle: Text(
-          exercise.duration,
-          style: context.text.bodySmall,
-        ),
+        title: Text(exercise.name, style: context.text.titleSmall),
+        subtitle: Text(exercise.duration, style: context.text.bodySmall),
         childrenPadding: const EdgeInsets.fromLTRB(
           AppSpacing.standard,
           0,
@@ -187,26 +169,17 @@ class _ExerciseSuccessState extends StatelessWidget {
         children: [
           Align(
             alignment: Alignment.centerLeft,
-            child: Text(
-              exercise.description,
-              style: context.text.bodyMedium,
-            ),
+            child: Text(exercise.description, style: context.text.bodyMedium),
           ),
           const SizedBox(height: AppSpacing.standard),
           Align(
             alignment: Alignment.centerLeft,
-            child: Text(
-              'Why it may help',
-              style: context.text.titleSmall,
-            ),
+            child: Text('Why it may help', style: context.text.titleSmall),
           ),
           const SizedBox(height: AppSpacing.tight),
           Align(
             alignment: Alignment.centerLeft,
-            child: Text(
-              exercise.advantage,
-              style: context.text.bodyMedium,
-            ),
+            child: Text(exercise.advantage, style: context.text.bodyMedium),
           ),
         ],
       ),
