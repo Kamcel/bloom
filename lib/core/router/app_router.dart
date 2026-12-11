@@ -180,7 +180,7 @@ GoRouter createRouter({String? initialLocation}) {
           ),
           GoRoute(
             path: Routes.profileScreen,
-            builder: (context, state) => const SettingsScreen(userId: ''),
+            builder: (context, state) => const ProfileScreen(userId: ''),
           ),
         ],
       ),

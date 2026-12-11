@@ -4,31 +4,18 @@ import 'package:bloom/core/theme/app_colors.dart';
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
 import 'package:bloom/features/profile/presentation/providers/user_profile_providers.dart';
-
 import 'package:bloom/features/profile/presentation/screens/profile_screen.dart';
 import 'package:bloom/features/profile/presentation/widgets/language_sheet.dart';
 import 'package:bloom/features/profile/presentation/widgets/settings_widgets.dart';
+import 'package:bloom/features/profile/presentation/widgets/theme_mode_section.dart';
 import 'package:bloom/features/tools/learn/presentation/screens/learn_screen.dart';
 import 'package:bloom/features/tools/phr/presentation/widgets/phr_app_bar.dart';
 import 'package:bloom/features/tools/phr/presentation/widgets/phr_ui.dart';
 import 'package:bloom/features/tools/safety_circle/presentation/screens/safety_circle_screen.dart';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
-/// Settings.
-///
-/// Reads the profile from `userProfileProvider(userId)` and the saved
-/// language from `appLanguageControllerProvider`. Everything else is a link
-/// to a screen that already exists.
-///
-/// Things this screen can't know are passed in, so it never has to guess at
-/// your auth or storage code:
-/// - [userId]: the signed-in Supabase user id.
-/// - [onLogOut]: signs out. The Log out button is hidden without it.
-/// - [onChangeAvatar]: uploads a new photo and returns its permanent URL.
-/// - [onOpenTerms] / [onOpenPrivacy]: each row is hidden without its callback.
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({
     super.key,
@@ -83,7 +70,14 @@ class SettingsScreen extends ConsumerWidget {
               ProfileScreen(userId: userId, onChangeAvatar: onChangeAvatar),
             ),
           ),
+
           SizedBox(height: AppSpacing.group),
+
+          // Appearance is a separate group so the theme control is easy to find.
+          const ThemeModeSection(),
+
+          SizedBox(height: AppSpacing.standard),
+
           SettingsGroup(
             tiles: [
               SettingsTile(
@@ -102,7 +96,9 @@ class SettingsScreen extends ConsumerWidget {
               ),
             ],
           ),
+
           SizedBox(height: AppSpacing.standard),
+
           SettingsGroup(
             tiles: [
               SettingsTile(
@@ -115,6 +111,7 @@ class SettingsScreen extends ConsumerWidget {
               ...legalTiles,
             ],
           ),
+
           if (onLogOut != null) ...[
             SizedBox(height: AppSpacing.section),
             SizedBox(
@@ -163,6 +160,7 @@ class SettingsScreen extends ConsumerWidget {
         ],
       ),
     );
+
     if (confirmed != true) return;
 
     try {
