@@ -1,7 +1,5 @@
-import 'package:bloom/core/router/routes.dart';
-import 'package:bloom/core/theme/app_dimension.dart';
-import 'package:bloom/core/theme/app_utils.dart';
-import 'package:bloom/core/widgets/app_nav_bar.dart';
+import 'package:bloom/core/widgets/main_screen_app_bar.dart';
+
 import 'package:bloom/features/my_pregnancy/data/models/pregnancy_state.dart';
 import 'package:bloom/features/my_pregnancy/data/models/pregnancy_week_content_state.dart';
 import 'package:bloom/features/my_pregnancy/presentation/provider/pregnancy_controller.dart';
@@ -12,7 +10,6 @@ import 'package:bloom/features/my_pregnancy/presentation/widgets/pregnancy_loadi
 import 'package:bloom/features/my_pregnancy/presentation/widgets/pregnancy_success_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 /// Only decides WHICH state to show. Each state is its own widget.
 class MyPregnancyScreen extends ConsumerWidget {
@@ -24,40 +21,11 @@ class MyPregnancyScreen extends ConsumerWidget {
     final contentState = ref.watch(pregnancyWeekContentControllerProvider);
 
     return Scaffold(
-      appBar: AppBar(
-        automaticallyImplyLeading: false,
-        toolbarHeight: 76,
-        title: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text('My Pregnancy', style: context.text.headlineLarge),
-            const SizedBox(height: AppSpacing.tight),
-            Text('Your journey, week by week', style: context.text.bodySmall),
-          ],
-        ),
+      appBar: MainScreenAppBar(
+        title: 'My Pregnancy',
+        subTitle: 'Your journey, week by week',
       ),
-      bottomNavigationBar: AppNavBar(
-        currentIndex: 1,
-        onTap: (index) {
-          switch (index) {
-            case 0:
-              context.go(Routes.homeScreen);
-              break;
-            case 1:
-              context.go(Routes.myPregnancyScreen);
-              break;
-            case 2:
-              context.go(Routes.supportScreen);
-              break;
-            case 3:
-              context.go(Routes.learnScreen);
-              break;
-            case 4:
-              context.go(Routes.profileScreen);
-              break;
-          }
-        },
-      ),
+
       body: pregnancyState.when(
         initial: () => const PregnancyLoadingView(),
         loading: () => const PregnancyLoadingView(),

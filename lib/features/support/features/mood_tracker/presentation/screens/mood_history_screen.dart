@@ -1,4 +1,5 @@
 import 'package:bloom/core/theme/app_dimension.dart';
+import 'package:bloom/core/widgets/custom_app_bar.dart';
 import 'package:bloom/core/widgets/states/app_empty_view.dart';
 import 'package:bloom/features/support/features/mood_tracker/data/models/mood_entry.dart';
 import 'package:bloom/features/support/features/mood_tracker/presentation/provider/mood_controller.dart';
@@ -68,7 +69,11 @@ class _MoodHistoryScreenState extends ConsumerState<MoodHistoryScreen> {
     ref.watch(moodControllerProvider);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Mood history')),
+      appBar: CustomAppBar(
+        title: 'Mood history',
+        showBack: true,
+        showSkip: false,
+      ),
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.symmetric(

@@ -1,4 +1,5 @@
 import 'package:bloom/core/theme/app_dimension.dart';
+import 'package:bloom/core/widgets/custom_app_bar.dart';
 import 'package:bloom/features/tools/baby_movement_tracker/data/models/baby_movement.dart';
 import 'package:bloom/features/tools/baby_movement_tracker/presentation/controllers/baby_movement_controller.dart';
 import 'package:bloom/features/tools/baby_movement_tracker/presentation/provider/baby_movement_provider.dart';
@@ -135,10 +136,10 @@ class MovementSessionDetailsScreen extends ConsumerWidget {
 
     return Scaffold(
       backgroundColor: colors.surface,
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        title: const Text('Session Details'),
+      appBar: CustomAppBar(
+        title: 'Session Details',
+        showBack: true,
+        showSkip: false,
       ),
       body: SafeArea(
         child: sessionAsync.when(

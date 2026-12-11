@@ -1,5 +1,6 @@
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
+import 'package:bloom/core/widgets/custom_app_bar.dart';
 import 'package:bloom/core/widgets/states/app_empty_view.dart';
 import 'package:bloom/features/support/features/journals/data/models/journal_entry.dart';
 import 'package:bloom/features/support/features/journals/data/models/journal_entry_type.dart';
@@ -10,12 +11,12 @@ import 'package:bloom/features/support/features/journals/presentation/screens/jo
 import 'package:bloom/features/support/features/journals/presentation/widgets/journal_entry_list.dart';
 import 'package:bloom/features/support/features/journals/presentation/widgets/journal_error_view.dart';
 import 'package:bloom/features/support/features/journals/presentation/widgets/journal_filter.dart';
-import 'package:bloom/features/support/features/journals/presentation/widgets/journal_header.dart';
 import 'package:bloom/features/support/features/journals/presentation/widgets/journal_loading_view.dart';
 import 'package:bloom/features/support/features/journals/presentation/widgets/journal_search_field.dart';
 import 'package:bloom/features/support/features/journals/presentation/widgets/journal_type_filters.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 /// Owns the filter and the "view all" toggle, and picks which state to show.
 class JournalScreen extends ConsumerStatefulWidget {
@@ -98,6 +99,16 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
     final entriesAsync = ref.watch(journalEntriesProvider);
 
     return Scaffold(
+      appBar: CustomAppBar(
+        showBack: true,
+        showSkip: false,
+        title: 'The Journal',
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: _openEditor,
+
+        child: PhosphorIcon(PhosphorIcons.plus),
+      ),
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.symmetric(
@@ -106,8 +117,8 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const SizedBox(height: AppSpacing.standard),
-              JournalHeader(onAdd: _openEditor),
+              // const SizedBox(height: AppSpacing.standard),
+              // JournalHeader(onAdd: _openEditor),
               const SizedBox(height: AppSpacing.tight),
               Text(
                 'Your thoughts, always within reach.',

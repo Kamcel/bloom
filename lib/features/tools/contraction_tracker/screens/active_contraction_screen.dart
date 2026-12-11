@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:bloom/core/widgets/custom_app_bar.dart';
 import 'package:bloom/features/tools/contraction_tracker/data/models/contraction.dart';
 import 'package:bloom/features/tools/contraction_tracker/data/models/contraction_session.dart';
 import 'package:bloom/features/tools/contraction_tracker/data/repository/contraction_repository_impl.dart';
@@ -153,7 +154,11 @@ class _ActiveContractionScreenState
     ref.watch(contractionControllerProvider);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Contraction timer')),
+      appBar: CustomAppBar(
+        title: 'Contraction timer',
+        showBack: true,
+        showSkip: false,
+      ),
       body: SafeArea(
         child: sessionAsync.when(
           loading: () => const ContractionActiveLoadingView(),

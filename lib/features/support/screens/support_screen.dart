@@ -1,7 +1,8 @@
-import 'package:bloom/core/router/routes.dart';
+import 'package:bloom/core/theme/app_colors.dart';
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
-import 'package:bloom/core/widgets/app_nav_bar.dart';
+import 'package:bloom/core/widgets/main_screen_app_bar.dart';
+
 import 'package:bloom/features/support/features/calm_space/presentation/screens/calm_space_screen.dart';
 import 'package:bloom/features/support/features/journals/data/models/journal_entry_type.dart';
 import 'package:bloom/features/support/features/journals/presentation/screens/journal_screen.dart';
@@ -13,7 +14,6 @@ import 'package:bloom/features/support/widgets/support_destination.dart';
 import 'package:bloom/features/support/widgets/support_feature_card.dart';
 import 'package:bloom/features/support/widgets/support_feature_grid.dart';
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 
 /// The Support hub: the assessment up top, then four doors in a 2 x 2 grid.
 /// It holds no state. It only decides where each card goes.
@@ -45,46 +45,11 @@ class SupportScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        automaticallyImplyLeading: false,
-        // Two-line title needs more than the default 56 high toolbar.
-        toolbarHeight: 80,
-        title: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text('Support', style: context.text.headlineLarge),
-            const SizedBox(height: AppSpacing.tight),
-            Text(
-              'A little more supported, every step of the way.',
-              style: context.text.bodySmall,
-            ),
-          ],
-        ),
+      appBar: MainScreenAppBar(
+        title: 'Support',
+        subTitle: 'A little more supported, every step of the way.',
       ),
-      bottomNavigationBar: SafeArea(
-        child: AppNavBar(
-          currentIndex: 2,
-          onTap: (index) {
-            switch (index) {
-              case 0:
-                context.go(Routes.homeScreen);
-                break;
-              case 1:
-                context.go(Routes.myPregnancyScreen);
-                break;
-              case 2:
-                context.go(Routes.supportScreen);
-                break;
-              case 3:
-                context.go(Routes.learnScreen);
-                break;
-              case 4:
-                context.go(Routes.profileScreen);
-                break;
-            }
-          },
-        ),
-      ),
+
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.fromLTRB(
@@ -107,17 +72,17 @@ class SupportScreen extends StatelessWidget {
             SupportFeatureGrid(
               children: [
                 SupportFeatureCard(
-                  bgColor: const Color(0xFF6C001B),
+                  bgColor: AppColor.softPurple,
                   destination: SupportDestination.journal,
                   onTap: () => _push(context, const JournalScreen()),
                 ),
                 SupportFeatureCard(
-                  bgColor: Colors.teal.withValues(alpha: 0.5),
+                  bgColor: AppColor.paleLilac,
                   destination: SupportDestination.calmSpace,
                   onTap: () => _push(context, const CalmSpaceScreen()),
                 ),
                 SupportFeatureCard(
-                  bgColor: Colors.cyan.withValues(alpha: 0.5),
+                  bgColor: AppColor.pastelPink,
                   destination: SupportDestination.moodTracker,
                   onTap: () => _push(
                     context,
@@ -127,7 +92,7 @@ class SupportScreen extends StatelessWidget {
                   ),
                 ),
                 SupportFeatureCard(
-                  bgColor: Colors.purple.withValues(alpha: 0.5),
+                  bgColor: AppColor.mintGreen,
                   destination: SupportDestination.sharedExperiences,
                   onTap: () => _push(context, const SharedExperiencesScreen()),
                 ),

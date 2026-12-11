@@ -1,6 +1,7 @@
 import 'package:bloom/core/router/routes.dart';
 import 'package:bloom/core/theme/app_colors.dart';
 import 'package:bloom/core/theme/app_dimension.dart';
+import 'package:bloom/core/widgets/custom_app_bar.dart';
 import 'package:bloom/features/tools/baby_movement_tracker/data/models/movement_session.dart';
 import 'package:bloom/features/tools/baby_movement_tracker/presentation/provider/baby_movement_provider.dart';
 import 'package:bloom/features/tools/baby_movement_tracker/presentation/widgets/movement_day_chart.dart';
@@ -40,20 +41,13 @@ class _MovementHistoryScreenState extends ConsumerState<MovementHistoryScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
     final colors = Theme.of(context).colorScheme;
     final historyAsync = ref.watch(babyMovementSessionHistoryProvider);
 
     return Scaffold(
       backgroundColor: colors.surface,
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        leading: IconButton(
-          onPressed: () => Navigator.of(context).maybePop(),
-          icon: Icon(Icons.chevron_left, color: colors.primary),
-        ),
-        title: Text('History', style: textTheme.titleLarge),
+      appBar: CustomAppBar(
+        title: 'History',
         actions: [
           IconButton(
             onPressed: () => setState(() => _showChart = !_showChart),
@@ -63,6 +57,8 @@ class _MovementHistoryScreenState extends ConsumerState<MovementHistoryScreen> {
             ),
           ),
         ],
+        showBack: true,
+        showSkip: false,
       ),
       body: SafeArea(
         child: historyAsync.when(

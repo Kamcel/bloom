@@ -1,5 +1,6 @@
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
+import 'package:bloom/core/widgets/custom_app_bar.dart';
 import 'package:bloom/features/support/features/shared_experience/data/models/shared_experience.dart';
 import 'package:bloom/features/support/features/shared_experience/presentation/screens/share_experience_screen.dart';
 import 'package:bloom/features/support/features/shared_experience/presentation/widgets/experience_attribution_badge.dart';
@@ -18,7 +19,11 @@ class ExperienceDetailScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Shared experience')),
+      appBar: CustomAppBar(
+        title: 'Shared experience',
+        showBack: true,
+        showSkip: false,
+      ),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.fromLTRB(

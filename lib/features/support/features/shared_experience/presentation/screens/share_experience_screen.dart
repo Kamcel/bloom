@@ -1,5 +1,6 @@
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
+import 'package:bloom/core/widgets/custom_app_bar.dart';
 import 'package:bloom/features/auth/presentation/providers/auth_providers.dart';
 import 'package:bloom/features/support/features/shared_experience/data/models/experience_attribution.dart';
 import 'package:bloom/features/support/features/shared_experience/data/models/experience_category.dart';
@@ -96,10 +97,10 @@ class _ShareExperienceScreenState extends ConsumerState<ShareExperienceScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          widget.existing == null ? 'Share your story' : 'Edit your story',
-        ),
+      appBar: CustomAppBar(
+        title: widget.existing == null ? 'Share your story' : 'Edit your story',
+        showBack: true,
+        showSkip: false,
       ),
       body: SafeArea(
         child: Form(

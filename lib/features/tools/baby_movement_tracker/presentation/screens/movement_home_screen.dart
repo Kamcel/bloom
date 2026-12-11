@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:bloom/core/theme/app_dimension.dart';
+import 'package:bloom/core/widgets/custom_app_bar.dart';
 import 'package:bloom/features/tools/baby_movement_tracker/data/models/baby_movement.dart';
 import 'package:bloom/features/tools/baby_movement_tracker/data/models/movement_session.dart';
 import 'package:bloom/features/tools/baby_movement_tracker/data/models/movement_session_status.dart';
@@ -107,13 +108,12 @@ class _MovementHomeScreenState extends ConsumerState<MovementHomeScreen> {
 
     return Scaffold(
       backgroundColor: colors.surface,
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        title: Text(
-          activeAsync.value == null ? 'Baby Movement' : 'Session in progress',
-          style: textTheme.titleLarge,
-        ),
+      appBar: CustomAppBar(
+        title: activeAsync.value == null
+            ? 'Baby Movement'
+            : 'Session in progress',
+        showBack: true,
+        showSkip: false,
       ),
       body: SafeArea(
         child: activeAsync.when(

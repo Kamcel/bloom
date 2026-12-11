@@ -63,12 +63,17 @@ class SupportFeatureCard extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: AppSpacing.standard),
-                Text(destination.title, style: context.text.titleMedium),
+                Text(
+                  destination.title,
+                  style: context.text.titleMedium?.copyWith(
+                    color: Colors.black87,
+                  ),
+                ),
                 const SizedBox(height: 2),
                 Text(
                   destination.subtitle,
                   style: context.text.bodySmall?.copyWith(
-                    color: context.colors.textSecondary,
+                    color: Colors.black87,
                   ),
                 ),
               ],

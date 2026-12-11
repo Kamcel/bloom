@@ -1,3 +1,4 @@
+import 'package:bloom/core/widgets/custom_app_bar.dart';
 import 'package:bloom/features/tools/contraction_tracker/data/models/contraction_session.dart';
 import 'package:bloom/features/tools/contraction_tracker/presentation/controllers/contraction_controller.dart';
 import 'package:bloom/features/tools/contraction_tracker/presentation/provider/contraction_provider.dart';
@@ -98,8 +99,10 @@ class _ContractionTrackerScreenState
     }
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Contraction tracker'),
+      appBar: CustomAppBar(
+        showBack: true,
+        showSkip: false,
+        title: 'Contraction tracker',
         actions: [
           IconButton(
             tooltip: 'All sessions',
@@ -108,6 +111,7 @@ class _ContractionTrackerScreenState
           ),
         ],
       ),
+
       body: SafeArea(child: body),
     );
   }

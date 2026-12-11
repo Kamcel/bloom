@@ -1,4 +1,5 @@
 import 'package:bloom/core/router/routes.dart';
+import 'package:bloom/core/widgets/app_shell.dart';
 import 'package:bloom/features/auth/presentation/screens/create_new_password_screen.dart';
 import 'package:bloom/features/auth/presentation/screens/forgot_password_screen.dart';
 import 'package:bloom/features/auth/presentation/screens/login_screen.dart';
@@ -25,16 +26,16 @@ import 'package:bloom/features/tools/baby_movement_tracker/presentation/screens/
 import 'package:bloom/features/tools/baby_movement_tracker/presentation/screens/movement_session_details_screen.dart';
 import 'package:bloom/features/tools/contraction_tracker/screens/contraction_tracker_screen.dart';
 import 'package:bloom/features/tools/due_date_calculator/presentation/screens/due_date_calculator_screen.dart';
-import 'package:bloom/features/tools/learn/presentation/screens/learn_screen.dart';
 import 'package:bloom/features/tools/phr/presentation/screens/phr_home_screen.dart';
 import 'package:bloom/features/tools/preparation_checklist/presentation/screens/preparation_checklist_screen.dart';
+import 'package:bloom/features/tools/presentation/screens/tools_screen.dart';
 import 'package:bloom/features/tools/safety_circle/presentation/screens/safety_circle_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 GoRouter createRouter({String? initialLocation}) {
   return GoRouter(
-    initialLocation: initialLocation ?? Routes.supportScreen,
+    initialLocation: initialLocation ?? Routes.homeScreen,
     routes: [
       // Every screen sits inside this shell, so AuthEventListener stays
       // mounted for the whole session. That keeps the auth controller alive
@@ -169,27 +170,64 @@ GoRouter createRouter({String? initialLocation}) {
             builder: (context, state) => const SettingsScreen(userId: ''),
           ),
 
+          GoRoute(
+            path: Routes.toolsScreen,
+            builder: (context, state) => const ToolsScreen(),
+          ),
+
           //App Navigation:
-          GoRoute(
-            path: Routes.homeScreen,
-            builder: (context, state) =>
-                const Scaffold(body: Center(child: Text('Home'))),
-          ),
-          GoRoute(
-            path: Routes.myPregnancyScreen,
-            builder: (context, state) => const MyPregnancyScreen(),
-          ),
-          GoRoute(
-            path: Routes.supportScreen,
-            builder: (context, state) => const SupportScreen(),
-          ),
-          GoRoute(
-            path: Routes.learnScreen,
-            builder: (context, state) => const LearnScreen(),
-          ),
-          GoRoute(
-            path: Routes.profileScreen,
-            builder: (context, state) => const ProfileScreen(userId: ''),
+          StatefulShellRoute.indexedStack(
+            builder: (context, state, navigationShell) {
+              return AppShell(navigationShell: navigationShell);
+            },
+            branches: [
+              StatefulShellBranch(
+                routes: [
+                  GoRoute(
+                    path: Routes.homeScreen,
+                    builder: (context, state) =>
+                        const Scaffold(body: Center(child: Text('Home'))),
+                  ),
+                ],
+              ),
+
+              StatefulShellBranch(
+                routes: [
+                  GoRoute(
+                    path: Routes.myPregnancyScreen,
+                    builder: (context, state) => const MyPregnancyScreen(),
+                  ),
+                ],
+              ),
+
+              StatefulShellBranch(
+                routes: [
+                  GoRoute(
+                    path: Routes.supportScreen,
+                    builder: (context, state) => const SupportScreen(),
+                  ),
+                ],
+              ),
+
+              StatefulShellBranch(
+                routes: [
+                  GoRoute(
+                    path: Routes.toolsScreen,
+                    builder: (context, state) => const ToolsScreen(),
+                  ),
+                ],
+              ),
+
+              StatefulShellBranch(
+                routes: [
+                  GoRoute(
+                    path: Routes.profileScreen,
+                    builder: (context, state) =>
+                        const ProfileScreen(userId: ''),
+                  ),
+                ],
+              ),
+            ],
           ),
         ],
       ),

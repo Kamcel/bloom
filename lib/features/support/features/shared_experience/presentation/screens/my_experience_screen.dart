@@ -1,4 +1,5 @@
 import 'package:bloom/core/theme/app_dimension.dart';
+import 'package:bloom/core/widgets/custom_app_bar.dart';
 import 'package:bloom/core/widgets/states/app_empty_view.dart';
 import 'package:bloom/features/support/features/shared_experience/data/models/experience_submission.dart';
 import 'package:bloom/features/support/features/shared_experience/presentation/controllers/experience_submission_controller.dart';
@@ -63,8 +64,8 @@ class _MyExperiencesScreenState extends ConsumerState<MyExperiencesScreen> {
     ref.watch(experienceSubmissionControllerProvider);
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('My stories'),
+      appBar: CustomAppBar(
+        title: 'My stories',
         actions: [
           IconButton(
             tooltip: 'Write a story',
@@ -72,6 +73,8 @@ class _MyExperiencesScreenState extends ConsumerState<MyExperiencesScreen> {
             icon: const Icon(Icons.add_rounded),
           ),
         ],
+        showBack: true,
+        showSkip: false,
       ),
       body: SafeArea(
         child: Padding(

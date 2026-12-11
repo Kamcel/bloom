@@ -1,4 +1,5 @@
 import 'package:bloom/core/theme/app_dimension.dart';
+import 'package:bloom/core/widgets/custom_app_bar.dart';
 import 'package:bloom/core/widgets/states/app_empty_view.dart';
 import 'package:bloom/features/tools/contraction_tracker/data/models/contraction_session.dart';
 import 'package:bloom/features/tools/contraction_tracker/presentation/controllers/contraction_controller.dart';
@@ -47,7 +48,11 @@ class _ContractionHistoryScreenState
     ref.watch(contractionControllerProvider);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('My sessions')),
+      appBar: CustomAppBar(
+        title: 'My sessions',
+        showBack: true,
+        showSkip: false,
+      ),
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.symmetric(

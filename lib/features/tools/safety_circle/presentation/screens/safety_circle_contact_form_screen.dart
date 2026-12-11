@@ -1,7 +1,7 @@
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
+import 'package:bloom/core/widgets/custom_app_bar.dart';
 
-import 'package:bloom/features/tools/phr/presentation/widgets/phr_app_bar.dart';
 import 'package:bloom/features/tools/safety_circle/data/models/safety_circle_contact.dart';
 import 'package:bloom/features/tools/safety_circle/data/models/safety_circle_slot.dart';
 import 'package:bloom/features/tools/safety_circle/presentation/controllers/safety_circle_controller.dart';
@@ -142,8 +142,10 @@ class _SafetyCircleContactFormScreenState
       canPop: !_saving,
       child: Scaffold(
         backgroundColor: context.colors.background,
-        appBar: PhrAppBar(
+        appBar: CustomAppBar(
           title: _isEdit ? 'Edit ${_slot.label}' : 'Add ${_slot.label}',
+          showBack: true,
+          showSkip: false,
         ),
         body: Form(
           key: _formKey,

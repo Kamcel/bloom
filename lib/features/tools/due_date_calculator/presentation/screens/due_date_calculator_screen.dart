@@ -2,6 +2,7 @@ import 'package:bloom/core/models/dating_method.dart';
 import 'package:bloom/core/models/dating_result.dart';
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
+import 'package:bloom/core/widgets/custom_app_bar.dart';
 import 'package:bloom/core/widgets/states/app_empty_view.dart';
 import 'package:bloom/core/widgets/states/app_error_view.dart';
 import 'package:bloom/features/my_pregnancy/data/models/pregnancy_record.dart';
@@ -11,8 +12,6 @@ import 'package:bloom/features/tools/due_date_calculator/presentation/controller
 import 'package:bloom/features/tools/due_date_calculator/presentation/providers/due_date_calculator_provider.dart';
 import 'package:bloom/features/tools/due_date_calculator/presentation/widgets/due_date_input_fields.dart';
 import 'package:bloom/features/tools/due_date_calculator/presentation/widgets/due_date_result_card.dart';
-
-import 'package:bloom/features/tools/phr/presentation/widgets/phr_app_bar.dart';
 
 import 'package:bloom/features/tools/phr/presentation/widgets/phr_ui.dart';
 import 'package:flutter/foundation.dart';
@@ -37,7 +36,11 @@ class DueDateCalculatorScreen extends ConsumerWidget {
 
     return Scaffold(
       backgroundColor: context.colors.background,
-      appBar: const PhrAppBar(title: 'Due Date Calculator'),
+      appBar: const CustomAppBar(
+        title: 'Due Date Calculator',
+        showBack: true,
+        showSkip: false,
+      ),
       body: pregnancy.when(
         skipLoadingOnReload: true,
         loading: () => const Center(child: CircularProgressIndicator()),

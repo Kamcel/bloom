@@ -1,59 +1,51 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:google_nav_bar/google_nav_bar.dart';
-
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
-class AppNavBar extends StatefulWidget {
+class AppNavBar extends StatelessWidget {
   const AppNavBar({super.key, required this.currentIndex, required this.onTap});
 
   final int currentIndex;
-  final void Function(int) onTap;
+  final ValueChanged<int> onTap;
 
-  @override
-  State<AppNavBar> createState() => _AppNavBarState();
-}
-
-class _AppNavBarState extends State<AppNavBar> {
-  final icons = const [
+  static const icons = [
     PhosphorIconsRegular.house,
     PhosphorIconsRegular.baby,
     PhosphorIconsRegular.heart,
-    PhosphorIconsRegular.bookOpen,
+    PhosphorIconsRegular.thermometer,
     PhosphorIconsRegular.userCircle,
   ];
 
-  final activeIcons = const [
+  static const activeIcons = [
     PhosphorIconsFill.house,
     PhosphorIconsFill.baby,
     PhosphorIconsFill.heart,
-    PhosphorIconsFill.bookOpen,
+    PhosphorIconsFill.thermometer,
     PhosphorIconsFill.userCircle,
   ];
 
-  final names = const ['Home', 'My Pregnancy', 'Support', 'Learn', 'Profile'];
+  static const names = ['Home', 'Pregnancy', 'Support', 'Tools', 'Profile'];
 
-  int _selectedIndex = 0;
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
+
     return GNav(
       style: GnavStyle.google,
-      backgroundColor: colors.primaryContainer,
+      backgroundColor: colors.surface,
+      activeColor: colors.primary,
+      color: colors.primary,
+      iconSize: 24,
       haptic: true,
       tabBorderRadius: 200,
-      selectedIndex: _selectedIndex,
-      onTabChange: (index) {
-        setState(() {
-          _selectedIndex = index;
-        });
-      },
-      gap: 8,
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+      selectedIndex: currentIndex,
+      onTabChange: onTap,
+      gap: 4,
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 36),
       tabs: List.generate(
         icons.length,
         (index) => GButton(
-          icon: _selectedIndex == index ? activeIcons[index] : icons[index],
+          icon: currentIndex == index ? activeIcons[index] : icons[index],
           text: names[index],
         ),
       ),

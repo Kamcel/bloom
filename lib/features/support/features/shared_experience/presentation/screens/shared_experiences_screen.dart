@@ -1,5 +1,6 @@
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
+import 'package:bloom/core/widgets/custom_app_bar.dart';
 import 'package:bloom/core/widgets/states/app_empty_view.dart';
 import 'package:bloom/features/support/features/shared_experience/data/models/experience_category.dart';
 import 'package:bloom/features/support/features/shared_experience/data/models/shared_experience.dart';
@@ -81,8 +82,8 @@ class _SharedExperiencesScreenState
     ref.watch(sharedExperienceControllerProvider);
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Shared experiences'),
+      appBar: CustomAppBar(
+        title: 'Shared experiences',
         actions: [
           IconButton(
             tooltip: 'My stories',
@@ -90,6 +91,8 @@ class _SharedExperiencesScreenState
             icon: const Icon(Icons.auto_stories_outlined),
           ),
         ],
+        showBack: true,
+        showSkip: false,
       ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: _share,

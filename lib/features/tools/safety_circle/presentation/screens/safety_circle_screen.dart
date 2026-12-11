@@ -1,8 +1,7 @@
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
+import 'package:bloom/core/widgets/custom_app_bar.dart';
 import 'package:bloom/core/widgets/states/app_empty_view.dart';
-
-import 'package:bloom/features/tools/phr/presentation/widgets/phr_app_bar.dart';
 
 import 'package:bloom/features/tools/safety_circle/data/models/safety_circle_contact.dart';
 import 'package:bloom/features/tools/safety_circle/data/models/safety_circle_slot.dart'
@@ -35,7 +34,11 @@ class SafetyCircleScreen extends ConsumerWidget {
 
     return Scaffold(
       backgroundColor: context.colors.background,
-      appBar: const PhrAppBar(title: 'Safety Circle'),
+      appBar: const CustomAppBar(
+        showBack: true,
+        showSkip: false,
+        title: 'Safety Circle',
+      ),
       body: contacts.when(
         skipLoadingOnReload: true,
         loading: () => const Center(child: CircularProgressIndicator()),

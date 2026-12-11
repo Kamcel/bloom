@@ -1,3 +1,4 @@
+import 'package:bloom/core/widgets/custom_app_bar.dart';
 import 'package:bloom/features/tools/contraction_tracker/data/models/contraction.dart';
 import 'package:bloom/features/tools/contraction_tracker/data/repository/contraction_repository_impl.dart';
 import 'package:bloom/features/tools/contraction_tracker/presentation/controllers/contraction_controller.dart';
@@ -76,8 +77,8 @@ class _ContractionSessionScreenState
     ref.watch(contractionControllerProvider);
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Session summary'),
+      appBar: CustomAppBar(
+        title: 'Session summary',
         actions: [
           PopupMenuButton<_MenuAction>(
             tooltip: 'More',
@@ -90,6 +91,8 @@ class _ContractionSessionScreenState
             ],
           ),
         ],
+        showBack: true,
+        showSkip: false,
       ),
       body: SafeArea(
         child: sessionAsync.when(

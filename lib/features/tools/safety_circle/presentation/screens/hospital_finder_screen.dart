@@ -1,7 +1,7 @@
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
+import 'package:bloom/core/widgets/custom_app_bar.dart';
 
-import 'package:bloom/features/tools/phr/presentation/widgets/phr_app_bar.dart';
 import 'package:bloom/features/tools/safety_circle/data/models/safety_circle_contact.dart';
 import 'package:bloom/features/tools/safety_circle/data/models/safety_circle_slot.dart';
 import 'package:bloom/features/tools/safety_circle/data/services/hospital_finder_service.dart';
@@ -147,7 +147,11 @@ class _HospitalFinderScreenState extends ConsumerState<HospitalFinderScreen> {
 
     return Scaffold(
       backgroundColor: context.colors.background,
-      appBar: const PhrAppBar(title: 'Find a hospital'),
+      appBar: const CustomAppBar(
+        title: 'Find a hospital',
+        showBack: true,
+        showSkip: false,
+      ),
       body: Padding(
         padding: scScreenInsets,
         child: ListView(

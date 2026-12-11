@@ -35,6 +35,12 @@ abstract final class AppColor {
   static const Color ivoryHighest = Color(0xFFEBE2D8);
   static const Color ivoryDim = Color(0xFFEFE7DE);
   static const Color onUrgentTint = Color(0xFF7A1F37);
+
+  // Some other useful colors
+  static const Color softPurple = Color(0xFFC7A6F5);
+  static const Color paleLilac = Color(0xFFE2D9F3);
+  static const Color pastelPink = Color(0xFFFFC8E6);
+  static const Color mintGreen = Color(0xFFB8EDD2);
 }
 
 /// Material 3 colour schemes.

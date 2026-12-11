@@ -1,3 +1,4 @@
+import 'package:bloom/core/widgets/custom_app_bar.dart';
 import 'package:bloom/features/support/features/mood_tracker/data/models/mood_entry.dart';
 import 'package:bloom/features/support/features/mood_tracker/data/models/mood_type.dart';
 import 'package:bloom/features/support/features/mood_tracker/presentation/provider/mood_controller.dart';
@@ -147,7 +148,11 @@ class _MoodCheckInScreenState extends ConsumerState<MoodCheckInScreen> {
     final saveState = ref.watch(moodControllerProvider);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Mood check-in')),
+      appBar: CustomAppBar(
+        title: 'Mood check-in',
+        showBack: true,
+        showSkip: false,
+      ),
       body: SafeArea(
         child: AnimatedSwitcher(
           duration: const Duration(milliseconds: 250),

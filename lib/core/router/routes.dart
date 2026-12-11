@@ -39,4 +39,5 @@ class Routes {
       '/preparationCheckListScreen';
   static const String profileScreen = '/profileScreen';
   static const String settingsScreen = '/settingsScreen';
+  static const String toolsScreen = '/toolsScreen';
 }

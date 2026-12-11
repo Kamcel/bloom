@@ -1,5 +1,6 @@
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
+import 'package:bloom/core/widgets/custom_app_bar.dart';
 import 'package:bloom/features/support/features/shared_experience/data/models/experience_status.dart';
 import 'package:bloom/features/support/features/shared_experience/data/models/experience_submission.dart';
 import 'package:bloom/features/support/features/shared_experience/data/models/experience_sync_status.dart';
@@ -125,7 +126,11 @@ class _ExperienceReviewScreenState
     ref.watch(experienceSubmissionControllerProvider);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Review your story')),
+      appBar: CustomAppBar(
+        title: 'Review your story',
+        showBack: true,
+        showSkip: false,
+      ),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.fromLTRB(

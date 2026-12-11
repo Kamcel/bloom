@@ -1,9 +1,9 @@
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
+import 'package:bloom/core/widgets/custom_app_bar.dart';
 import 'package:bloom/core/widgets/states/app_empty_view.dart';
 import 'package:bloom/core/widgets/states/app_error_view.dart';
 
-import 'package:bloom/features/tools/phr/presentation/widgets/phr_app_bar.dart';
 import 'package:bloom/features/tools/phr/presentation/widgets/phr_ui.dart';
 
 import 'package:bloom/features/tools/preparation_checklist/data/models/preparation_checklist_item.dart';
@@ -98,7 +98,7 @@ class _PreparationChecklistScreenState
 
     return Scaffold(
       backgroundColor: context.colors.background,
-      appBar: PhrAppBar(
+      appBar: CustomAppBar(
         title: 'Birth Checklist',
         actions: [
           PopupMenuButton<void>(
@@ -128,6 +128,8 @@ class _PreparationChecklistScreenState
             ],
           ),
         ],
+        showBack: true,
+        showSkip: false,
       ),
       body: items.when(
         skipLoadingOnReload: true,

@@ -1,4 +1,5 @@
 import 'package:bloom/core/theme/app_dimension.dart';
+import 'package:bloom/core/widgets/custom_app_bar.dart';
 import 'package:bloom/features/tools/baby_movement_tracker/presentation/widgets/movement_ring_button.dart';
 import 'package:bloom/features/tools/baby_movement_tracker/presentation/widgets/session_stats_card.dart';
 
@@ -28,11 +29,12 @@ class MovementActiveScreen extends StatelessWidget {
     final colors = Theme.of(context).colorScheme;
     return Scaffold(
       backgroundColor: colors.surface,
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        title: Text('Session in progress', style: textTheme.titleLarge),
+      appBar: CustomAppBar(
+        title: 'Session in progress',
+        showBack: true,
+        showSkip: false,
       ),
+
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.symmetric(

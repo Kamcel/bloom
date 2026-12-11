@@ -1,5 +1,6 @@
 import 'package:bloom/core/theme/app_colors.dart';
 import 'package:bloom/core/theme/app_dimension.dart';
+import 'package:bloom/core/widgets/custom_app_bar.dart';
 import 'package:bloom/features/tools/baby_movement_tracker/presentation/widgets/movement_day_chart.dart';
 import 'package:bloom/features/tools/baby_movement_tracker/presentation/widgets/movement_empty_state.dart';
 import 'package:bloom/features/tools/baby_movement_tracker/presentation/widgets/movement_metric_card.dart';
@@ -39,20 +40,16 @@ class MovementChartScreen extends StatelessWidget {
     final colors = Theme.of(context).colorScheme;
     return Scaffold(
       backgroundColor: colors.surface,
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        leading: IconButton(
-          onPressed: onBack,
-          icon: Icon(Icons.chevron_left, color: colors.primary),
-        ),
-        title: Text('History', style: textTheme.titleLarge),
+      appBar: CustomAppBar(
+        title: 'History',
         actions: [
           IconButton(
             onPressed: onSwitchToList,
             icon: Icon(Icons.list_rounded, color: colors.primary),
           ),
         ],
+        showBack: true,
+        showSkip: false,
       ),
       body: SafeArea(
         child: ListView(
