@@ -41,7 +41,7 @@ class AppNavBar extends StatelessWidget {
       selectedIndex: currentIndex,
       onTabChange: onTap,
       gap: 4,
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 36),
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
       tabs: List.generate(
         icons.length,
         (index) => GButton(

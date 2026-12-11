@@ -170,11 +170,6 @@ GoRouter createRouter({String? initialLocation}) {
             builder: (context, state) => const SettingsScreen(userId: ''),
           ),
 
-          GoRoute(
-            path: Routes.toolsScreen,
-            builder: (context, state) => const ToolsScreen(),
-          ),
-
           //App Navigation:
           StatefulShellRoute.indexedStack(
             builder: (context, state, navigationShell) {
