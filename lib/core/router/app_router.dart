@@ -182,6 +182,10 @@ GoRouter createRouter({String? initialLocation}) {
             path: Routes.profileScreen,
             builder: (context, state) => const ProfileScreen(userId: ''),
           ),
+          GoRoute(
+            path: Routes.settingsScreen,
+            builder: (context, state) => const SettingsScreen(userId: ''),
+          ),
         ],
       ),
     ],

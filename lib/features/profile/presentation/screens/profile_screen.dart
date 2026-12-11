@@ -1,13 +1,15 @@
+import 'package:bloom/core/router/routes.dart';
 import 'package:bloom/core/theme/app_utils.dart';
+import 'package:bloom/core/widgets/custom_app_bar.dart';
 import 'package:bloom/core/widgets/states/app_error_view.dart';
 import 'package:bloom/features/profile/presentation/providers/user_profile_providers.dart';
 
 import 'package:bloom/features/profile/presentation/widgets/profile_form.dart';
 
-import 'package:bloom/features/tools/phr/presentation/widgets/phr_app_bar.dart';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 /// Lets the screen ask the app to change her photo.
 ///
@@ -33,7 +35,17 @@ class ProfileScreen extends ConsumerWidget {
 
     return Scaffold(
       backgroundColor: context.colors.background,
-      appBar: const PhrAppBar(title: 'My profile'),
+      appBar: CustomAppBar(
+        title: 'My profile',
+        showBack: false,
+        showSkip: false,
+        actions: [
+          IconButton(
+            onPressed: () => context.go(Routes.settingsScreen),
+            icon: const PhosphorIcon(PhosphorIconsRegular.gearSix),
+          ),
+        ],
+      ),
       body: profile.when(
         skipLoadingOnReload: true,
         loading: () => const Center(child: CircularProgressIndicator()),
