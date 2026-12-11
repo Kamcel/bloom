@@ -6,6 +6,7 @@ import 'package:bloom/features/auth/presentation/screens/login_screen.dart';
 import 'package:bloom/features/auth/presentation/screens/reset_password_screen.dart';
 import 'package:bloom/features/auth/presentation/screens/sign_up_screen.dart';
 import 'package:bloom/features/auth/presentation/widgets/auth_event_listener.dart';
+import 'package:bloom/features/home/presentation/screens/home_screen.dart';
 import 'package:bloom/features/my_pregnancy/presentation/screens/my_pregnancy_screen.dart';
 import 'package:bloom/features/onboarding/presentation/screens/onboarding_screen.dart';
 import 'package:bloom/features/onboarding/presentation/screens/splash_screen.dart';
@@ -30,7 +31,6 @@ import 'package:bloom/features/tools/phr/presentation/screens/phr_home_screen.da
 import 'package:bloom/features/tools/preparation_checklist/presentation/screens/preparation_checklist_screen.dart';
 import 'package:bloom/features/tools/presentation/screens/tools_screen.dart';
 import 'package:bloom/features/tools/safety_circle/presentation/screens/safety_circle_screen.dart';
-import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 GoRouter createRouter({String? initialLocation}) {
@@ -180,8 +180,7 @@ GoRouter createRouter({String? initialLocation}) {
                 routes: [
                   GoRoute(
                     path: Routes.homeScreen,
-                    builder: (context, state) =>
-                        const Scaffold(body: Center(child: Text('Home'))),
+                    builder: (context, state) => const HomeScreen(),
                   ),
                 ],
               ),
