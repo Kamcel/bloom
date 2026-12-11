@@ -14,7 +14,7 @@ String initialsFor(String? name) {
   return '${words.first[0]}${words.last[0]}'.toUpperCase();
 }
 
-/// "Bauchi, Nigeria". Uses the city, or the state if there is no city, then
+/// "Plateau, Nigeria". Uses the city, or the state if there is no city, then
 /// the country. Null if she hasn't added any of them.
 String? locationLine(UserProfile? profile) {
   if (profile == null) return null;

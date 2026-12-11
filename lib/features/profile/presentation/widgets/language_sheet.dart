@@ -33,62 +33,54 @@ class _LanguageSheet extends ConsumerWidget {
     final selected =
         ref.watch(appLanguageControllerProvider).value ?? AppLanguage.english;
 
-    return Padding(
-      padding: phrScreenInsets,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          SizedBox(height: AppSpacing.standard),
-          Center(
-            child: Container(
-              width: 40,
-              height: 4,
-              decoration: BoxDecoration(
-                color: context.colors.textSecondary.withValues(alpha: 0.25),
-                borderRadius: BorderRadius.circular(2),
+    return SafeArea(
+      child: Padding(
+        padding: phrScreenInsets,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SizedBox(height: AppSpacing.standard),
+
+            Text('Language', style: context.text.titleLarge),
+            SizedBox(height: AppSpacing.tight),
+            Text(
+              'Bloom is in English for now. French and Spanish are coming. '
+              'Your choice is saved, ready for when they arrive.',
+              style: context.text.bodyMedium?.copyWith(
+                color: context.colors.textSecondary,
               ),
             ),
-          ),
-          SizedBox(height: AppSpacing.group),
-          Text('Language', style: context.text.titleLarge),
-          SizedBox(height: AppSpacing.tight),
-          Text(
-            'Bloom is in English for now. French and Spanish are coming. '
-            'Your choice is saved, ready for when they arrive.',
-            style: context.text.bodyMedium?.copyWith(
-              color: context.colors.textSecondary,
-            ),
-          ),
-          SizedBox(height: AppSpacing.standard),
-          for (final language in AppLanguage.values)
-            _LanguageRow(
-              language: language,
-              selected: language == selected,
-              onTap: () async {
-                final navigator = Navigator.of(context);
-                try {
-                  await ref
-                      .read(appLanguageControllerProvider.notifier)
-                      .setLanguage(language);
-                  navigator.pop();
-                } catch (error, stackTrace) {
-                  if (kDebugMode) {
-                    debugPrint(
-                      '[Settings] language save failed: $error\n$stackTrace',
-                    );
+            SizedBox(height: AppSpacing.standard),
+            for (final language in AppLanguage.values)
+              _LanguageRow(
+                language: language,
+                selected: language == selected,
+                onTap: () async {
+                  final navigator = Navigator.of(context);
+                  try {
+                    await ref
+                        .read(appLanguageControllerProvider.notifier)
+                        .setLanguage(language);
+                    navigator.pop();
+                  } catch (error, stackTrace) {
+                    if (kDebugMode) {
+                      debugPrint(
+                        '[Settings] language save failed: $error\n$stackTrace',
+                      );
+                    }
+                    if (context.mounted) {
+                      showPhrSnack(
+                        context,
+                        'Couldn’t save your language. Please try again.',
+                      );
+                    }
                   }
-                  if (context.mounted) {
-                    showPhrSnack(
-                      context,
-                      'Couldn’t save your language. Please try again.',
-                    );
-                  }
-                }
-              },
-            ),
-          SizedBox(height: AppSpacing.group),
-        ],
+                },
+              ),
+            SizedBox(height: AppSpacing.group),
+          ],
+        ),
       ),
     );
   }
