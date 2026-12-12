@@ -1,49 +1,167 @@
-import 'package:flutter/material.dart';
+import 'package:bloom/core/theme/app_colors.dart';
+import 'package:bloom/core/theme/app_dimension.dart';
+import 'package:bloom/core/theme/app_utils.dart';
+import 'package:bloom/features/home/presentation/widgets/home_card.dart';
+import 'package:bloom/features/profile/presentation/widgets/profile_display.dart';
 
+import 'package:flutter/material.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
+
+/// "Do you need to talk to someone?" with the people she has saved shown as
+/// overlapping initials.
+///
+/// Pass only the names of contacts that are visible (not hidden). Hidden
+/// contacts shouldn't show up here.
 class SafetyCirclePreviewCard extends StatelessWidget {
   const SafetyCirclePreviewCard({
     super.key,
-    required this.contactCount,
+    required this.contactNames,
     required this.onTap,
   });
 
-  final int contactCount;
+  final List<String> contactNames;
   final VoidCallback onTap;
+
+  static const int _maxShown = 3;
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
+    final hasPeople = contactNames.isNotEmpty;
 
-    return Card(
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(16),
-        child: Padding(
-          padding: const EdgeInsets.all(20),
-          child: Row(
+    return HomeCard(
+      onTap: onTap,
+      semanticLabel: hasPeople
+          ? 'Do you need to talk to someone? Check your trusted circle. '
+                '${contactNames.length} saved.'
+          : 'Do you need to talk to someone? Add people you can count on.',
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'Do you need to talk to someone?',
+            style: context.text.titleLarge?.copyWith(
+              fontWeight: FontWeight.w700,
+              height: 1.2,
+            ),
+          ),
+          SizedBox(height: AppSpacing.tight),
+          Text(
+            hasPeople
+                ? 'Check your trusted circle'
+                : 'Add people you can count on',
+            style: context.text.bodyMedium?.copyWith(
+              color: context.colors.textSecondary,
+            ),
+          ),
+          SizedBox(height: AppSpacing.standard),
+          Row(
             children: [
-              Icon(Icons.people_outline, color: colors.primary, size: 30),
-              const SizedBox(width: 16),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Your Safety Circle',
-                      style: Theme.of(context).textTheme.titleMedium,
-                    ),
-                    const SizedBox(height: 6),
-                    Text(
-                      contactCount == 0
-                          ? 'Add people you can count on.'
-                          : '$contactCount contacts added',
-                      style: Theme.of(context).textTheme.bodyMedium,
-                    ),
-                  ],
-                ),
+              _Faces(names: contactNames, maxShown: _maxShown),
+              SizedBox(width: AppSpacing.standard),
+              HomePill(
+                label: hasPeople ? 'Reach out' : 'Add someone',
+                icon: hasPeople
+                    ? PhosphorIconsRegular.phone
+                    : PhosphorIconsRegular.plus,
+                foreground: AppColor.deepPlum,
+                background: AppColor.deepLavender.withValues(alpha: 0.12),
               ),
-              Icon(Icons.chevron_right, color: colors.primary),
             ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Faces extends StatelessWidget {
+  const _Faces({required this.names, required this.maxShown});
+
+  final List<String> names;
+  final int maxShown;
+
+  static const double _size = 38;
+  static const double _overlap = 24;
+
+  static const _tints = [
+    AppColor.mutedRose,
+    AppColor.deepLavender,
+    AppColor.softSage,
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    if (names.isEmpty) {
+      return Container(
+        width: _size,
+        height: _size,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          border: Border.all(
+            color: AppColor.deepLavender.withValues(alpha: 0.5),
+            width: 1.5,
+          ),
+        ),
+        child: Center(
+          child: PhosphorIcon(
+            PhosphorIconsRegular.userPlus,
+            size: 18,
+            color: AppColor.deepLavender,
+          ),
+        ),
+      );
+    }
+
+    final shown = names.take(maxShown).toList();
+    final extra = names.length - shown.length;
+    final count = shown.length + (extra > 0 ? 1 : 0);
+
+    return SizedBox(
+      height: _size,
+      width: _size + (count - 1) * _overlap,
+      child: Stack(
+        children: [
+          for (var i = 0; i < shown.length; i++)
+            Positioned(
+              left: i * _overlap,
+              child: _Face(
+                color: _tints[i % _tints.length],
+                label: initialsFor(shown[i]),
+              ),
+            ),
+          if (extra > 0)
+            Positioned(
+              left: shown.length * _overlap,
+              child: _Face(color: AppColor.deepPlum, label: '+$extra'),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Face extends StatelessWidget {
+  const _Face({required this.color, required this.label});
+
+  final Color color;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: _Faces._size,
+      height: _Faces._size,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: color,
+        border: Border.all(color: context.colors.card, width: 2.5),
+      ),
+      child: Center(
+        child: Text(
+          label,
+          style: context.text.labelMedium?.copyWith(
+            color: context.colors.onPrimary,
+            fontWeight: FontWeight.w700,
           ),
         ),
       ),
