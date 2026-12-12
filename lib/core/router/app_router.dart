@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:bloom/core/router/routes.dart';
 import 'package:bloom/core/widgets/app_shell.dart';
 import 'package:bloom/features/auth/presentation/screens/create_new_password_screen.dart';
@@ -11,7 +13,6 @@ import 'package:bloom/features/my_pregnancy/presentation/screens/my_pregnancy_sc
 import 'package:bloom/features/onboarding/presentation/screens/onboarding_screen.dart';
 import 'package:bloom/features/onboarding/presentation/screens/splash_screen.dart';
 import 'package:bloom/features/onboarding/presentation/screens/welcome_screen_1.dart';
-
 import 'package:bloom/features/onboarding/presentation/screens/welcome_screen_2.dart';
 import 'package:bloom/features/onboarding/presentation/screens/welcome_screen_3.dart';
 import 'package:bloom/features/profile/presentation/screens/profile_screen.dart';
@@ -35,45 +36,121 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+/// Notifies GoRouter whenever Supabase authentication changes.
+class _AuthRefreshListenable extends ChangeNotifier {
+  _AuthRefreshListenable() {
+    _subscription = Supabase.instance.client.auth.onAuthStateChange.listen((
+      data,
+    ) {
+      if (data.event == AuthChangeEvent.passwordRecovery) {
+        _isPasswordRecovery = true;
+      } else if (data.event == AuthChangeEvent.userUpdated ||
+          data.event == AuthChangeEvent.signedOut) {
+        _isPasswordRecovery = false;
+      }
+
+      notifyListeners();
+    });
+  }
+
+  late final StreamSubscription _subscription;
+
+  bool _isPasswordRecovery = false;
+
+  bool get isPasswordRecovery => _isPasswordRecovery;
+
+  @override
+  void dispose() {
+    _subscription.cancel();
+    super.dispose();
+  }
+}
+
+/// Public routes that do not require an authenticated session.
+const Set<String> _publicRoutes = {
+  Routes.splash,
+  Routes.welcome1,
+  Routes.welcome2,
+  Routes.welcome3,
+  Routes.onboardingScreen,
+  Routes.signUpScreen,
+  Routes.loginScreen,
+  Routes.forgotPasswordScreen,
+  Routes.resetPasswordScreen,
+  Routes.createNewPasswordScreen,
+};
+
 GoRouter createRouter({String? initialLocation}) {
+  final authRefresh = _AuthRefreshListenable();
+  final supabase = Supabase.instance.client;
+
   return GoRouter(
     initialLocation: initialLocation ?? Routes.splash,
+    refreshListenable: authRefresh,
+
+    redirect: (context, state) {
+      final location = state.matchedLocation;
+
+      final currentUser = supabase.auth.currentUser;
+
+      final isAuthenticated =
+          currentUser != null && currentUser.emailConfirmedAt != null;
+
+      // Password recovery must take priority over ordinary navigation.
+      if (authRefresh.isPasswordRecovery &&
+          location != Routes.createNewPasswordScreen) {
+        return Routes.createNewPasswordScreen;
+      }
+
+      // Splash handles the initial app startup decision.
+      if (location == Routes.splash) {
+        return null;
+      }
+
+      // Password recovery must remain accessible.
+      if (location == Routes.createNewPasswordScreen) {
+        return null;
+      }
+
+      // Authenticated users should not revisit onboarding or auth screens.
+      if (isAuthenticated && _publicRoutes.contains(location)) {
+        return Routes.homeScreen;
+      }
+
+      // Every non-public route requires a verified session.
+      if (!isAuthenticated && !_publicRoutes.contains(location)) {
+        return Routes.loginScreen;
+      }
+
+      return null;
+    },
+
     routes: [
-      // Every screen sits inside this shell, so AuthEventListener stays
-      // mounted for the whole session. That keeps the auth controller alive
-      // and lets a password-recovery link open the "create new password"
-      // screen from anywhere in the app.
       ShellRoute(
-        builder: (context, state, child) => AuthEventListener(child: child),
+        builder: (context, state, child) {
+          return AuthEventListener(child: child);
+        },
         routes: [
-          // GoRoute(
-          //   path: Routes.welcome,
-          //   builder: (context, state) => const WelcomeScreen(
-          //     imageUrl: 'assets/images/bloom_illustration.png',
-          //     title: 'Bloom',
-          //     description: 'A little more supported, every step of the way',
-          //     description2: 'Pregnancy comes with many emotions. You don\'t have to navigate them alone',
-          //   ),
-          // ),
           GoRoute(
             path: Routes.splash,
             builder: (context, state) => const SplashScreen(),
           ),
+
           GoRoute(
             path: Routes.welcome1,
             builder: (context, state) => const WelcomeScreen1(),
           ),
+
           GoRoute(
             path: Routes.welcome2,
             builder: (context, state) => const WelcomeScreen2(),
           ),
+
           GoRoute(
             path: Routes.welcome3,
             builder: (context, state) => const WelcomeScreen3(),
           ),
 
-          // The page titles come from onboardingQuestions
-          // (onboarding_constants.dart). Do not pass `pages:` here.
           GoRoute(
             path: Routes.onboardingScreen,
             builder: (context, state) => const OnboardingScreen(),
@@ -99,6 +176,7 @@ GoRouter createRouter({String? initialLocation}) {
             builder: (context, state) {
               final extra = state.extra;
               final email = extra is String ? extra : '';
+
               return ResetPasswordEmailSentScreen(email: email);
             },
           ),
@@ -108,33 +186,39 @@ GoRouter createRouter({String? initialLocation}) {
             builder: (context, state) => const CreateNewPasswordScreen(),
           ),
 
-          // TODO: replace with the real home screen. The splash screen sends
-          // signed-in users here, so the route has to exist.
+          // Support features
           GoRoute(
             path: Routes.journalScreen,
             builder: (context, state) => const JournalScreen(),
           ),
+
           GoRoute(
             path: Routes.moodCheckInScreen,
             builder: (context, state) => const MoodCheckInScreen(),
           ),
+
           GoRoute(
             path: Routes.moodHistoryScreen,
             builder: (context, state) => const MoodHistoryScreen(),
           ),
+
           GoRoute(
             path: Routes.sharedExperiencesScreen,
             builder: (context, state) => const SharedExperiencesScreen(),
           ),
 
+          // Pregnancy tools
           GoRoute(
             path: Routes.contractionTrackerScreen,
             builder: (context, state) => const ContractionTrackerScreen(),
           ),
+
           GoRoute(
             path: Routes.movementHomeScreen,
             builder: (context, state) => MovementHomeScreen(
-              onOpenHistory: () => context.push(Routes.movementHistoryScreen),
+              onOpenHistory: () {
+                context.push(Routes.movementHistoryScreen);
+              },
             ),
           ),
 
@@ -142,21 +226,26 @@ GoRouter createRouter({String? initialLocation}) {
             path: Routes.movementHistoryScreen,
             builder: (context, state) => const MovementHistoryScreen(),
           ),
+
           GoRoute(
             path: Routes.movementSessionDetailsScreen,
             builder: (context, state) {
               final sessionId = state.pathParameters['sessionId'] ?? '';
+
               return MovementSessionDetailsScreen(sessionId: sessionId);
             },
           ),
+
           GoRoute(
             path: Routes.phrHomeScreen,
             builder: (context, state) => const PhrHomeScreen(),
           ),
+
           GoRoute(
             path: Routes.safetyCircleScreen,
             builder: (context, state) => const SafetyCircleScreen(),
           ),
+
           GoRoute(
             path: Routes.dueDateCalculatorScreen,
             builder: (context, state) => const DueDateCalculatorScreen(),
@@ -166,24 +255,18 @@ GoRouter createRouter({String? initialLocation}) {
             path: Routes.preparationCheckListScreen,
             builder: (context, state) => const PreparationChecklistScreen(),
           ),
+
           GoRoute(
             path: Routes.learnScreen,
             builder: (context, state) => const LearnScreen(),
           ),
 
+          // Settings
           GoRoute(
             path: Routes.settingsScreen,
             builder: (context, state) {
-              final userId =
-                  Supabase.instance.client.auth.currentUser?.id ?? '';
+              final userId = supabase.auth.currentUser?.id ?? '';
 
-              if (userId.isEmpty) {
-                return const Scaffold(
-                  body: Center(
-                    child: Text('Please sign in to access settings.'),
-                  ),
-                );
-              }
               return SettingsScreen(
                 userId: userId,
                 onChangeAvatar: () => pickAndUploadAvatar(userId),
@@ -191,7 +274,7 @@ GoRouter createRouter({String? initialLocation}) {
             },
           ),
 
-          //App Navigation:
+          // Main app navigation
           StatefulShellRoute.indexedStack(
             builder: (context, state, navigationShell) {
               return AppShell(navigationShell: navigationShell);
@@ -202,8 +285,7 @@ GoRouter createRouter({String? initialLocation}) {
                   GoRoute(
                     path: Routes.homeScreen,
                     builder: (context, state) {
-                      final userId =
-                          Supabase.instance.client.auth.currentUser?.id ?? '';
+                      final userId = supabase.auth.currentUser?.id ?? '';
 
                       return HomeScreen(
                         userId: userId,
@@ -248,15 +330,8 @@ GoRouter createRouter({String? initialLocation}) {
                   GoRoute(
                     path: Routes.profileScreen,
                     builder: (context, state) {
-                      final userId =
-                          Supabase.instance.client.auth.currentUser?.id ?? '';
-                      if (userId.isEmpty) {
-                        return const Scaffold(
-                          body: Center(
-                            child: Text('Please sign in to access profile.'),
-                          ),
-                        );
-                      }
+                      final userId = supabase.auth.currentUser?.id ?? '';
+
                       return ProfileScreen(
                         userId: userId,
                         onChangeAvatar: () => pickAndUploadAvatar(userId),
