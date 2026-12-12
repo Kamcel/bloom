@@ -19,6 +19,12 @@ import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 /// temporary picker path. Without this, the camera badge is hidden.
 typedef AvatarPicker = Future<String?> Function();
 
+Future<String?> pickAndUploadAvatar(String userId) {
+  return AvatarStorageService(
+    supabase: Supabase.instance.client,
+  ).pickAndUpload(userId: userId);
+}
+
 /// Profile page.
 ///
 /// Reads `userProfileProvider(userId)`, edits a local draft, and writes with
