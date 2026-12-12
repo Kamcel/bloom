@@ -1,5 +1,6 @@
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
+import 'package:bloom/core/widgets/custom_app_bar.dart';
 import 'package:bloom/core/widgets/states/app_empty_view.dart';
 import 'package:bloom/core/widgets/states/app_error_view.dart';
 import 'package:bloom/features/tools/phr/data/models/phr_attachment.dart';
@@ -9,7 +10,6 @@ import 'package:bloom/features/tools/phr/presentation/controllers/phr_controller
 import 'package:bloom/features/tools/phr/presentation/provider/phr_provider.dart';
 import 'package:bloom/features/tools/phr/presentation/screens/phr_record_form_screen.dart';
 
-import 'package:bloom/features/tools/phr/presentation/widgets/phr_app_bar.dart';
 import 'package:bloom/features/tools/phr/presentation/widgets/phr_attachment_thumb.dart';
 import 'package:bloom/features/tools/phr/presentation/widgets/phr_record_actions.dart';
 import 'package:bloom/features/tools/phr/presentation/widgets/phr_record_card.dart';
@@ -37,7 +37,7 @@ class PhrRecordDetailScreen extends ConsumerWidget {
 
     return Scaffold(
       backgroundColor: context.colors.background,
-      appBar: PhrAppBar(
+      appBar: CustomAppBar(
         title: 'Record details',
         actions: [
           if (record != null)
@@ -57,6 +57,8 @@ class PhrRecordDetailScreen extends ConsumerWidget {
               },
             ),
         ],
+        showBack: true,
+        showSkip: false,
       ),
       body: async.when(
         skipLoadingOnReload: true,

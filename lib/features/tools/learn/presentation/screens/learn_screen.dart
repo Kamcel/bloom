@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:bloom/core/theme/app_colors.dart';
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
+import 'package:bloom/core/widgets/custom_app_bar.dart';
 import 'package:bloom/core/widgets/states/app_empty_view.dart';
 import 'package:bloom/core/widgets/states/app_error_view.dart';
 import 'package:bloom/features/tools/learn/domain/models/learn_entry.dart';
@@ -62,7 +63,7 @@ class _LearnScreenState extends ConsumerState<LearnScreen> {
 
     return Scaffold(
       backgroundColor: context.colors.background,
-      appBar: LearnTopBar(showBack: widget.showBack),
+      appBar: CustomAppBar(title: 'Learn', showBack: true, showSkip: false),
 
       body: _body(context, guides, glossary),
     );

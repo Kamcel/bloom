@@ -27,6 +27,7 @@ import 'package:bloom/features/tools/baby_movement_tracker/presentation/screens/
 import 'package:bloom/features/tools/baby_movement_tracker/presentation/screens/movement_session_details_screen.dart';
 import 'package:bloom/features/tools/contraction_tracker/screens/contraction_tracker_screen.dart';
 import 'package:bloom/features/tools/due_date_calculator/presentation/screens/due_date_calculator_screen.dart';
+import 'package:bloom/features/tools/learn/presentation/screens/learn_screen.dart';
 import 'package:bloom/features/tools/phr/presentation/screens/phr_home_screen.dart';
 import 'package:bloom/features/tools/preparation_checklist/presentation/screens/preparation_checklist_screen.dart';
 import 'package:bloom/features/tools/presentation/screens/tools_screen.dart';
@@ -165,6 +166,10 @@ GoRouter createRouter({String? initialLocation}) {
           GoRoute(
             path: Routes.preparationCheckListScreen,
             builder: (context, state) => const PreparationChecklistScreen(),
+          ),
+          GoRoute(
+            path: Routes.learnScreen,
+            builder: (context, state) => const LearnScreen(),
           ),
 
           GoRoute(

@@ -125,7 +125,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   avatarUrl: profile?.avatarUrl,
                   hasUnread: widget.hasUnreadNotifications,
                   onAvatarTap: widget.onOpenProfile,
-                  onBellTap: widget.onOpenNotifications,
+                  onBellTap: () => context.push(Routes.learnScreen),
+                  // widget.onOpenNotifications,
                 ),
               ),
               SliverPadding(

@@ -536,6 +536,49 @@
         "scan",
         "sonography"
       ]
+    },
+    {
+      "id": "personal-health-record",
+      "type": "tool_guide",
+      "title": "Personal Health Records",
+      "summary": "Learn how to organise and keep track of your pregnancy medical documents in Bloom.",
+      "body": "Personal Health Records (PHR) gives you a place to organise important pregnancy-related medical documents, including prescriptions, ultrasound scans, laboratory results and other records.",
+      "category": "How to use Bloom",
+      "related_tool_id": "personal-health-record",
+      "when_to_use": "Use it to keep your pregnancy documents organised and easier to find when preparing for antenatal appointments.",
+      "steps": [
+        {
+          "title": "Open Personal Health Records",
+          "description": "Go to Tools and select Personal Health Records."
+        },
+        {
+          "title": "Choose a record category",
+          "description": "Select Prescriptions, Scans, Test Results or Other Records."
+        },
+        {
+          "title": "Upload your document",
+          "description": "Use the upload option and follow the prompts to add your document."
+        },
+        {
+          "title": "Review your records",
+          "description": "Open a category to view the documents you have saved."
+        }
+      ],
+      "understanding_results": "Your records are documents you have added to Bloom. They help you organise information but do not replace your healthcare provider's medical records or clinical interpretation.",
+      "important_note": "Keep original copies of important medical documents. Only upload documents you are comfortable storing in the app, and do not rely on Bloom as your only copy of an important medical record.",
+      "related_entry_ids": [],
+      "search_keywords": [
+        "PHR",
+        "personal health records",
+        "medical records",
+        "pregnancy documents",
+        "ultrasound",
+        "scan reports",
+        "prescriptions",
+        "laboratory results",
+        "antenatal records",
+        "test results"
+      ]
     }
   ]
 }

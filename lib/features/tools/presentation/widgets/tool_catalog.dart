@@ -38,6 +38,13 @@ const List<ToolEntry> toolCatalog = [
     accent: LearnAccent.lavender,
   ),
   ToolEntry(
+    id: 'personal-health-record',
+    title: 'Personal Health Records',
+    tagline: 'Keep your pregnancy medical documents organised',
+    initials: 'PHR',
+    accent: LearnAccent.deep,
+  ),
+  ToolEntry(
     id: 'care-library',
     title: 'Care Library',
     tagline: 'Pregnancy articles to explore',

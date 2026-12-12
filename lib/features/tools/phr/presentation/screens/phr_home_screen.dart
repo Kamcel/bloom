@@ -1,11 +1,11 @@
 import 'package:bloom/core/theme/app_colors.dart';
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
+import 'package:bloom/core/widgets/custom_app_bar.dart';
 import 'package:bloom/core/widgets/states/app_error_view.dart';
 import 'package:bloom/features/tools/phr/presentation/provider/phr_provider.dart';
 import 'package:bloom/features/tools/phr/presentation/screens/phr_records_screen.dart';
 
-import 'package:bloom/features/tools/phr/presentation/widgets/phr_app_bar.dart';
 import 'package:bloom/features/tools/phr/presentation/widgets/phr_category_card.dart';
 import 'package:bloom/features/tools/phr/presentation/widgets/phr_record_group.dart';
 
@@ -27,7 +27,11 @@ class PhrHomeScreen extends ConsumerWidget {
 
     return Scaffold(
       backgroundColor: context.colors.background,
-      appBar: const PhrAppBar(title: 'My Medical Records'),
+      appBar: const CustomAppBar(
+        title: 'My Medical Records',
+        showBack: true,
+        showSkip: false,
+      ),
       body: records.when(
         // The controller invalidates after every write; keep the list on
         // screen instead of flashing a spinner.

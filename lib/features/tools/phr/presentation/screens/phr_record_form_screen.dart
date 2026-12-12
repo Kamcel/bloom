@@ -1,5 +1,6 @@
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
+import 'package:bloom/core/widgets/custom_app_bar.dart';
 import 'package:bloom/features/tools/phr/data/models/phr_attachment.dart';
 import 'package:bloom/features/tools/phr/data/models/phr_record.dart';
 import 'package:bloom/features/tools/phr/data/models/phr_record_category.dart';
@@ -7,7 +8,6 @@ import 'package:bloom/features/tools/phr/data/models/phr_record_category.dart';
 import 'package:bloom/features/tools/phr/presentation/controllers/phr_controller.dart';
 import 'package:bloom/features/tools/phr/presentation/utils/phr_file_service.dart';
 
-import 'package:bloom/features/tools/phr/presentation/widgets/phr_app_bar.dart';
 import 'package:bloom/features/tools/phr/presentation/widgets/phr_attachment_thumb.dart';
 import 'package:bloom/features/tools/phr/presentation/widgets/phr_record_group.dart';
 import 'package:bloom/features/tools/phr/presentation/widgets/phr_ui.dart';
@@ -247,7 +247,11 @@ class _PhrRecordFormScreenState extends ConsumerState<PhrRecordFormScreen> {
       canPop: !_saving,
       child: Scaffold(
         backgroundColor: context.colors.background,
-        appBar: PhrAppBar(title: widget.isEdit ? 'Edit record' : 'New record'),
+        appBar: CustomAppBar(
+          title: widget.isEdit ? 'Edit record' : 'New record',
+          showBack: true,
+          showSkip: false,
+        ),
         body: Form(
           key: _formKey,
           child: Padding(

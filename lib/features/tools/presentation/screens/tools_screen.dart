@@ -32,15 +32,18 @@ class ToolsScreen extends StatelessWidget {
       ),
 
       body: SafeArea(
-        child: ListView(
-          padding:
-              phrScreenInsets + EdgeInsets.only(bottom: AppSpacing.section),
-          children: [
-            for (final tool in toolCatalog) ...[
-              _ToolItem(tool: tool),
-              SizedBox(height: AppSpacing.tight),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: AppSpacing.standard),
+          child: ListView(
+            padding:
+                phrScreenInsets + EdgeInsets.only(bottom: AppSpacing.section),
+            children: [
+              for (final tool in toolCatalog) ...[
+                _ToolItem(tool: tool),
+                SizedBox(height: AppSpacing.tight),
+              ],
             ],
-          ],
+          ),
         ),
       ),
     );

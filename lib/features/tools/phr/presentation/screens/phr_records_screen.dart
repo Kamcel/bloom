@@ -1,5 +1,6 @@
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
+import 'package:bloom/core/widgets/custom_app_bar.dart';
 import 'package:bloom/core/widgets/states/app_empty_view.dart';
 import 'package:bloom/core/widgets/states/app_error_view.dart';
 import 'package:bloom/features/tools/phr/presentation/controllers/phr_controller.dart';
@@ -37,7 +38,7 @@ class PhrRecordsScreen extends ConsumerWidget {
 
     return Scaffold(
       backgroundColor: context.colors.background,
-      appBar: PhrAppBar(
+      appBar: CustomAppBar(
         title: group.title,
         actions: [
           PhrAddButton(
@@ -45,6 +46,8 @@ class PhrRecordsScreen extends ConsumerWidget {
             onTap: () => startPhrUpload(context, group),
           ),
         ],
+        showBack: true,
+        showSkip: false,
       ),
       body: records.when(
         skipLoadingOnReload: true,
