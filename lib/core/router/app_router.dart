@@ -38,7 +38,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 GoRouter createRouter({String? initialLocation}) {
   return GoRouter(
-    initialLocation: initialLocation ?? Routes.homeScreen,
+    initialLocation: initialLocation ?? Routes.splash,
     routes: [
       // Every screen sits inside this shell, so AuthEventListener stays
       // mounted for the whole session. That keeps the auth controller alive
@@ -249,7 +249,8 @@ GoRouter createRouter({String? initialLocation}) {
                   GoRoute(
                     path: Routes.profileScreen,
                     builder: (context, state) {
-                      final userId = state.extra as String? ?? '';
+                      final userId =
+                          Supabase.instance.client.auth.currentUser?.id ?? '';
                       if (userId.isEmpty) {
                         return const Scaffold(
                           body: Center(

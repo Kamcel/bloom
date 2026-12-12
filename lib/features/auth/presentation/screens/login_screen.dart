@@ -127,6 +127,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     // Listen for authentication feedback.
     ref.listen<AuthState>(authControllerProvider, (previous, next) {
       next.maybeWhen(
+        authenticated: (_) {
+          if (!mounted) return;
+          context.go(Routes.homeScreen);
+        },
         emailVerificationPending: (message) {
           ScaffoldMessenger.of(context)
               .showSnackBar(SnackBar(content: Text(message)));

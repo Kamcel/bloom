@@ -1,13 +1,10 @@
-
 import 'package:image_picker/image_picker.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class AvatarStorageService {
-  AvatarStorageService({
-    SupabaseClient? supabase,
-    ImagePicker? imagePicker,
-  }) : _supabase = supabase ?? Supabase.instance.client,
-       _imagePicker = imagePicker ?? ImagePicker();
+  AvatarStorageService({SupabaseClient? supabase, ImagePicker? imagePicker})
+    : _supabase = supabase ?? Supabase.instance.client,
+      _imagePicker = imagePicker ?? ImagePicker();
 
   final SupabaseClient _supabase;
   final ImagePicker _imagePicker;
@@ -15,9 +12,7 @@ class AvatarStorageService {
   static const String _bucket = 'avatars';
   static const int _maxFileSize = 5 * 1024 * 1024;
 
-  Future<String?> pickAndUpload({
-    required String userId,
-  }) async {
+  Future<String?> pickAndUpload({required String userId}) async {
     if (userId.trim().isEmpty) {
       throw Exception('User is not authenticated.');
     }
@@ -62,15 +57,17 @@ class AvatarStorageService {
     final path = '$userId/avatar.$extension';
 
     // Upload image to Supabase Storage.
-    await _supabase.storage.from(_bucket).uploadBinary(
-      path,
-      bytes,
-      fileOptions: FileOptions(
-        contentType: contentType,
-        upsert: true,
-        cacheControl: '3600',
-      ),
-    );
+    await _supabase.storage
+        .from(_bucket)
+        .uploadBinary(
+          path,
+          bytes,
+          fileOptions: FileOptions(
+            contentType: contentType,
+            upsert: true,
+            cacheControl: '3600',
+          ),
+        );
 
     // Return permanent public URL.
     return _supabase.storage.from(_bucket).getPublicUrl(path);

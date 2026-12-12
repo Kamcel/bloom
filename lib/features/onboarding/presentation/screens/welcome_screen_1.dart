@@ -16,7 +16,7 @@ class WelcomeScreen1 extends StatelessWidget {
       body: Stack(
         fit: StackFit.expand,
         children: [
-          Image.asset('assets/images/bloom_bg.jpg', fit: BoxFit.cover),
+          Image.asset('assets/images/bloom_bg.webp', fit: BoxFit.cover),
           const DecoratedBox(
             decoration: BoxDecoration(
               gradient: LinearGradient(

@@ -134,11 +134,22 @@ class ProfileFormState extends ConsumerState<ProfileForm> {
     try {
       await ref.read(userProfileRepositoryProvider).saveProfile(profile);
 
-      _changed = false;
-      navigator.pop();
-      messenger
-        ..hideCurrentSnackBar()
-        ..showSnackBar(const SnackBar(content: Text('Profile saved.')));
+      await ref.read(userProfileRepositoryProvider).saveProfile(profile);
+
+      if (!mounted) return;
+
+      setState(() {
+        _changed = false;
+        _saving = false;
+      });
+
+      if (navigator.canPop()) {
+        navigator.pop();
+
+        messenger
+          ..hideCurrentSnackBar()
+          ..showSnackBar(const SnackBar(content: Text('Profile Saved')));
+      }
     } catch (error, stackTrace) {
       if (kDebugMode) {
         debugPrint('[Profile] save failed: $error\n$stackTrace');
