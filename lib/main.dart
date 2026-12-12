@@ -1,13 +1,10 @@
 import 'dart:async';
 
 import 'package:bloom/core/router/app_router.dart';
-import 'package:bloom/core/router/routes.dart';
 import 'package:bloom/core/theme/app_responsiveness.dart';
 import 'package:bloom/core/theme/app_theme.dart';
 import 'package:bloom/core/theme/theme_provider.dart';
 import 'package:bloom/core/theme/theme_state.dart';
-import 'package:bloom/features/auth/data/models/auth_state.dart';
-import 'package:bloom/features/auth/presentation/providers/auth_controller.dart';
 import 'package:bloom/features/auth/presentation/providers/auth_providers.dart';
 import 'package:bloom/features/support/features/shared_experience/presentation/provider/experience_sync.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
@@ -67,14 +64,14 @@ class _BloomAppState extends ConsumerState<BloomApp>
     final themeState = ref.watch(themeProvider).value ?? const ThemeState();
 
     // Handle password recovery navigation.
-    ref.listen(authControllerProvider, (previous, next) {
-      next.maybeWhen(
-        passwordRecovery: (_) {
-          widget.router.go(Routes.createNewPasswordScreen);
-        },
-        orElse: () {},
-      );
-    });
+    // ref.listen(authControllerProvider, (previous, next) {
+    //   next.maybeWhen(
+    //     passwordRecovery: (_) {
+    //       widget.router.go(Routes.createNewPasswordScreen);
+    //     },
+    //     orElse: () {},
+    //   );
+    // });
 
     // Retry pending submissions when connectivity becomes available.
     ref.listen(connectivityChangesProvider, (previous, next) {

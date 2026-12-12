@@ -134,8 +134,6 @@ class ProfileFormState extends ConsumerState<ProfileForm> {
     try {
       await ref.read(userProfileRepositoryProvider).saveProfile(profile);
 
-      await ref.read(userProfileRepositoryProvider).saveProfile(profile);
-
       if (!mounted) return;
 
       setState(() {

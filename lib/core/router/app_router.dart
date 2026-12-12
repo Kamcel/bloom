@@ -12,7 +12,6 @@ import 'package:bloom/features/onboarding/presentation/screens/onboarding_screen
 import 'package:bloom/features/onboarding/presentation/screens/splash_screen.dart';
 import 'package:bloom/features/onboarding/presentation/screens/welcome_screen_1.dart';
 
-import 'package:bloom/features/onboarding/presentation/screens/welcome_screen.dart';
 import 'package:bloom/features/onboarding/presentation/screens/welcome_screen_2.dart';
 import 'package:bloom/features/onboarding/presentation/screens/welcome_screen_3.dart';
 import 'package:bloom/features/profile/presentation/screens/profile_screen.dart';
@@ -47,15 +46,15 @@ GoRouter createRouter({String? initialLocation}) {
       ShellRoute(
         builder: (context, state, child) => AuthEventListener(child: child),
         routes: [
-          GoRoute(
-            path: Routes.welcome,
-            builder: (context, state) => const WelcomeScreen(
-              imageUrl: 'assets/images/bloom_illustration.png',
-              title: 'Bloom',
-              description: 'A little more supported, every step of the way',
-              description2: 'Pregnancy comes with many emotions. You don\'t have to navigate them alone',
-            ),
-          ),
+          // GoRoute(
+          //   path: Routes.welcome,
+          //   builder: (context, state) => const WelcomeScreen(
+          //     imageUrl: 'assets/images/bloom_illustration.png',
+          //     title: 'Bloom',
+          //     description: 'A little more supported, every step of the way',
+          //     description2: 'Pregnancy comes with many emotions. You don\'t have to navigate them alone',
+          //   ),
+          // ),
           GoRoute(
             path: Routes.splash,
             builder: (context, state) => const SplashScreen(),

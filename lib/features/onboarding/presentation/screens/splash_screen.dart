@@ -1,10 +1,8 @@
 import 'package:bloom/core/router/routes.dart';
 import 'package:bloom/core/theme/app_utils.dart';
 import 'package:bloom/features/auth/data/models/auth_state.dart';
-
 import 'package:bloom/features/auth/presentation/providers/auth_controller.dart';
 import 'package:bloom/features/auth/presentation/providers/auth_providers.dart';
-
 import 'package:bloom/features/onboarding/presentation/providers/onboarding_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -65,7 +63,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
     _isInitializing = true;
 
     try {
-      // Allow an incoming password-recovery event to be processed.
+      // Handle an existing password-recovery session.
       final authState = ref.read(authControllerProvider);
 
       final isRecovering = authState.maybeWhen(
@@ -93,7 +91,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
         return;
       }
 
-      // No authenticated session: check local onboarding completion.
+      // No authenticated session: check onboarding completion.
       final onboardingRepository = ref.read(onboardingRepositoryProvider);
 
       final onboardingCompleted = await onboardingRepository
@@ -108,7 +106,6 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
 
       if (!mounted || _didNavigate) return;
 
-      // Safe fallback when startup checks fail.
       _navigate(Routes.loginScreen);
     }
   }
@@ -122,15 +119,6 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
 
   @override
   Widget build(BuildContext context) {
-    ref.listen(authControllerProvider, (previous, next) {
-      next.maybeWhen(
-        passwordRecovery: (_) {
-          _navigate(Routes.createNewPasswordScreen);
-        },
-        orElse: () {},
-      );
-    });
-
     final colors = context.colors;
 
     return Scaffold(
