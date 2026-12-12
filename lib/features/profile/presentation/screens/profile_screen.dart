@@ -3,6 +3,7 @@ import 'package:bloom/core/theme/app_utils.dart';
 
 import 'package:bloom/core/widgets/custom_app_bar.dart';
 import 'package:bloom/core/widgets/states/app_error_view.dart';
+import 'package:bloom/features/profile/data/services/avatar_storage_service.dart';
 import 'package:bloom/features/profile/presentation/providers/user_profile_providers.dart';
 
 import 'package:bloom/features/profile/presentation/widgets/profile_form.dart';
@@ -11,6 +12,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 /// Lets the screen ask the app to change her photo.
 ///
@@ -20,9 +22,8 @@ import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 typedef AvatarPicker = Future<String?> Function();
 
 Future<String?> pickAndUploadAvatar(String userId) {
-  return AvatarStorageService(
-    supabase: Supabase.instance.client,
-  ).pickAndUpload(userId: userId);
+  return AvatarStorageService(supabase: Supabase.instance.client)
+      .pickAndUpload(userId: userId);
 }
 
 /// Profile page.

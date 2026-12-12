@@ -31,7 +31,9 @@ import 'package:bloom/features/tools/phr/presentation/screens/phr_home_screen.da
 import 'package:bloom/features/tools/preparation_checklist/presentation/screens/preparation_checklist_screen.dart';
 import 'package:bloom/features/tools/presentation/screens/tools_screen.dart';
 import 'package:bloom/features/tools/safety_circle/presentation/screens/safety_circle_screen.dart';
+import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 GoRouter createRouter({String? initialLocation}) {
   return GoRouter(
@@ -167,7 +169,22 @@ GoRouter createRouter({String? initialLocation}) {
 
           GoRoute(
             path: Routes.settingsScreen,
-            builder: (context, state) => const SettingsScreen(userId: ''),
+            builder: (context, state) {
+              final userId =
+                  Supabase.instance.client.auth.currentUser?.id ?? '';
+
+              if (userId.isEmpty) {
+                return const Scaffold(
+                  body: Center(
+                    child: Text('Please sign in to access settings.'),
+                  ),
+                );
+              }
+              return SettingsScreen(
+                userId: userId,
+                onChangeAvatar: () => pickAndUploadAvatar(userId),
+              );
+            },
           ),
 
           //App Navigation:
@@ -180,7 +197,17 @@ GoRouter createRouter({String? initialLocation}) {
                 routes: [
                   GoRoute(
                     path: Routes.homeScreen,
-                    builder: (context, state) => const HomeScreen(),
+                    builder: (context, state) {
+                      final userId =
+                          Supabase.instance.client.auth.currentUser?.id ?? '';
+
+                      return HomeScreen(
+                        userId: userId,
+                        onOpenProfile: () {
+                          context.push(Routes.profileScreen, extra: userId);
+                        },
+                      );
+                    },
                   ),
                 ],
               ),
@@ -216,8 +243,20 @@ GoRouter createRouter({String? initialLocation}) {
                 routes: [
                   GoRoute(
                     path: Routes.profileScreen,
-                    builder: (context, state) =>
-                        const ProfileScreen(userId: ''),
+                    builder: (context, state) {
+                      final userId = state.extra as String? ?? '';
+                      if (userId.isEmpty) {
+                        return const Scaffold(
+                          body: Center(
+                            child: Text('Please sign in to access profile.'),
+                          ),
+                        );
+                      }
+                      return ProfileScreen(
+                        userId: userId,
+                        onChangeAvatar: () => pickAndUploadAvatar(userId),
+                      );
+                    },
                   ),
                 ],
               ),
