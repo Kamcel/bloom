@@ -17,8 +17,7 @@ class DailySupportCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final ink = AppColor.deepPlum;
-    final card = context.colors.card;
+    const ink = HomeInk.text;
     final name = firstName;
 
     final title = context.text.headlineSmall?.copyWith(
@@ -33,14 +32,7 @@ class DailySupportCard extends StatelessWidget {
           ? 'Take a moment for yourself. A little support for today.'
           : 'Hey $name, take a moment for yourself. A little support for '
                 'today.',
-      gradient: LinearGradient(
-        begin: Alignment.topLeft,
-        end: Alignment.bottomRight,
-        colors: [
-          Color.alphaBlend(AppColor.mutedRose.withValues(alpha: 0.30), card),
-          Color.alphaBlend(AppColor.mutedRose.withValues(alpha: 0.52), card),
-        ],
-      ),
+      color: AppColor.softPurple,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -65,14 +57,14 @@ class DailySupportCard extends StatelessWidget {
             children: [
               PhosphorIcon(
                 PhosphorIconsRegular.flowerLotus,
-                color: ink.withValues(alpha: 0.8),
+                color: ink,
                 size: 26,
               ),
               SizedBox(width: AppSpacing.tight + 4),
               HomePill(
                 label: 'Take 5 minutes',
                 foreground: ink,
-                background: const Color(0xFFFFFFFF).withValues(alpha: 0.55),
+                background: HomeInk.frost,
               ),
             ],
           ),

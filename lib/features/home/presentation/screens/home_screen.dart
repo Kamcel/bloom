@@ -10,8 +10,12 @@ import 'package:bloom/features/home/presentation/widgets/home_text.dart';
 import 'package:bloom/features/home/presentation/widgets/mood_check_in_card.dart';
 import 'package:bloom/features/home/presentation/widgets/pregnancy_overview_card.dart';
 import 'package:bloom/features/home/presentation/widgets/safety_circle_preview_card.dart';
+
 import 'package:bloom/features/my_pregnancy/data/models/pregnancy_state.dart';
+import 'package:bloom/features/my_pregnancy/data/models/pregnancy_week_content_state.dart';
+import 'package:bloom/features/my_pregnancy/data/models/pregnancy_week_data.dart';
 import 'package:bloom/features/my_pregnancy/presentation/provider/pregnancy_controller.dart';
+import 'package:bloom/features/my_pregnancy/presentation/provider/pregnancy_week_content_controller.dart';
 
 import 'package:bloom/features/profile/presentation/providers/user_profile_providers.dart';
 import 'package:bloom/features/support/features/mood_tracker/presentation/provider/mood_view_provider.dart';
@@ -19,20 +23,14 @@ import 'package:bloom/features/support/features/mood_tracker/presentation/provid
 import 'package:bloom/features/tools/phr/presentation/widgets/phr_ui.dart';
 import 'package:bloom/features/tools/safety_circle/presentation/provider/safety_circle_provider.dart';
 import 'package:bloom/core/utils/edd_calculator.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 /// Home.
 ///
-/// A `CustomScrollView` with a pinned collapsing header (see
-/// `HomeHeaderDelegate`) followed by the cards. When she lets go partway
-/// through the collapse, the header settles fully open or fully closed.
-///
-/// What this screen can't know is passed in:
-/// - [userId]: lets it read her name and photo. Without it the greeting says
-///   "Welcome to Bloom" and the avatar shows a person icon.
-/// - [onOpenProfile] / [onOpenNotifications]: where the avatar and bell go.
+/// A CustomScrollView with a pinned collapsing header followed by the cards.
 class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({
     super.key,
@@ -60,12 +58,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     super.dispose();
   }
 
-  /// If she stops scrolling with the header half-collapsed, finish the job.
+  /// If scrolling stops with the header half-collapsed, finish the animation.
   void _settleHeader() {
     if (!_scroll.hasClients) return;
 
     const range = HomeHeaderDelegate.collapseRange;
     final offset = _scroll.offset;
+
     if (offset <= 0 || offset >= range) return;
 
     _scroll.animateTo(
@@ -83,13 +82,16 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     final pregnancyState = ref.watch(pregnancyControllerProvider);
+    final weekContentState = ref.watch(pregnancyWeekContentControllerProvider);
     final todayMood = ref.watch(todayMoodEntryProvider);
     final safetyContacts = ref.watch(safetyCircleContactsProvider());
 
     final userId = widget.userId;
+
     final profile = userId == null
         ? null
         : ref.watch(userProfileProvider(userId)).value;
+
     final firstName = firstNameOf(profile?.name);
 
     final now = DateTime.now();
@@ -137,7 +139,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   children: [
                     _Reveal(
                       index: 0,
-                      child: _pregnancyCard(context, pregnancyState),
+                      child: _pregnancyCard(
+                        context,
+                        pregnancyState,
+                        weekContentState,
+                      ),
                     ),
                     SizedBox(height: AppSpacing.standard),
                     _Reveal(
@@ -160,7 +166,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                       index: 3,
                       child: safetyContacts.when(
                         data: (contacts) => SafetyCirclePreviewCard(
-                          // Hidden contacts stay out of Home.
                           contactNames: [
                             for (final contact in contacts)
                               if (!contact.isHidden &&
@@ -196,7 +201,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     );
   }
 
-  Widget _pregnancyCard(BuildContext context, PregnancyState state) {
+  Widget _pregnancyCard(
+    BuildContext context,
+    PregnancyState state,
+    PregnancyWeekContentState weekContentState,
+  ) {
     return state.when(
       initial: () => const HomeInfoCard.loading(),
       loading: () => const HomeInfoCard.loading(),
@@ -212,11 +221,22 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       ),
       success: (record) {
         final dueDate = record.effectiveDueDate;
+
         final weeks = dueDate == null ? null : gestationalAge(dueDate).weeks;
+
+        final List<PregnancyWeekData> weeklyContent = weekContentState
+            .maybeWhen(
+              success: (weeks) => weeks,
+              orElse: () => <PregnancyWeekData>[],
+            );
+
+        final babySize = weeks == null
+            ? null
+            : babySizeForWeek(weeks, weeklyContent);
 
         return PregnancyOverviewCard(
           dueDate: dueDate,
-          babySize: weeks == null ? null : babySizeForWeek(weeks),
+          babySize: babySize,
           onTap: () => context.push(Routes.myPregnancyScreen),
         );
       },
@@ -238,13 +258,13 @@ class _Reveal extends StatefulWidget {
 class _RevealState extends State<_Reveal> with AutomaticKeepAliveClientMixin {
   bool _shown = false;
 
-  // Keeps the card built when it scrolls away, so it doesn't replay.
   @override
   bool get wantKeepAlive => true;
 
   @override
   void initState() {
     super.initState();
+
     Future<void>.delayed(Duration(milliseconds: 90 * widget.index), () {
       if (mounted) setState(() => _shown = true);
     });

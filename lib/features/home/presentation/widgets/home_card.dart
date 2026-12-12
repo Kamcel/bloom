@@ -3,8 +3,27 @@ import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
 import 'package:flutter/material.dart';
 
-/// The surface every Home card sits on: soft rounded face, a whisper of a
-/// border and a gentle floating shadow. Tappable with a proper ripple.
+/// Text colours for the pastel Home cards.
+///
+/// Every Home card sits on a pastel from `AppColor` (pastelPink, paleLilac,
+/// softPurple, mintGreen), and those stay the same in light and dark mode. So
+/// the text on them is black in both modes: it never turns light on a light
+/// card.
+abstract final class HomeInk {
+  static const Color text = Color(0xFF000000);
+
+  /// Secondary text, 70% black.
+  static const Color soft = Color(0xB3000000);
+
+  /// Icons and hints, 50% black.
+  static const Color faint = Color(0x80000000);
+
+  /// Frosted white used for pills and badges on a pastel card.
+  static const Color frost = Color(0x8CFFFFFF);
+}
+
+/// The surface every Home card sits on: a soft rounded face and a gentle
+/// floating shadow, with no outline. Tappable with a proper ripple.
 class HomeCard extends StatelessWidget {
   const HomeCard({
     super.key,
@@ -53,9 +72,6 @@ class HomeCard extends StatelessWidget {
                 color: gradient == null ? (color ?? context.colors.card) : null,
                 gradient: gradient,
                 borderRadius: radius,
-                border: Border.all(
-                  color: const Color(0xFFFFFFFF).withValues(alpha: 0.7),
-                ),
               ),
               child: InkWell(
                 onTap: onTap,
@@ -89,13 +105,13 @@ class HomePill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final fg = foreground ?? AppColor.hairline;
+    final fg = foreground ?? HomeInk.text;
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
       decoration: ShapeDecoration(
         shape: const StadiumBorder(),
-        color: background ?? fg.withValues(alpha: 0.1),
+        color: background ?? HomeInk.frost,
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,

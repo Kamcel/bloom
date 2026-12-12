@@ -39,7 +39,7 @@ class HomeHeaderDelegate extends SliverPersistentHeaderDelegate {
   final String greeting;
   final DayPart dayPart;
 
-  /// Null shows "Welcome to Bloom".
+  /// Null shows just the greeting, with no name.
   final String? firstName;
 
   final String? avatarName;
@@ -241,6 +241,33 @@ class _Greeting extends StatelessWidget {
       letterSpacing: -0.5,
     );
 
+    final name = firstName;
+    final icon = PhosphorIcon(_icon, color: context.colors.highlight, size: 26);
+
+    // No name yet: just "Good Morning" and the sun. Never a placeholder name.
+    if (name == null) {
+      return Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Flexible(
+                child: Text(
+                  greeting,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: style,
+                ),
+              ),
+              const SizedBox(width: 8),
+              icon,
+            ],
+          ),
+        ],
+      );
+    }
+
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -250,14 +277,14 @@ class _Greeting extends StatelessWidget {
           children: [
             Flexible(
               child: Text(
-                firstName ?? 'Welcome to Bloom',
+                name,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: style?.copyWith(color: AppColor.deepLavender),
+                style: style?.copyWith(color: context.colors.accent),
               ),
             ),
             const SizedBox(width: 8),
-            PhosphorIcon(_icon, color: AppColor.mutedRose, size: 26),
+            icon,
           ],
         ),
       ],
@@ -343,7 +370,6 @@ class _BellButton extends StatelessWidget {
           decoration: BoxDecoration(
             shape: BoxShape.circle,
             color: context.colors.card,
-            border: Border.all(color: deepPlum.withValues(alpha: 0.08)),
             boxShadow: [
               BoxShadow(
                 color: deepPlum.withValues(alpha: 0.14 * (1 - t)),
@@ -357,7 +383,7 @@ class _BellButton extends StatelessWidget {
             children: [
               PhosphorIcon(
                 PhosphorIconsRegular.bell,
-                color: deepPlum,
+                color: context.colors.textPrimary,
                 size: size * 0.46,
               ),
               if (hasUnread)

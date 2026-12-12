@@ -30,6 +30,7 @@ class SafetyCirclePreviewCard extends StatelessWidget {
 
     return HomeCard(
       onTap: onTap,
+      color: AppColor.mintGreen,
       semanticLabel: hasPeople
           ? 'Do you need to talk to someone? Check your trusted circle. '
                 '${contactNames.length} saved.'
@@ -40,6 +41,7 @@ class SafetyCirclePreviewCard extends StatelessWidget {
           Text(
             'Do you need to talk to someone?',
             style: context.text.titleLarge?.copyWith(
+              color: HomeInk.text,
               fontWeight: FontWeight.w700,
               height: 1.2,
             ),
@@ -49,9 +51,7 @@ class SafetyCirclePreviewCard extends StatelessWidget {
             hasPeople
                 ? 'Check your trusted circle'
                 : 'Add people you can count on',
-            style: context.text.bodyMedium?.copyWith(
-              color: context.colors.textSecondary,
-            ),
+            style: context.text.bodyMedium?.copyWith(color: HomeInk.soft),
           ),
           SizedBox(height: AppSpacing.standard),
           Row(
@@ -63,8 +63,8 @@ class SafetyCirclePreviewCard extends StatelessWidget {
                 icon: hasPeople
                     ? PhosphorIconsRegular.phone
                     : PhosphorIconsRegular.plus,
-                foreground: AppColor.deepPlum,
-                background: AppColor.deepLavender.withValues(alpha: 0.12),
+                foreground: HomeInk.text,
+                background: HomeInk.frost,
               ),
             ],
           ),
@@ -83,10 +83,12 @@ class _Faces extends StatelessWidget {
   static const double _size = 38;
   static const double _overlap = 24;
 
+  // Pastels from the same palette, with black initials, so they read on the
+  // mint card in light and dark mode.
   static const _tints = [
-    AppColor.mutedRose,
-    AppColor.deepLavender,
-    AppColor.softSage,
+    AppColor.pastelPink,
+    AppColor.paleLilac,
+    AppColor.softPurple,
   ];
 
   @override
@@ -97,16 +99,13 @@ class _Faces extends StatelessWidget {
         height: _size,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          border: Border.all(
-            color: AppColor.deepLavender.withValues(alpha: 0.5),
-            width: 1.5,
-          ),
+          color: HomeInk.frost,
         ),
-        child: Center(
+        child: const Center(
           child: PhosphorIcon(
             PhosphorIconsRegular.userPlus,
             size: 18,
-            color: AppColor.deepLavender,
+            color: HomeInk.text,
           ),
         ),
       );
@@ -132,7 +131,7 @@ class _Faces extends StatelessWidget {
           if (extra > 0)
             Positioned(
               left: shown.length * _overlap,
-              child: _Face(color: AppColor.deepPlum, label: '+$extra'),
+              child: _Face(color: Colors.white, label: '+$extra'),
             ),
         ],
       ),
@@ -154,13 +153,15 @@ class _Face extends StatelessWidget {
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         color: color,
-        border: Border.all(color: context.colors.card, width: 2.5),
+        // Same colour as the card, so overlapping faces get a clean gap
+        // instead of a visible outline.
+        border: Border.all(color: AppColor.mintGreen, width: 2.5),
       ),
       child: Center(
         child: Text(
           label,
           style: context.text.labelMedium?.copyWith(
-            color: context.colors.onPrimary,
+            color: HomeInk.text,
             fontWeight: FontWeight.w700,
           ),
         ),

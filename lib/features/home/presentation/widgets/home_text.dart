@@ -10,9 +10,9 @@ DayPart dayPartAt(DateTime now) {
 
 String greetingFor(DateTime now) {
   return switch (dayPartAt(now)) {
-    DayPart.morning => 'Good morning',
-    DayPart.afternoon => 'Good afternoon',
-    DayPart.evening => 'Good evening',
+    DayPart.morning => 'Good Morning',
+    DayPart.afternoon => 'Good Afternoon',
+    DayPart.evening => 'Good Evening',
   };
 }
 

@@ -51,8 +51,7 @@ class PregnancyOverviewCard extends StatelessWidget {
     final progress = ((age.weeks * 7 + age.days) / 280).clamp(0.0, 1.0);
     final extra = extraDaysText(age.days);
 
-    final ink = Colors.white;
-    final card = context.colors.card;
+    const ink = HomeInk.text;
 
     return HomeCard(
       onTap: onTap,
@@ -60,12 +59,16 @@ class PregnancyOverviewCard extends StatelessWidget {
           'Your pregnancy. ${age.weeks} weeks'
           '${extra == null ? '' : ' $extra'}. ${daysToGoText(toGo)}. '
           '${babyCaption(babySize?.name)}',
+      // Pastel pink easing into a touch of purple. Same in light and dark.
       gradient: LinearGradient(
         begin: Alignment.topLeft,
         end: Alignment.bottomRight,
         colors: [
-          Color.alphaBlend(AppColor.mutedRose.withValues(alpha: 0.18), card),
-          Color.alphaBlend(AppColor.mutedRose.withValues(alpha: 0.42), card),
+          AppColor.pastelPink,
+          Color.alphaBlend(
+            AppColor.softPurple.withValues(alpha: 0.38),
+            AppColor.pastelPink,
+          ),
         ],
       ),
       child: Row(
@@ -79,7 +82,7 @@ class PregnancyOverviewCard extends StatelessWidget {
                 Text(
                   '${age.weeks} weeks',
                   style: context.text.headlineLarge?.copyWith(
-                    color: Colors.white,
+                    color: ink,
                     fontSize: 38,
                     fontWeight: FontWeight.w800,
                     height: 1.05,
@@ -90,14 +93,14 @@ class PregnancyOverviewCard extends StatelessWidget {
                   Text(
                     extra,
                     style: context.text.titleSmall?.copyWith(
-                      color: ink.withValues(alpha: 0.8),
+                      color: HomeInk.soft,
                     ),
                   ),
                 SizedBox(height: AppSpacing.tight),
                 Text(
                   daysToGoText(toGo),
                   style: context.text.bodyMedium?.copyWith(
-                    color: ink.withValues(alpha: 0.75),
+                    color: HomeInk.soft,
                   ),
                 ),
               ],
@@ -124,7 +127,7 @@ class _ProgressRing extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final ink = Colors.white;
+    const ink = HomeInk.text;
     final inner = size - 28;
 
     return SizedBox.square(
@@ -152,7 +155,9 @@ class _ProgressRing extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(10, 10, 10, 8),
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: context.colors.card,
+              // Always white, so the fruit sits on a clean circle in dark
+              // mode too.
+              color: Colors.white,
               boxShadow: [
                 BoxShadow(
                   color: ink.withValues(alpha: 0.12),
@@ -165,18 +170,18 @@ class _ProgressRing extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 _BabyImage(babySize: babySize),
-                const SizedBox(height: 4),
-                Text(
-                  babyCaption(babySize?.name),
-                  textAlign: TextAlign.center,
-                  maxLines: 3,
-                  overflow: TextOverflow.ellipsis,
-                  style: context.text.labelSmall?.copyWith(
-                    color: ink,
-                    fontSize: 10,
-                    height: 1.2,
-                  ),
-                ),
+
+                // Text(
+                //   babyCaption(babySize?.name),
+                //   textAlign: TextAlign.center,
+                //   maxLines: 3,
+                //   overflow: TextOverflow.ellipsis,
+                //   style: context.text.labelSmall?.copyWith(
+                //     color: ink,
+                //     fontSize: 10,
+                //     height: 1.2,
+                //   ),
+                // ),
               ],
             ),
           ),
@@ -191,7 +196,7 @@ class _BabyImage extends StatelessWidget {
 
   final BabySize? babySize;
 
-  static const double _size = 46;
+  static const double _size = 80;
 
   @override
   Widget build(BuildContext context) {

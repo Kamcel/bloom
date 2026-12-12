@@ -5,6 +5,7 @@ import 'package:bloom/core/theme/app_utils.dart';
 import 'package:bloom/features/home/presentation/widgets/home_card.dart';
 import 'package:bloom/features/home/presentation/widgets/home_text.dart';
 import 'package:bloom/features/support/features/mood_tracker/data/models/mood_type.dart';
+import 'package:bloom/features/support/features/mood_tracker/presentation/widgets/mood_image.dart';
 import 'package:flutter/material.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
@@ -29,7 +30,7 @@ class MoodCheckInCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final checkedIn = mood != null;
-    final lavender = AppColor.deepLavender;
+    const lavender = AppColor.deepLavender;
 
     final title = checkedIn
         ? 'You’re feeling ${_moodWords(mood!)} today'
@@ -40,24 +41,14 @@ class MoodCheckInCard extends StatelessWidget {
 
     return HomeCard(
       onTap: onTap,
+      color: AppColor.paleLilac,
       semanticLabel: '$title. $message',
       padding: EdgeInsets.zero,
       child: Row(
         children: [
           // Soft lavender wedge behind the badge, like a half-moon.
           Container(
-            width: 112,
-            padding: EdgeInsets.symmetric(vertical: AppSpacing.group),
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [
-                  lavender.withValues(alpha: 0.10),
-                  lavender.withValues(alpha: 0.22),
-                ],
-              ),
-            ),
+            padding: EdgeInsets.all(8),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -66,7 +57,8 @@ class MoodCheckInCard extends StatelessWidget {
                   height: 60,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: context.colors.card,
+                    // Always white, in light and dark mode.
+                    color: Colors.white,
                     boxShadow: [
                       BoxShadow(
                         color: lavender.withValues(alpha: 0.25),
@@ -76,21 +68,21 @@ class MoodCheckInCard extends StatelessWidget {
                     ],
                   ),
                   child: Center(
-                    child: PhosphorIcon(
-                      checkedIn
-                          ? PhosphorIconsFill.smiley
-                          : PhosphorIconsRegular.smiley,
-                      color: lavender,
-                      size: 34,
-                    ),
+                    child: checkedIn
+                        ? MoodImage(mood: mood!, size: 60)
+                        : PhosphorIcon(
+                            PhosphorIconsRegular.smiley,
+                            color: lavender,
+                            size: 34,
+                          ),
                   ),
                 ),
-                const SizedBox(height: 6),
+                const SizedBox(height: 8),
                 Text(
                   checkedIn ? 'Checked in today' : 'Not yet today',
                   textAlign: TextAlign.center,
                   style: context.text.labelSmall?.copyWith(
-                    color: AppColor.deepPlum.withValues(alpha: 0.8),
+                    color: HomeInk.soft,
                     fontSize: 10.5,
                   ),
                 ),
@@ -109,6 +101,7 @@ class MoodCheckInCard extends StatelessWidget {
                         Text(
                           title,
                           style: context.text.titleMedium?.copyWith(
+                            color: HomeInk.text,
                             fontWeight: FontWeight.w700,
                             height: 1.25,
                           ),
@@ -117,7 +110,7 @@ class MoodCheckInCard extends StatelessWidget {
                         Text(
                           message,
                           style: context.text.bodySmall?.copyWith(
-                            color: context.colors.textSecondary,
+                            color: HomeInk.soft,
                           ),
                         ),
                       ],
@@ -126,7 +119,7 @@ class MoodCheckInCard extends StatelessWidget {
                   SizedBox(width: AppSpacing.tight),
                   PhosphorIcon(
                     PhosphorIconsRegular.arrowRight,
-                    color: AppColor.deepPlum.withValues(alpha: 0.7),
+                    color: HomeInk.text,
                   ),
                 ],
               ),
