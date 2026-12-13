@@ -302,7 +302,13 @@ GoRouter createRouter({String? initialLocation}) {
                 routes: [
                   GoRoute(
                     path: Routes.myPregnancyScreen,
-                    builder: (context, state) => const MyPregnancyScreen(),
+                    builder: (context, state) {
+                      final week = state.extra is int
+                          ? state.extra as int
+                          : null;
+
+                      return MyPregnancyScreen(initialWeek: week);
+                    },
                   ),
                 ],
               ),

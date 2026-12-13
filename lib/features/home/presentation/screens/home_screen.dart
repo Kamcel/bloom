@@ -239,11 +239,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           dueDate: dueDate,
           babySize: babySize,
           onTap: () {
-            if (weeks == null) {
-              context.push(Routes.myPregnancyScreen);
-              return;
-            }
-            context.push('{$Routes.myPregnancyScreen}?week=$weeks');
+            context.push(Routes.myPregnancyScreen, extra: weeks);
           },
         );
       },
