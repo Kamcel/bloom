@@ -23,12 +23,14 @@ class PregnancySuccessView extends ConsumerStatefulWidget {
     super.key,
     required this.record,
     required this.weeks,
+    this.initialWeek,
   });
 
   final PregnancyRecord record;
 
   /// Must not be empty. The screen shows the "content unavailable" view first.
   final List<PregnancyWeekData> weeks;
+  final int? initialWeek;
 
   @override
   ConsumerState<PregnancySuccessView> createState() =>
@@ -37,6 +39,12 @@ class PregnancySuccessView extends ConsumerStatefulWidget {
 
 class _PregnancySuccessViewState extends ConsumerState<PregnancySuccessView> {
   int? _selectedWeek;
+
+  @override
+  void initState() {
+    super.initState();
+    _selectedWeek = widget.initialWeek;
+  }
 
   Future<void> _refresh() async {
     await ref.read(pregnancyControllerProvider.notifier).refreshPregnancy();

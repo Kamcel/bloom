@@ -13,7 +13,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Only decides WHICH state to show. Each state is its own widget.
 class MyPregnancyScreen extends ConsumerWidget {
-  const MyPregnancyScreen({super.key});
+  const MyPregnancyScreen({super.key, this.initialWeek});
+
+  final int? initialWeek;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -57,7 +59,11 @@ class MyPregnancyScreen extends ConsumerWidget {
                   title: 'No Content Available',
                   message: 'There is no content available for your current pregnancy status.',
                 )
-              : PregnancySuccessView(record: record, weeks: weeks),
+              : PregnancySuccessView(
+                  record: record,
+                  weeks: weeks,
+                  initialWeek: initialWeek,
+                ),
         ),
       ),
     );
