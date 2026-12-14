@@ -5,6 +5,7 @@ import 'package:bloom/core/theme/app_responsiveness.dart';
 import 'package:bloom/core/theme/app_theme.dart';
 import 'package:bloom/core/theme/theme_provider.dart';
 import 'package:bloom/core/theme/theme_state.dart';
+import 'package:bloom/core/widgets/app_lock_gate.dart';
 import 'package:bloom/features/auth/presentation/providers/auth_providers.dart';
 import 'package:bloom/features/support/features/shared_experience/presentation/provider/experience_sync.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
@@ -63,16 +64,6 @@ class _BloomAppState extends ConsumerState<BloomApp>
   Widget build(BuildContext context) {
     final themeState = ref.watch(themeProvider).value ?? const ThemeState();
 
-    // Handle password recovery navigation.
-    // ref.listen(authControllerProvider, (previous, next) {
-    //   next.maybeWhen(
-    //     passwordRecovery: (_) {
-    //       widget.router.go(Routes.createNewPasswordScreen);
-    //     },
-    //     orElse: () {},
-    //   );
-    // });
-
     // Retry pending submissions when connectivity becomes available.
     ref.listen(connectivityChangesProvider, (previous, next) {
       next.whenData((results) {
@@ -103,11 +94,15 @@ class _BloomAppState extends ConsumerState<BloomApp>
       darkTheme: AppTheme.dark,
       themeMode: themeState.themeMode,
       routerConfig: widget.router,
-      builder: (context, child) => AppResponsiveness.wrap(
-        context,
-        child,
-        userTextScale: themeState.textScale,
-      ),
+      builder: (context, child) {
+        return AppLockGate(
+          child: AppResponsiveness.wrap(
+            context,
+            child,
+            userTextScale: themeState.textScale,
+          ),
+        );
+      },
     );
   }
 }

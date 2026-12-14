@@ -1,9 +1,13 @@
 import 'package:bloom/core/database/providers/database_provider.dart';
+import 'package:bloom/core/services/app_lock_service.dart';
+import 'package:bloom/core/services/app_security_state.dart';
+import 'package:bloom/core/services/biometric_service.dart';
 import 'package:bloom/core/services/local_reminder_service.dart';
 import 'package:bloom/core/theme/app_utils.dart';
 import 'package:bloom/core/widgets/custom_app_bar.dart';
 import 'package:bloom/features/tools/phr/presentation/widgets/phr_ui.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
@@ -30,6 +34,9 @@ class _RemindersSecurityScreenState
   int _weeklyMinute = 0;
 
   bool _hideNotificationDetails = true;
+  bool _appLockEnabled = false;
+  bool _biometricEnabled = false;
+  bool _biometricAvailable = false;
 
   static const List<String> _weekdays = [
     'Monday',
@@ -49,11 +56,20 @@ class _RemindersSecurityScreenState
 
   Future<void> _loadSettings() async {
     try {
-      final settingsDao = ref.read(appDatabaseProvider).settingsDao;
-
-      final settings = await settingsDao.getSettings();
+      final settings = await ref
+          .read(appDatabaseProvider)
+          .settingsDao
+          .getSettings();
+      final hasPin = await AppLockService.instance.hasPin;
+      final biometricAvailable = await BiometricService.instance.isAvailable;
 
       if (!mounted) return;
+
+      final appLock = (settings?.appLockEnabled ?? false) && hasPin;
+      final biometric =
+          appLock &&
+          biometricAvailable &&
+          (settings?.biometricEnabled ?? false);
 
       setState(() {
         _moodEnabled = settings?.moodReminderEnabled ?? false;
@@ -66,16 +82,371 @@ class _RemindersSecurityScreenState
         _weeklyMinute = settings?.weeklyReminderMinute ?? 0;
 
         _hideNotificationDetails = settings?.hideNotificationDetails ?? true;
-
+        _appLockEnabled = appLock;
+        _biometricEnabled = biometric;
+        _biometricAvailable = biometricAvailable;
         _isLoading = false;
       });
+
+      AppSecurityState.instance.update(appLock: appLock, biometric: biometric);
+
+      // Repair an inconsistent saved state if the PIN is missing.
+      if ((settings?.appLockEnabled ?? false) && !hasPin) {
+        await ref
+            .read(appDatabaseProvider)
+            .settingsDao
+            .saveSecuritySettings(
+              appLockEnabled: false,
+              biometricEnabled: false,
+            );
+      }
     } catch (_) {
       if (!mounted) return;
 
       setState(() => _isLoading = false);
-
-      showPhrSnack(context, 'Couldn’t load your reminder settings.');
+      showPhrSnack(context, 'Couldn’t load your settings.');
     }
+  }
+
+  Future<void> _saveSecuritySettings({
+    required bool appLockEnabled,
+    required bool biometricEnabled,
+  }) async {
+    await ref
+        .read(appDatabaseProvider)
+        .settingsDao
+        .saveSecuritySettings(
+          appLockEnabled: appLockEnabled,
+          biometricEnabled: biometricEnabled,
+        );
+
+    if (!mounted) return;
+
+    setState(() {
+      _appLockEnabled = appLockEnabled;
+      _biometricEnabled = biometricEnabled;
+    });
+
+    AppSecurityState.instance.update(
+      appLock: appLockEnabled,
+      biometric: biometricEnabled,
+    );
+  }
+
+  Future<void> _enableAppLock() async {
+    if (_isSaving) return;
+
+    final pin = await _showPinDialog(
+      title: 'Create your Bloom PIN',
+      description: 'Choose a six-digit PIN to protect your information.',
+    );
+
+    if (pin == null || !mounted) return;
+
+    setState(() => _isSaving = true);
+
+    try {
+      await AppLockService.instance.setPin(pin);
+      await _saveSecuritySettings(
+        appLockEnabled: true,
+        biometricEnabled: false,
+      );
+
+      if (mounted) {
+        showPhrSnack(context, 'App Lock is now enabled.');
+      }
+    } catch (_) {
+      if (mounted) {
+        showPhrSnack(context, 'Couldn’t enable App Lock. Please try again.');
+      }
+    } finally {
+      if (mounted) setState(() => _isSaving = false);
+    }
+  }
+
+  Future<void> _disableAppLock() async {
+    if (_isSaving) return;
+
+    final pin = await _showVerifyPinDialog(
+      title: 'Turn off App Lock',
+      description: 'Enter your current PIN to disable App Lock.',
+    );
+
+    if (pin == null || !mounted) return;
+
+    final valid = await AppLockService.instance.verifyPin(pin);
+
+    if (!valid) {
+      if (mounted) showPhrSnack(context, 'That PIN is incorrect.');
+      return;
+    }
+
+    setState(() => _isSaving = true);
+
+    try {
+      await AppLockService.instance.removePin();
+      await _saveSecuritySettings(
+        appLockEnabled: false,
+        biometricEnabled: false,
+      );
+
+      if (mounted) showPhrSnack(context, 'App Lock has been turned off.');
+    } catch (_) {
+      if (mounted) {
+        showPhrSnack(context, 'Couldn’t disable App Lock. Please try again.');
+      }
+    } finally {
+      if (mounted) setState(() => _isSaving = false);
+    }
+  }
+
+  Future<void> _changePin() async {
+    if (_isSaving) return;
+
+    final currentPin = await _showVerifyPinDialog(
+      title: 'Confirm your current PIN',
+      description: 'Enter your current PIN before choosing a new one.',
+    );
+
+    if (currentPin == null || !mounted) return;
+
+    final valid = await AppLockService.instance.verifyPin(currentPin);
+
+    if (!valid) {
+      if (mounted) showPhrSnack(context, 'That PIN is incorrect.');
+      return;
+    }
+
+    final newPin = await _showPinDialog(
+      title: 'Change your PIN',
+      description: 'Choose and confirm your new six-digit PIN.',
+    );
+
+    if (newPin == null || !mounted) return;
+
+    setState(() => _isSaving = true);
+
+    try {
+      await AppLockService.instance.setPin(newPin);
+      if (mounted) showPhrSnack(context, 'Your PIN has been changed.');
+    } catch (_) {
+      if (mounted) {
+        showPhrSnack(context, 'Couldn’t change your PIN. Please try again.');
+      }
+    } finally {
+      if (mounted) setState(() => _isSaving = false);
+    }
+  }
+
+  Future<void> _toggleBiometrics(bool enabled) async {
+    if (_isSaving || !_appLockEnabled) return;
+
+    if (enabled) {
+      final available = await BiometricService.instance.isAvailable;
+
+      if (!available) {
+        if (mounted) {
+          showPhrSnack(context, 'Biometrics are not available on this device.');
+        }
+        return;
+      }
+
+      final authenticated = await BiometricService.instance.authenticate();
+
+      if (!authenticated) {
+        if (mounted) {
+          showPhrSnack(context, 'Biometric verification was not completed.');
+        }
+        return;
+      }
+    }
+
+    setState(() => _isSaving = true);
+
+    try {
+      await _saveSecuritySettings(
+        appLockEnabled: true,
+        biometricEnabled: enabled,
+      );
+
+      if (mounted) {
+        showPhrSnack(
+          context,
+          enabled ? 'Biometric unlock is enabled.' : 'Biometric unlock is off.',
+        );
+      }
+    } catch (_) {
+      if (mounted) {
+        showPhrSnack(context, 'Couldn’t update biometric settings.');
+      }
+    } finally {
+      if (mounted) setState(() => _isSaving = false);
+    }
+  }
+
+  Future<String?> _showVerifyPinDialog({
+    required String title,
+    required String description,
+  }) async {
+    final controller = TextEditingController();
+
+    final result = await showDialog<String>(
+      context: context,
+      barrierDismissible: false,
+      builder: (dialogContext) {
+        String? error;
+
+        return StatefulBuilder(
+          builder: (context, setDialogState) => AlertDialog(
+            title: Text(title),
+            content: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(description),
+                const SizedBox(height: 18),
+                TextField(
+                  controller: controller,
+                  autofocus: true,
+                  obscureText: true,
+                  keyboardType: TextInputType.number,
+                  maxLength: 6,
+                  inputFormatters: [
+                    FilteringTextInputFormatter.digitsOnly,
+                    LengthLimitingTextInputFormatter(6),
+                  ],
+                  decoration: InputDecoration(
+                    labelText: 'Current six-digit PIN',
+                    counterText: '',
+                    errorText: error,
+                  ),
+                ),
+              ],
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.of(dialogContext).pop(),
+                child: const Text('Cancel'),
+              ),
+              FilledButton(
+                onPressed: () {
+                  if (!RegExp(r'^\d{6}$').hasMatch(controller.text)) {
+                    setDialogState(() => error = 'Enter all six digits.');
+                    return;
+                  }
+                  Navigator.of(dialogContext).pop(controller.text);
+                },
+                child: const Text('Continue'),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+
+    controller.dispose();
+    return result;
+  }
+
+  Future<String?> _showPinDialog({
+    required String title,
+    required String description,
+  }) async {
+    final pinController = TextEditingController();
+    final confirmController = TextEditingController();
+
+    final result = await showDialog<String>(
+      context: context,
+      barrierDismissible: false,
+      builder: (dialogContext) {
+        String? error;
+
+        return StatefulBuilder(
+          builder: (context, setDialogState) => AlertDialog(
+            title: Text(title),
+            content: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(description),
+                const SizedBox(height: 18),
+                TextField(
+                  controller: pinController,
+                  autofocus: true,
+                  obscureText: true,
+                  keyboardType: TextInputType.number,
+                  maxLength: 6,
+                  inputFormatters: [
+                    FilteringTextInputFormatter.digitsOnly,
+                    LengthLimitingTextInputFormatter(6),
+                  ],
+                  decoration: const InputDecoration(
+                    labelText: 'New six-digit PIN',
+                    counterText: '',
+                  ),
+                ),
+                const SizedBox(height: 12),
+                TextField(
+                  controller: confirmController,
+                  obscureText: true,
+                  keyboardType: TextInputType.number,
+                  maxLength: 6,
+                  inputFormatters: [
+                    FilteringTextInputFormatter.digitsOnly,
+                    LengthLimitingTextInputFormatter(6),
+                  ],
+                  decoration: const InputDecoration(
+                    labelText: 'Confirm PIN',
+                    counterText: '',
+                  ),
+                ),
+                if (error != null) ...[
+                  const SizedBox(height: 8),
+                  Text(
+                    error!,
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.error,
+                      fontSize: 12,
+                    ),
+                  ),
+                ],
+              ],
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.of(dialogContext).pop(),
+                child: const Text('Cancel'),
+              ),
+              FilledButton(
+                onPressed: () {
+                  final pin = pinController.text;
+                  final confirmation = confirmController.text;
+
+                  if (!RegExp(r'^\d{6}$').hasMatch(pin)) {
+                    setDialogState(
+                      () => error = 'Your PIN must contain six digits.',
+                    );
+                    return;
+                  }
+
+                  if (pin != confirmation) {
+                    setDialogState(() => error = 'The PINs do not match.');
+                    return;
+                  }
+
+                  Navigator.of(dialogContext).pop(pin);
+                },
+                child: const Text('Save PIN'),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+
+    pinController.dispose();
+    confirmController.dispose();
+    return result;
   }
 
   Future<void> _saveAndApply({
@@ -106,20 +477,12 @@ class _RemindersSecurityScreenState
     try {
       final reminders = LocalReminderService.instance;
 
-      // Ask for permission only when at least one reminder
-      // is being enabled.
       if (nextMoodEnabled || nextWeeklyEnabled) {
         final granted = await reminders.requestPermission();
 
         if (!granted) {
-          // Disable the reminder the user was trying to enable.
-          if (moodEnabled == true) {
-            nextMoodEnabled = false;
-          }
-
-          if (weeklyEnabled == true) {
-            nextWeeklyEnabled = false;
-          }
+          if (moodEnabled == true) nextMoodEnabled = false;
+          if (weeklyEnabled == true) nextWeeklyEnabled = false;
 
           if (mounted) {
             showPhrSnack(
@@ -164,12 +527,10 @@ class _RemindersSecurityScreenState
         _moodEnabled = nextMoodEnabled;
         _moodHour = nextMoodHour;
         _moodMinute = nextMoodMinute;
-
         _weeklyEnabled = nextWeeklyEnabled;
         _weeklyWeekday = nextWeeklyWeekday;
         _weeklyHour = nextWeeklyHour;
         _weeklyMinute = nextWeeklyMinute;
-
         _hideNotificationDetails = nextHideDetails;
       });
     } catch (_) {
@@ -180,9 +541,7 @@ class _RemindersSecurityScreenState
         );
       }
     } finally {
-      if (mounted) {
-        setState(() => _isSaving = false);
-      }
+      if (mounted) setState(() => _isSaving = false);
     }
   }
 
@@ -211,6 +570,40 @@ class _RemindersSecurityScreenState
     );
   }
 
+  Future<void> _selectWeekday() async {
+    final selected = await showModalBottomSheet<int>(
+      context: context,
+      builder: (sheetContext) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Padding(
+              padding: EdgeInsets.all(20),
+              child: Text(
+                'Choose a day',
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+              ),
+            ),
+            ...List.generate(7, (index) {
+              final day = index + 1;
+              return ListTile(
+                title: Text(_weekdays[index]),
+                trailing: _weeklyWeekday == day
+                    ? const Icon(Icons.check)
+                    : null,
+                onTap: () => Navigator.of(sheetContext).pop(day),
+              );
+            }),
+          ],
+        ),
+      ),
+    );
+
+    if (selected == null || !mounted) return;
+
+    await _saveAndApply(weeklyWeekday: selected);
+  }
+
   String _formatTime(int hour, int minute) {
     return TimeOfDay(hour: hour, minute: minute).format(context);
   }
@@ -219,7 +612,6 @@ class _RemindersSecurityScreenState
     if (weekday < DateTime.monday || weekday > DateTime.sunday) {
       return 'Monday';
     }
-
     return _weekdays[weekday - 1];
   }
 
@@ -240,13 +632,10 @@ class _RemindersSecurityScreenState
                   padding: const EdgeInsets.fromLTRB(20, 20, 20, 36),
                   children: [
                     _intro(),
-
                     const SizedBox(height: 24),
 
                     _sectionTitle('REMINDERS'),
-
                     const SizedBox(height: 10),
-
                     _settingsCard(
                       children: [
                         SwitchListTile.adaptive(
@@ -314,11 +703,63 @@ class _RemindersSecurityScreenState
                     ),
 
                     const SizedBox(height: 24),
-
-                    _sectionTitle('PRIVACY'),
-
+                    _sectionTitle('APP SECURITY'),
                     const SizedBox(height: 10),
+                    _settingsCard(
+                      children: [
+                        SwitchListTile.adaptive(
+                          value: _appLockEnabled,
+                          onChanged: _isSaving
+                              ? null
+                              : (enabled) {
+                                  if (enabled) {
+                                    _enableAppLock();
+                                  } else {
+                                    _disableAppLock();
+                                  }
+                                },
+                          title: const Text('App Lock'),
+                          subtitle: const Text(
+                            'Require a six-digit PIN when reopening Bloom.',
+                          ),
+                          secondary: const Icon(PhosphorIconsRegular.lockKey),
+                        ),
+                        if (_appLockEnabled) ...[
+                          const Divider(height: 1),
+                          ListTile(
+                            leading: const Icon(PhosphorIconsRegular.key),
+                            title: const Text('Change PIN'),
+                            subtitle: const Text(
+                              'Update your six-digit security PIN.',
+                            ),
+                            trailing: const Icon(
+                              PhosphorIconsRegular.caretRight,
+                            ),
+                            onTap: _isSaving ? null : _changePin,
+                          ),
+                          const Divider(height: 1),
+                          SwitchListTile.adaptive(
+                            value: _biometricEnabled,
+                            onChanged: _isSaving || !_biometricAvailable
+                                ? null
+                                : _toggleBiometrics,
+                            title: const Text('Biometric unlock'),
+                            subtitle: Text(
+                              _biometricAvailable
+                                  ? 'Use your device biometrics to unlock Bloom.'
+                                  : 'Biometrics are not available on this device.',
+                            ),
+                            secondary: const Icon(
+                              PhosphorIconsRegular.fingerprint,
+                            ),
+                          ),
+                        ],
+                      ],
+                    ),
 
+                    const SizedBox(height: 24),
+                    _sectionTitle('PRIVACY'),
+                    const SizedBox(height: 10),
                     _settingsCard(
                       children: [
                         SwitchListTile.adaptive(
@@ -332,13 +773,14 @@ class _RemindersSecurityScreenState
                           subtitle: const Text(
                             'Keep reminder content private on your lock screen.',
                           ),
-                          secondary: const Icon(PhosphorIconsRegular.lockKey),
+                          secondary: const Icon(
+                            PhosphorIconsRegular.shieldCheck,
+                          ),
                         ),
                       ],
                     ),
 
                     const SizedBox(height: 16),
-
                     Text(
                       'You can change these preferences at any time. '
                       'Bloom reminders are supportive prompts, not '
@@ -349,7 +791,6 @@ class _RemindersSecurityScreenState
                     ),
                   ],
                 ),
-
                 if (_isSaving)
                   Positioned.fill(
                     child: ColoredBox(
@@ -362,43 +803,6 @@ class _RemindersSecurityScreenState
     );
   }
 
-  Future<void> _selectWeekday() async {
-    final selected = await showModalBottomSheet<int>(
-      context: context,
-      builder: (sheetContext) {
-        return SafeArea(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Padding(
-                padding: EdgeInsets.all(20),
-                child: Text(
-                  'Choose a day',
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
-                ),
-              ),
-              ...List.generate(7, (index) {
-                final day = index + 1;
-
-                return ListTile(
-                  title: Text(_weekdays[index]),
-                  trailing: _weeklyWeekday == day
-                      ? const Icon(Icons.check)
-                      : null,
-                  onTap: () => Navigator.of(sheetContext).pop(day),
-                );
-              }),
-            ],
-          ),
-        );
-      },
-    );
-
-    if (selected == null || !mounted) return;
-
-    await _saveAndApply(weeklyWeekday: selected);
-  }
-
   Widget _intro() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -409,7 +813,8 @@ class _RemindersSecurityScreenState
         ),
         const SizedBox(height: 6),
         Text(
-          'Choose when Bloom should gently remind you to check in.',
+          'Choose when Bloom should gently remind you to check in, '
+          'and how you want to protect your information.',
           style: context.text.bodyMedium?.copyWith(
             color: context.colors.textSecondary,
           ),

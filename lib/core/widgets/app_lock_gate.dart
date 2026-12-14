@@ -1,0 +1,354 @@
+import 'dart:async';
+
+import 'package:bloom/core/database/providers/database_provider.dart';
+import 'package:bloom/core/services/app_lock_service.dart';
+import 'package:bloom/core/services/app_security_state.dart';
+import 'package:bloom/core/services/biometric_service.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+class AppLockGate extends ConsumerStatefulWidget {
+  const AppLockGate({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  ConsumerState<AppLockGate> createState() => _AppLockGateState();
+}
+
+class _AppLockGateState extends ConsumerState<AppLockGate>
+    with WidgetsBindingObserver {
+  final _pinController = TextEditingController();
+  final _security = AppSecurityState.instance;
+
+  bool _isLoading = true;
+  bool _isLocked = false;
+  bool _isVerifying = false;
+  bool _lockOnResume = false;
+  bool _biometricAttemptInProgress = false;
+  String? _errorMessage;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    _security.appLockEnabled.addListener(_onSecurityChanged);
+    _security.biometricEnabled.addListener(_onSecurityChanged);
+    unawaited(_loadSecuritySettings());
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _security.appLockEnabled.removeListener(_onSecurityChanged);
+    _security.biometricEnabled.removeListener(_onSecurityChanged);
+    _pinController.dispose();
+    super.dispose();
+  }
+
+  void _onSecurityChanged() {
+    if (!mounted) return;
+
+    final enabled = _security.appLockEnabled.value;
+
+    setState(() {
+      if (!enabled) {
+        _isLocked = false;
+        _lockOnResume = false;
+        _errorMessage = null;
+        _pinController.clear();
+      }
+    });
+  }
+
+  Future<void> _loadSecuritySettings() async {
+    try {
+      final settings = await ref
+          .read(appDatabaseProvider)
+          .settingsDao
+          .getSettings();
+
+      final enabled = settings?.appLockEnabled ?? false;
+      final biometric = settings?.biometricEnabled ?? false;
+      final hasPin = await AppLockService.instance.hasPin;
+
+      _security.update(
+        appLock: enabled && hasPin,
+        biometric: enabled && hasPin && biometric,
+      );
+
+      if (!mounted) return;
+
+      setState(() {
+        _isLocked = enabled && hasPin;
+        _isLoading = false;
+      });
+
+      if (enabled && hasPin && biometric) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted && _isLocked) {
+            unawaited(_tryBiometric());
+          }
+        });
+      }
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _isLoading = false);
+    }
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.paused ||
+        state == AppLifecycleState.hidden) {
+      if (_security.appLockEnabled.value) {
+        _lockOnResume = true;
+
+        if (mounted) {
+          setState(() {
+            _isLocked = true;
+            _errorMessage = null;
+            _pinController.clear();
+          });
+        }
+      }
+      return;
+    }
+
+    if (state == AppLifecycleState.resumed) {
+      if (_lockOnResume && _security.appLockEnabled.value) {
+        setState(() {
+          _isLocked = true;
+          _errorMessage = null;
+          _pinController.clear();
+        });
+
+        _lockOnResume = false;
+
+        if (_security.biometricEnabled.value) {
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (mounted && _isLocked) {
+              unawaited(_tryBiometric());
+            }
+          });
+        }
+      }
+    }
+  }
+
+  Future<void> _verifyPin() async {
+    if (_isVerifying) return;
+
+    final pin = _pinController.text.trim();
+
+    if (!RegExp(r'^\d{6}$').hasMatch(pin)) {
+      setState(() => _errorMessage = 'Enter your six-digit PIN.');
+      return;
+    }
+
+    setState(() {
+      _isVerifying = true;
+      _errorMessage = null;
+    });
+
+    try {
+      final valid = await AppLockService.instance.verifyPin(pin);
+
+      if (!mounted) return;
+
+      if (valid) {
+        setState(() {
+          _isLocked = false;
+          _lockOnResume = false;
+          _pinController.clear();
+          _errorMessage = null;
+        });
+      } else {
+        setState(() {
+          _errorMessage = 'That PIN is incorrect. Try again.';
+          _pinController.clear();
+        });
+      }
+    } catch (_) {
+      if (mounted) {
+        setState(() {
+          _errorMessage = 'Couldn’t verify your PIN. Please try again.';
+          _pinController.clear();
+        });
+      }
+    } finally {
+      if (mounted) setState(() => _isVerifying = false);
+    }
+  }
+
+  Future<void> _tryBiometric() async {
+    if (_biometricAttemptInProgress ||
+        !_isLocked ||
+        !_security.biometricEnabled.value) {
+      return;
+    }
+
+    _biometricAttemptInProgress = true;
+
+    try {
+      final available = await BiometricService.instance.isAvailable;
+      if (!available || !mounted || !_isLocked) return;
+
+      final authenticated = await BiometricService.instance.authenticate();
+
+      if (authenticated && mounted) {
+        setState(() {
+          _isLocked = false;
+          _lockOnResume = false;
+          _pinController.clear();
+          _errorMessage = null;
+        });
+      }
+    } finally {
+      _biometricAttemptInProgress = false;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (_isLoading) {
+      return const Stack(
+        fit: StackFit.expand,
+        children: [
+          ColoredBox(color: Color(0xFFFFFCFA)),
+          Center(child: CircularProgressIndicator()),
+        ],
+      );
+    }
+
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        widget.child,
+        if (_isLocked)
+          PopScope(
+            canPop: false,
+            child: Material(
+              color: const Color(0xFFFFFCFA),
+              child: SafeArea(
+                child: Center(
+                  child: SingleChildScrollView(
+                    padding: const EdgeInsets.all(28),
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 380),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Container(
+                            width: 76,
+                            height: 76,
+                            decoration: BoxDecoration(
+                              color: const Color(0xFFF1EAF7),
+                              borderRadius: BorderRadius.circular(24),
+                            ),
+                            child: const Icon(
+                              Icons.lock_outline_rounded,
+                              size: 36,
+                              color: Color(0xFF806B9B),
+                            ),
+                          ),
+                          const SizedBox(height: 24),
+                          const Text(
+                            'Welcome back',
+                            style: TextStyle(
+                              fontSize: 25,
+                              fontWeight: FontWeight.w700,
+                              color: Color(0xFF493C4B),
+                            ),
+                          ),
+                          const SizedBox(height: 8),
+                          const Text(
+                            'Unlock Bloom to access your information.',
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              fontSize: 15,
+                              color: Color(0xFF91858C),
+                            ),
+                          ),
+                          const SizedBox(height: 28),
+                          TextField(
+                            controller: _pinController,
+                            autofocus: true,
+                            obscureText: true,
+                            keyboardType: TextInputType.number,
+                            textAlign: TextAlign.center,
+                            maxLength: 6,
+                            inputFormatters: [
+                              FilteringTextInputFormatter.digitsOnly,
+                              LengthLimitingTextInputFormatter(6),
+                            ],
+                            decoration: InputDecoration(
+                              counterText: '',
+                              hintText: '••••••',
+                              errorText: _errorMessage,
+                              filled: true,
+                              fillColor: Colors.white,
+                              border: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(16),
+                                borderSide: const BorderSide(
+                                  color: Color(0xFFE8DFE8),
+                                ),
+                              ),
+                              enabledBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(16),
+                                borderSide: const BorderSide(
+                                  color: Color(0xFFE8DFE8),
+                                ),
+                              ),
+                            ),
+                            onSubmitted: (_) => _verifyPin(),
+                          ),
+                          const SizedBox(height: 16),
+                          SizedBox(
+                            width: double.infinity,
+                            height: 52,
+                            child: FilledButton(
+                              onPressed: _isVerifying ? null : _verifyPin,
+                              style: FilledButton.styleFrom(
+                                backgroundColor: const Color(0xFF806B9B),
+                                foregroundColor: Colors.white,
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(16),
+                                ),
+                              ),
+                              child: _isVerifying
+                                  ? const SizedBox(
+                                      width: 20,
+                                      height: 20,
+                                      child: CircularProgressIndicator(
+                                        strokeWidth: 2,
+                                        color: Colors.white,
+                                      ),
+                                    )
+                                  : const Text('Unlock Bloom'),
+                            ),
+                          ),
+                          if (_security.biometricEnabled.value) ...[
+                            const SizedBox(height: 16),
+                            TextButton.icon(
+                              onPressed: _tryBiometric,
+                              icon: const Icon(Icons.fingerprint_rounded),
+                              label: const Text('Use biometrics'),
+                              style: TextButton.styleFrom(
+                                foregroundColor: const Color(0xFF806B9B),
+                              ),
+                            ),
+                          ],
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+}
