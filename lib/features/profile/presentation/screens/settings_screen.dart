@@ -1,3 +1,4 @@
+
 import 'package:bloom/core/models/app_language.dart';
 import 'package:bloom/core/providers/app_language_provider.dart';
 import 'package:bloom/core/theme/app_colors.dart';
@@ -14,7 +15,9 @@ import 'package:bloom/features/tools/phr/presentation/widgets/phr_ui.dart';
 import 'package:bloom/features/tools/safety_circle/presentation/screens/safety_circle_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({
@@ -32,11 +35,16 @@ class SettingsScreen extends ConsumerWidget {
   final VoidCallback? onOpenTerms;
   final VoidCallback? onOpenPrivacy;
 
+  String get _email =>
+      Supabase.instance.client.auth.currentUser?.email ?? '';
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final profile = ref.watch(userProfileProvider(userId)).value;
+
     final language =
-        ref.watch(appLanguageControllerProvider).value ?? AppLanguage.english;
+        ref.watch(appLanguageControllerProvider).value ??
+            AppLanguage.english;
 
     final legalTiles = [
       if (onOpenTerms != null)
@@ -63,21 +71,27 @@ class SettingsScreen extends ConsumerWidget {
         showSkip: false,
       ),
       body: ListView(
-        padding:
-            phrScreenInsets +
-            EdgeInsets.symmetric(vertical: AppSpacing.standard),
+        padding: phrScreenInsets +
+            EdgeInsets.symmetric(
+              vertical: AppSpacing.standard,
+            ),
         children: [
           SettingsProfileCard(
             profile: profile,
-            onTap: () => _push(
-              context,
-              ProfileScreen(userId: userId, onChangeAvatar: onChangeAvatar),
-            ),
+            onTap: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => ProfileScreen(
+                    userId: userId,
+                    onChangeAvatar: onChangeAvatar,
+                  ),
+                ),
+              );
+            },
           ),
 
           SizedBox(height: AppSpacing.group),
 
-          // Appearance is a separate group so the theme control is easy to find.
           const ThemeModeSection(),
 
           SizedBox(height: AppSpacing.standard),
@@ -89,7 +103,10 @@ class SettingsScreen extends ConsumerWidget {
                 color: AppColor.mutedRose,
                 title: 'Safety Circle',
                 subtitle: 'People you can turn to',
-                onTap: () => _push(context, const SafetyCircleScreen()),
+                onTap: () => _push(
+                  context,
+                  const SafetyCircleScreen(),
+                ),
               ),
               SettingsTile(
                 icon: PhosphorIconsRegular.translate,
@@ -103,6 +120,10 @@ class SettingsScreen extends ConsumerWidget {
 
           SizedBox(height: AppSpacing.standard),
 
+          _SectionHeading(title: 'SUPPORT & INFORMATION'),
+
+          SizedBox(height: AppSpacing.tight),
+
           SettingsGroup(
             tiles: [
               SettingsTile(
@@ -110,37 +131,144 @@ class SettingsScreen extends ConsumerWidget {
                 color: context.colors.success,
                 title: 'Learn',
                 subtitle: 'Guides and pregnancy terms',
-                onTap: () => _push(context, const LearnScreen()),
+                onTap: () => _push(
+                  context,
+                  const LearnScreen(),
+                ),
               ),
               ...legalTiles,
             ],
           ),
 
-          if (onLogOut != null) ...[
-            SizedBox(height: AppSpacing.section),
-            SizedBox(
-              height: kPhrButtonHeight,
-              child: OutlinedButton.icon(
-                onPressed: () => _confirmLogOut(context),
-                style: OutlinedButton.styleFrom(
-                  foregroundColor: Theme.of(context).colorScheme.error,
-                  side: BorderSide(
-                    color: Theme.of(context).colorScheme.error
-                        .withValues(alpha: 0.4),
-                  ),
-                ),
-                icon: const PhosphorIcon(PhosphorIconsRegular.signOut),
-                label: const Text('Log out'),
+          SizedBox(height: AppSpacing.standard),
+
+          _SectionHeading(title: 'ACCOUNT'),
+
+          SizedBox(height: AppSpacing.tight),
+
+          SettingsGroup(
+            tiles: [
+              SettingsTile(
+                icon: PhosphorIconsRegular.envelopeSimple,
+                color: AppColor.deepLavender,
+                title: 'Email address',
+                subtitle: _email.isEmpty
+                    ? 'No email available'
+                    : _email,
+                onTap: () => _showEmailInfo(context),
               ),
+            ],
+          ),
+
+          SizedBox(height: AppSpacing.standard),
+
+          _SectionHeading(title: 'ABOUT BLOOM'),
+
+          SizedBox(height: AppSpacing.tight),
+
+          SettingsGroup(
+            tiles: [
+              SettingsTile(
+                icon: PhosphorIconsRegular.info,
+                color: context.colors.secondary,
+                title: 'About Bloom',
+                subtitle: 'Our purpose and app information',
+                onTap: () => _showAbout(context),
+              ),
+            ],
+          ),
+
+          SizedBox(height: AppSpacing.section),
+
+          SizedBox(
+            height: kPhrButtonHeight,
+            child: OutlinedButton.icon(
+              onPressed: () => _confirmLogOut(context),
+              style: OutlinedButton.styleFrom(
+                foregroundColor:
+                    Theme.of(context).colorScheme.error,
+                side: BorderSide(
+                  color: Theme.of(context)
+                      .colorScheme
+                      .error
+                      .withValues(alpha: 0.4),
+                ),
+              ),
+              icon: const PhosphorIcon(
+                PhosphorIconsRegular.signOut,
+              ),
+              label: const Text('Log out'),
             ),
-          ],
+          ),
+
+          SizedBox(height: AppSpacing.standard),
+
+          Text(
+            'Bloom supports you, it doesn’t replace your care team.',
+            textAlign: TextAlign.center,
+            style: context.text.bodySmall?.copyWith(
+              color: context.colors.textSecondary,
+            ),
+          ),
+
+          SizedBox(height: AppSpacing.standard),
         ],
       ),
     );
   }
 
   void _push(BuildContext context, Widget screen) {
-    Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => screen));
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => screen,
+      ),
+    );
+  }
+
+  void _showEmailInfo(BuildContext context) {
+    showDialog<void>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Your account email'),
+        content: Text(
+          _email.isEmpty
+              ? 'No email address is available.'
+              : 'You’re signed in with $_email.\n\n'
+                  'Changing your account email isn’t available here yet.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () =>
+                Navigator.of(dialogContext).pop(),
+            child: const Text('Close'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _showAbout(BuildContext context) {
+    showAboutDialog(
+      context: context,
+      applicationName: 'Bloom',
+      applicationVersion: 'Pregnancy companion',
+      applicationIcon: Icon(
+        PhosphorIconsFill.flowerLotus,
+        color: context.colors.primary,
+        size: 36,
+      ),
+      children: const [
+        Text(
+          'Bloom is a pregnancy companion designed to make '
+          'the journey feel a little less overwhelming and '
+          'a lot more supported.',
+        ),
+        SizedBox(height: 12),
+        Text(
+          'Bloom supports you, it doesn’t replace your care team.',
+        ),
+      ],
+    );
   }
 
   Future<void> _confirmLogOut(BuildContext context) async {
@@ -148,16 +276,21 @@ class SettingsScreen extends ConsumerWidget {
       context: context,
       builder: (dialogContext) => AlertDialog(
         title: const Text('Log out of Bloom?'),
-        content: const Text('You’ll need to sign in again to use Bloom.'),
+        content: const Text(
+          'You’ll need to sign in again to use Bloom.',
+        ),
         actions: [
           TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(false),
+            onPressed: () =>
+                Navigator.of(dialogContext).pop(false),
             child: const Text('Cancel'),
           ),
           TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(true),
+            onPressed: () =>
+                Navigator.of(dialogContext).pop(true),
             style: TextButton.styleFrom(
-              foregroundColor: Theme.of(dialogContext).colorScheme.error,
+              foregroundColor:
+                  Theme.of(dialogContext).colorScheme.error,
             ),
             child: const Text('Log out'),
           ),
@@ -165,14 +298,44 @@ class SettingsScreen extends ConsumerWidget {
       ),
     );
 
-    if (confirmed != true) return;
+    if (confirmed != true || !context.mounted) return;
 
     try {
-      await onLogOut!();
-    } catch (_) {
+      if (onLogOut != null) {
+        await onLogOut!();
+      } else {
+        await Supabase.instance.client.auth.signOut();
+      }
+    } catch (error) {
       if (context.mounted) {
-        showPhrSnack(context, 'Couldn’t log out. Please try again.');
+        showPhrSnack(
+          context,
+          'Couldn’t log out. Please try again.',
+        );
       }
     }
+  }
+}
+
+class _SectionHeading extends StatelessWidget {
+  const _SectionHeading({required this.title});
+
+  final String title;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: EdgeInsets.only(
+        left: AppSpacing.tight,
+        bottom: AppSpacing.tight,
+      ),
+      child: Text(
+        title,
+        style: context.text.labelMedium?.copyWith(
+          color: context.colors.textSecondary,
+          letterSpacing: 1.1,
+        ),
+      ),
+    );
   }
 }
