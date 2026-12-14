@@ -1,4 +1,4 @@
-/// Wording for the Home screen. Pure Dart, so it can be tested on its own.
+// Wording for the Home screen. Pure Dart, so it can be tested on its own.
 
 enum DayPart { morning, afternoon, evening }
 

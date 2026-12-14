@@ -1,4 +1,3 @@
-
 import 'package:bloom/core/database/providers/database_provider.dart';
 import 'package:bloom/features/onboarding/data/models/onboarding_data.dart';
 import 'package:bloom/features/onboarding/presentation/providers/onboarding_provider.dart';
@@ -62,7 +61,7 @@ Stream<UserProfile?> userProfile(Ref ref, String userId) async* {
       profileToSave = existing == null
           ? OnboardingProfileMapper.fromOnboarding(
               userId: userId,
-              onboarding: onboarding,
+              onboarding: onboarding!,
             )
           : existing.copyWith(name: onboardingName);
     } else if (authName.isNotEmpty) {

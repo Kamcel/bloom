@@ -16,7 +16,7 @@ class PregnancyExerciseSection extends ConsumerWidget {
 
     return exerciseState.when(
       loading: () => const _ExerciseLoadingState(),
-      error: (_, __) => _ExerciseErrorState(
+      error: (_, _) => _ExerciseErrorState(
         onRetry: () => ref.invalidate(pregnancyExerciseContentProvider),
       ),
       data: (exercises) {

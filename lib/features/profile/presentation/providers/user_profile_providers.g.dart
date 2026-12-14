@@ -57,8 +57,18 @@ final class UserProfileRepositoryProvider
 String _$userProfileRepositoryHash() =>
     r'38828daf57982b79cc69dbf4ecef929b337185da';
 
+/// Ensures a local profile exists before Home or Profile watches it.
+///
+/// On first use, onboarding data takes priority. Supabase Auth metadata
+/// provides a fallback for users without local onboarding progress.
+
 @ProviderFor(userProfile)
 final userProfileProvider = UserProfileFamily._();
+
+/// Ensures a local profile exists before Home or Profile watches it.
+///
+/// On first use, onboarding data takes priority. Supabase Auth metadata
+/// provides a fallback for users without local onboarding progress.
 
 final class UserProfileProvider
     extends
@@ -68,6 +78,10 @@ final class UserProfileProvider
           Stream<UserProfile?>
         >
     with $FutureModifier<UserProfile?>, $StreamProvider<UserProfile?> {
+  /// Ensures a local profile exists before Home or Profile watches it.
+  ///
+  /// On first use, onboarding data takes priority. Supabase Auth metadata
+  /// provides a fallback for users without local onboarding progress.
   UserProfileProvider._({
     required UserProfileFamily super.from,
     required String super.argument,
@@ -112,7 +126,12 @@ final class UserProfileProvider
   }
 }
 
-String _$userProfileHash() => r'88c20374007f518834004df681ccee9c43f5a85d';
+String _$userProfileHash() => r'6ae5e223b7607e518c48be72a88bc6b766138d45';
+
+/// Ensures a local profile exists before Home or Profile watches it.
+///
+/// On first use, onboarding data takes priority. Supabase Auth metadata
+/// provides a fallback for users without local onboarding progress.
 
 final class UserProfileFamily extends $Family
     with $FunctionalFamilyOverride<Stream<UserProfile?>, String> {
@@ -124,6 +143,11 @@ final class UserProfileFamily extends $Family
         $allTransitiveDependencies: null,
         isAutoDispose: true,
       );
+
+  /// Ensures a local profile exists before Home or Profile watches it.
+  ///
+  /// On first use, onboarding data takes priority. Supabase Auth metadata
+  /// provides a fallback for users without local onboarding progress.
 
   UserProfileProvider call(String userId) =>
       UserProfileProvider._(argument: userId, from: this);
