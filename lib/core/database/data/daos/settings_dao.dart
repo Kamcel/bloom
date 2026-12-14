@@ -18,45 +18,48 @@ class SettingsDao extends DatabaseAccessor<AppDatabase>
     )..where((tbl) => tbl.id.equals(_defaultRowId))).getSingleOrNull();
   }
 
-  Future<void> upsertThemeMode(String themeMode) async {
-    final settings = await getSettings();
+  Future<void> _save(AppSettingsTableCompanion values) async {
+    final existing = await getSettings();
 
-    if (settings == null) {
+    if (existing == null) {
       await into(appSettingsTable).insert(
-        AppSettingsTableCompanion.insert(
-          id: const Value(_defaultRowId),
-          themeMode: Value(themeMode),
-        ),
+        AppSettingsTableCompanion.insert(id: const Value(_defaultRowId))
+            .copyWith(
+              themeMode: values.themeMode,
+              languageCode: values.languageCode,
+              onboardingCompleted: values.onboardingCompleted,
+              currentStep: values.currentStep,
+              partialData: values.partialData,
+              moodReminderEnabled: values.moodReminderEnabled,
+              moodReminderHour: values.moodReminderHour,
+              moodReminderMinute: values.moodReminderMinute,
+              weeklyReminderEnabled: values.weeklyReminderEnabled,
+              weeklyReminderWeekday: values.weeklyReminderWeekday,
+              weeklyReminderHour: values.weeklyReminderHour,
+              weeklyReminderMinute: values.weeklyReminderMinute,
+              hideNotificationDetails: values.hideNotificationDetails,
+              appLockEnabled: values.appLockEnabled,
+              biometricEnabled: values.biometricEnabled,
+            ),
       );
       return;
     }
 
-    await (update(appSettingsTable)
-          ..where((tbl) => tbl.id.equals(_defaultRowId)))
-        .write(AppSettingsTableCompanion(themeMode: Value(themeMode)));
+    await (update(
+      appSettingsTable,
+    )..where((tbl) => tbl.id.equals(_defaultRowId))).write(values);
+  }
+
+  Future<void> upsertThemeMode(String themeMode) async {
+    await _save(AppSettingsTableCompanion(themeMode: Value(themeMode)));
   }
 
   Future<void> upsertLanguage(AppLanguage language) async {
-    final settings = await getSettings();
-
-    if (settings == null) {
-      await into(appSettingsTable).insert(
-        AppSettingsTableCompanion.insert(
-          id: const Value(_defaultRowId),
-          languageCode: Value(language.code),
-        ),
-      );
-      return;
-    }
-
-    await (update(appSettingsTable)
-          ..where((tbl) => tbl.id.equals(_defaultRowId)))
-        .write(AppSettingsTableCompanion(languageCode: Value(language.code)));
+    await _save(AppSettingsTableCompanion(languageCode: Value(language.code)));
   }
 
   Future<AppLanguage> getLanguage() async {
     final settings = await getSettings();
-
     return AppLanguage.fromCode(settings?.languageCode);
   }
 
@@ -64,22 +67,7 @@ class SettingsDao extends DatabaseAccessor<AppDatabase>
     required String partialData,
     required int currentStep,
   }) async {
-    final settings = await getSettings();
-
-    if (settings == null) {
-      await into(appSettingsTable).insert(
-        AppSettingsTableCompanion.insert(
-          id: const Value(_defaultRowId),
-          partialData: Value(partialData),
-          currentStep: Value(currentStep),
-        ),
-      );
-      return;
-    }
-
-    await (update(
-      appSettingsTable,
-    )..where((tbl) => tbl.id.equals(_defaultRowId))).write(
+    await _save(
       AppSettingsTableCompanion(
         partialData: Value(partialData),
         currentStep: Value(currentStep),
@@ -88,21 +76,7 @@ class SettingsDao extends DatabaseAccessor<AppDatabase>
   }
 
   Future<void> markOnboardingCompleted() async {
-    final settings = await getSettings();
-
-    if (settings == null) {
-      await into(appSettingsTable).insert(
-        AppSettingsTableCompanion.insert(
-          id: const Value(_defaultRowId),
-          onboardingCompleted: const Value(true),
-        ),
-      );
-      return;
-    }
-
-    await (update(
-      appSettingsTable,
-    )..where((tbl) => tbl.id.equals(_defaultRowId))).write(
+    await _save(
       const AppSettingsTableCompanion(
         onboardingCompleted: Value(true),
         currentStep: Value(0),
@@ -111,13 +85,47 @@ class SettingsDao extends DatabaseAccessor<AppDatabase>
   }
 
   Future<void> clearOnboardingProgress() async {
-    await (update(
-      appSettingsTable,
-    )..where((tbl) => tbl.id.equals(_defaultRowId))).write(
+    await _save(
       const AppSettingsTableCompanion(
         partialData: Value(null),
         currentStep: Value(0),
         onboardingCompleted: Value(false),
+      ),
+    );
+  }
+
+  Future<void> saveReminderSettings({
+    required bool moodEnabled,
+    required int moodHour,
+    required int moodMinute,
+    required bool weeklyEnabled,
+    required int weeklyWeekday,
+    required int weeklyHour,
+    required int weeklyMinute,
+    required bool hideNotificationDetails,
+  }) async {
+    await _save(
+      AppSettingsTableCompanion(
+        moodReminderEnabled: Value(moodEnabled),
+        moodReminderHour: Value(moodHour),
+        moodReminderMinute: Value(moodMinute),
+        weeklyReminderEnabled: Value(weeklyEnabled),
+        weeklyReminderWeekday: Value(weeklyWeekday),
+        weeklyReminderHour: Value(weeklyHour),
+        weeklyReminderMinute: Value(weeklyMinute),
+        hideNotificationDetails: Value(hideNotificationDetails),
+      ),
+    );
+  }
+
+  Future<void> saveSecuritySettings({
+    required bool appLockEnabled,
+    required bool biometricEnabled,
+  }) async {
+    await _save(
+      AppSettingsTableCompanion(
+        appLockEnabled: Value(appLockEnabled),
+        biometricEnabled: Value(biometricEnabled),
       ),
     );
   }

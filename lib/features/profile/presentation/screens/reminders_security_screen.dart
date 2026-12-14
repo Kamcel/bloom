@@ -1,0 +1,449 @@
+import 'package:bloom/core/database/providers/database_provider.dart';
+import 'package:bloom/core/services/local_reminder_service.dart';
+import 'package:bloom/core/theme/app_utils.dart';
+import 'package:bloom/core/widgets/custom_app_bar.dart';
+import 'package:bloom/features/tools/phr/presentation/widgets/phr_ui.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
+
+class RemindersSecurityScreen extends ConsumerStatefulWidget {
+  const RemindersSecurityScreen({super.key});
+
+  @override
+  ConsumerState<RemindersSecurityScreen> createState() =>
+      _RemindersSecurityScreenState();
+}
+
+class _RemindersSecurityScreenState
+    extends ConsumerState<RemindersSecurityScreen> {
+  bool _isLoading = true;
+  bool _isSaving = false;
+
+  bool _moodEnabled = false;
+  int _moodHour = 20;
+  int _moodMinute = 0;
+
+  bool _weeklyEnabled = false;
+  int _weeklyWeekday = DateTime.monday;
+  int _weeklyHour = 10;
+  int _weeklyMinute = 0;
+
+  bool _hideNotificationDetails = true;
+
+  static const List<String> _weekdays = [
+    'Monday',
+    'Tuesday',
+    'Wednesday',
+    'Thursday',
+    'Friday',
+    'Saturday',
+    'Sunday',
+  ];
+
+  @override
+  void initState() {
+    super.initState();
+    _loadSettings();
+  }
+
+  Future<void> _loadSettings() async {
+    try {
+      final settingsDao = ref.read(appDatabaseProvider).settingsDao;
+
+      final settings = await settingsDao.getSettings();
+
+      if (!mounted) return;
+
+      setState(() {
+        _moodEnabled = settings?.moodReminderEnabled ?? false;
+        _moodHour = settings?.moodReminderHour ?? 20;
+        _moodMinute = settings?.moodReminderMinute ?? 0;
+
+        _weeklyEnabled = settings?.weeklyReminderEnabled ?? false;
+        _weeklyWeekday = settings?.weeklyReminderWeekday ?? DateTime.monday;
+        _weeklyHour = settings?.weeklyReminderHour ?? 10;
+        _weeklyMinute = settings?.weeklyReminderMinute ?? 0;
+
+        _hideNotificationDetails = settings?.hideNotificationDetails ?? true;
+
+        _isLoading = false;
+      });
+    } catch (_) {
+      if (!mounted) return;
+
+      setState(() => _isLoading = false);
+
+      showPhrSnack(context, 'Couldn’t load your reminder settings.');
+    }
+  }
+
+  Future<void> _saveAndApply({
+    bool? moodEnabled,
+    int? moodHour,
+    int? moodMinute,
+    bool? weeklyEnabled,
+    int? weeklyWeekday,
+    int? weeklyHour,
+    int? weeklyMinute,
+    bool? hideNotificationDetails,
+  }) async {
+    if (_isSaving) return;
+
+    var nextMoodEnabled = moodEnabled ?? _moodEnabled;
+    final nextMoodHour = moodHour ?? _moodHour;
+    final nextMoodMinute = moodMinute ?? _moodMinute;
+
+    var nextWeeklyEnabled = weeklyEnabled ?? _weeklyEnabled;
+    final nextWeeklyWeekday = weeklyWeekday ?? _weeklyWeekday;
+    final nextWeeklyHour = weeklyHour ?? _weeklyHour;
+    final nextWeeklyMinute = weeklyMinute ?? _weeklyMinute;
+
+    final nextHideDetails = hideNotificationDetails ?? _hideNotificationDetails;
+
+    setState(() => _isSaving = true);
+
+    try {
+      final reminders = LocalReminderService.instance;
+
+      // Ask for permission only when at least one reminder
+      // is being enabled.
+      if (nextMoodEnabled || nextWeeklyEnabled) {
+        final granted = await reminders.requestPermission();
+
+        if (!granted) {
+          // Disable the reminder the user was trying to enable.
+          if (moodEnabled == true) {
+            nextMoodEnabled = false;
+          }
+
+          if (weeklyEnabled == true) {
+            nextWeeklyEnabled = false;
+          }
+
+          if (mounted) {
+            showPhrSnack(
+              context,
+              'Notification permission is required to enable reminders.',
+            );
+          }
+        }
+      }
+
+      final settingsDao = ref.read(appDatabaseProvider).settingsDao;
+
+      await settingsDao.saveReminderSettings(
+        moodEnabled: nextMoodEnabled,
+        moodHour: nextMoodHour,
+        moodMinute: nextMoodMinute,
+        weeklyEnabled: nextWeeklyEnabled,
+        weeklyWeekday: nextWeeklyWeekday,
+        weeklyHour: nextWeeklyHour,
+        weeklyMinute: nextWeeklyMinute,
+        hideNotificationDetails: nextHideDetails,
+      );
+
+      await reminders.scheduleMoodReminder(
+        enabled: nextMoodEnabled,
+        hour: nextMoodHour,
+        minute: nextMoodMinute,
+        privateNotification: nextHideDetails,
+      );
+
+      await reminders.scheduleWeeklyReminder(
+        enabled: nextWeeklyEnabled,
+        weekday: nextWeeklyWeekday,
+        hour: nextWeeklyHour,
+        minute: nextWeeklyMinute,
+        privateNotification: nextHideDetails,
+      );
+
+      if (!mounted) return;
+
+      setState(() {
+        _moodEnabled = nextMoodEnabled;
+        _moodHour = nextMoodHour;
+        _moodMinute = nextMoodMinute;
+
+        _weeklyEnabled = nextWeeklyEnabled;
+        _weeklyWeekday = nextWeeklyWeekday;
+        _weeklyHour = nextWeeklyHour;
+        _weeklyMinute = nextWeeklyMinute;
+
+        _hideNotificationDetails = nextHideDetails;
+      });
+    } catch (_) {
+      if (mounted) {
+        showPhrSnack(
+          context,
+          'Couldn’t update your settings. Please try again.',
+        );
+      }
+    } finally {
+      if (mounted) {
+        setState(() => _isSaving = false);
+      }
+    }
+  }
+
+  Future<void> _selectMoodTime() async {
+    final selected = await showTimePicker(
+      context: context,
+      initialTime: TimeOfDay(hour: _moodHour, minute: _moodMinute),
+    );
+
+    if (selected == null || !mounted) return;
+
+    await _saveAndApply(moodHour: selected.hour, moodMinute: selected.minute);
+  }
+
+  Future<void> _selectWeeklyTime() async {
+    final selected = await showTimePicker(
+      context: context,
+      initialTime: TimeOfDay(hour: _weeklyHour, minute: _weeklyMinute),
+    );
+
+    if (selected == null || !mounted) return;
+
+    await _saveAndApply(
+      weeklyHour: selected.hour,
+      weeklyMinute: selected.minute,
+    );
+  }
+
+  String _formatTime(int hour, int minute) {
+    return TimeOfDay(hour: hour, minute: minute).format(context);
+  }
+
+  String _weekdayName(int weekday) {
+    if (weekday < DateTime.monday || weekday > DateTime.sunday) {
+      return 'Monday';
+    }
+
+    return _weekdays[weekday - 1];
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: context.colors.background,
+      appBar: const CustomAppBar(
+        title: 'Reminders & Security',
+        showBack: true,
+        showSkip: false,
+      ),
+      body: _isLoading
+          ? const Center(child: CircularProgressIndicator())
+          : Stack(
+              children: [
+                ListView(
+                  padding: const EdgeInsets.fromLTRB(20, 20, 20, 36),
+                  children: [
+                    _intro(),
+
+                    const SizedBox(height: 24),
+
+                    _sectionTitle('REMINDERS'),
+
+                    const SizedBox(height: 10),
+
+                    _settingsCard(
+                      children: [
+                        SwitchListTile.adaptive(
+                          value: _moodEnabled,
+                          onChanged: _isSaving
+                              ? null
+                              : (value) => _saveAndApply(moodEnabled: value),
+                          title: const Text('Daily mood reminder'),
+                          subtitle: const Text(
+                            'A gentle reminder to check in with yourself.',
+                          ),
+                          secondary: const Icon(PhosphorIconsRegular.heart),
+                        ),
+                        if (_moodEnabled) ...[
+                          const Divider(height: 1),
+                          ListTile(
+                            leading: const Icon(PhosphorIconsRegular.clock),
+                            title: const Text('Reminder time'),
+                            subtitle: Text(_formatTime(_moodHour, _moodMinute)),
+                            trailing: const Icon(
+                              PhosphorIconsRegular.caretRight,
+                            ),
+                            onTap: _isSaving ? null : _selectMoodTime,
+                          ),
+                        ],
+                        const Divider(height: 1),
+                        SwitchListTile.adaptive(
+                          value: _weeklyEnabled,
+                          onChanged: _isSaving
+                              ? null
+                              : (value) => _saveAndApply(weeklyEnabled: value),
+                          title: const Text('Weekly check-in'),
+                          subtitle: const Text(
+                            'A weekly reminder to reflect on your journey.',
+                          ),
+                          secondary: const Icon(
+                            PhosphorIconsRegular.calendarCheck,
+                          ),
+                        ),
+                        if (_weeklyEnabled) ...[
+                          const Divider(height: 1),
+                          ListTile(
+                            leading: const Icon(PhosphorIconsRegular.calendar),
+                            title: const Text('Day'),
+                            subtitle: Text(_weekdayName(_weeklyWeekday)),
+                            trailing: const Icon(
+                              PhosphorIconsRegular.caretDown,
+                            ),
+                            onTap: _isSaving ? null : _selectWeekday,
+                          ),
+                          const Divider(height: 1),
+                          ListTile(
+                            leading: const Icon(PhosphorIconsRegular.clock),
+                            title: const Text('Reminder time'),
+                            subtitle: Text(
+                              _formatTime(_weeklyHour, _weeklyMinute),
+                            ),
+                            trailing: const Icon(
+                              PhosphorIconsRegular.caretRight,
+                            ),
+                            onTap: _isSaving ? null : _selectWeeklyTime,
+                          ),
+                        ],
+                      ],
+                    ),
+
+                    const SizedBox(height: 24),
+
+                    _sectionTitle('PRIVACY'),
+
+                    const SizedBox(height: 10),
+
+                    _settingsCard(
+                      children: [
+                        SwitchListTile.adaptive(
+                          value: _hideNotificationDetails,
+                          onChanged: _isSaving
+                              ? null
+                              : (value) => _saveAndApply(
+                                  hideNotificationDetails: value,
+                                ),
+                          title: const Text('Hide notification details'),
+                          subtitle: const Text(
+                            'Keep reminder content private on your lock screen.',
+                          ),
+                          secondary: const Icon(PhosphorIconsRegular.lockKey),
+                        ),
+                      ],
+                    ),
+
+                    const SizedBox(height: 16),
+
+                    Text(
+                      'You can change these preferences at any time. '
+                      'Bloom reminders are supportive prompts, not '
+                      'medical alerts or a substitute for care.',
+                      style: context.text.bodySmall?.copyWith(
+                        color: context.colors.textSecondary,
+                      ),
+                    ),
+                  ],
+                ),
+
+                if (_isSaving)
+                  Positioned.fill(
+                    child: ColoredBox(
+                      color: Colors.black.withValues(alpha: 0.04),
+                      child: const Center(child: CircularProgressIndicator()),
+                    ),
+                  ),
+              ],
+            ),
+    );
+  }
+
+  Future<void> _selectWeekday() async {
+    final selected = await showModalBottomSheet<int>(
+      context: context,
+      builder: (sheetContext) {
+        return SafeArea(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Padding(
+                padding: EdgeInsets.all(20),
+                child: Text(
+                  'Choose a day',
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+                ),
+              ),
+              ...List.generate(7, (index) {
+                final day = index + 1;
+
+                return ListTile(
+                  title: Text(_weekdays[index]),
+                  trailing: _weeklyWeekday == day
+                      ? const Icon(Icons.check)
+                      : null,
+                  onTap: () => Navigator.of(sheetContext).pop(day),
+                );
+              }),
+            ],
+          ),
+        );
+      },
+    );
+
+    if (selected == null || !mounted) return;
+
+    await _saveAndApply(weeklyWeekday: selected);
+  }
+
+  Widget _intro() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          'A little support, at the right time.',
+          style: context.text.titleLarge?.copyWith(fontWeight: FontWeight.w700),
+        ),
+        const SizedBox(height: 6),
+        Text(
+          'Choose when Bloom should gently remind you to check in.',
+          style: context.text.bodyMedium?.copyWith(
+            color: context.colors.textSecondary,
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _sectionTitle(String title) {
+    return Padding(
+      padding: const EdgeInsets.only(left: 4),
+      child: Text(
+        title,
+        style: context.text.labelMedium?.copyWith(
+          color: context.colors.textSecondary,
+          letterSpacing: 1.1,
+        ),
+      ),
+    );
+  }
+
+  Widget _settingsCard({required List<Widget> children}) {
+    return Card(
+      margin: EdgeInsets.zero,
+      elevation: 0,
+      color: Theme.of(context).colorScheme.surface,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(18),
+        side: BorderSide(
+          color: Theme.of(context).dividerColor.withValues(alpha: 0.35),
+        ),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: Column(children: children),
+    );
+  }
+}

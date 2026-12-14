@@ -6,6 +6,7 @@ import 'package:bloom/core/theme/app_utils.dart';
 import 'package:bloom/core/widgets/custom_app_bar.dart';
 import 'package:bloom/features/profile/presentation/providers/user_profile_providers.dart';
 import 'package:bloom/features/profile/presentation/screens/profile_screen.dart';
+import 'package:bloom/features/profile/presentation/screens/reminders_security_screen.dart';
 import 'package:bloom/features/profile/presentation/widgets/language_sheet.dart';
 import 'package:bloom/features/profile/presentation/widgets/settings_widgets.dart';
 import 'package:bloom/features/profile/presentation/widgets/theme_mode_section.dart';
@@ -66,135 +67,144 @@ class SettingsScreen extends ConsumerWidget {
         showBack: true,
         showSkip: false,
       ),
-      body: ListView(
-        padding:
-            phrScreenInsets +
-            EdgeInsets.symmetric(vertical: AppSpacing.standard),
-        children: [
-          SettingsProfileCard(
-            profile: profile,
-            onTap: () {
-              Navigator.of(context).push(
-                MaterialPageRoute<void>(
-                  builder: (_) => ProfileScreen(
-                    userId: userId,
-                    onChangeAvatar: onChangeAvatar,
+      body: SafeArea(
+        child: ListView(
+          padding:
+              phrScreenInsets +
+              EdgeInsets.symmetric(vertical: AppSpacing.standard),
+          children: [
+            SettingsProfileCard(
+              profile: profile,
+              onTap: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => ProfileScreen(
+                      userId: userId,
+                      onChangeAvatar: onChangeAvatar,
+                    ),
+                  ),
+                );
+              },
+            ),
+
+            SizedBox(height: AppSpacing.group),
+
+            const ThemeModeSection(),
+
+            SizedBox(height: AppSpacing.standard),
+
+            SettingsGroup(
+              tiles: [
+                SettingsTile(
+                  icon: PhosphorIconsRegular.usersThree,
+                  color: AppColor.mutedRose,
+                  title: 'Safety Circle',
+                  subtitle: 'People you can turn to',
+                  onTap: () => _push(context, const SafetyCircleScreen()),
+                ),
+                SettingsTile(
+                  icon: PhosphorIconsRegular.bell,
+                  color: AppColor.deepLavender,
+                  title: 'Reminders & Security',
+                  subtitle: 'Manage notifications and privacy',
+                  onTap: () => _push(context, const RemindersSecurityScreen()),
+                ),
+                SettingsTile(
+                  icon: PhosphorIconsRegular.translate,
+                  color: AppColor.deepLavender,
+                  title: 'Language',
+                  value: language.label,
+                  onTap: () => showLanguageSheet(context),
+                ),
+              ],
+            ),
+
+            SizedBox(height: AppSpacing.standard),
+
+            _SectionHeading(title: 'SUPPORT & INFORMATION'),
+
+            SizedBox(height: AppSpacing.tight),
+
+            SettingsGroup(
+              tiles: [
+                SettingsTile(
+                  icon: PhosphorIconsRegular.bookOpenText,
+                  color: context.colors.success,
+                  title: 'Learn',
+                  subtitle: 'Guides and pregnancy terms',
+                  onTap: () => _push(context, const LearnScreen()),
+                ),
+                ...legalTiles,
+              ],
+            ),
+
+            SizedBox(height: AppSpacing.standard),
+
+            _SectionHeading(title: 'ACCOUNT'),
+
+            SizedBox(height: AppSpacing.tight),
+
+            SettingsGroup(
+              tiles: [
+                SettingsTile(
+                  icon: PhosphorIconsRegular.envelopeSimple,
+                  color: AppColor.deepLavender,
+                  title: 'Email address',
+                  subtitle: _email.isEmpty ? 'No email available' : _email,
+                  onTap: () => _showEmailInfo(context),
+                ),
+              ],
+            ),
+
+            SizedBox(height: AppSpacing.standard),
+
+            _SectionHeading(title: 'ABOUT BLOOM'),
+
+            SizedBox(height: AppSpacing.tight),
+
+            SettingsGroup(
+              tiles: [
+                SettingsTile(
+                  icon: PhosphorIconsRegular.info,
+                  color: context.colors.secondary,
+                  title: 'About Bloom',
+                  subtitle: 'Our purpose and app information',
+                  onTap: () => _showAbout(context),
+                ),
+              ],
+            ),
+
+            SizedBox(height: AppSpacing.section),
+
+            SizedBox(
+              height: kPhrButtonHeight,
+              child: OutlinedButton.icon(
+                onPressed: () => _confirmLogOut(context),
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: Theme.of(context).colorScheme.error,
+                  side: BorderSide(
+                    color: Theme.of(context).colorScheme.error
+                        .withValues(alpha: 0.4),
                   ),
                 ),
-              );
-            },
-          ),
-
-          SizedBox(height: AppSpacing.group),
-
-          const ThemeModeSection(),
-
-          SizedBox(height: AppSpacing.standard),
-
-          SettingsGroup(
-            tiles: [
-              SettingsTile(
-                icon: PhosphorIconsRegular.usersThree,
-                color: AppColor.mutedRose,
-                title: 'Safety Circle',
-                subtitle: 'People you can turn to',
-                onTap: () => _push(context, const SafetyCircleScreen()),
+                icon: const PhosphorIcon(PhosphorIconsRegular.signOut),
+                label: const Text('Log out'),
               ),
-              SettingsTile(
-                icon: PhosphorIconsRegular.translate,
-                color: AppColor.deepLavender,
-                title: 'Language',
-                value: language.label,
-                onTap: () => showLanguageSheet(context),
-              ),
-            ],
-          ),
-
-          SizedBox(height: AppSpacing.standard),
-
-          _SectionHeading(title: 'SUPPORT & INFORMATION'),
-
-          SizedBox(height: AppSpacing.tight),
-
-          SettingsGroup(
-            tiles: [
-              SettingsTile(
-                icon: PhosphorIconsRegular.bookOpenText,
-                color: context.colors.success,
-                title: 'Learn',
-                subtitle: 'Guides and pregnancy terms',
-                onTap: () => _push(context, const LearnScreen()),
-              ),
-              ...legalTiles,
-            ],
-          ),
-
-          SizedBox(height: AppSpacing.standard),
-
-          _SectionHeading(title: 'ACCOUNT'),
-
-          SizedBox(height: AppSpacing.tight),
-
-          SettingsGroup(
-            tiles: [
-              SettingsTile(
-                icon: PhosphorIconsRegular.envelopeSimple,
-                color: AppColor.deepLavender,
-                title: 'Email address',
-                subtitle: _email.isEmpty ? 'No email available' : _email,
-                onTap: () => _showEmailInfo(context),
-              ),
-            ],
-          ),
-
-          SizedBox(height: AppSpacing.standard),
-
-          _SectionHeading(title: 'ABOUT BLOOM'),
-
-          SizedBox(height: AppSpacing.tight),
-
-          SettingsGroup(
-            tiles: [
-              SettingsTile(
-                icon: PhosphorIconsRegular.info,
-                color: context.colors.secondary,
-                title: 'About Bloom',
-                subtitle: 'Our purpose and app information',
-                onTap: () => _showAbout(context),
-              ),
-            ],
-          ),
-
-          SizedBox(height: AppSpacing.section),
-
-          SizedBox(
-            height: kPhrButtonHeight,
-            child: OutlinedButton.icon(
-              onPressed: () => _confirmLogOut(context),
-              style: OutlinedButton.styleFrom(
-                foregroundColor: Theme.of(context).colorScheme.error,
-                side: BorderSide(
-                  color: Theme.of(context).colorScheme.error
-                      .withValues(alpha: 0.4),
-                ),
-              ),
-              icon: const PhosphorIcon(PhosphorIconsRegular.signOut),
-              label: const Text('Log out'),
             ),
-          ),
 
-          SizedBox(height: AppSpacing.standard),
+            SizedBox(height: AppSpacing.standard),
 
-          Text(
-            'Bloom supports you, it doesn’t replace your care team.',
-            textAlign: TextAlign.center,
-            style: context.text.bodySmall?.copyWith(
-              color: context.colors.textSecondary,
+            Text(
+              'Bloom supports you, it doesn’t replace your care team.',
+              textAlign: TextAlign.center,
+              style: context.text.bodySmall?.copyWith(
+                color: context.colors.textSecondary,
+              ),
             ),
-          ),
 
-          SizedBox(height: AppSpacing.standard),
-        ],
+            SizedBox(height: AppSpacing.standard),
+          ],
+        ),
       ),
     );
   }
@@ -276,7 +286,7 @@ class SettingsScreen extends ConsumerWidget {
       } else {
         await Supabase.instance.client.auth.signOut();
       }
-    } catch (error) {
+    } catch (_) {
       if (context.mounted) {
         showPhrSnack(context, 'Couldn’t log out. Please try again.');
       }

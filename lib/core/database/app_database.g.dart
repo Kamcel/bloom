@@ -79,6 +79,136 @@ class $AppSettingsTableTable extends AppSettingsTable
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _moodReminderEnabledMeta =
+      const VerificationMeta('moodReminderEnabled');
+  @override
+  late final GeneratedColumn<bool> moodReminderEnabled = GeneratedColumn<bool>(
+    'mood_reminder_enabled',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("mood_reminder_enabled" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _moodReminderHourMeta = const VerificationMeta(
+    'moodReminderHour',
+  );
+  @override
+  late final GeneratedColumn<int> moodReminderHour = GeneratedColumn<int>(
+    'mood_reminder_hour',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(20),
+  );
+  static const VerificationMeta _moodReminderMinuteMeta =
+      const VerificationMeta('moodReminderMinute');
+  @override
+  late final GeneratedColumn<int> moodReminderMinute = GeneratedColumn<int>(
+    'mood_reminder_minute',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _weeklyReminderEnabledMeta =
+      const VerificationMeta('weeklyReminderEnabled');
+  @override
+  late final GeneratedColumn<bool> weeklyReminderEnabled =
+      GeneratedColumn<bool>(
+        'weekly_reminder_enabled',
+        aliasedName,
+        false,
+        type: DriftSqlType.bool,
+        requiredDuringInsert: false,
+        defaultConstraints: GeneratedColumn.constraintIsAlways(
+          'CHECK ("weekly_reminder_enabled" IN (0, 1))',
+        ),
+        defaultValue: const Constant(false),
+      );
+  static const VerificationMeta _weeklyReminderWeekdayMeta =
+      const VerificationMeta('weeklyReminderWeekday');
+  @override
+  late final GeneratedColumn<int> weeklyReminderWeekday = GeneratedColumn<int>(
+    'weekly_reminder_weekday',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(1),
+  );
+  static const VerificationMeta _weeklyReminderHourMeta =
+      const VerificationMeta('weeklyReminderHour');
+  @override
+  late final GeneratedColumn<int> weeklyReminderHour = GeneratedColumn<int>(
+    'weekly_reminder_hour',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(10),
+  );
+  static const VerificationMeta _weeklyReminderMinuteMeta =
+      const VerificationMeta('weeklyReminderMinute');
+  @override
+  late final GeneratedColumn<int> weeklyReminderMinute = GeneratedColumn<int>(
+    'weekly_reminder_minute',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _hideNotificationDetailsMeta =
+      const VerificationMeta('hideNotificationDetails');
+  @override
+  late final GeneratedColumn<bool> hideNotificationDetails =
+      GeneratedColumn<bool>(
+        'hide_notification_details',
+        aliasedName,
+        false,
+        type: DriftSqlType.bool,
+        requiredDuringInsert: false,
+        defaultConstraints: GeneratedColumn.constraintIsAlways(
+          'CHECK ("hide_notification_details" IN (0, 1))',
+        ),
+        defaultValue: const Constant(true),
+      );
+  static const VerificationMeta _appLockEnabledMeta = const VerificationMeta(
+    'appLockEnabled',
+  );
+  @override
+  late final GeneratedColumn<bool> appLockEnabled = GeneratedColumn<bool>(
+    'app_lock_enabled',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("app_lock_enabled" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _biometricEnabledMeta = const VerificationMeta(
+    'biometricEnabled',
+  );
+  @override
+  late final GeneratedColumn<bool> biometricEnabled = GeneratedColumn<bool>(
+    'biometric_enabled',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("biometric_enabled" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -87,6 +217,16 @@ class $AppSettingsTableTable extends AppSettingsTable
     onboardingCompleted,
     currentStep,
     partialData,
+    moodReminderEnabled,
+    moodReminderHour,
+    moodReminderMinute,
+    weeklyReminderEnabled,
+    weeklyReminderWeekday,
+    weeklyReminderHour,
+    weeklyReminderMinute,
+    hideNotificationDetails,
+    appLockEnabled,
+    biometricEnabled,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -145,6 +285,96 @@ class $AppSettingsTableTable extends AppSettingsTable
         ),
       );
     }
+    if (data.containsKey('mood_reminder_enabled')) {
+      context.handle(
+        _moodReminderEnabledMeta,
+        moodReminderEnabled.isAcceptableOrUnknown(
+          data['mood_reminder_enabled']!,
+          _moodReminderEnabledMeta,
+        ),
+      );
+    }
+    if (data.containsKey('mood_reminder_hour')) {
+      context.handle(
+        _moodReminderHourMeta,
+        moodReminderHour.isAcceptableOrUnknown(
+          data['mood_reminder_hour']!,
+          _moodReminderHourMeta,
+        ),
+      );
+    }
+    if (data.containsKey('mood_reminder_minute')) {
+      context.handle(
+        _moodReminderMinuteMeta,
+        moodReminderMinute.isAcceptableOrUnknown(
+          data['mood_reminder_minute']!,
+          _moodReminderMinuteMeta,
+        ),
+      );
+    }
+    if (data.containsKey('weekly_reminder_enabled')) {
+      context.handle(
+        _weeklyReminderEnabledMeta,
+        weeklyReminderEnabled.isAcceptableOrUnknown(
+          data['weekly_reminder_enabled']!,
+          _weeklyReminderEnabledMeta,
+        ),
+      );
+    }
+    if (data.containsKey('weekly_reminder_weekday')) {
+      context.handle(
+        _weeklyReminderWeekdayMeta,
+        weeklyReminderWeekday.isAcceptableOrUnknown(
+          data['weekly_reminder_weekday']!,
+          _weeklyReminderWeekdayMeta,
+        ),
+      );
+    }
+    if (data.containsKey('weekly_reminder_hour')) {
+      context.handle(
+        _weeklyReminderHourMeta,
+        weeklyReminderHour.isAcceptableOrUnknown(
+          data['weekly_reminder_hour']!,
+          _weeklyReminderHourMeta,
+        ),
+      );
+    }
+    if (data.containsKey('weekly_reminder_minute')) {
+      context.handle(
+        _weeklyReminderMinuteMeta,
+        weeklyReminderMinute.isAcceptableOrUnknown(
+          data['weekly_reminder_minute']!,
+          _weeklyReminderMinuteMeta,
+        ),
+      );
+    }
+    if (data.containsKey('hide_notification_details')) {
+      context.handle(
+        _hideNotificationDetailsMeta,
+        hideNotificationDetails.isAcceptableOrUnknown(
+          data['hide_notification_details']!,
+          _hideNotificationDetailsMeta,
+        ),
+      );
+    }
+    if (data.containsKey('app_lock_enabled')) {
+      context.handle(
+        _appLockEnabledMeta,
+        appLockEnabled.isAcceptableOrUnknown(
+          data['app_lock_enabled']!,
+          _appLockEnabledMeta,
+        ),
+      );
+    }
+    if (data.containsKey('biometric_enabled')) {
+      context.handle(
+        _biometricEnabledMeta,
+        biometricEnabled.isAcceptableOrUnknown(
+          data['biometric_enabled']!,
+          _biometricEnabledMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -178,6 +408,46 @@ class $AppSettingsTableTable extends AppSettingsTable
         DriftSqlType.string,
         data['${effectivePrefix}partial_data'],
       ),
+      moodReminderEnabled: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}mood_reminder_enabled'],
+      )!,
+      moodReminderHour: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}mood_reminder_hour'],
+      )!,
+      moodReminderMinute: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}mood_reminder_minute'],
+      )!,
+      weeklyReminderEnabled: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}weekly_reminder_enabled'],
+      )!,
+      weeklyReminderWeekday: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}weekly_reminder_weekday'],
+      )!,
+      weeklyReminderHour: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}weekly_reminder_hour'],
+      )!,
+      weeklyReminderMinute: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}weekly_reminder_minute'],
+      )!,
+      hideNotificationDetails: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}hide_notification_details'],
+      )!,
+      appLockEnabled: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}app_lock_enabled'],
+      )!,
+      biometricEnabled: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}biometric_enabled'],
+      )!,
     );
   }
 
@@ -195,6 +465,16 @@ class AppSettingsTableData extends DataClass
   final bool onboardingCompleted;
   final int currentStep;
   final String? partialData;
+  final bool moodReminderEnabled;
+  final int moodReminderHour;
+  final int moodReminderMinute;
+  final bool weeklyReminderEnabled;
+  final int weeklyReminderWeekday;
+  final int weeklyReminderHour;
+  final int weeklyReminderMinute;
+  final bool hideNotificationDetails;
+  final bool appLockEnabled;
+  final bool biometricEnabled;
   const AppSettingsTableData({
     required this.id,
     required this.themeMode,
@@ -202,6 +482,16 @@ class AppSettingsTableData extends DataClass
     required this.onboardingCompleted,
     required this.currentStep,
     this.partialData,
+    required this.moodReminderEnabled,
+    required this.moodReminderHour,
+    required this.moodReminderMinute,
+    required this.weeklyReminderEnabled,
+    required this.weeklyReminderWeekday,
+    required this.weeklyReminderHour,
+    required this.weeklyReminderMinute,
+    required this.hideNotificationDetails,
+    required this.appLockEnabled,
+    required this.biometricEnabled,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -214,6 +504,16 @@ class AppSettingsTableData extends DataClass
     if (!nullToAbsent || partialData != null) {
       map['partial_data'] = Variable<String>(partialData);
     }
+    map['mood_reminder_enabled'] = Variable<bool>(moodReminderEnabled);
+    map['mood_reminder_hour'] = Variable<int>(moodReminderHour);
+    map['mood_reminder_minute'] = Variable<int>(moodReminderMinute);
+    map['weekly_reminder_enabled'] = Variable<bool>(weeklyReminderEnabled);
+    map['weekly_reminder_weekday'] = Variable<int>(weeklyReminderWeekday);
+    map['weekly_reminder_hour'] = Variable<int>(weeklyReminderHour);
+    map['weekly_reminder_minute'] = Variable<int>(weeklyReminderMinute);
+    map['hide_notification_details'] = Variable<bool>(hideNotificationDetails);
+    map['app_lock_enabled'] = Variable<bool>(appLockEnabled);
+    map['biometric_enabled'] = Variable<bool>(biometricEnabled);
     return map;
   }
 
@@ -227,6 +527,16 @@ class AppSettingsTableData extends DataClass
       partialData: partialData == null && nullToAbsent
           ? const Value.absent()
           : Value(partialData),
+      moodReminderEnabled: Value(moodReminderEnabled),
+      moodReminderHour: Value(moodReminderHour),
+      moodReminderMinute: Value(moodReminderMinute),
+      weeklyReminderEnabled: Value(weeklyReminderEnabled),
+      weeklyReminderWeekday: Value(weeklyReminderWeekday),
+      weeklyReminderHour: Value(weeklyReminderHour),
+      weeklyReminderMinute: Value(weeklyReminderMinute),
+      hideNotificationDetails: Value(hideNotificationDetails),
+      appLockEnabled: Value(appLockEnabled),
+      biometricEnabled: Value(biometricEnabled),
     );
   }
 
@@ -244,6 +554,26 @@ class AppSettingsTableData extends DataClass
       ),
       currentStep: serializer.fromJson<int>(json['currentStep']),
       partialData: serializer.fromJson<String?>(json['partialData']),
+      moodReminderEnabled: serializer.fromJson<bool>(
+        json['moodReminderEnabled'],
+      ),
+      moodReminderHour: serializer.fromJson<int>(json['moodReminderHour']),
+      moodReminderMinute: serializer.fromJson<int>(json['moodReminderMinute']),
+      weeklyReminderEnabled: serializer.fromJson<bool>(
+        json['weeklyReminderEnabled'],
+      ),
+      weeklyReminderWeekday: serializer.fromJson<int>(
+        json['weeklyReminderWeekday'],
+      ),
+      weeklyReminderHour: serializer.fromJson<int>(json['weeklyReminderHour']),
+      weeklyReminderMinute: serializer.fromJson<int>(
+        json['weeklyReminderMinute'],
+      ),
+      hideNotificationDetails: serializer.fromJson<bool>(
+        json['hideNotificationDetails'],
+      ),
+      appLockEnabled: serializer.fromJson<bool>(json['appLockEnabled']),
+      biometricEnabled: serializer.fromJson<bool>(json['biometricEnabled']),
     );
   }
   @override
@@ -256,6 +586,18 @@ class AppSettingsTableData extends DataClass
       'onboardingCompleted': serializer.toJson<bool>(onboardingCompleted),
       'currentStep': serializer.toJson<int>(currentStep),
       'partialData': serializer.toJson<String?>(partialData),
+      'moodReminderEnabled': serializer.toJson<bool>(moodReminderEnabled),
+      'moodReminderHour': serializer.toJson<int>(moodReminderHour),
+      'moodReminderMinute': serializer.toJson<int>(moodReminderMinute),
+      'weeklyReminderEnabled': serializer.toJson<bool>(weeklyReminderEnabled),
+      'weeklyReminderWeekday': serializer.toJson<int>(weeklyReminderWeekday),
+      'weeklyReminderHour': serializer.toJson<int>(weeklyReminderHour),
+      'weeklyReminderMinute': serializer.toJson<int>(weeklyReminderMinute),
+      'hideNotificationDetails': serializer.toJson<bool>(
+        hideNotificationDetails,
+      ),
+      'appLockEnabled': serializer.toJson<bool>(appLockEnabled),
+      'biometricEnabled': serializer.toJson<bool>(biometricEnabled),
     };
   }
 
@@ -266,6 +608,16 @@ class AppSettingsTableData extends DataClass
     bool? onboardingCompleted,
     int? currentStep,
     Value<String?> partialData = const Value.absent(),
+    bool? moodReminderEnabled,
+    int? moodReminderHour,
+    int? moodReminderMinute,
+    bool? weeklyReminderEnabled,
+    int? weeklyReminderWeekday,
+    int? weeklyReminderHour,
+    int? weeklyReminderMinute,
+    bool? hideNotificationDetails,
+    bool? appLockEnabled,
+    bool? biometricEnabled,
   }) => AppSettingsTableData(
     id: id ?? this.id,
     themeMode: themeMode ?? this.themeMode,
@@ -273,6 +625,17 @@ class AppSettingsTableData extends DataClass
     onboardingCompleted: onboardingCompleted ?? this.onboardingCompleted,
     currentStep: currentStep ?? this.currentStep,
     partialData: partialData.present ? partialData.value : this.partialData,
+    moodReminderEnabled: moodReminderEnabled ?? this.moodReminderEnabled,
+    moodReminderHour: moodReminderHour ?? this.moodReminderHour,
+    moodReminderMinute: moodReminderMinute ?? this.moodReminderMinute,
+    weeklyReminderEnabled: weeklyReminderEnabled ?? this.weeklyReminderEnabled,
+    weeklyReminderWeekday: weeklyReminderWeekday ?? this.weeklyReminderWeekday,
+    weeklyReminderHour: weeklyReminderHour ?? this.weeklyReminderHour,
+    weeklyReminderMinute: weeklyReminderMinute ?? this.weeklyReminderMinute,
+    hideNotificationDetails:
+        hideNotificationDetails ?? this.hideNotificationDetails,
+    appLockEnabled: appLockEnabled ?? this.appLockEnabled,
+    biometricEnabled: biometricEnabled ?? this.biometricEnabled,
   );
   AppSettingsTableData copyWithCompanion(AppSettingsTableCompanion data) {
     return AppSettingsTableData(
@@ -290,6 +653,36 @@ class AppSettingsTableData extends DataClass
       partialData: data.partialData.present
           ? data.partialData.value
           : this.partialData,
+      moodReminderEnabled: data.moodReminderEnabled.present
+          ? data.moodReminderEnabled.value
+          : this.moodReminderEnabled,
+      moodReminderHour: data.moodReminderHour.present
+          ? data.moodReminderHour.value
+          : this.moodReminderHour,
+      moodReminderMinute: data.moodReminderMinute.present
+          ? data.moodReminderMinute.value
+          : this.moodReminderMinute,
+      weeklyReminderEnabled: data.weeklyReminderEnabled.present
+          ? data.weeklyReminderEnabled.value
+          : this.weeklyReminderEnabled,
+      weeklyReminderWeekday: data.weeklyReminderWeekday.present
+          ? data.weeklyReminderWeekday.value
+          : this.weeklyReminderWeekday,
+      weeklyReminderHour: data.weeklyReminderHour.present
+          ? data.weeklyReminderHour.value
+          : this.weeklyReminderHour,
+      weeklyReminderMinute: data.weeklyReminderMinute.present
+          ? data.weeklyReminderMinute.value
+          : this.weeklyReminderMinute,
+      hideNotificationDetails: data.hideNotificationDetails.present
+          ? data.hideNotificationDetails.value
+          : this.hideNotificationDetails,
+      appLockEnabled: data.appLockEnabled.present
+          ? data.appLockEnabled.value
+          : this.appLockEnabled,
+      biometricEnabled: data.biometricEnabled.present
+          ? data.biometricEnabled.value
+          : this.biometricEnabled,
     );
   }
 
@@ -301,7 +694,17 @@ class AppSettingsTableData extends DataClass
           ..write('languageCode: $languageCode, ')
           ..write('onboardingCompleted: $onboardingCompleted, ')
           ..write('currentStep: $currentStep, ')
-          ..write('partialData: $partialData')
+          ..write('partialData: $partialData, ')
+          ..write('moodReminderEnabled: $moodReminderEnabled, ')
+          ..write('moodReminderHour: $moodReminderHour, ')
+          ..write('moodReminderMinute: $moodReminderMinute, ')
+          ..write('weeklyReminderEnabled: $weeklyReminderEnabled, ')
+          ..write('weeklyReminderWeekday: $weeklyReminderWeekday, ')
+          ..write('weeklyReminderHour: $weeklyReminderHour, ')
+          ..write('weeklyReminderMinute: $weeklyReminderMinute, ')
+          ..write('hideNotificationDetails: $hideNotificationDetails, ')
+          ..write('appLockEnabled: $appLockEnabled, ')
+          ..write('biometricEnabled: $biometricEnabled')
           ..write(')'))
         .toString();
   }
@@ -314,6 +717,16 @@ class AppSettingsTableData extends DataClass
     onboardingCompleted,
     currentStep,
     partialData,
+    moodReminderEnabled,
+    moodReminderHour,
+    moodReminderMinute,
+    weeklyReminderEnabled,
+    weeklyReminderWeekday,
+    weeklyReminderHour,
+    weeklyReminderMinute,
+    hideNotificationDetails,
+    appLockEnabled,
+    biometricEnabled,
   );
   @override
   bool operator ==(Object other) =>
@@ -324,7 +737,17 @@ class AppSettingsTableData extends DataClass
           other.languageCode == this.languageCode &&
           other.onboardingCompleted == this.onboardingCompleted &&
           other.currentStep == this.currentStep &&
-          other.partialData == this.partialData);
+          other.partialData == this.partialData &&
+          other.moodReminderEnabled == this.moodReminderEnabled &&
+          other.moodReminderHour == this.moodReminderHour &&
+          other.moodReminderMinute == this.moodReminderMinute &&
+          other.weeklyReminderEnabled == this.weeklyReminderEnabled &&
+          other.weeklyReminderWeekday == this.weeklyReminderWeekday &&
+          other.weeklyReminderHour == this.weeklyReminderHour &&
+          other.weeklyReminderMinute == this.weeklyReminderMinute &&
+          other.hideNotificationDetails == this.hideNotificationDetails &&
+          other.appLockEnabled == this.appLockEnabled &&
+          other.biometricEnabled == this.biometricEnabled);
 }
 
 class AppSettingsTableCompanion extends UpdateCompanion<AppSettingsTableData> {
@@ -334,6 +757,16 @@ class AppSettingsTableCompanion extends UpdateCompanion<AppSettingsTableData> {
   final Value<bool> onboardingCompleted;
   final Value<int> currentStep;
   final Value<String?> partialData;
+  final Value<bool> moodReminderEnabled;
+  final Value<int> moodReminderHour;
+  final Value<int> moodReminderMinute;
+  final Value<bool> weeklyReminderEnabled;
+  final Value<int> weeklyReminderWeekday;
+  final Value<int> weeklyReminderHour;
+  final Value<int> weeklyReminderMinute;
+  final Value<bool> hideNotificationDetails;
+  final Value<bool> appLockEnabled;
+  final Value<bool> biometricEnabled;
   const AppSettingsTableCompanion({
     this.id = const Value.absent(),
     this.themeMode = const Value.absent(),
@@ -341,6 +774,16 @@ class AppSettingsTableCompanion extends UpdateCompanion<AppSettingsTableData> {
     this.onboardingCompleted = const Value.absent(),
     this.currentStep = const Value.absent(),
     this.partialData = const Value.absent(),
+    this.moodReminderEnabled = const Value.absent(),
+    this.moodReminderHour = const Value.absent(),
+    this.moodReminderMinute = const Value.absent(),
+    this.weeklyReminderEnabled = const Value.absent(),
+    this.weeklyReminderWeekday = const Value.absent(),
+    this.weeklyReminderHour = const Value.absent(),
+    this.weeklyReminderMinute = const Value.absent(),
+    this.hideNotificationDetails = const Value.absent(),
+    this.appLockEnabled = const Value.absent(),
+    this.biometricEnabled = const Value.absent(),
   });
   AppSettingsTableCompanion.insert({
     this.id = const Value.absent(),
@@ -349,6 +792,16 @@ class AppSettingsTableCompanion extends UpdateCompanion<AppSettingsTableData> {
     this.onboardingCompleted = const Value.absent(),
     this.currentStep = const Value.absent(),
     this.partialData = const Value.absent(),
+    this.moodReminderEnabled = const Value.absent(),
+    this.moodReminderHour = const Value.absent(),
+    this.moodReminderMinute = const Value.absent(),
+    this.weeklyReminderEnabled = const Value.absent(),
+    this.weeklyReminderWeekday = const Value.absent(),
+    this.weeklyReminderHour = const Value.absent(),
+    this.weeklyReminderMinute = const Value.absent(),
+    this.hideNotificationDetails = const Value.absent(),
+    this.appLockEnabled = const Value.absent(),
+    this.biometricEnabled = const Value.absent(),
   });
   static Insertable<AppSettingsTableData> custom({
     Expression<int>? id,
@@ -357,6 +810,16 @@ class AppSettingsTableCompanion extends UpdateCompanion<AppSettingsTableData> {
     Expression<bool>? onboardingCompleted,
     Expression<int>? currentStep,
     Expression<String>? partialData,
+    Expression<bool>? moodReminderEnabled,
+    Expression<int>? moodReminderHour,
+    Expression<int>? moodReminderMinute,
+    Expression<bool>? weeklyReminderEnabled,
+    Expression<int>? weeklyReminderWeekday,
+    Expression<int>? weeklyReminderHour,
+    Expression<int>? weeklyReminderMinute,
+    Expression<bool>? hideNotificationDetails,
+    Expression<bool>? appLockEnabled,
+    Expression<bool>? biometricEnabled,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -366,6 +829,23 @@ class AppSettingsTableCompanion extends UpdateCompanion<AppSettingsTableData> {
         'onboarding_completed': onboardingCompleted,
       if (currentStep != null) 'current_step': currentStep,
       if (partialData != null) 'partial_data': partialData,
+      if (moodReminderEnabled != null)
+        'mood_reminder_enabled': moodReminderEnabled,
+      if (moodReminderHour != null) 'mood_reminder_hour': moodReminderHour,
+      if (moodReminderMinute != null)
+        'mood_reminder_minute': moodReminderMinute,
+      if (weeklyReminderEnabled != null)
+        'weekly_reminder_enabled': weeklyReminderEnabled,
+      if (weeklyReminderWeekday != null)
+        'weekly_reminder_weekday': weeklyReminderWeekday,
+      if (weeklyReminderHour != null)
+        'weekly_reminder_hour': weeklyReminderHour,
+      if (weeklyReminderMinute != null)
+        'weekly_reminder_minute': weeklyReminderMinute,
+      if (hideNotificationDetails != null)
+        'hide_notification_details': hideNotificationDetails,
+      if (appLockEnabled != null) 'app_lock_enabled': appLockEnabled,
+      if (biometricEnabled != null) 'biometric_enabled': biometricEnabled,
     });
   }
 
@@ -376,6 +856,16 @@ class AppSettingsTableCompanion extends UpdateCompanion<AppSettingsTableData> {
     Value<bool>? onboardingCompleted,
     Value<int>? currentStep,
     Value<String?>? partialData,
+    Value<bool>? moodReminderEnabled,
+    Value<int>? moodReminderHour,
+    Value<int>? moodReminderMinute,
+    Value<bool>? weeklyReminderEnabled,
+    Value<int>? weeklyReminderWeekday,
+    Value<int>? weeklyReminderHour,
+    Value<int>? weeklyReminderMinute,
+    Value<bool>? hideNotificationDetails,
+    Value<bool>? appLockEnabled,
+    Value<bool>? biometricEnabled,
   }) {
     return AppSettingsTableCompanion(
       id: id ?? this.id,
@@ -384,6 +874,19 @@ class AppSettingsTableCompanion extends UpdateCompanion<AppSettingsTableData> {
       onboardingCompleted: onboardingCompleted ?? this.onboardingCompleted,
       currentStep: currentStep ?? this.currentStep,
       partialData: partialData ?? this.partialData,
+      moodReminderEnabled: moodReminderEnabled ?? this.moodReminderEnabled,
+      moodReminderHour: moodReminderHour ?? this.moodReminderHour,
+      moodReminderMinute: moodReminderMinute ?? this.moodReminderMinute,
+      weeklyReminderEnabled:
+          weeklyReminderEnabled ?? this.weeklyReminderEnabled,
+      weeklyReminderWeekday:
+          weeklyReminderWeekday ?? this.weeklyReminderWeekday,
+      weeklyReminderHour: weeklyReminderHour ?? this.weeklyReminderHour,
+      weeklyReminderMinute: weeklyReminderMinute ?? this.weeklyReminderMinute,
+      hideNotificationDetails:
+          hideNotificationDetails ?? this.hideNotificationDetails,
+      appLockEnabled: appLockEnabled ?? this.appLockEnabled,
+      biometricEnabled: biometricEnabled ?? this.biometricEnabled,
     );
   }
 
@@ -408,6 +911,42 @@ class AppSettingsTableCompanion extends UpdateCompanion<AppSettingsTableData> {
     if (partialData.present) {
       map['partial_data'] = Variable<String>(partialData.value);
     }
+    if (moodReminderEnabled.present) {
+      map['mood_reminder_enabled'] = Variable<bool>(moodReminderEnabled.value);
+    }
+    if (moodReminderHour.present) {
+      map['mood_reminder_hour'] = Variable<int>(moodReminderHour.value);
+    }
+    if (moodReminderMinute.present) {
+      map['mood_reminder_minute'] = Variable<int>(moodReminderMinute.value);
+    }
+    if (weeklyReminderEnabled.present) {
+      map['weekly_reminder_enabled'] = Variable<bool>(
+        weeklyReminderEnabled.value,
+      );
+    }
+    if (weeklyReminderWeekday.present) {
+      map['weekly_reminder_weekday'] = Variable<int>(
+        weeklyReminderWeekday.value,
+      );
+    }
+    if (weeklyReminderHour.present) {
+      map['weekly_reminder_hour'] = Variable<int>(weeklyReminderHour.value);
+    }
+    if (weeklyReminderMinute.present) {
+      map['weekly_reminder_minute'] = Variable<int>(weeklyReminderMinute.value);
+    }
+    if (hideNotificationDetails.present) {
+      map['hide_notification_details'] = Variable<bool>(
+        hideNotificationDetails.value,
+      );
+    }
+    if (appLockEnabled.present) {
+      map['app_lock_enabled'] = Variable<bool>(appLockEnabled.value);
+    }
+    if (biometricEnabled.present) {
+      map['biometric_enabled'] = Variable<bool>(biometricEnabled.value);
+    }
     return map;
   }
 
@@ -419,7 +958,17 @@ class AppSettingsTableCompanion extends UpdateCompanion<AppSettingsTableData> {
           ..write('languageCode: $languageCode, ')
           ..write('onboardingCompleted: $onboardingCompleted, ')
           ..write('currentStep: $currentStep, ')
-          ..write('partialData: $partialData')
+          ..write('partialData: $partialData, ')
+          ..write('moodReminderEnabled: $moodReminderEnabled, ')
+          ..write('moodReminderHour: $moodReminderHour, ')
+          ..write('moodReminderMinute: $moodReminderMinute, ')
+          ..write('weeklyReminderEnabled: $weeklyReminderEnabled, ')
+          ..write('weeklyReminderWeekday: $weeklyReminderWeekday, ')
+          ..write('weeklyReminderHour: $weeklyReminderHour, ')
+          ..write('weeklyReminderMinute: $weeklyReminderMinute, ')
+          ..write('hideNotificationDetails: $hideNotificationDetails, ')
+          ..write('appLockEnabled: $appLockEnabled, ')
+          ..write('biometricEnabled: $biometricEnabled')
           ..write(')'))
         .toString();
   }
@@ -8767,6 +9316,16 @@ typedef $$AppSettingsTableTableCreateCompanionBuilder =
       Value<bool> onboardingCompleted,
       Value<int> currentStep,
       Value<String?> partialData,
+      Value<bool> moodReminderEnabled,
+      Value<int> moodReminderHour,
+      Value<int> moodReminderMinute,
+      Value<bool> weeklyReminderEnabled,
+      Value<int> weeklyReminderWeekday,
+      Value<int> weeklyReminderHour,
+      Value<int> weeklyReminderMinute,
+      Value<bool> hideNotificationDetails,
+      Value<bool> appLockEnabled,
+      Value<bool> biometricEnabled,
     });
 typedef $$AppSettingsTableTableUpdateCompanionBuilder =
     AppSettingsTableCompanion Function({
@@ -8776,6 +9335,16 @@ typedef $$AppSettingsTableTableUpdateCompanionBuilder =
       Value<bool> onboardingCompleted,
       Value<int> currentStep,
       Value<String?> partialData,
+      Value<bool> moodReminderEnabled,
+      Value<int> moodReminderHour,
+      Value<int> moodReminderMinute,
+      Value<bool> weeklyReminderEnabled,
+      Value<int> weeklyReminderWeekday,
+      Value<int> weeklyReminderHour,
+      Value<int> weeklyReminderMinute,
+      Value<bool> hideNotificationDetails,
+      Value<bool> appLockEnabled,
+      Value<bool> biometricEnabled,
     });
 
 class $$AppSettingsTableTableFilterComposer
@@ -8814,6 +9383,56 @@ class $$AppSettingsTableTableFilterComposer
 
   ColumnFilters<String> get partialData => $composableBuilder(
     column: $table.partialData,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get moodReminderEnabled => $composableBuilder(
+    column: $table.moodReminderEnabled,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get moodReminderHour => $composableBuilder(
+    column: $table.moodReminderHour,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get moodReminderMinute => $composableBuilder(
+    column: $table.moodReminderMinute,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get weeklyReminderEnabled => $composableBuilder(
+    column: $table.weeklyReminderEnabled,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get weeklyReminderWeekday => $composableBuilder(
+    column: $table.weeklyReminderWeekday,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get weeklyReminderHour => $composableBuilder(
+    column: $table.weeklyReminderHour,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get weeklyReminderMinute => $composableBuilder(
+    column: $table.weeklyReminderMinute,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get hideNotificationDetails => $composableBuilder(
+    column: $table.hideNotificationDetails,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get appLockEnabled => $composableBuilder(
+    column: $table.appLockEnabled,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get biometricEnabled => $composableBuilder(
+    column: $table.biometricEnabled,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -8856,6 +9475,56 @@ class $$AppSettingsTableTableOrderingComposer
     column: $table.partialData,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<bool> get moodReminderEnabled => $composableBuilder(
+    column: $table.moodReminderEnabled,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get moodReminderHour => $composableBuilder(
+    column: $table.moodReminderHour,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get moodReminderMinute => $composableBuilder(
+    column: $table.moodReminderMinute,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get weeklyReminderEnabled => $composableBuilder(
+    column: $table.weeklyReminderEnabled,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get weeklyReminderWeekday => $composableBuilder(
+    column: $table.weeklyReminderWeekday,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get weeklyReminderHour => $composableBuilder(
+    column: $table.weeklyReminderHour,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get weeklyReminderMinute => $composableBuilder(
+    column: $table.weeklyReminderMinute,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get hideNotificationDetails => $composableBuilder(
+    column: $table.hideNotificationDetails,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get appLockEnabled => $composableBuilder(
+    column: $table.appLockEnabled,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get biometricEnabled => $composableBuilder(
+    column: $table.biometricEnabled,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$AppSettingsTableTableAnnotationComposer
@@ -8890,6 +9559,56 @@ class $$AppSettingsTableTableAnnotationComposer
 
   GeneratedColumn<String> get partialData => $composableBuilder(
     column: $table.partialData,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get moodReminderEnabled => $composableBuilder(
+    column: $table.moodReminderEnabled,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get moodReminderHour => $composableBuilder(
+    column: $table.moodReminderHour,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get moodReminderMinute => $composableBuilder(
+    column: $table.moodReminderMinute,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get weeklyReminderEnabled => $composableBuilder(
+    column: $table.weeklyReminderEnabled,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get weeklyReminderWeekday => $composableBuilder(
+    column: $table.weeklyReminderWeekday,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get weeklyReminderHour => $composableBuilder(
+    column: $table.weeklyReminderHour,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get weeklyReminderMinute => $composableBuilder(
+    column: $table.weeklyReminderMinute,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get hideNotificationDetails => $composableBuilder(
+    column: $table.hideNotificationDetails,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get appLockEnabled => $composableBuilder(
+    column: $table.appLockEnabled,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get biometricEnabled => $composableBuilder(
+    column: $table.biometricEnabled,
     builder: (column) => column,
   );
 }
@@ -8937,6 +9656,16 @@ class $$AppSettingsTableTableTableManager
                 Value<bool> onboardingCompleted = const Value.absent(),
                 Value<int> currentStep = const Value.absent(),
                 Value<String?> partialData = const Value.absent(),
+                Value<bool> moodReminderEnabled = const Value.absent(),
+                Value<int> moodReminderHour = const Value.absent(),
+                Value<int> moodReminderMinute = const Value.absent(),
+                Value<bool> weeklyReminderEnabled = const Value.absent(),
+                Value<int> weeklyReminderWeekday = const Value.absent(),
+                Value<int> weeklyReminderHour = const Value.absent(),
+                Value<int> weeklyReminderMinute = const Value.absent(),
+                Value<bool> hideNotificationDetails = const Value.absent(),
+                Value<bool> appLockEnabled = const Value.absent(),
+                Value<bool> biometricEnabled = const Value.absent(),
               }) => AppSettingsTableCompanion(
                 id: id,
                 themeMode: themeMode,
@@ -8944,6 +9673,16 @@ class $$AppSettingsTableTableTableManager
                 onboardingCompleted: onboardingCompleted,
                 currentStep: currentStep,
                 partialData: partialData,
+                moodReminderEnabled: moodReminderEnabled,
+                moodReminderHour: moodReminderHour,
+                moodReminderMinute: moodReminderMinute,
+                weeklyReminderEnabled: weeklyReminderEnabled,
+                weeklyReminderWeekday: weeklyReminderWeekday,
+                weeklyReminderHour: weeklyReminderHour,
+                weeklyReminderMinute: weeklyReminderMinute,
+                hideNotificationDetails: hideNotificationDetails,
+                appLockEnabled: appLockEnabled,
+                biometricEnabled: biometricEnabled,
               ),
           createCompanionCallback:
               ({
@@ -8953,6 +9692,16 @@ class $$AppSettingsTableTableTableManager
                 Value<bool> onboardingCompleted = const Value.absent(),
                 Value<int> currentStep = const Value.absent(),
                 Value<String?> partialData = const Value.absent(),
+                Value<bool> moodReminderEnabled = const Value.absent(),
+                Value<int> moodReminderHour = const Value.absent(),
+                Value<int> moodReminderMinute = const Value.absent(),
+                Value<bool> weeklyReminderEnabled = const Value.absent(),
+                Value<int> weeklyReminderWeekday = const Value.absent(),
+                Value<int> weeklyReminderHour = const Value.absent(),
+                Value<int> weeklyReminderMinute = const Value.absent(),
+                Value<bool> hideNotificationDetails = const Value.absent(),
+                Value<bool> appLockEnabled = const Value.absent(),
+                Value<bool> biometricEnabled = const Value.absent(),
               }) => AppSettingsTableCompanion.insert(
                 id: id,
                 themeMode: themeMode,
@@ -8960,6 +9709,16 @@ class $$AppSettingsTableTableTableManager
                 onboardingCompleted: onboardingCompleted,
                 currentStep: currentStep,
                 partialData: partialData,
+                moodReminderEnabled: moodReminderEnabled,
+                moodReminderHour: moodReminderHour,
+                moodReminderMinute: moodReminderMinute,
+                weeklyReminderEnabled: weeklyReminderEnabled,
+                weeklyReminderWeekday: weeklyReminderWeekday,
+                weeklyReminderHour: weeklyReminderHour,
+                weeklyReminderMinute: weeklyReminderMinute,
+                hideNotificationDetails: hideNotificationDetails,
+                appLockEnabled: appLockEnabled,
+                biometricEnabled: biometricEnabled,
               ),
           withReferenceMapper: (p0) => p0
               .map(

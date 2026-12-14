@@ -126,7 +126,7 @@ final class UserProfileProvider
   }
 }
 
-String _$userProfileHash() => r'6ae5e223b7607e518c48be72a88bc6b766138d45';
+String _$userProfileHash() => r'eda624b405b10412db78622c7613aae6bf23da66';
 
 /// Ensures a local profile exists before Home or Profile watches it.
 ///

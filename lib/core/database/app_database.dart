@@ -92,7 +92,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? _openConnection());
 
   @override
-  int get schemaVersion => 15;
+  int get schemaVersion => 16;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -179,6 +179,39 @@ class AppDatabase extends _$AppDatabase {
       }
       if (from < 15) {
         await m.addColumn(appSettingsTable, appSettingsTable.languageCode);
+      }
+      if (from < 16) {
+        await m.addColumn(
+          appSettingsTable,
+          appSettingsTable.moodReminderEnabled,
+        );
+        await m.addColumn(appSettingsTable, appSettingsTable.moodReminderHour);
+        await m.addColumn(
+          appSettingsTable,
+          appSettingsTable.moodReminderMinute,
+        );
+        await m.addColumn(
+          appSettingsTable,
+          appSettingsTable.weeklyReminderEnabled,
+        );
+        await m.addColumn(
+          appSettingsTable,
+          appSettingsTable.weeklyReminderWeekday,
+        );
+        await m.addColumn(
+          appSettingsTable,
+          appSettingsTable.weeklyReminderHour,
+        );
+        await m.addColumn(
+          appSettingsTable,
+          appSettingsTable.weeklyReminderMinute,
+        );
+        await m.addColumn(
+          appSettingsTable,
+          appSettingsTable.hideNotificationDetails,
+        );
+        await m.addColumn(appSettingsTable, appSettingsTable.appLockEnabled);
+        await m.addColumn(appSettingsTable, appSettingsTable.biometricEnabled);
       }
     },
     beforeOpen: (details) async {
