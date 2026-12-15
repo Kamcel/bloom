@@ -1,3 +1,4 @@
+
 import 'dart:async';
 
 import 'package:bloom/features/tools/safety_circle/data/services/hospital_finder_service.dart';
@@ -50,12 +51,14 @@ class HospitalFinderController extends _$HospitalFinderController {
 
   Future<void> searchNearMe() {
     return _run(() async {
-      final here = await _getCurrentPosition();
+      final position = await _getCurrentPosition();
       final service = ref.read(hospitalFinderServiceProvider);
+
       final results = await service.searchNear(
-        latitude: here.latitude,
-        longitude: here.longitude,
+        latitude: position.latitude,
+        longitude: position.longitude,
       );
+
       return HospitalSearchLoaded(
         results: results,
         areaLabel: 'near you',
@@ -67,15 +70,23 @@ class HospitalFinderController extends _$HospitalFinderController {
 
   Future<void> searchPlace(String query) {
     final trimmed = query.trim();
-    if (trimmed.isEmpty) return Future.value();
+
+    if (trimmed.isEmpty) {
+      state = const HospitalSearchFailed(
+        HospitalSearchFailure.placeNotFound,
+      );
+      return Future.value();
+    }
 
     return _run(() async {
       final service = ref.read(hospitalFinderServiceProvider);
       final place = await service.findPlace(trimmed);
+
       final results = await service.searchNear(
         latitude: place.latitude,
         longitude: place.longitude,
       );
+
       return HospitalSearchLoaded(
         results: results,
         areaLabel: 'near ${place.label}',
@@ -86,82 +97,113 @@ class HospitalFinderController extends _$HospitalFinderController {
   }
 
   Future<Position> _getCurrentPosition() async {
-    final serviceEnabled = await Geolocator.isLocationServiceEnabled();
-    if (!serviceEnabled) {
-      throw const HospitalSearchException(
-        HospitalSearchFailure.locationServiceOff,
-      );
-    }
-
-    var permission = await Geolocator.checkPermission();
-    if (permission == LocationPermission.denied ||
-        permission == LocationPermission.unableToDetermine) {
-      permission = await Geolocator.requestPermission();
-    }
-
-    if (permission == LocationPermission.deniedForever) {
-      throw const HospitalSearchException(
-        HospitalSearchFailure.locationDeniedForever,
-      );
-    }
-
-    if (permission == LocationPermission.denied ||
-        permission == LocationPermission.unableToDetermine) {
-      throw const HospitalSearchException(HospitalSearchFailure.locationDenied);
-    }
-
     try {
+      final serviceEnabled = await Geolocator.isLocationServiceEnabled();
+
+      if (!serviceEnabled) {
+        throw const HospitalSearchException(
+          HospitalSearchFailure.locationServiceOff,
+        );
+      }
+
+      var permission = await Geolocator.checkPermission();
+
+      if (permission == LocationPermission.denied ||
+          permission == LocationPermission.unableToDetermine) {
+        permission = await Geolocator.requestPermission();
+      }
+
+      if (permission == LocationPermission.deniedForever) {
+        throw const HospitalSearchException(
+          HospitalSearchFailure.locationDeniedForever,
+        );
+      }
+
+      if (permission == LocationPermission.denied ||
+          permission == LocationPermission.unableToDetermine) {
+        throw const HospitalSearchException(
+          HospitalSearchFailure.locationDenied,
+        );
+      }
+
+      // A recent last-known position can make the search feel faster.
+      // It is used only if it is reasonably fresh.
+      final lastKnown = await Geolocator.getLastKnownPosition();
+
+      if (lastKnown != null &&
+          DateTime.now().difference(lastKnown.timestamp).inMinutes <= 10) {
+        return lastKnown;
+      }
+
       return await Geolocator.getCurrentPosition(
         locationSettings: const LocationSettings(
           accuracy: LocationAccuracy.high,
-          timeLimit: Duration(seconds: 20),
+          timeLimit: Duration(seconds: 25),
         ),
       );
+    } on HospitalSearchException {
+      rethrow;
     } on LocationServiceDisabledException {
       throw const HospitalSearchException(
         HospitalSearchFailure.locationServiceOff,
       );
     } on PermissionDeniedException {
-      final currentPermission = await Geolocator.checkPermission();
-      if (currentPermission == LocationPermission.deniedForever) {
+      final permission = await Geolocator.checkPermission();
+
+      if (permission == LocationPermission.deniedForever) {
         throw const HospitalSearchException(
           HospitalSearchFailure.locationDeniedForever,
         );
       }
-      throw const HospitalSearchException(HospitalSearchFailure.locationDenied);
+
+      throw const HospitalSearchException(
+        HospitalSearchFailure.locationDenied,
+      );
     } on TimeoutException {
+      throw const HospitalSearchException(
+        HospitalSearchFailure.locationUnavailable,
+      );
+    } catch (error, stackTrace) {
+      _log('Location lookup failed: $error\n$stackTrace');
+
       throw const HospitalSearchException(
         HospitalSearchFailure.locationUnavailable,
       );
     }
   }
 
-  Future<void> _run(Future<HospitalSearchLoaded> Function() search) async {
+  Future<void> _run(
+    Future<HospitalSearchLoaded> Function() search,
+  ) async {
     final request = ++_latestRequest;
-    debugPrint('[FinderCtrl] start req=$request');
     state = const HospitalSearchLoading();
 
     try {
       final loaded = await search();
-      debugPrint(
-        '[FinderCtrl] loaded req=$request count=${loaded.results.length} area=${loaded.areaLabel}',
-      );
-      if (request == _latestRequest) state = loaded;
+
+      if (request == _latestRequest) {
+        state = loaded;
+      }
     } on HospitalSearchException catch (error) {
-      debugPrint('[FinderCtrl] failed req=$request failure=${error.failure}');
+      _log('Search failed: ${error.failure}');
+
       if (request == _latestRequest) {
         state = HospitalSearchFailed(error.failure);
       }
     } catch (error, stackTrace) {
-      debugPrint(
-        '[FinderCtrl] unexpected req=$request error=$error\n$stackTrace',
-      );
-      if (kDebugMode) {
-        debugPrint('[HospitalFinder] unexpected: $error\n$stackTrace');
-      }
+      _log('Unexpected search error: $error\n$stackTrace');
+
       if (request == _latestRequest) {
-        state = const HospitalSearchFailed(HospitalSearchFailure.serviceError);
+        state = const HospitalSearchFailed(
+          HospitalSearchFailure.serviceError,
+        );
       }
+    }
+  }
+
+  static void _log(String message) {
+    if (kDebugMode) {
+      debugPrint('[HospitalFinderController] $message');
     }
   }
 }
