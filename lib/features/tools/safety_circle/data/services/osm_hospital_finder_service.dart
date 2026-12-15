@@ -22,19 +22,30 @@ class OsmHospitalFinderService implements HospitalFinderService {
   final int radiusMeters;
   final String userAgent;
 
-  static const _timeout = Duration(seconds: 25);
-  static const _maxResults = 30;
+  static const Duration _timeout = Duration(seconds: 20);
+  static const int _maxResults = 40;
+
+  static const List<String> _overpassEndpoints = [
+    'overpass-api.de',
+    'overpass.kumi.systems',
+    'overpass.private.coffee',
+  ];
 
   @override
   String get sourceName => 'OpenStreetMap contributors';
 
   void dispose() => _client.close();
 
+  Map<String, String> get _headers => {
+        'User-Agent': userAgent,
+        'Accept': 'application/json',
+      };
+
   @override
   Future<GeoPlace> findPlace(String query) async {
-    final trimmedQuery = query.trim();
+    final trimmed = query.trim();
 
-    if (trimmedQuery.isEmpty) {
+    if (trimmed.isEmpty) {
       throw const HospitalSearchException(
         HospitalSearchFailure.placeNotFound,
       );
@@ -44,55 +55,59 @@ class OsmHospitalFinderService implements HospitalFinderService {
       'nominatim.openstreetmap.org',
       '/search',
       {
-        'q': trimmedQuery,
+        'q': trimmed,
         'format': 'jsonv2',
         'limit': '1',
         'countrycodes': countryCode,
+        'addressdetails': '1',
       },
     );
 
-    debugPrint('[OsmFinder] findPlace query=$trimmedQuery');
+    final response = await _request(() => _client.get(
+          uri,
+          headers: {
+            ..._headers,
+            'Accept-Language': 'en',
+          },
+        ));
 
-    final body = await _send(
-      () => _client.get(
-        uri,
-        headers: {
-          'User-Agent': userAgent,
-          'Accept': 'application/json',
-          'Accept-Language': 'en',
-        },
-      ),
-    );
-
-    final decoded = jsonDecode(body);
+    final decoded = _decode(response);
 
     if (decoded is! List || decoded.isEmpty) {
-      debugPrint('[OsmFinder] findPlace returned no results.');
-
       throw const HospitalSearchException(
         HospitalSearchFailure.placeNotFound,
       );
     }
 
-    final first = decoded.first as Map<String, dynamic>;
+    final first = decoded.first;
+    if (first is! Map) {
+      throw const HospitalSearchException(
+        HospitalSearchFailure.serviceError,
+      );
+    }
 
     final latitude = double.tryParse('${first['lat']}');
     final longitude = double.tryParse('${first['lon']}');
 
-    if (latitude == null || longitude == null) {
-      debugPrint('[OsmFinder] Invalid coordinates in response: $first');
-
+    if (!_validCoordinates(latitude, longitude)) {
       throw const HospitalSearchException(
         HospitalSearchFailure.placeNotFound,
       );
     }
 
-    final name = _text(first['name']);
+    final address = first['address'];
+    final addressMap = address is Map ? address : const <String, dynamic>{};
+
+    final label = _text(first['name']) ??
+        _text(addressMap['town']) ??
+        _text(addressMap['city']) ??
+        _text(addressMap['county']) ??
+        trimmed;
 
     return GeoPlace(
-      label: name ?? trimmedQuery,
-      latitude: latitude,
-      longitude: longitude,
+      label: label,
+      latitude: latitude!,
+      longitude: longitude!,
     );
   }
 
@@ -101,95 +116,140 @@ class OsmHospitalFinderService implements HospitalFinderService {
     required double latitude,
     required double longitude,
   }) async {
-    final around = '(around:$radiusMeters,$latitude,$longitude)';
-
-    final query = '''
-[out:json][timeout:25];
-(
-  nwr["amenity"="hospital"]$around;
-  nwr["healthcare"="hospital"]$around;
-  nwr["amenity"="clinic"]["name"]$around;
-);
-out center tags 80;
-''';
-
-    debugPrint(
-      '[OsmFinder] searchNear lat=$latitude lon=$longitude',
-    );
-
-    final body = await _send(
-      () => _client.post(
-        Uri.https('overpass-api.de', '/api/interpreter'),
-        headers: {
-          'User-Agent': userAgent,
-          'Accept': 'application/json',
-        },
-        body: {'data': query},
-      ),
-    );
-
-    final decoded = jsonDecode(body);
-
-    if (decoded is! Map<String, dynamic>) {
+    if (!_validCoordinates(latitude, longitude)) {
       throw const HospitalSearchException(
         HospitalSearchFailure.serviceError,
       );
     }
 
-    final elements = (decoded['elements'] as List?) ?? const [];
+    final query = '''
+[out:json][timeout:20];
+(
+  nwr["amenity"="hospital"](around:$radiusMeters,$latitude,$longitude);
+  nwr["healthcare"="hospital"](around:$radiusMeters,$latitude,$longitude);
+  nwr["amenity"="clinic"]["name"](around:$radiusMeters,$latitude,$longitude);
+  nwr["healthcare"="clinic"]["name"](around:$radiusMeters,$latitude,$longitude);
+);
+out center tags 100;
+''';
 
-    debugPrint(
-      '[OsmFinder] searchNear raw elements=${elements.length}',
+    Object? lastError;
+
+    for (final host in _overpassEndpoints) {
+      try {
+        final uri = Uri.https(host, '/api/interpreter');
+
+        final response = await _request(
+          () => _client.post(
+            uri,
+            headers: {
+              ..._headers,
+              'Content-Type': 'application/x-www-form-urlencoded',
+            },
+            body: {'data': query},
+          ),
+        );
+
+        final decoded = _decode(response);
+
+        if (decoded is! Map || decoded['elements'] is! List) {
+          throw const HospitalSearchException(
+            HospitalSearchFailure.serviceError,
+          );
+        }
+
+        return _parseResults(
+          decoded['elements'] as List,
+          latitude,
+          longitude,
+        );
+      } on HospitalSearchException catch (error) {
+        lastError = error;
+
+        if (error.failure == HospitalSearchFailure.offline ||
+            error.failure == HospitalSearchFailure.timedOut) {
+          continue;
+        }
+
+        // Try another Overpass endpoint for service errors too.
+        if (error.failure != HospitalSearchFailure.serviceError) {
+          rethrow;
+        }
+      } on FormatException catch (error) {
+        lastError = error;
+        _log('Invalid Overpass response from $host: $error');
+      }
+    }
+
+    if (lastError is HospitalSearchException) {
+      throw lastError;
+    }
+
+    throw const HospitalSearchException(
+      HospitalSearchFailure.serviceError,
     );
+  }
 
+  List<HospitalSearchResult> _parseResults(
+    List elements,
+    double centerLatitude,
+    double centerLongitude,
+  ) {
     final seen = <String>{};
     final results = <HospitalSearchResult>[];
 
-    for (final element in elements) {
-      if (element is! Map<String, dynamic>) continue;
+    for (final item in elements) {
+      if (item is! Map) continue;
 
-      final tags = (element['tags'] as Map?)
-          ?.cast<String, dynamic>();
+      final tagsValue = item['tags'];
+      if (tagsValue is! Map) continue;
 
-      if (tags == null) continue;
-
+      final tags = Map<String, dynamic>.from(tagsValue);
       final name = _text(tags['name']);
 
+      // Do not display unnamed facilities as verified choices.
       if (name == null) continue;
 
-      final center = element['center'] as Map<String, dynamic>?;
+      final centerValue = item['center'];
+      final center = centerValue is Map ? centerValue : null;
 
-      final lat = (element['lat'] ?? center?['lat']) as num?;
-      final lon = (element['lon'] ?? center?['lon']) as num?;
+      final lat = _toDouble(item['lat'] ?? center?['lat']);
+      final lon = _toDouble(item['lon'] ?? center?['lon']);
 
-      if (lat == null || lon == null) continue;
+      if (!_validCoordinates(lat, lon)) continue;
 
-      final id = '${element['type']}/${element['id']}';
+      final type = _text(item['type']) ?? 'unknown';
+      final id = '$type/${item['id']}';
 
       if (!seen.add(id)) continue;
+
+      final openingHours = _text(tags['opening_hours']);
+      final phone = _text(tags['phone']) ??
+          _text(tags['contact:phone']) ??
+          _text(tags['contact:mobile']);
 
       results.add(
         HospitalSearchResult(
           id: id,
           name: name,
-          latitude: lat.toDouble(),
-          longitude: lon.toDouble(),
+          latitude: lat!,
+          longitude: lon!,
           sourceName: sourceName,
           address: _address(tags),
-          town:
-              _text(tags['addr:city']) ??
+          town: _text(tags['addr:city']) ??
               _text(tags['addr:town']) ??
+              _text(tags['addr:village']) ??
               _text(tags['addr:suburb']),
-          lga:
-              _text(tags['addr:county']) ??
-              _text(tags['addr:district']),
-          phoneNumber: _phone(tags),
-          isOpen24Hours: _text(tags['opening_hours']) == '24/7',
+          lga: _text(tags['addr:county']) ??
+              _text(tags['addr:district']) ??
+              _text(tags['addr:state']),
+          phoneNumber: phone?.split(';').first.trim(),
+          isOpen24Hours: openingHours == '24/7',
           distanceKm: _distanceKm(
-            latitude,
-            longitude,
-            lat.toDouble(),
-            lon.toDouble(),
+            centerLatitude,
+            centerLongitude,
+            lat,
+            lon,
           ),
           lastVerified: DateTime.tryParse(
             _text(tags['check_date']) ?? '',
@@ -204,121 +264,94 @@ out center tags 80;
       ),
     );
 
-    final limited = results.take(_maxResults).toList(
-      growable: false,
-    );
-
-    debugPrint(
-      '[OsmFinder] searchNear parsed results=${limited.length}',
-    );
-
-    return limited;
+    return results.take(_maxResults).toList(growable: false);
   }
 
-  Future<String> _send(
+  Future<http.Response> _request(
     Future<http.Response> Function() request,
   ) async {
     try {
       final response = await request().timeout(_timeout);
 
-      if (response.statusCode != 200) {
-        final preview = _preview(response.body);
+      if (response.statusCode == 200) return response;
 
-        debugPrint(
-          '[OsmFinder] HTTP ${response.statusCode} '
-          'body=$preview',
-        );
+      _log('HTTP ${response.statusCode}: ${_preview(response.body)}');
 
-        debugPrint(
-          '[OsmFinder] Response headers: ${response.headers}',
-        );
-
-        _log(
-          'HTTP ${response.statusCode}: $preview',
-        );
-
+      if (response.statusCode == 408 ||
+          response.statusCode == 504 ||
+          response.statusCode == 524) {
         throw const HospitalSearchException(
-          HospitalSearchFailure.serviceError,
+          HospitalSearchFailure.timedOut,
         );
       }
 
-      return utf8.decode(response.bodyBytes);
+      throw const HospitalSearchException(
+        HospitalSearchFailure.serviceError,
+      );
     } on HospitalSearchException {
       rethrow;
     } on SocketException catch (error) {
-      debugPrint(
-        '[OsmFinder] SocketException: $error',
-      );
-
-      _log('SocketException: $error');
-
+      _log('Network error: $error');
       throw const HospitalSearchException(
         HospitalSearchFailure.offline,
       );
     } on http.ClientException catch (error) {
-      debugPrint(
-        '[OsmFinder] ClientException: $error',
-      );
-
-      _log('ClientException: $error');
-
+      _log('HTTP client error: $error');
       throw const HospitalSearchException(
         HospitalSearchFailure.offline,
       );
-    } on TimeoutException catch (error) {
-      debugPrint(
-        '[OsmFinder] TimeoutException: $error',
-      );
-
-      _log('Timed out after $_timeout');
-
+    } on TimeoutException {
       throw const HospitalSearchException(
         HospitalSearchFailure.timedOut,
       );
+    } on FormatException {
+      throw const HospitalSearchException(
+        HospitalSearchFailure.serviceError,
+      );
     }
   }
 
-  static void _log(String message) {
-    if (kDebugMode) {
-      debugPrint('[HospitalFinder] $message');
+  dynamic _decode(http.Response response) {
+    try {
+      return jsonDecode(utf8.decode(response.bodyBytes));
+    } on FormatException {
+      throw const HospitalSearchException(
+        HospitalSearchFailure.serviceError,
+      );
     }
   }
 
-  static String _preview(String body) {
-    return body.length > 200
-        ? '${body.substring(0, 200)}...'
-        : body;
+  static bool _validCoordinates(double? latitude, double? longitude) {
+    return latitude != null &&
+        longitude != null &&
+        latitude.isFinite &&
+        longitude.isFinite &&
+        latitude >= -90 &&
+        latitude <= 90 &&
+        longitude >= -180 &&
+        longitude <= 180;
+  }
+
+  static double? _toDouble(Object? value) {
+    if (value is num) return value.toDouble();
+    return double.tryParse(value?.toString() ?? '');
   }
 
   static String? _text(Object? value) {
     final text = value?.toString().trim();
-
     return text == null || text.isEmpty ? null : text;
-  }
-
-  static String? _phone(Map<String, dynamic> tags) {
-    final raw =
-        _text(tags['phone']) ??
-        _text(tags['contact:phone']);
-
-    if (raw == null) return null;
-
-    return raw.split(';').first.trim();
   }
 
   static String? _address(Map<String, dynamic> tags) {
     final full = _text(tags['addr:full']);
-
     if (full != null) return full;
 
-    final streetParts = [
+    final parts = [
       _text(tags['addr:housenumber']),
       _text(tags['addr:street']),
     ].whereType<String>().toList();
 
-    if (streetParts.isEmpty) return null;
-
-    return streetParts.join(' ');
+    return parts.isEmpty ? null : parts.join(' ');
   }
 
   static double _distanceKm(
@@ -329,22 +362,33 @@ out center tags 80;
   ) {
     const earthRadiusKm = 6371.0;
 
-    double rad(double degrees) => degrees * math.pi / 180;
+    double radians(double degrees) => degrees * math.pi / 180;
 
-    final dLat = rad(lat2 - lat1);
-    final dLon = rad(lon2 - lon1);
+    final dLat = radians(lat2 - lat1);
+    final dLon = radians(lon2 - lon1);
 
-    final a =
-        math.pow(math.sin(dLat / 2), 2) +
-        math.cos(rad(lat1)) *
-            math.cos(rad(lat2)) *
+    final a = math.pow(math.sin(dLat / 2), 2) +
+        math.cos(radians(lat1)) *
+            math.cos(radians(lat2)) *
             math.pow(math.sin(dLon / 2), 2);
+
+    final boundedA = a.clamp(0.0, 1.0);
 
     return earthRadiusKm *
         2 *
         math.atan2(
-          math.sqrt(a),
-          math.sqrt(1 - a),
+          math.sqrt(boundedA),
+          math.sqrt(1 - boundedA),
         );
+  }
+
+  static String _preview(String body) {
+    return body.length > 180 ? '${body.substring(0, 180)}…' : body;
+  }
+
+  static void _log(String message) {
+    if (kDebugMode) {
+      debugPrint('[HospitalFinder] $message');
+    }
   }
 }
