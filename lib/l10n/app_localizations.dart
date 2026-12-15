@@ -375,6 +375,228 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Something went wrong. Please try again.'**
   String get errorGeneric;
+
+  /// No description provided for @settingsProfileView.
+  ///
+  /// In en, this message translates to:
+  /// **'View and edit your details'**
+  String get settingsProfileView;
+
+  /// No description provided for @settingsProfileAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your details'**
+  String get settingsProfileAdd;
+
+  /// No description provided for @settingsWelcome.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to Bloom'**
+  String get settingsWelcome;
+
+  /// No description provided for @settingsAppearance.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get settingsAppearance;
+
+  /// No description provided for @settingsAppearanceDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose how Bloom looks'**
+  String get settingsAppearanceDescription;
+
+  /// No description provided for @settingsLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get settingsLight;
+
+  /// No description provided for @settingsDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get settingsDark;
+
+  /// No description provided for @settingsSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get settingsSystem;
+
+  /// No description provided for @settingsAppearanceLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading saved appearance…'**
+  String get settingsAppearanceLoading;
+
+  /// No description provided for @settingsAppearanceError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load your saved appearance.'**
+  String get settingsAppearanceError;
+
+  /// No description provided for @settingsLanguageComingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Bloom is in English for now. French and Spanish are coming. Your choice is saved, ready for when they arrive.'**
+  String get settingsLanguageComingSoon;
+
+  /// No description provided for @settingsLanguageSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save your language. Please try again.'**
+  String get settingsLanguageSaveError;
+
+  /// No description provided for @settingsSafetyCircle.
+  ///
+  /// In en, this message translates to:
+  /// **'Safety Circle'**
+  String get settingsSafetyCircle;
+
+  /// No description provided for @settingsSafetyCircleDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'People you can turn to'**
+  String get settingsSafetyCircleDescription;
+
+  /// No description provided for @settingsRemindersSecurity.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders & Security'**
+  String get settingsRemindersSecurity;
+
+  /// No description provided for @settingsRemindersSecurityDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage notifications and privacy'**
+  String get settingsRemindersSecurityDescription;
+
+  /// No description provided for @settingsSupportInformation.
+  ///
+  /// In en, this message translates to:
+  /// **'SUPPORT & INFORMATION'**
+  String get settingsSupportInformation;
+
+  /// No description provided for @settingsLearn.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn'**
+  String get settingsLearn;
+
+  /// No description provided for @settingsLearnDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Guides and pregnancy terms'**
+  String get settingsLearnDescription;
+
+  /// No description provided for @settingsTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of service'**
+  String get settingsTerms;
+
+  /// No description provided for @settingsPrivacyPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get settingsPrivacyPolicy;
+
+  /// No description provided for @settingsAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'ACCOUNT'**
+  String get settingsAccount;
+
+  /// No description provided for @settingsEmailAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Email address'**
+  String get settingsEmailAddress;
+
+  /// No description provided for @settingsNoEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'No email available'**
+  String get settingsNoEmail;
+
+  /// No description provided for @settingsAboutBloom.
+  ///
+  /// In en, this message translates to:
+  /// **'ABOUT BLOOM'**
+  String get settingsAboutBloom;
+
+  /// No description provided for @settingsAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About Bloom'**
+  String get settingsAbout;
+
+  /// No description provided for @settingsAboutDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Our purpose and app information'**
+  String get settingsAboutDescription;
+
+  /// No description provided for @settingsLogOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Log out'**
+  String get settingsLogOut;
+
+  /// No description provided for @settingsFooter.
+  ///
+  /// In en, this message translates to:
+  /// **'Bloom supports you, it doesn’t replace your care team.'**
+  String get settingsFooter;
+
+  /// No description provided for @settingsAccountEmailTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account email'**
+  String get settingsAccountEmailTitle;
+
+  /// No description provided for @settingsNoEmailAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'No email address is available.'**
+  String get settingsNoEmailAddress;
+
+  /// No description provided for @settingsChangingEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Changing your account email isn’t available here yet.'**
+  String get settingsChangingEmail;
+
+  /// No description provided for @settingsClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get settingsClose;
+
+  /// No description provided for @settingsLogOutConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Log out of Bloom?'**
+  String get settingsLogOutConfirmTitle;
+
+  /// No description provided for @settingsLogOutConfirmMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'You’ll need to sign in again to use Bloom.'**
+  String get settingsLogOutConfirmMessage;
+
+  /// No description provided for @settingsCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get settingsCancel;
+
+  /// No description provided for @settingsLogOutError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t log out. Please try again.'**
+  String get settingsLogOutError;
 }
 
 class _AppLocalizationsDelegate

@@ -1,9 +1,9 @@
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
 import 'package:bloom/features/profile/data/models/user_profile.dart';
-
 import 'package:bloom/features/profile/presentation/widgets/profile_avatar.dart';
 import 'package:bloom/features/profile/presentation/widgets/profile_display.dart';
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
@@ -21,11 +21,14 @@ class SettingsProfileCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     final name = profile?.name.trim();
     final hasName = name != null && name.isNotEmpty;
+
     final subtitle =
         locationLine(profile) ??
-        (hasName ? 'View and edit your details' : 'Add your details');
+        (hasName ? l10n.settingsProfileView : l10n.settingsProfileAdd);
 
     return Material(
       color: context.colors.card,
@@ -49,7 +52,7 @@ class SettingsProfileCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      hasName ? name : 'Welcome to Bloom',
+                      hasName ? name : l10n.settingsWelcome,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: context.text.titleLarge,

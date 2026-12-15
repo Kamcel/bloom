@@ -3,6 +3,7 @@ import 'package:bloom/core/providers/app_language_provider.dart';
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
 import 'package:bloom/features/tools/phr/presentation/widgets/phr_ui.dart';
+import 'package:bloom/l10n/app_localizations.dart';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -30,6 +31,8 @@ class _LanguageSheet extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+
     final selected =
         ref.watch(appLanguageControllerProvider).value ?? AppLanguage.english;
 
@@ -42,26 +45,31 @@ class _LanguageSheet extends ConsumerWidget {
           children: [
             SizedBox(height: AppSpacing.standard),
 
-            Text('Language', style: context.text.titleLarge),
+            Text(l10n.settingsLanguage, style: context.text.titleLarge),
+
             SizedBox(height: AppSpacing.tight),
+
             Text(
-              'Bloom is in English for now. French and Spanish are coming. '
-              'Your choice is saved, ready for when they arrive.',
+              l10n.settingsLanguageDescription,
               style: context.text.bodyMedium?.copyWith(
                 color: context.colors.textSecondary,
               ),
             ),
+
             SizedBox(height: AppSpacing.standard),
+
             for (final language in AppLanguage.values)
               _LanguageRow(
                 language: language,
                 selected: language == selected,
                 onTap: () async {
                   final navigator = Navigator.of(context);
+
                   try {
                     await ref
                         .read(appLanguageControllerProvider.notifier)
                         .setLanguage(language);
+
                     navigator.pop();
                   } catch (error, stackTrace) {
                     if (kDebugMode) {
@@ -69,15 +77,14 @@ class _LanguageSheet extends ConsumerWidget {
                         '[Settings] language save failed: $error\n$stackTrace',
                       );
                     }
+
                     if (context.mounted) {
-                      showPhrSnack(
-                        context,
-                        'Couldn’t save your language. Please try again.',
-                      );
+                      showPhrSnack(context, l10n.settingsLanguageSaveError);
                     }
                   }
                 },
               ),
+
             SizedBox(height: AppSpacing.group),
           ],
         ),

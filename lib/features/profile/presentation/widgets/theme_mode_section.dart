@@ -3,6 +3,7 @@ import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
 import 'package:bloom/core/theme/theme_provider.dart';
 import 'package:bloom/core/theme/theme_state.dart';
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
@@ -12,6 +13,7 @@ class ThemeModeSection extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
     final themeState = ref.watch(themeProvider);
     final currentMode = themeState.value?.mode ?? AppThemeMode.system;
 
@@ -49,9 +51,12 @@ class ThemeModeSection extends ConsumerWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Appearance', style: context.text.titleSmall),
                     Text(
-                      'Choose how Bloom looks',
+                      l10n.settingsAppearance,
+                      style: context.text.titleSmall,
+                    ),
+                    Text(
+                      l10n.settingsAppearanceDescription,
                       style: context.text.bodySmall?.copyWith(
                         color: context.colors.textSecondary,
                       ),
@@ -66,21 +71,21 @@ class ThemeModeSection extends ConsumerWidget {
             width: double.infinity,
             child: SegmentedButton<AppThemeMode>(
               showSelectedIcon: false,
-              segments: const [
+              segments: [
                 ButtonSegment(
                   value: AppThemeMode.light,
-                  icon: Icon(Icons.light_mode_outlined, size: 17),
-                  label: Text('Light'),
+                  icon: const Icon(Icons.light_mode_outlined, size: 17),
+                  label: Text(l10n.settingsLight),
                 ),
                 ButtonSegment(
                   value: AppThemeMode.dark,
-                  icon: Icon(Icons.dark_mode_outlined, size: 17),
-                  label: Text('Dark'),
+                  icon: const Icon(Icons.dark_mode_outlined, size: 17),
+                  label: Text(l10n.settingsDark),
                 ),
                 ButtonSegment(
                   value: AppThemeMode.system,
-                  icon: Icon(Icons.settings_suggest_outlined, size: 17),
-                  label: Text('System'),
+                  icon: const Icon(Icons.settings_suggest_outlined, size: 17),
+                  label: Text(l10n.settingsSystem),
                 ),
               ],
               selected: {currentMode},
@@ -93,7 +98,7 @@ class ThemeModeSection extends ConsumerWidget {
             Padding(
               padding: EdgeInsets.only(top: AppSpacing.tight),
               child: Text(
-                'Loading saved appearance…',
+                l10n.settingsAppearanceLoading,
                 style: context.text.bodySmall?.copyWith(
                   color: context.colors.textSecondary,
                 ),
@@ -103,7 +108,7 @@ class ThemeModeSection extends ConsumerWidget {
             Padding(
               padding: EdgeInsets.only(top: AppSpacing.tight),
               child: Text(
-                'Could not load your saved appearance.',
+                l10n.settingsAppearanceError,
                 style: context.text.bodySmall?.copyWith(
                   color: Theme.of(context).colorScheme.error,
                 ),

@@ -13,6 +13,7 @@ import 'package:bloom/features/profile/presentation/widgets/theme_mode_section.d
 import 'package:bloom/features/tools/learn/presentation/screens/learn_screen.dart';
 import 'package:bloom/features/tools/phr/presentation/widgets/phr_ui.dart';
 import 'package:bloom/features/tools/safety_circle/presentation/screens/safety_circle_screen.dart';
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
@@ -38,6 +39,7 @@ class SettingsScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
     final profile = ref.watch(userProfileProvider(userId)).value;
 
     final language =
@@ -48,22 +50,22 @@ class SettingsScreen extends ConsumerWidget {
         SettingsTile(
           icon: PhosphorIconsRegular.fileText,
           color: context.colors.secondary,
-          title: 'Terms of service',
+          title: l10n.settingsTerms,
           onTap: onOpenTerms!,
         ),
       if (onOpenPrivacy != null)
         SettingsTile(
           icon: PhosphorIconsRegular.lockKey,
           color: AppColor.primaryDeep,
-          title: 'Privacy policy',
+          title: l10n.settingsPrivacyPolicy,
           onTap: onOpenPrivacy!,
         ),
     ];
 
     return Scaffold(
       backgroundColor: context.colors.background,
-      appBar: const CustomAppBar(
-        title: 'Settings',
+      appBar: CustomAppBar(
+        title: l10n.settingsTitle,
         showBack: true,
         showSkip: false,
       ),
@@ -98,21 +100,21 @@ class SettingsScreen extends ConsumerWidget {
                 SettingsTile(
                   icon: PhosphorIconsRegular.usersThree,
                   color: AppColor.mutedRose,
-                  title: 'Safety Circle',
-                  subtitle: 'People you can turn to',
+                  title: l10n.settingsSafetyCircle,
+                  subtitle: l10n.settingsSafetyCircleDescription,
                   onTap: () => _push(context, const SafetyCircleScreen()),
                 ),
                 SettingsTile(
                   icon: PhosphorIconsRegular.bell,
                   color: AppColor.deepLavender,
-                  title: 'Reminders & Security',
-                  subtitle: 'Manage notifications and privacy',
+                  title: l10n.settingsRemindersSecurity,
+                  subtitle: l10n.settingsRemindersSecurityDescription,
                   onTap: () => _push(context, const RemindersSecurityScreen()),
                 ),
                 SettingsTile(
                   icon: PhosphorIconsRegular.translate,
                   color: AppColor.deepLavender,
-                  title: 'Language',
+                  title: l10n.settingsLanguage,
                   value: language.label,
                   onTap: () => showLanguageSheet(context),
                 ),
@@ -121,7 +123,7 @@ class SettingsScreen extends ConsumerWidget {
 
             SizedBox(height: AppSpacing.standard),
 
-            _SectionHeading(title: 'SUPPORT & INFORMATION'),
+            _SectionHeading(title: l10n.settingsSupportInformation),
 
             SizedBox(height: AppSpacing.tight),
 
@@ -130,8 +132,8 @@ class SettingsScreen extends ConsumerWidget {
                 SettingsTile(
                   icon: PhosphorIconsRegular.bookOpenText,
                   color: context.colors.success,
-                  title: 'Learn',
-                  subtitle: 'Guides and pregnancy terms',
+                  title: l10n.settingsLearn,
+                  subtitle: l10n.settingsLearnDescription,
                   onTap: () => _push(context, const LearnScreen()),
                 ),
                 ...legalTiles,
@@ -140,7 +142,7 @@ class SettingsScreen extends ConsumerWidget {
 
             SizedBox(height: AppSpacing.standard),
 
-            _SectionHeading(title: 'ACCOUNT'),
+            _SectionHeading(title: l10n.settingsAccount),
 
             SizedBox(height: AppSpacing.tight),
 
@@ -149,8 +151,8 @@ class SettingsScreen extends ConsumerWidget {
                 SettingsTile(
                   icon: PhosphorIconsRegular.envelopeSimple,
                   color: AppColor.deepLavender,
-                  title: 'Email address',
-                  subtitle: _email.isEmpty ? 'No email available' : _email,
+                  title: l10n.settingsEmailAddress,
+                  subtitle: _email.isEmpty ? l10n.settingsNoEmail : _email,
                   onTap: () => _showEmailInfo(context),
                 ),
               ],
@@ -158,7 +160,7 @@ class SettingsScreen extends ConsumerWidget {
 
             SizedBox(height: AppSpacing.standard),
 
-            _SectionHeading(title: 'ABOUT BLOOM'),
+            _SectionHeading(title: l10n.settingsAboutBloom),
 
             SizedBox(height: AppSpacing.tight),
 
@@ -167,8 +169,8 @@ class SettingsScreen extends ConsumerWidget {
                 SettingsTile(
                   icon: PhosphorIconsRegular.info,
                   color: context.colors.secondary,
-                  title: 'About Bloom',
-                  subtitle: 'Our purpose and app information',
+                  title: l10n.settingsAbout,
+                  subtitle: l10n.settingsAboutDescription,
                   onTap: () => _showAbout(context),
                 ),
               ],
@@ -188,14 +190,14 @@ class SettingsScreen extends ConsumerWidget {
                   ),
                 ),
                 icon: const PhosphorIcon(PhosphorIconsRegular.signOut),
-                label: const Text('Log out'),
+                label: Text(l10n.settingsLogOut),
               ),
             ),
 
             SizedBox(height: AppSpacing.standard),
 
             Text(
-              'Bloom supports you, it doesn’t replace your care team.',
+              l10n.settingsFooter,
               textAlign: TextAlign.center,
               style: context.text.bodySmall?.copyWith(
                 color: context.colors.textSecondary,
@@ -214,20 +216,21 @@ class SettingsScreen extends ConsumerWidget {
   }
 
   void _showEmailInfo(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     showDialog<void>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('Your account email'),
+        title: Text(l10n.settingsAccountEmailTitle),
         content: Text(
           _email.isEmpty
-              ? 'No email address is available.'
-              : 'You’re signed in with $_email.\n\n'
-                    'Changing your account email isn’t available here yet.',
+              ? l10n.settingsNoEmailAddress
+              : '$_email\n\n${l10n.settingsChangingEmail}',
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(),
-            child: const Text('Close'),
+            child: Text(l10n.commonClose),
           ),
         ],
       ),
@@ -257,22 +260,24 @@ class SettingsScreen extends ConsumerWidget {
   }
 
   Future<void> _confirmLogOut(BuildContext context) async {
+    final l10n = AppLocalizations.of(context)!;
+
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('Log out of Bloom?'),
-        content: const Text('You’ll need to sign in again to use Bloom.'),
+        title: Text(l10n.settingsLogOutConfirmTitle),
+        content: Text(l10n.settingsLogOutConfirmMessage),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(false),
-            child: const Text('Cancel'),
+            child: Text(l10n.commonCancel),
           ),
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(true),
             style: TextButton.styleFrom(
               foregroundColor: Theme.of(dialogContext).colorScheme.error,
             ),
-            child: const Text('Log out'),
+            child: Text(l10n.settingsLogOut),
           ),
         ],
       ),
@@ -288,7 +293,7 @@ class SettingsScreen extends ConsumerWidget {
       }
     } catch (_) {
       if (context.mounted) {
-        showPhrSnack(context, 'Couldn’t log out. Please try again.');
+        showPhrSnack(context, l10n.settingsLogOutError);
       }
     }
   }

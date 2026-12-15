@@ -148,4 +148,121 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errorGeneric => 'Something went wrong. Please try again.';
+
+  @override
+  String get settingsProfileView => 'View and edit your details';
+
+  @override
+  String get settingsProfileAdd => 'Add your details';
+
+  @override
+  String get settingsWelcome => 'Welcome to Bloom';
+
+  @override
+  String get settingsAppearance => 'Appearance';
+
+  @override
+  String get settingsAppearanceDescription => 'Choose how Bloom looks';
+
+  @override
+  String get settingsLight => 'Light';
+
+  @override
+  String get settingsDark => 'Dark';
+
+  @override
+  String get settingsSystem => 'System';
+
+  @override
+  String get settingsAppearanceLoading => 'Loading saved appearance…';
+
+  @override
+  String get settingsAppearanceError => 'Could not load your saved appearance.';
+
+  @override
+  String get settingsLanguageComingSoon =>
+      'Bloom is in English for now. French and Spanish are coming. Your choice is saved, ready for when they arrive.';
+
+  @override
+  String get settingsLanguageSaveError =>
+      'Couldn\'t save your language. Please try again.';
+
+  @override
+  String get settingsSafetyCircle => 'Safety Circle';
+
+  @override
+  String get settingsSafetyCircleDescription => 'People you can turn to';
+
+  @override
+  String get settingsRemindersSecurity => 'Reminders & Security';
+
+  @override
+  String get settingsRemindersSecurityDescription =>
+      'Manage notifications and privacy';
+
+  @override
+  String get settingsSupportInformation => 'SUPPORT & INFORMATION';
+
+  @override
+  String get settingsLearn => 'Learn';
+
+  @override
+  String get settingsLearnDescription => 'Guides and pregnancy terms';
+
+  @override
+  String get settingsTerms => 'Terms of service';
+
+  @override
+  String get settingsPrivacyPolicy => 'Privacy policy';
+
+  @override
+  String get settingsAccount => 'ACCOUNT';
+
+  @override
+  String get settingsEmailAddress => 'Email address';
+
+  @override
+  String get settingsNoEmail => 'No email available';
+
+  @override
+  String get settingsAboutBloom => 'ABOUT BLOOM';
+
+  @override
+  String get settingsAbout => 'About Bloom';
+
+  @override
+  String get settingsAboutDescription => 'Our purpose and app information';
+
+  @override
+  String get settingsLogOut => 'Log out';
+
+  @override
+  String get settingsFooter =>
+      'Bloom supports you, it doesn’t replace your care team.';
+
+  @override
+  String get settingsAccountEmailTitle => 'Your account email';
+
+  @override
+  String get settingsNoEmailAddress => 'No email address is available.';
+
+  @override
+  String get settingsChangingEmail =>
+      'Changing your account email isn’t available here yet.';
+
+  @override
+  String get settingsClose => 'Close';
+
+  @override
+  String get settingsLogOutConfirmTitle => 'Log out of Bloom?';
+
+  @override
+  String get settingsLogOutConfirmMessage =>
+      'You’ll need to sign in again to use Bloom.';
+
+  @override
+  String get settingsCancel => 'Cancel';
+
+  @override
+  String get settingsLogOutError => 'Couldn’t log out. Please try again.';
 }
