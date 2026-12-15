@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:bloom/core/models/app_language.dart';
+import 'package:bloom/core/providers/app_language_provider.dart';
 import 'package:bloom/core/router/app_router.dart';
 import 'package:bloom/core/theme/app_responsiveness.dart';
 import 'package:bloom/core/theme/app_theme.dart';
@@ -8,9 +10,11 @@ import 'package:bloom/core/theme/theme_state.dart';
 import 'package:bloom/core/widgets/app_lock_gate.dart';
 import 'package:bloom/features/auth/presentation/providers/auth_providers.dart';
 import 'package:bloom/features/support/features/shared_experience/presentation/provider/experience_sync.dart';
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -63,6 +67,8 @@ class _BloomAppState extends ConsumerState<BloomApp>
   @override
   Widget build(BuildContext context) {
     final themeState = ref.watch(themeProvider).value ?? const ThemeState();
+    final languageState = ref.watch(appLanguageControllerProvider);
+    final selectedLanguage = languageState.value ?? AppLanguage.english;
 
     // Retry pending submissions when connectivity becomes available.
     ref.listen(connectivityChangesProvider, (previous, next) {
@@ -90,6 +96,16 @@ class _BloomAppState extends ConsumerState<BloomApp>
     return MaterialApp.router(
       title: 'Bloom',
       debugShowCheckedModeBanner: false,
+
+      // Localization
+      locale: Locale(selectedLanguage.code),
+      supportedLocales: AppLocalizations.supportedLocales,
+      localizationsDelegates: const [
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
       themeMode: themeState.themeMode,
