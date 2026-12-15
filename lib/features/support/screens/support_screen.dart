@@ -36,10 +36,7 @@ class SupportScreen extends StatelessWidget {
       return;
     }
 
-    _push(
-      context,
-      const JournalScreen(initialType: JournalEntryType.assessmentHistory),
-    );
+    _push(context, const PregnancySupportAssessmentScreen());
   }
 
   @override
