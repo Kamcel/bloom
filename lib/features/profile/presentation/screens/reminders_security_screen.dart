@@ -5,9 +5,10 @@ import 'package:bloom/core/services/biometric_service.dart';
 import 'package:bloom/core/services/local_reminder_service.dart';
 import 'package:bloom/core/theme/app_utils.dart';
 import 'package:bloom/core/widgets/custom_app_bar.dart';
+import 'package:bloom/features/profile/presentation/widgets/pin_dialog.dart';
+
 import 'package:bloom/features/tools/phr/presentation/widgets/phr_ui.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
@@ -60,6 +61,7 @@ class _RemindersSecurityScreenState
           .read(appDatabaseProvider)
           .settingsDao
           .getSettings();
+
       final hasPin = await AppLockService.instance.hasPin;
       final biometricAvailable = await BiometricService.instance.isAvailable;
 
@@ -90,7 +92,6 @@ class _RemindersSecurityScreenState
 
       AppSecurityState.instance.update(appLock: appLock, biometric: biometric);
 
-      // Repair an inconsistent saved state if the PIN is missing.
       if ((settings?.appLockEnabled ?? false) && !hasPin) {
         await ref
             .read(appDatabaseProvider)
@@ -147,6 +148,7 @@ class _RemindersSecurityScreenState
 
     try {
       await AppLockService.instance.setPin(pin);
+
       await _saveSecuritySettings(
         appLockEnabled: true,
         biometricEnabled: false,
@@ -177,7 +179,9 @@ class _RemindersSecurityScreenState
     final valid = await AppLockService.instance.verifyPin(pin);
 
     if (!valid) {
-      if (mounted) showPhrSnack(context, 'That PIN is incorrect.');
+      if (mounted) {
+        showPhrSnack(context, 'That PIN is incorrect.');
+      }
       return;
     }
 
@@ -185,12 +189,15 @@ class _RemindersSecurityScreenState
 
     try {
       await AppLockService.instance.removePin();
+
       await _saveSecuritySettings(
         appLockEnabled: false,
         biometricEnabled: false,
       );
 
-      if (mounted) showPhrSnack(context, 'App Lock has been turned off.');
+      if (mounted) {
+        showPhrSnack(context, 'App Lock has been turned off.');
+      }
     } catch (_) {
       if (mounted) {
         showPhrSnack(context, 'Couldn’t disable App Lock. Please try again.');
@@ -213,7 +220,9 @@ class _RemindersSecurityScreenState
     final valid = await AppLockService.instance.verifyPin(currentPin);
 
     if (!valid) {
-      if (mounted) showPhrSnack(context, 'That PIN is incorrect.');
+      if (mounted) {
+        showPhrSnack(context, 'That PIN is incorrect.');
+      }
       return;
     }
 
@@ -228,7 +237,10 @@ class _RemindersSecurityScreenState
 
     try {
       await AppLockService.instance.setPin(newPin);
-      if (mounted) showPhrSnack(context, 'Your PIN has been changed.');
+
+      if (mounted) {
+        showPhrSnack(context, 'Your PIN has been changed.');
+      }
     } catch (_) {
       if (mounted) {
         showPhrSnack(context, 'Couldn’t change your PIN. Please try again.');
@@ -261,6 +273,8 @@ class _RemindersSecurityScreenState
       }
     }
 
+    if (!mounted) return;
+
     setState(() => _isSaving = true);
 
     try {
@@ -287,166 +301,15 @@ class _RemindersSecurityScreenState
   Future<String?> _showVerifyPinDialog({
     required String title,
     required String description,
-  }) async {
-    final controller = TextEditingController();
-
-    final result = await showDialog<String>(
-      context: context,
-      barrierDismissible: false,
-      builder: (dialogContext) {
-        String? error;
-
-        return StatefulBuilder(
-          builder: (context, setDialogState) => AlertDialog(
-            title: Text(title),
-            content: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(description),
-                const SizedBox(height: 18),
-                TextField(
-                  controller: controller,
-                  autofocus: true,
-                  obscureText: true,
-                  keyboardType: TextInputType.number,
-                  maxLength: 6,
-                  inputFormatters: [
-                    FilteringTextInputFormatter.digitsOnly,
-                    LengthLimitingTextInputFormatter(6),
-                  ],
-                  decoration: InputDecoration(
-                    labelText: 'Current six-digit PIN',
-                    counterText: '',
-                    errorText: error,
-                  ),
-                ),
-              ],
-            ),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.of(dialogContext).pop(),
-                child: const Text('Cancel'),
-              ),
-              FilledButton(
-                onPressed: () {
-                  if (!RegExp(r'^\d{6}$').hasMatch(controller.text)) {
-                    setDialogState(() => error = 'Enter all six digits.');
-                    return;
-                  }
-                  Navigator.of(dialogContext).pop(controller.text);
-                },
-                child: const Text('Continue'),
-              ),
-            ],
-          ),
-        );
-      },
-    );
-
-    controller.dispose();
-    return result;
+  }) {
+    return showVerifyPinDialog(context, title: title, description: description);
   }
 
   Future<String?> _showPinDialog({
     required String title,
     required String description,
-  }) async {
-    final pinController = TextEditingController();
-    final confirmController = TextEditingController();
-
-    final result = await showDialog<String>(
-      context: context,
-      barrierDismissible: false,
-      builder: (dialogContext) {
-        String? error;
-
-        return StatefulBuilder(
-          builder: (context, setDialogState) => AlertDialog(
-            title: Text(title),
-            content: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(description),
-                const SizedBox(height: 18),
-                TextField(
-                  controller: pinController,
-                  autofocus: true,
-                  obscureText: true,
-                  keyboardType: TextInputType.number,
-                  maxLength: 6,
-                  inputFormatters: [
-                    FilteringTextInputFormatter.digitsOnly,
-                    LengthLimitingTextInputFormatter(6),
-                  ],
-                  decoration: const InputDecoration(
-                    labelText: 'New six-digit PIN',
-                    counterText: '',
-                  ),
-                ),
-                const SizedBox(height: 12),
-                TextField(
-                  controller: confirmController,
-                  obscureText: true,
-                  keyboardType: TextInputType.number,
-                  maxLength: 6,
-                  inputFormatters: [
-                    FilteringTextInputFormatter.digitsOnly,
-                    LengthLimitingTextInputFormatter(6),
-                  ],
-                  decoration: const InputDecoration(
-                    labelText: 'Confirm PIN',
-                    counterText: '',
-                  ),
-                ),
-                if (error != null) ...[
-                  const SizedBox(height: 8),
-                  Text(
-                    error!,
-                    style: TextStyle(
-                      color: Theme.of(context).colorScheme.error,
-                      fontSize: 12,
-                    ),
-                  ),
-                ],
-              ],
-            ),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.of(dialogContext).pop(),
-                child: const Text('Cancel'),
-              ),
-              FilledButton(
-                onPressed: () {
-                  final pin = pinController.text;
-                  final confirmation = confirmController.text;
-
-                  if (!RegExp(r'^\d{6}$').hasMatch(pin)) {
-                    setDialogState(
-                      () => error = 'Your PIN must contain six digits.',
-                    );
-                    return;
-                  }
-
-                  if (pin != confirmation) {
-                    setDialogState(() => error = 'The PINs do not match.');
-                    return;
-                  }
-
-                  Navigator.of(dialogContext).pop(pin);
-                },
-                child: const Text('Save PIN'),
-              ),
-            ],
-          ),
-        );
-      },
-    );
-
-    pinController.dispose();
-    confirmController.dispose();
-    return result;
+  }) {
+    return showCreatePinDialog(context, title: title, description: description);
   }
 
   Future<void> _saveAndApply({
@@ -481,8 +344,8 @@ class _RemindersSecurityScreenState
         final granted = await reminders.requestPermission();
 
         if (!granted) {
-          if (moodEnabled == true) nextMoodEnabled = false;
-          if (weeklyEnabled == true) nextWeeklyEnabled = false;
+          nextMoodEnabled = false;
+          nextWeeklyEnabled = false;
 
           if (mounted) {
             showPhrSnack(
@@ -586,6 +449,7 @@ class _RemindersSecurityScreenState
             ),
             ...List.generate(7, (index) {
               final day = index + 1;
+
               return ListTile(
                 title: Text(_weekdays[index]),
                 trailing: _weeklyWeekday == day
@@ -612,6 +476,7 @@ class _RemindersSecurityScreenState
     if (weekday < DateTime.monday || weekday > DateTime.sunday) {
       return 'Monday';
     }
+
     return _weekdays[weekday - 1];
   }
 
