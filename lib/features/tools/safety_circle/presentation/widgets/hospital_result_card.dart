@@ -1,25 +1,25 @@
+
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
 import 'package:bloom/features/tools/safety_circle/presentation/widgets/hospital_search_result.dart';
 import 'package:bloom/features/tools/safety_circle/presentation/widgets/safety_circle_ui.dart';
-
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
-/// One search result. Shows only what the source gave us and says so when a
-/// detail is missing.
 class HospitalResultCard extends StatelessWidget {
   const HospitalResultCard({
     super.key,
     required this.result,
     required this.showDistance,
     required this.onSave,
+    required this.onOpenMaps,
   });
 
   final HospitalSearchResult result;
   final bool showDistance;
   final VoidCallback onSave;
+  final VoidCallback onOpenMaps;
 
   @override
   Widget build(BuildContext context) {
@@ -43,7 +43,7 @@ class HospitalResultCard extends StatelessWidget {
     );
 
     return Container(
-      padding: EdgeInsets.all(AppSpacing.standard),
+      padding: const EdgeInsets.all(AppSpacing.standard),
       decoration: BoxDecoration(
         color: context.colors.card,
         borderRadius: AppRadius.cardAll,
@@ -58,10 +58,13 @@ class HospitalResultCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Expanded(
-                child: Text(result.name, style: context.text.titleMedium),
+                child: Text(
+                  result.name,
+                  style: context.text.titleMedium,
+                ),
               ),
               if (showDistance && distance != null) ...[
-                SizedBox(width: AppSpacing.tight),
+                const SizedBox(width: AppSpacing.tight),
                 Text(
                   '${distance < 10 ? distance.toStringAsFixed(1) : distance.round()} km',
                   style: context.text.labelLarge?.copyWith(
@@ -72,9 +75,12 @@ class HospitalResultCard extends StatelessWidget {
             ],
           ),
           if (result.isOpen24Hours) ...[
-            SizedBox(height: AppSpacing.tight),
+            const SizedBox(height: AppSpacing.tight),
             Container(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+              padding: const EdgeInsets.symmetric(
+                horizontal: 12,
+                vertical: 4,
+              ),
               decoration: ShapeDecoration(
                 shape: const StadiumBorder(),
                 color: success.withValues(alpha: 0.12),
@@ -85,7 +91,7 @@ class HospitalResultCard extends StatelessWidget {
               ),
             ),
           ],
-          SizedBox(height: AppSpacing.tight),
+          const SizedBox(height: AppSpacing.tight),
           _Line(
             icon: PhosphorIconsRegular.mapPin,
             text: addressText.isEmpty ? 'Address not listed' : addressText,
@@ -96,17 +102,17 @@ class HospitalResultCard extends StatelessWidget {
             text: phone ?? 'Phone number not listed',
             style: secondary,
           ),
-          SizedBox(height: AppSpacing.tight),
+          const SizedBox(height: AppSpacing.tight),
           Text(
             verified == null
                 ? 'Source: ${result.sourceName}. Last-checked date not listed.'
                 : 'Source: ${result.sourceName}. Last checked '
-                      '${DateFormat('d MMM yyyy').format(verified)}.',
+                    '${DateFormat('d MMM yyyy').format(verified)}.',
             style: context.text.labelSmall?.copyWith(
               color: context.colors.textSecondary,
             ),
           ),
-          SizedBox(height: AppSpacing.standard),
+          const SizedBox(height: AppSpacing.standard),
           Row(
             children: [
               if (phone != null) ...[
@@ -115,12 +121,14 @@ class HospitalResultCard extends StatelessWidget {
                     height: kScButtonHeight - 8,
                     child: OutlinedButton.icon(
                       onPressed: () => callNumber(context, phone),
-                      icon: const PhosphorIcon(PhosphorIconsRegular.phone),
+                      icon: const PhosphorIcon(
+                        PhosphorIconsRegular.phone,
+                      ),
                       label: const Text('Call'),
                     ),
                   ),
                 ),
-                SizedBox(width: AppSpacing.tight),
+                const SizedBox(width: AppSpacing.tight),
               ],
               Expanded(
                 flex: 2,
@@ -134,6 +142,15 @@ class HospitalResultCard extends StatelessWidget {
               ),
             ],
           ),
+          const SizedBox(height: AppSpacing.tight),
+          SizedBox(
+            width: double.infinity,
+            child: OutlinedButton.icon(
+              onPressed: onOpenMaps,
+              icon: const Icon(Icons.directions_outlined),
+              label: const Text('View location in Google Maps'),
+            ),
+          ),
         ],
       ),
     );
@@ -141,7 +158,11 @@ class HospitalResultCard extends StatelessWidget {
 }
 
 class _Line extends StatelessWidget {
-  const _Line({required this.icon, required this.text, required this.style});
+  const _Line({
+    required this.icon,
+    required this.text,
+    required this.style,
+  });
 
   final IconData icon;
   final String text;
@@ -150,12 +171,12 @@ class _Line extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.only(top: AppSpacing.tight),
+      padding: const EdgeInsets.only(top: AppSpacing.tight),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           PhosphorIcon(icon, color: context.colors.icon, size: 18),
-          SizedBox(width: AppSpacing.tight),
+          const SizedBox(width: AppSpacing.tight),
           Expanded(child: Text(text, style: style)),
         ],
       ),
