@@ -1,3 +1,4 @@
+
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
 import 'package:bloom/core/widgets/custom_app_bar.dart';
@@ -6,6 +7,7 @@ import 'package:bloom/features/support/features/shared_experience/data/models/ex
 import 'package:bloom/features/support/features/shared_experience/data/models/experience_sync_status.dart';
 import 'package:bloom/features/support/features/shared_experience/presentation/controllers/experience_submission_controller.dart';
 import 'package:bloom/features/support/features/shared_experience/presentation/provider/experience_sync.dart';
+import 'package:bloom/features/support/features/shared_experience/presentation/provider/shared_experience_provider.dart';
 import 'package:bloom/features/support/features/shared_experience/presentation/screens/experience_submitted_screen.dart';
 import 'package:bloom/features/support/features/shared_experience/presentation/widgets/experience_consent_tile.dart';
 import 'package:bloom/features/support/features/shared_experience/presentation/widgets/experience_preview_card.dart';
@@ -13,12 +15,9 @@ import 'package:bloom/features/support/features/shared_experience/presentation/w
 import 'package:bloom/features/support/features/shared_experience/presentation/widgets/experience_submission_builder.dart';
 import 'package:bloom/features/support/features/shared_experience/route/experience_navigation.dart';
 import 'package:bloom/features/support/features/shared_experience/utils/experience_formatters.dart';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// Step 2 of 2: see exactly how the story will look, then choose.
-/// Submitting needs an explicit tick. Saving a draft shares nothing.
 class ExperienceReviewScreen extends ConsumerStatefulWidget {
   const ExperienceReviewScreen({
     super.key,
@@ -27,12 +26,8 @@ class ExperienceReviewScreen extends ConsumerStatefulWidget {
   });
 
   final ExperienceSubmission submission;
-
-  /// True when this submission is already saved on the device (an edited
-  /// draft), so we update it instead of inserting a second copy.
   final bool isExisting;
 
-  /// Opens the review directly, e.g. from a draft in My stories.
   static Future<void> open(
     BuildContext context, {
     required ExperienceSubmission submission,
@@ -40,7 +35,10 @@ class ExperienceReviewScreen extends ConsumerStatefulWidget {
   }) {
     return Navigator.of(context).push(
       experienceFlowRoute(
-        ExperienceReviewScreen(submission: submission, isExisting: isExisting),
+        ExperienceReviewScreen(
+          submission: submission,
+          isExisting: isExisting,
+        ),
       ),
     );
   }
@@ -56,40 +54,52 @@ class _ExperienceReviewScreenState
   bool _busy = false;
 
   Future<void> _submit() async {
-  setState(() => _busy = true);
+    setState(() => _busy = true);
 
-  try {
-    final notifier = ref.read(
-      experienceSubmissionControllerProvider.notifier,
-    );
-    final consented = withConsent(widget.submission);
+    try {
+      final notifier = ref.read(
+        experienceSubmissionControllerProvider.notifier,
+      );
+      final repository = ref.read(
+        experienceSubmissionRepositoryProvider,
+      );
 
-    if (widget.isExisting) {
-      await notifier.updateSubmission(
-        consented.copyWith(
-          moderationStatus: ExperienceModerationStatus.pending,
-          syncStatus: ExperienceSyncStatus.pending,
-          updatedAt: DateTime.now(),
+      final consented = withConsent(widget.submission).copyWith(
+        moderationStatus: ExperienceModerationStatus.pending,
+        syncStatus: ExperienceSyncStatus.pending,
+        updatedAt: DateTime.now(),
+      );
+
+      if (widget.isExisting) {
+        await notifier.updateSubmission(consented);
+      } else {
+        await notifier.submitForReview(consented);
+      }
+
+      // New and edited submissions must both be uploaded.
+      await syncPendingExperienceSubmissions(ref);
+
+      // Do not claim the story reached moderation unless Supabase confirmed
+      // the upload and the local record was marked as synced.
+      final saved = await repository.getSubmissionById(consented.id);
+      final isWaitingToSync =
+          saved?.syncStatus != ExperienceSyncStatus.synced;
+
+      if (!mounted) return;
+
+      Navigator.of(context).pushReplacement(
+        experienceFlowRoute(
+          ExperienceSubmittedScreen(
+            isWaitingToSync: isWaitingToSync,
+          ),
         ),
       );
-    } else {
-      await notifier.submitForReview(consented);
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _busy = false);
+      _tell('Your story couldn’t be submitted. Please try again.');
     }
-
-    // Both new and existing submissions must enter the upload queue.
-    await syncPendingExperienceSubmissions(ref);
-
-    if (!mounted) return;
-
-    Navigator.of(context).pushReplacement(
-      experienceFlowRoute(const ExperienceSubmittedScreen()),
-    );
-  } catch (_) {
-    if (!mounted) return;
-    setState(() => _busy = false);
-    _tell('Your story couldn’t be submitted. Please try again.');
   }
-}
 
   Future<void> _saveDraft() async {
     setState(() => _busy = true);
@@ -124,8 +134,6 @@ class _ExperienceReviewScreenState
   Widget build(BuildContext context) {
     final submission = widget.submission;
 
-    // Keeps the auto-dispose controller alive while it saves. Without this it
-    // can be disposed mid-save and the screen reports a failure that didn't happen.
     ref.watch(experienceSubmissionControllerProvider);
 
     return Scaffold(
@@ -184,11 +192,10 @@ class _ExperienceReviewScreenState
               ),
             ),
             Text(
-              'A draft stays only on this device and is never shared. You can submit it whenever you’re ready.',
+              'A draft stays only on this device and is never shared. '
+              'You can submit it whenever you’re ready.',
               textAlign: TextAlign.center,
-              style: context.text.bodySmall?.copyWith(
-                color: context.colors.textSecondary,
-              ),
+              style: context.text.bodySmall,
             ),
           ],
         ),
