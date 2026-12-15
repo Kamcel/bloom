@@ -56,37 +56,40 @@ class _ExperienceReviewScreenState
   bool _busy = false;
 
   Future<void> _submit() async {
-    setState(() => _busy = true);
+  setState(() => _busy = true);
 
-    try {
-      final notifier = ref.read(
-        experienceSubmissionControllerProvider.notifier,
+  try {
+    final notifier = ref.read(
+      experienceSubmissionControllerProvider.notifier,
+    );
+    final consented = withConsent(widget.submission);
+
+    if (widget.isExisting) {
+      await notifier.updateSubmission(
+        consented.copyWith(
+          moderationStatus: ExperienceModerationStatus.pending,
+          syncStatus: ExperienceSyncStatus.pending,
+          updatedAt: DateTime.now(),
+        ),
       );
-      final consented = withConsent(widget.submission);
-
-      if (widget.isExisting) {
-        await notifier.updateSubmission(
-          consented.copyWith(
-            moderationStatus: ExperienceModerationStatus.pending,
-            syncStatus: ExperienceSyncStatus.pending,
-          ),
-        );
-      } else {
-        // The repository checks consent, title, story and name rules too.
-        await notifier.submitForReview(consented);
-        await syncPendingExperienceSubmissions(ref);
-      }
-
-      if (!mounted) return;
-      Navigator.of(
-        context,
-      ).pushReplacement(experienceFlowRoute(const ExperienceSubmittedScreen()));
-    } catch (_) {
-      if (!mounted) return;
-      setState(() => _busy = false);
-      _tell('Your story couldn’t be submitted. Please try again.');
+    } else {
+      await notifier.submitForReview(consented);
     }
+
+    // Both new and existing submissions must enter the upload queue.
+    await syncPendingExperienceSubmissions(ref);
+
+    if (!mounted) return;
+
+    Navigator.of(context).pushReplacement(
+      experienceFlowRoute(const ExperienceSubmittedScreen()),
+    );
+  } catch (_) {
+    if (!mounted) return;
+    setState(() => _busy = false);
+    _tell('Your story couldn’t be submitted. Please try again.');
   }
+}
 
   Future<void> _saveDraft() async {
     setState(() => _busy = true);
