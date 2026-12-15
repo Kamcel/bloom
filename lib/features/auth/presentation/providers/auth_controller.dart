@@ -1,3 +1,4 @@
+import 'package:bloom/core/errors/bloom_error_message.dart';
 import 'package:bloom/features/auth/data/models/auth_state.dart';
 import 'package:bloom/features/auth/data/repository/auth_repository.dart';
 import 'package:bloom/features/auth/presentation/providers/auth_providers.dart';
@@ -22,7 +23,7 @@ class AuthController extends _$AuthController {
               state = AuthState.passwordRecovery(user: user);
             } else {
               state = const AuthState.authError(
-                'Password recovery session is unavailable.',
+                'Your password recovery session is unavailable. Please request a new reset link.',
               );
             }
             return;
@@ -32,7 +33,7 @@ class AuthController extends _$AuthController {
             state = const AuthState.unauthenticated();
           } else if (user.emailVerifiedAt == null) {
             state = const AuthState.emailVerificationPending(
-              message: 'Please verify your email address',
+              message: 'Please verify your email address.',
             );
           } else {
             state = AuthState.authenticated(user: user);
@@ -42,7 +43,12 @@ class AuthController extends _$AuthController {
           state = const AuthState.authLoading();
         },
         error: (error, stackTrace) {
-          state = AuthState.authError(error.toString());
+          BloomErrorMessage.log(
+            error,
+            stackTrace,
+            context: 'Auth state stream',
+          );
+          state = AuthState.authError(BloomErrorMessage.from(error));
         },
       );
     });
@@ -61,10 +67,11 @@ class AuthController extends _$AuthController {
       await _repo.signUp(name: name, email: email, password: password);
 
       state = const AuthState.emailVerificationPending(
-        message: 'Please check your email to verify your account',
+        message: 'Please check your email to verify your account.',
       );
-    } catch (e) {
-      state = AuthState.authError(e.toString());
+    } catch (error, stackTrace) {
+      BloomErrorMessage.log(error, stackTrace, context: 'Sign up');
+      state = AuthState.authError(BloomErrorMessage.from(error));
     }
   }
 
@@ -78,13 +85,14 @@ class AuthController extends _$AuthController {
         await _repo.signOut();
 
         state = const AuthState.emailVerificationPending(
-          message: 'Please verify your email before accessing Bloom',
+          message: 'Please verify your email before accessing Bloom.',
         );
       } else {
         state = AuthState.authenticated(user: user);
       }
-    } catch (e) {
-      state = AuthState.authError(e.toString());
+    } catch (error, stackTrace) {
+      BloomErrorMessage.log(error, stackTrace, context: 'Sign in');
+      state = AuthState.authError(BloomErrorMessage.from(error));
     }
   }
 
@@ -94,8 +102,9 @@ class AuthController extends _$AuthController {
     try {
       await _repo.signOut();
       state = const AuthState.unauthenticated();
-    } catch (e) {
-      state = AuthState.authError(e.toString());
+    } catch (error, stackTrace) {
+      BloomErrorMessage.log(error, stackTrace, context: 'Sign out');
+      state = AuthState.authError(BloomErrorMessage.from(error));
     }
   }
 
@@ -104,10 +113,10 @@ class AuthController extends _$AuthController {
 
     try {
       await _repo.sendPasswordResetEmail(email: email);
-
       state = AuthState.passwordResetEmailSent(email: email);
-    } catch (e) {
-      state = AuthState.authError(e.toString());
+    } catch (error, stackTrace) {
+      BloomErrorMessage.log(error, stackTrace, context: 'Password reset email');
+      state = AuthState.authError(BloomErrorMessage.from(error));
     }
   }
 
@@ -118,10 +127,15 @@ class AuthController extends _$AuthController {
       await _repo.sendEmailConfirmation(email: email);
 
       state = const AuthState.emailVerificationPending(
-        message: 'A new confirmation email has been sent',
+        message: 'A new confirmation email has been sent.',
       );
-    } catch (e) {
-      state = AuthState.authError(e.toString());
+    } catch (error, stackTrace) {
+      BloomErrorMessage.log(
+        error,
+        stackTrace,
+        context: 'Resend confirmation email',
+      );
+      state = AuthState.authError(BloomErrorMessage.from(error));
     }
   }
 
@@ -132,8 +146,9 @@ class AuthController extends _$AuthController {
       final user = await _repo.updatePassword(newPassword: newPassword);
 
       state = AuthState.authenticated(user: user);
-    } catch (e) {
-      state = AuthState.authError(e.toString());
+    } catch (error, stackTrace) {
+      BloomErrorMessage.log(error, stackTrace, context: 'Update password');
+      state = AuthState.authError(BloomErrorMessage.from(error));
     }
   }
 
@@ -142,8 +157,9 @@ class AuthController extends _$AuthController {
 
     try {
       await _repo.signInWithGoogle();
-    } catch (e) {
-      state = AuthState.authError(e.toString());
+    } catch (error, stackTrace) {
+      BloomErrorMessage.log(error, stackTrace, context: 'Google sign in');
+      state = AuthState.authError(BloomErrorMessage.from(error));
     }
   }
 }

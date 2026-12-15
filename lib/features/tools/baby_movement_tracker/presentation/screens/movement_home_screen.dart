@@ -1,13 +1,14 @@
 import 'dart:async';
 
+import 'package:bloom/core/errors/bloom_error_message.dart';
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/widgets/custom_app_bar.dart';
+import 'package:bloom/core/widgets/states/app_error_view.dart';
 import 'package:bloom/features/tools/baby_movement_tracker/data/models/baby_movement.dart';
 import 'package:bloom/features/tools/baby_movement_tracker/data/models/movement_session.dart';
 import 'package:bloom/features/tools/baby_movement_tracker/data/models/movement_session_status.dart';
 import 'package:bloom/features/tools/baby_movement_tracker/presentation/controllers/baby_movement_controller.dart';
 import 'package:bloom/features/tools/baby_movement_tracker/presentation/provider/baby_movement_provider.dart';
-
 import 'package:bloom/features/tools/baby_movement_tracker/presentation/widgets/history_nav_card.dart';
 import 'package:bloom/features/tools/baby_movement_tracker/presentation/widgets/movement_ring_button.dart';
 import 'package:bloom/features/tools/baby_movement_tracker/presentation/widgets/session_stats_card.dart';
@@ -16,12 +17,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
 
-/// Tracker home. Idle: start a session. Active: record movements, then end.
-/// Watches the active session and reads the controller for every action.
 class MovementHomeScreen extends ConsumerStatefulWidget {
   const MovementHomeScreen({super.key, this.onOpenHistory});
 
-  /// Called when the History card is tapped. The router decides the route.
   final VoidCallback? onOpenHistory;
 
   @override
@@ -35,8 +33,6 @@ class _MovementHomeScreenState extends ConsumerState<MovementHomeScreen> {
   @override
   void initState() {
     super.initState();
-    // Refreshes the displayed duration once a second while a session is active.
-    // The duration itself is always computed from timestamps, never a counter.
     _ticker = Timer.periodic(const Duration(seconds: 1), (_) {
       if (mounted) setState(() {});
     });
@@ -57,6 +53,7 @@ class _MovementHomeScreenState extends ConsumerState<MovementHomeScreen> {
       createdAt: now,
       updatedAt: now,
     );
+
     await _run(
       () => ref
           .read(babyMovementControllerProvider.notifier)
@@ -73,6 +70,7 @@ class _MovementHomeScreenState extends ConsumerState<MovementHomeScreen> {
       createdAt: now,
       updatedAt: now,
     );
+
     await _run(
       () => ref
           .read(babyMovementControllerProvider.notifier)
@@ -88,14 +86,24 @@ class _MovementHomeScreenState extends ConsumerState<MovementHomeScreen> {
     );
   }
 
-  /// Runs a controller action and shows any BabyMovementException as a snackbar.
   Future<void> _run(Future<void> Function() action) async {
     try {
       await action();
-    } catch (error) {
+    } catch (error, stackTrace) {
+      BloomErrorMessage.log(error, stackTrace, context: 'Baby movement action');
+
       if (!mounted) return;
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(error.toString())));
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            BloomErrorMessage.from(
+              error,
+              fallback: BloomErrorMessage.saveFailed,
+            ),
+          ),
+        ),
+      );
     }
   }
 
@@ -118,12 +126,17 @@ class _MovementHomeScreenState extends ConsumerState<MovementHomeScreen> {
       body: SafeArea(
         child: activeAsync.when(
           loading: () => const Center(child: CircularProgressIndicator()),
-          error: (error, _) => Center(child: Text(error.toString())),
+          error: (error, stackTrace) => AppErrorView(
+            message: error.toString(),
+            onRetry: () => ref.invalidate(activeBabyMovementSessionProvider),
+          ),
           data: (active) {
             final last = historyAsync.value?.isNotEmpty == true
                 ? historyAsync.value!.first
                 : null;
+
             final shown = active ?? last;
+
             final lastMovement = shown == null || shown.movements.isEmpty
                 ? null
                 : (List.of(shown.movements)
@@ -184,9 +197,10 @@ class _MovementHomeScreenState extends ConsumerState<MovementHomeScreen> {
     );
   }
 
-  String _clock(DateTime t) =>
-      '${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}';
+  String _clock(DateTime time) =>
+      '${time.hour.toString().padLeft(2, '0')}:'
+      '${time.minute.toString().padLeft(2, '0')}';
 
-  String _formatDuration(Duration d) =>
-      '${d.inHours}h ${d.inMinutes.remainder(60)}m';
+  String _formatDuration(Duration duration) =>
+      '${duration.inHours}h ${duration.inMinutes.remainder(60)}m';
 }

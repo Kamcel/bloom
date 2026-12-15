@@ -2,19 +2,17 @@ import 'package:bloom/core/router/routes.dart';
 import 'package:bloom/core/theme/app_colors.dart';
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/widgets/custom_app_bar.dart';
+import 'package:bloom/core/widgets/states/app_error_view.dart';
 import 'package:bloom/features/tools/baby_movement_tracker/data/models/movement_session.dart';
 import 'package:bloom/features/tools/baby_movement_tracker/presentation/provider/baby_movement_provider.dart';
 import 'package:bloom/features/tools/baby_movement_tracker/presentation/widgets/movement_day_chart.dart';
 import 'package:bloom/features/tools/baby_movement_tracker/presentation/widgets/movement_empty_state.dart';
 import 'package:bloom/features/tools/baby_movement_tracker/presentation/widgets/movement_metric_card.dart';
 import 'package:bloom/features/tools/baby_movement_tracker/presentation/widgets/session_history_group.dart';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-/// History of completed sessions. Toggles between a day-grouped list and a 7-day chart.
-/// Watches the completed-history provider; no data is held in the widget.
 class MovementHistoryScreen extends ConsumerStatefulWidget {
   const MovementHistoryScreen({super.key});
 
@@ -29,10 +27,10 @@ class _MovementHistoryScreenState extends ConsumerState<MovementHistoryScreen> {
   bool _showChart = false;
   int _selectedIndex = _chartDayCount - 1;
 
-  /// The last seven calendar days, oldest first, ending today.
   List<DateTime> get _chartDays {
     final now = DateTime.now();
     final today = DateTime(now.year, now.month, now.day);
+
     return List.generate(
       _chartDayCount,
       (i) => today.subtract(Duration(days: _chartDayCount - 1 - i)),
@@ -63,7 +61,10 @@ class _MovementHistoryScreenState extends ConsumerState<MovementHistoryScreen> {
       body: SafeArea(
         child: historyAsync.when(
           loading: () => const Center(child: CircularProgressIndicator()),
-          error: (error, _) => Center(child: Text(error.toString())),
+          error: (error, stackTrace) => AppErrorView(
+            message: error.toString(),
+            onRetry: () => ref.invalidate(babyMovementSessionHistoryProvider),
+          ),
           data: (sessions) => _showChart
               ? _buildChart(context, sessions)
               : _buildList(context, sessions),
@@ -78,9 +79,11 @@ class _MovementHistoryScreenState extends ConsumerState<MovementHistoryScreen> {
     }
 
     final groups = <DateTime, List<MovementSession>>{};
-    for (final s in sessions) {
-      groups.putIfAbsent(_dateOnly(s.startedAt), () => []).add(s);
+
+    for (final session in sessions) {
+      groups.putIfAbsent(_dateOnly(session.startedAt), () => []).add(session);
     }
+
     final days = groups.keys.toList()..sort((a, b) => b.compareTo(a));
 
     return ListView.separated(
@@ -88,15 +91,17 @@ class _MovementHistoryScreenState extends ConsumerState<MovementHistoryScreen> {
       itemCount: days.length,
       separatorBuilder: (context, index) =>
           const SizedBox(height: AppSpacing.min),
-      itemBuilder: (context, i) {
-        final day = days[i];
+      itemBuilder: (context, index) {
+        final day = days[index];
         final daySessions = [...groups[day]!]
           ..sort((a, b) => a.startedAt.compareTo(b.startedAt));
+
         return SessionHistoryGroup(
           dateLabel: _dayLabel(day),
-          rows: [for (final s in daySessions) _rowFor(s)],
-          onRowTap: (index) {
-            final session = daySessions[index];
+          rows: [for (final session in daySessions) _rowFor(session)],
+          onRowTap: (rowIndex) {
+            final session = daySessions[rowIndex];
+
             context.push(
               Routes.movementSessionDetailsScreen.replaceFirst(
                 ':sessionId',
@@ -115,22 +120,24 @@ class _MovementHistoryScreenState extends ConsumerState<MovementHistoryScreen> {
     final selectedDay = days[_selectedIndex];
 
     int minutesOn(DateTime day) => sessions
-        .where((s) => _sameDay(s.startedAt, day))
-        .fold(0, (sum, s) => sum + (s.duration?.inMinutes ?? 0));
+        .where((session) => _sameDay(session.startedAt, day))
+        .fold(0, (sum, session) => sum + (session.duration?.inMinutes ?? 0));
 
     final daySessions =
-        sessions.where((s) => _sameDay(s.startedAt, selectedDay)).toList()
+        sessions
+            .where((session) => _sameDay(session.startedAt, selectedDay))
+            .toList()
           ..sort((a, b) => a.startedAt.compareTo(b.startedAt));
 
     final total = minutesOn(selectedDay);
-    final avg = daySessions.isEmpty ? 0 : total ~/ daySessions.length;
+    final average = daySessions.isEmpty ? 0 : total ~/ daySessions.length;
 
     final chartDays = [
-      for (final d in days)
+      for (final day in days)
         MovementChartDay(
-          weekday: _monthAbbr(d),
-          dayNumber: '${d.day}',
-          totalMinutes: minutesOn(d),
+          weekday: _monthAbbr(day),
+          dayNumber: '${day.day}',
+          totalMinutes: minutesOn(day),
         ),
     ];
 
@@ -140,7 +147,9 @@ class _MovementHistoryScreenState extends ConsumerState<MovementHistoryScreen> {
         MovementDayChart(
           days: chartDays,
           selectedIndex: _selectedIndex,
-          onDaySelected: (i) => setState(() => _selectedIndex = i),
+          onDaySelected: (index) {
+            setState(() => _selectedIndex = index);
+          },
         ),
         const SizedBox(height: AppSpacing.min),
         Row(
@@ -172,7 +181,7 @@ class _MovementHistoryScreenState extends ConsumerState<MovementHistoryScreen> {
                 icon: Icons.timer_outlined,
                 iconColor: AppColor.softSage,
                 iconBackground: AppColor.sageTint,
-                value: '$avg',
+                value: '$average',
                 unit: 'min',
                 label: 'Avg. Time',
               ),
@@ -187,9 +196,10 @@ class _MovementHistoryScreenState extends ConsumerState<MovementHistoryScreen> {
         else
           SessionHistoryGroup(
             dateLabel: _dayLabel(selectedDay),
-            rows: [for (final s in daySessions) _rowFor(s)],
+            rows: [for (final session in daySessions) _rowFor(session)],
             onRowTap: (index) {
               final session = daySessions[index];
+
               context.push(
                 Routes.movementSessionDetailsScreen.replaceFirst(
                   ':sessionId',
@@ -202,13 +212,15 @@ class _MovementHistoryScreenState extends ConsumerState<MovementHistoryScreen> {
     );
   }
 
-  SessionHistoryRow _rowFor(MovementSession s) {
-    final end = s.endedAt == null ? '--:--' : _clock(s.endedAt!);
-    final d = s.duration ?? Duration.zero;
+  SessionHistoryRow _rowFor(MovementSession session) {
+    final end = session.endedAt == null ? '--:--' : _clock(session.endedAt!);
+
+    final duration = session.duration ?? Duration.zero;
+
     return SessionHistoryRow(
-      timeRange: '${_clock(s.startedAt)} - $end',
-      duration: '${d.inHours}h ${d.inMinutes.remainder(60)}m',
-      movementCount: s.movementCount,
+      timeRange: '${_clock(session.startedAt)} - $end',
+      duration: '${duration.inHours}h ${duration.inMinutes.remainder(60)}m',
+      movementCount: session.movementCount,
     );
   }
 
@@ -226,6 +238,7 @@ class _MovementHistoryScreenState extends ConsumerState<MovementHistoryScreen> {
     'Nov',
     'Dec',
   ];
+
   static const _weekdays = [
     'Monday',
     'Tuesday',
@@ -236,18 +249,22 @@ class _MovementHistoryScreenState extends ConsumerState<MovementHistoryScreen> {
     'Sunday',
   ];
 
-  static DateTime _dateOnly(DateTime d) => DateTime(d.year, d.month, d.day);
+  static DateTime _dateOnly(DateTime date) =>
+      DateTime(date.year, date.month, date.day);
 
   static bool _sameDay(DateTime a, DateTime b) =>
       a.year == b.year && a.month == b.month && a.day == b.day;
 
-  static String _clock(DateTime t) =>
-      '${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}';
+  static String _clock(DateTime time) =>
+      '${time.hour.toString().padLeft(2, '0')}:'
+      '${time.minute.toString().padLeft(2, '0')}';
 
-  static String _dayLabel(DateTime d) => '${_months[d.month - 1]} ${d.day}';
+  static String _dayLabel(DateTime date) =>
+      '${_months[date.month - 1]} ${date.day}';
 
-  static String _monthAbbr(DateTime d) => _months[d.month - 1];
+  static String _monthAbbr(DateTime date) => _months[date.month - 1];
 
-  static String _fullDayLabel(DateTime d) =>
-      '${_weekdays[d.weekday - 1]}, ${_months[d.month - 1]} ${d.day}';
+  static String _fullDayLabel(DateTime date) =>
+      '${_weekdays[date.weekday - 1]}, '
+      '${_months[date.month - 1]} ${date.day}';
 }

@@ -20,6 +20,7 @@ import 'package:bloom/features/my_pregnancy/presentation/provider/pregnancy_week
 import 'package:bloom/features/profile/presentation/providers/user_profile_providers.dart';
 import 'package:bloom/features/support/features/mood_tracker/presentation/provider/mood_view_provider.dart';
 
+import 'package:bloom/features/tools/phr/presentation/provider/phr_provider.dart';
 import 'package:bloom/features/tools/phr/presentation/widgets/phr_ui.dart';
 import 'package:bloom/features/tools/safety_circle/presentation/provider/safety_circle_provider.dart';
 import 'package:bloom/core/utils/edd_calculator.dart';
@@ -76,6 +77,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
   Future<void> _refresh() async {
     ref.invalidate(safetyCircleContactsProvider());
+    ref.invalidate(phrRecordsProvider);
     await ref.read(pregnancyControllerProvider.notifier).refreshPregnancy();
   }
 
@@ -85,6 +87,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final weekContentState = ref.watch(pregnancyWeekContentControllerProvider);
     final todayMood = ref.watch(todayMoodEntryProvider);
     final safetyContacts = ref.watch(safetyCircleContactsProvider());
+    final phrRecords = ref.watch(phrRecordsProvider);
 
     final userId = widget.userId;
 
@@ -126,7 +129,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   hasUnread: widget.hasUnreadNotifications,
                   onAvatarTap: widget.onOpenProfile,
                   onBellTap: () => context.push(Routes.learnScreen),
-                  // widget.onOpenNotifications,
                 ),
               ),
               SliverPadding(
@@ -149,6 +151,17 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     SizedBox(height: AppSpacing.standard),
                     _Reveal(
                       index: 1,
+                      child: _PhrHomeCard(
+                        recordCount: phrRecords.maybeWhen(
+                          data: (records) => records.length,
+                          orElse: () => null,
+                        ),
+                        onTap: () => context.push(Routes.phrHomeScreen),
+                      ),
+                    ),
+                    SizedBox(height: AppSpacing.standard),
+                    _Reveal(
+                      index: 2,
                       child: MoodCheckInCard(
                         mood: todayMood?.mood,
                         onTap: () => context.push(Routes.moodCheckInScreen),
@@ -156,7 +169,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     ),
                     SizedBox(height: AppSpacing.standard),
                     _Reveal(
-                      index: 2,
+                      index: 3,
                       child: DailySupportCard(
                         firstName: firstName,
                         onTap: () => context.push(Routes.supportScreen),
@@ -164,7 +177,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     ),
                     SizedBox(height: AppSpacing.standard),
                     _Reveal(
-                      index: 3,
+                      index: 4,
                       child: safetyContacts.when(
                         data: (contacts) => SafetyCirclePreviewCard(
                           contactNames: [
@@ -243,6 +256,71 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           },
         );
       },
+    );
+  }
+}
+
+class _PhrHomeCard extends StatelessWidget {
+  const _PhrHomeCard({required this.recordCount, required this.onTap});
+
+  final int? recordCount;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final subtitle = recordCount == null
+        ? 'Keep your pregnancy health documents in one place.'
+        : recordCount == 0
+        ? 'Store your scan results, test reports and medical documents.'
+        : '$recordCount ${recordCount == 1 ? 'record' : 'records'} saved';
+
+    return HomeCard(
+      onTap: onTap,
+      semanticLabel: 'Personal Health Records. $subtitle',
+      child: Row(
+        children: [
+          Container(
+            width: 52,
+            height: 52,
+            decoration: BoxDecoration(
+              color: const Color(0x1FB77B9B),
+              borderRadius: BorderRadius.circular(16),
+            ),
+            child: const Icon(
+              Icons.medical_information_outlined,
+              color: Color(0xFFB77B9B),
+              size: 27,
+            ),
+          ),
+          SizedBox(width: AppSpacing.standard),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'My Health Records',
+                  style: context.text.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                SizedBox(height: AppSpacing.tight),
+                Text(
+                  subtitle,
+                  style: context.text.bodySmall?.copyWith(
+                    color: context.colors.textSecondary,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          SizedBox(width: AppSpacing.tight),
+          Icon(
+            Icons.arrow_forward_ios_rounded,
+            size: 17,
+            color: context.colors.textSecondary,
+          ),
+        ],
+      ),
     );
   }
 }

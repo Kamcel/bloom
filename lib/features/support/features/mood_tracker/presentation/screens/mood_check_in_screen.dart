@@ -12,6 +12,7 @@ import 'package:bloom/features/support/features/mood_tracker/presentation/utils/
 import 'package:bloom/features/support/features/mood_tracker/presentation/widgets/mood_check_in_form.dart';
 import 'package:bloom/features/support/features/mood_tracker/presentation/widgets/mood_entry_builder.dart';
 import 'package:bloom/features/support/features/mood_tracker/presentation/widgets/mood_saved_view.dart';
+import 'package:bloom/features/support/screens/pregnancy_support_assessment_screen.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -116,18 +117,19 @@ class _MoodCheckInScreenState extends ConsumerState<MoodCheckInScreen> {
   Future<void> _respondToOffer(MoodSupportResponse response) async {
     final entry = _savedEntry;
     if (response == MoodSupportResponse.explored) {
-  final callback = widget.onExploreSupport;
+      final callback = widget.onExploreSupport;
 
-  if (callback != null) {
-    callback();
-  } else {
-    Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (_) => const PregnancySupportAssessmentScreen(),
-      ),
-    );
+      if (callback != null) {
+        callback();
+      } else {
+        Navigator.of(context).push(
+          MaterialPageRoute(
+            builder: (_) => const PregnancySupportAssessmentScreen(),
+          ),
+        );
+      }
+    }
   }
-}
 
   void _openHistory() {
     Navigator.of(context)
@@ -168,9 +170,9 @@ class _MoodCheckInScreenState extends ConsumerState<MoodCheckInScreen> {
                   key: const ValueKey('saved'),
                   mood: saved.mood,
                   showSupportOffer:
-    saved.mood.offersSupport &&
-    !_offerHandled &&
-    saved.supportResponse == MoodSupportResponse.none,
+                      saved.mood.offersSupport &&
+                      !_offerHandled &&
+                      saved.supportResponse == MoodSupportResponse.none,
                   onExploreSupport: () =>
                       _respondToOffer(MoodSupportResponse.explored),
                   onMaybeLater: () =>

@@ -212,11 +212,13 @@ class _AppLockGateState extends ConsumerState<AppLockGate>
 
   @override
   Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+
     if (_isLoading) {
       return const Stack(
         fit: StackFit.expand,
         children: [
-          ColoredBox(color: Color(0xFFFFFCFA)),
+          ColoredBox(color: Color(0xFFFFFCFB)),
           Center(child: CircularProgressIndicator()),
         ],
       );
@@ -230,7 +232,7 @@ class _AppLockGateState extends ConsumerState<AppLockGate>
           PopScope(
             canPop: false,
             child: Material(
-              color: const Color(0xFFFFFCFA),
+              color: colors.surface,
               child: SafeArea(
                 child: Center(
                   child: SingleChildScrollView(
@@ -254,12 +256,12 @@ class _AppLockGateState extends ConsumerState<AppLockGate>
                             ),
                           ),
                           const SizedBox(height: 24),
-                          const Text(
+                          Text(
                             'Welcome back',
                             style: TextStyle(
                               fontSize: 25,
                               fontWeight: FontWeight.w700,
-                              color: Color(0xFF493C4B),
+                              color: colors.primary,
                             ),
                           ),
                           const SizedBox(height: 8),
@@ -288,7 +290,7 @@ class _AppLockGateState extends ConsumerState<AppLockGate>
                               hintText: '••••••',
                               errorText: _errorMessage,
                               filled: true,
-                              fillColor: Colors.white,
+                              fillColor: colors.primaryContainer,
                               border: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(16),
                                 borderSide: const BorderSide(

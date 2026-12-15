@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:bloom/core/errors/bloom_error_message.dart';
 import 'package:bloom/features/my_pregnancy/data/models/pregnancy_record.dart';
 import 'package:bloom/features/my_pregnancy/data/models/pregnancy_state.dart';
 import 'package:bloom/features/my_pregnancy/data/repository/pregnancy_repository.dart';
@@ -18,15 +19,10 @@ class PregnancyController extends _$PregnancyController {
       _pregnancySubscription?.cancel();
     });
 
-    // Allow build() to return before the asynchronous loading begins.
     unawaited(Future<void>.microtask(loadPregnancy));
 
     return const PregnancyState.initial();
   }
-
-  // ---------------------------------------------------------------------------
-  // Load pregnancy
-  // ---------------------------------------------------------------------------
 
   Future<void> loadPregnancy() async {
     state = const PregnancyState.loading();
@@ -34,10 +30,7 @@ class PregnancyController extends _$PregnancyController {
     try {
       final repository = ref.read(pregnancyRepositoryProvider);
 
-      // First, check for an existing pregnancy record.
       var record = await repository.getPregnancy();
-
-      // If none exists, attempt to initialize from completed onboarding.
       record ??= await repository.initializeFromOnboarding();
 
       if (record == null) {
@@ -46,17 +39,17 @@ class PregnancyController extends _$PregnancyController {
       }
 
       state = PregnancyState.success(record: record);
-
-      // Listen for subsequent database changes.
       await _watchPregnancy(repository);
-    } catch (error) {
-      state = PregnancyState.error(message: error.toString());
+    } catch (error, stackTrace) {
+      BloomErrorMessage.log(error, stackTrace, context: 'Load pregnancy');
+      state = PregnancyState.error(
+        message: BloomErrorMessage.from(
+          error,
+          fallback: BloomErrorMessage.loadFailed,
+        ),
+      );
     }
   }
-
-  // ---------------------------------------------------------------------------
-  // Watch pregnancy changes
-  // ---------------------------------------------------------------------------
 
   Future<void> _watchPregnancy(PregnancyRepository repository) async {
     await _pregnancySubscription?.cancel();
@@ -69,15 +62,21 @@ class PregnancyController extends _$PregnancyController {
           state = PregnancyState.success(record: record);
         }
       },
-      onError: (Object error) {
-        state = PregnancyState.error(message: error.toString());
+      onError: (Object error, StackTrace stackTrace) {
+        BloomErrorMessage.log(
+          error,
+          stackTrace,
+          context: 'Pregnancy data stream',
+        );
+        state = PregnancyState.error(
+          message: BloomErrorMessage.from(
+            error,
+            fallback: BloomErrorMessage.loadFailed,
+          ),
+        );
       },
     );
   }
-
-  // ---------------------------------------------------------------------------
-  // Update pregnancy
-  // ---------------------------------------------------------------------------
 
   Future<void> updatePregnancy(PregnancyRecord record) async {
     state = const PregnancyState.loading();
@@ -86,16 +85,17 @@ class PregnancyController extends _$PregnancyController {
       final repository = ref.read(pregnancyRepositoryProvider);
 
       await repository.updatePregnancy(record);
-
       state = PregnancyState.success(record: record);
-    } catch (error) {
-      state = PregnancyState.error(message: error.toString());
+    } catch (error, stackTrace) {
+      BloomErrorMessage.log(error, stackTrace, context: 'Update pregnancy');
+      state = PregnancyState.error(
+        message: BloomErrorMessage.from(
+          error,
+          fallback: BloomErrorMessage.saveFailed,
+        ),
+      );
     }
   }
-
-  // ---------------------------------------------------------------------------
-  // Refresh pregnancy
-  // ---------------------------------------------------------------------------
 
   Future<void> refreshPregnancy() async {
     await loadPregnancy();

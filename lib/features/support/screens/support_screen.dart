@@ -8,6 +8,7 @@ import 'package:bloom/features/support/features/journals/data/models/journal_ent
 import 'package:bloom/features/support/features/journals/presentation/screens/journal_screen.dart';
 import 'package:bloom/features/support/features/mood_tracker/presentation/screens/mood_check_in_screen.dart';
 import 'package:bloom/features/support/features/shared_experience/presentation/screens/shared_experiences_screen.dart';
+import 'package:bloom/features/support/screens/pregnancy_support_assessment_screen.dart';
 
 import 'package:bloom/features/support/widgets/support_assessment_card.dart';
 import 'package:bloom/features/support/widgets/support_destination.dart';

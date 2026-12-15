@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:bloom/core/errors/bloom_error_message.dart';
 import 'package:bloom/features/my_pregnancy/data/models/pregnancy_week_content_state.dart';
 import 'package:bloom/features/my_pregnancy/presentation/provider/pregnancy_provider.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -28,9 +29,18 @@ class PregnancyWeekContentController extends _$PregnancyWeekContentController {
       }
 
       state = PregnancyWeekContentState.success(weeks: weeks);
-    } catch (error) {
-      // Keep the stack trace available for debugging.
-      state = PregnancyWeekContentState.error(message: error.toString());
+    } catch (error, stackTrace) {
+      BloomErrorMessage.log(
+        error,
+        stackTrace,
+        context: 'Load pregnancy week content',
+      );
+      state = PregnancyWeekContentState.error(
+        message: BloomErrorMessage.from(
+          error,
+          fallback: BloomErrorMessage.loadFailed,
+        ),
+      );
     }
   }
 

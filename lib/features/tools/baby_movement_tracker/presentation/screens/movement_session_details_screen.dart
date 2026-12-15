@@ -1,5 +1,7 @@
+import 'package:bloom/core/errors/bloom_error_message.dart';
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/widgets/custom_app_bar.dart';
+import 'package:bloom/core/widgets/states/app_error_view.dart';
 import 'package:bloom/features/tools/baby_movement_tracker/data/models/baby_movement.dart';
 import 'package:bloom/features/tools/baby_movement_tracker/presentation/controllers/baby_movement_controller.dart';
 import 'package:bloom/features/tools/baby_movement_tracker/presentation/provider/baby_movement_provider.dart';
@@ -19,6 +21,24 @@ class MovementSessionDetailsScreen extends ConsumerWidget {
 
   String _duration(Duration duration) =>
       '${duration.inHours}h ${duration.inMinutes.remainder(60)}m';
+
+  void _showError(
+    BuildContext context,
+    Object error,
+    StackTrace stackTrace, {
+    required String operation,
+    required String fallback,
+  }) {
+    BloomErrorMessage.log(error, stackTrace, context: operation);
+
+    if (!context.mounted) return;
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(BloomErrorMessage.from(error, fallback: fallback)),
+      ),
+    );
+  }
 
   Future<void> _editMovement(
     BuildContext context,
@@ -43,8 +63,6 @@ class MovementSessionDetailsScreen extends ConsumerWidget {
 
     if (time == null || !context.mounted) return;
 
-    final updatedAt = DateTime.now();
-
     final updatedMovement = movement.copyWith(
       recordedAt: DateTime(
         date.year,
@@ -53,7 +71,7 @@ class MovementSessionDetailsScreen extends ConsumerWidget {
         time.hour,
         time.minute,
       ),
-      updatedAt: updatedAt,
+      updatedAt: DateTime.now(),
     );
 
     try {
@@ -64,12 +82,14 @@ class MovementSessionDetailsScreen extends ConsumerWidget {
       if (!context.mounted) return;
 
       ScaffoldMessenger.of(context)
-          .showSnackBar(const SnackBar(content: Text('Movement updated')));
-    } catch (error) {
-      if (!context.mounted) return;
-
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Could not update movement: $error')),
+          .showSnackBar(const SnackBar(content: Text('Movement updated.')));
+    } catch (error, stackTrace) {
+      _showError(
+        context,
+        error,
+        stackTrace,
+        operation: 'Update baby movement',
+        fallback: BloomErrorMessage.saveFailed,
       );
     }
   }
@@ -114,15 +134,17 @@ class MovementSessionDetailsScreen extends ConsumerWidget {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            deleted ? 'Movement deleted' : 'Movement could not be found',
+            deleted ? 'Movement deleted.' : 'This movement could not be found.',
           ),
         ),
       );
-    } catch (error) {
-      if (!context.mounted) return;
-
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Could not delete movement: $error')),
+    } catch (error, stackTrace) {
+      _showError(
+        context,
+        error,
+        stackTrace,
+        operation: 'Delete baby movement',
+        fallback: 'We couldn’t delete that movement. Please try again.',
       );
     }
   }
@@ -144,7 +166,11 @@ class MovementSessionDetailsScreen extends ConsumerWidget {
       body: SafeArea(
         child: sessionAsync.when(
           loading: () => const Center(child: CircularProgressIndicator()),
-          error: (error, _) => Center(child: Text(error.toString())),
+          error: (error, stackTrace) => AppErrorView(
+            message: error.toString(),
+            onRetry: () =>
+                ref.invalidate(babyMovementSessionByIdProvider(sessionId)),
+          ),
           data: (session) {
             if (session == null) {
               return const Center(
@@ -168,8 +194,6 @@ class MovementSessionDetailsScreen extends ConsumerWidget {
                   style: textTheme.bodyMedium,
                 ),
                 const SizedBox(height: AppSpacing.group),
-
-                // Session summary
                 Card(
                   child: Padding(
                     padding: AppInsets.card,
@@ -200,13 +224,9 @@ class MovementSessionDetailsScreen extends ConsumerWidget {
                     ),
                   ),
                 ),
-
                 const SizedBox(height: AppSpacing.group),
-
-                // Recorded movements
                 Text('Recorded Movements', style: textTheme.titleMedium),
                 const SizedBox(height: AppSpacing.min),
-
                 if (movements.isEmpty)
                   const Padding(
                     padding: EdgeInsets.all(AppSpacing.standard),
@@ -255,8 +275,6 @@ class MovementSessionDetailsScreen extends ConsumerWidget {
                       ),
                     );
                   }),
-
-                // Optional session notes
                 if (session.notes?.isNotEmpty == true) ...[
                   const SizedBox(height: AppSpacing.group),
                   Text('Notes', style: textTheme.titleMedium),

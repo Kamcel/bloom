@@ -1,3 +1,4 @@
+import 'package:bloom/core/errors/bloom_error_message.dart';
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
 import 'package:bloom/core/widgets/app_button.dart';
@@ -26,6 +27,7 @@ class AppErrorView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
+    final safeMessage = BloomErrorMessage.fromMessage(message);
 
     return Center(
       child: Padding(
@@ -42,7 +44,7 @@ class AppErrorView extends StatelessWidget {
             ),
             const SizedBox(height: AppSpacing.tight),
             Text(
-              message,
+              safeMessage,
               textAlign: TextAlign.center,
               style: context.text.bodyMedium?.copyWith(
                 color: colors.textSecondary,
