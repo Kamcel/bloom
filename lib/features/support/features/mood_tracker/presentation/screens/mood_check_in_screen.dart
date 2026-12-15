@@ -115,22 +115,19 @@ class _MoodCheckInScreenState extends ConsumerState<MoodCheckInScreen> {
   /// Records what the user chose about the support offer on the entry itself.
   Future<void> _respondToOffer(MoodSupportResponse response) async {
     final entry = _savedEntry;
-    if (entry == null) return;
-
-    setState(() => _offerHandled = true);
-
-    try {
-      final updated = entry.copyWith(supportResponse: response);
-      await ref.read(moodControllerProvider.notifier).saveMood(updated);
-      if (mounted) setState(() => _savedEntry = updated);
-    } catch (_) {
-      // The choice is only a record. Never block the user over it.
-    }
-
     if (response == MoodSupportResponse.explored) {
-      widget.onExploreSupport?.call();
-    }
+  final callback = widget.onExploreSupport;
+
+  if (callback != null) {
+    callback();
+  } else {
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => const PregnancySupportAssessmentScreen(),
+      ),
+    );
   }
+}
 
   void _openHistory() {
     Navigator.of(context)
@@ -171,10 +168,9 @@ class _MoodCheckInScreenState extends ConsumerState<MoodCheckInScreen> {
                   key: const ValueKey('saved'),
                   mood: saved.mood,
                   showSupportOffer:
-                      widget.onExploreSupport != null &&
-                      saved.mood.offersSupport &&
-                      !_offerHandled &&
-                      saved.supportResponse == MoodSupportResponse.none,
+    saved.mood.offersSupport &&
+    !_offerHandled &&
+    saved.supportResponse == MoodSupportResponse.none,
                   onExploreSupport: () =>
                       _respondToOffer(MoodSupportResponse.explored),
                   onMaybeLater: () =>
