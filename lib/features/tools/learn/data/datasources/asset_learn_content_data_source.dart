@@ -18,13 +18,28 @@ class AssetLearnContentDataSource implements LearnContentDataSource {
   @override
   Future<List<LearnEntry>> getAllEntries() async {
     final raw = await _bundle.loadString(assetPath);
-    final decoded = jsonDecode(raw) as Map<String, dynamic>;
-    final entries = decoded['entries'] as List<dynamic>;
+    final decoded = jsonDecode(raw);
+
+    final List<dynamic> entries;
+
+    if (decoded is List) {
+      entries = decoded;
+    } else if (decoded is Map<String, dynamic> && decoded['entries'] is List) {
+      entries = decoded['entries'] as List<dynamic>;
+    } else {
+      throw const FormatException(
+        'Learn content must be a JSON array or an object containing entries.',
+      );
+    }
 
     return entries
-        .map(
-          (item) => LearnEntry.fromJson(Map<String, dynamic>.from(item as Map)),
-        )
+        .map((item) {
+          if (item is! Map) {
+            throw const FormatException('Invalid Learn entry format.');
+          }
+
+          return LearnEntry.fromJson(Map<String, dynamic>.from(item));
+        })
         .toList(growable: false);
   }
 }
