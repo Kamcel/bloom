@@ -597,6 +597,228 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn’t log out. Please try again.'**
   String get settingsLogOutError;
+
+  /// No description provided for @homeGreetingMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning'**
+  String get homeGreetingMorning;
+
+  /// No description provided for @homeGreetingAfternoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Good afternoon'**
+  String get homeGreetingAfternoon;
+
+  /// No description provided for @homeGreetingEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Good evening'**
+  String get homeGreetingEvening;
+
+  /// No description provided for @homeHeaderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My home'**
+  String get homeHeaderTitle;
+
+  /// No description provided for @homeOpenProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Open your profile'**
+  String get homeOpenProfile;
+
+  /// No description provided for @homeNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get homeNotifications;
+
+  /// No description provided for @homeNotificationsNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications, new'**
+  String get homeNotificationsNew;
+
+  /// No description provided for @homeTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'A little more supported, every step of the way.'**
+  String get homeTagline;
+
+  /// No description provided for @homePregnancyInfoMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your pregnancy information will appear here.'**
+  String get homePregnancyInfoMessage;
+
+  /// No description provided for @homePregnancyLoadErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn’t load your pregnancy'**
+  String get homePregnancyLoadErrorTitle;
+
+  /// No description provided for @homeYourPregnancy.
+  ///
+  /// In en, this message translates to:
+  /// **'Your pregnancy'**
+  String get homeYourPregnancy;
+
+  /// No description provided for @homeDueDateUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Your estimated due date isn’t available yet.'**
+  String get homeDueDateUnavailable;
+
+  /// No description provided for @homeTrimester.
+  ///
+  /// In en, this message translates to:
+  /// **'Trimester {number}'**
+  String homeTrimester(int number);
+
+  /// No description provided for @homeWeeks.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 week} other{{count} weeks}}'**
+  String homeWeeks(int count);
+
+  /// No description provided for @homeExtraDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{and 1 day} other{and {count} days}}'**
+  String homeExtraDays(int count);
+
+  /// No description provided for @homeDaysToGo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 day to go} other{{count} days to go}}'**
+  String homeDaysToGo(int count);
+
+  /// No description provided for @homeDueToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Due today'**
+  String get homeDueToday;
+
+  /// No description provided for @homePastDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Past your due date'**
+  String get homePastDue;
+
+  /// No description provided for @homeBabyGrowing.
+  ///
+  /// In en, this message translates to:
+  /// **'Your baby is growing'**
+  String get homeBabyGrowing;
+
+  /// No description provided for @homePhrTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My Health Records'**
+  String get homePhrTitle;
+
+  /// No description provided for @homePhrSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep your pregnancy health documents in one place.'**
+  String get homePhrSubtitle;
+
+  /// No description provided for @homePhrEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Store your scan results, test reports and medical documents.'**
+  String get homePhrEmpty;
+
+  /// No description provided for @homePhrRecordsSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 record saved} other{{count} records saved}}'**
+  String homePhrRecordsSaved(int count);
+
+  /// No description provided for @homeHey.
+  ///
+  /// In en, this message translates to:
+  /// **'Hey'**
+  String get homeHey;
+
+  /// No description provided for @homeDailySupportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a moment\nfor yourself'**
+  String get homeDailySupportTitle;
+
+  /// No description provided for @homeDailySupportTitleWithName.
+  ///
+  /// In en, this message translates to:
+  /// **'\ntake a moment for yourself'**
+  String get homeDailySupportTitleWithName;
+
+  /// No description provided for @homeTakeFiveMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Take 5 minutes'**
+  String get homeTakeFiveMinutes;
+
+  /// No description provided for @homeMoodFeelingToday.
+  ///
+  /// In en, this message translates to:
+  /// **'You’re feeling {mood} today'**
+  String homeMoodFeelingToday(String mood);
+
+  /// No description provided for @homeMoodThanks.
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks for checking in. It’s good to notice how you feel.'**
+  String get homeMoodThanks;
+
+  /// No description provided for @homeMoodQuickCheckIn.
+  ///
+  /// In en, this message translates to:
+  /// **'A quick check-in helps you notice how you’re doing.'**
+  String get homeMoodQuickCheckIn;
+
+  /// No description provided for @homeMoodCheckedIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Checked in today'**
+  String get homeMoodCheckedIn;
+
+  /// No description provided for @homeMoodNotYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not yet today'**
+  String get homeMoodNotYet;
+
+  /// No description provided for @homeSafetyTalkPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Do you need to talk to someone?'**
+  String get homeSafetyTalkPrompt;
+
+  /// No description provided for @homeSafetyTrustedCircle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your trusted circle'**
+  String get homeSafetyTrustedCircle;
+
+  /// No description provided for @homeSafetyAddPeople.
+  ///
+  /// In en, this message translates to:
+  /// **'Add people you can count on'**
+  String get homeSafetyAddPeople;
+
+  /// No description provided for @homeSafetyReachOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Reach out'**
+  String get homeSafetyReachOut;
+
+  /// No description provided for @homeSafetyAddSomeone.
+  ///
+  /// In en, this message translates to:
+  /// **'Add someone'**
+  String get homeSafetyAddSomeone;
 }
 
 class _AppLocalizationsDelegate

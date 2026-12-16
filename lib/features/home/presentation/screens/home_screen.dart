@@ -1,6 +1,7 @@
 import 'package:bloom/core/router/routes.dart';
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
+import 'package:bloom/core/utils/edd_calculator.dart';
 
 import 'package:bloom/features/home/presentation/widgets/daily_support_card.dart';
 import 'package:bloom/features/home/presentation/widgets/home_baby_size.dart';
@@ -23,7 +24,8 @@ import 'package:bloom/features/support/features/mood_tracker/presentation/provid
 import 'package:bloom/features/tools/phr/presentation/provider/phr_provider.dart';
 import 'package:bloom/features/tools/phr/presentation/widgets/phr_ui.dart';
 import 'package:bloom/features/tools/safety_circle/presentation/provider/safety_circle_provider.dart';
-import 'package:bloom/core/utils/edd_calculator.dart';
+
+import 'package:bloom/l10n/app_localizations.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -83,6 +85,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     final pregnancyState = ref.watch(pregnancyControllerProvider);
     final weekContentState = ref.watch(pregnancyWeekContentControllerProvider);
     final todayMood = ref.watch(todayMoodEntryProvider);
@@ -121,7 +125,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 delegate: HomeHeaderDelegate(
                   topInset: topInset,
                   horizontalPadding: sidePadding,
-                  greeting: greetingFor(now),
+                  greeting: switch (dayPartAt(now)) {
+                    DayPart.morning => l10n.homeGreetingMorning,
+                    DayPart.afternoon => l10n.homeGreetingAfternoon,
+                    DayPart.evening => l10n.homeGreetingEvening,
+                  },
                   dayPart: dayPartAt(now),
                   firstName: firstName,
                   avatarName: profile?.name,
@@ -198,7 +206,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     SizedBox(height: AppSpacing.group),
                     Center(
                       child: Text(
-                        'A little more supported, every step of the way.',
+                        l10n.homeTagline,
                         textAlign: TextAlign.center,
                         style: context.text.bodySmall?.copyWith(
                           color: context.colors.textSecondary,
@@ -220,15 +228,17 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     PregnancyState state,
     PregnancyWeekContentState weekContentState,
   ) {
+    final l10n = AppLocalizations.of(context)!;
+
     return state.when(
       initial: () => const HomeInfoCard.loading(),
       loading: () => const HomeInfoCard.loading(),
-      empty: () => const HomeInfoCard.message(
-        title: 'Your pregnancy journey',
-        message: 'Your pregnancy information will appear here.',
+      empty: () => HomeInfoCard.message(
+        title: l10n.homeYourJourney,
+        message: l10n.homePregnancyInfoMessage,
       ),
       error: (message) => HomeInfoCard.message(
-        title: 'We couldn’t load your pregnancy',
+        title: l10n.homePregnancyLoadErrorTitle,
         message: message,
         onRetry: () =>
             ref.read(pregnancyControllerProvider.notifier).refreshPregnancy(),
@@ -268,15 +278,17 @@ class _PhrHomeCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     final subtitle = recordCount == null
-        ? 'Keep your pregnancy health documents in one place.'
+        ? l10n.homePhrSubtitle
         : recordCount == 0
-        ? 'Store your scan results, test reports and medical documents.'
-        : '$recordCount ${recordCount == 1 ? 'record' : 'records'} saved';
+        ? l10n.homePhrEmpty
+        : l10n.homePhrRecordsSaved(recordCount!);
 
     return HomeCard(
       onTap: onTap,
-      semanticLabel: 'Personal Health Records. $subtitle',
+      semanticLabel: '${l10n.homePhrTitle}. $subtitle',
       child: Row(
         children: [
           Container(
@@ -298,7 +310,7 @@ class _PhrHomeCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'My Health Records',
+                  l10n.homePhrTitle,
                   style: context.text.titleMedium?.copyWith(
                     fontWeight: FontWeight.w700,
                   ),

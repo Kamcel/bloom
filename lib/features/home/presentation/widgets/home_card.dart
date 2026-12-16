@@ -1,29 +1,16 @@
 import 'package:bloom/core/theme/app_colors.dart';
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
-/// Text colours for the pastel Home cards.
-///
-/// Every Home card sits on a pastel from `AppColor` (pastelPink, paleLilac,
-/// softPurple, mintGreen), and those stay the same in light and dark mode. So
-/// the text on them is black in both modes: it never turns light on a light
-/// card.
 abstract final class HomeInk {
   static const Color text = Color(0xFF000000);
-
-  /// Secondary text, 70% black.
   static const Color soft = Color(0xB3000000);
-
-  /// Icons and hints, 50% black.
   static const Color faint = Color(0x80000000);
-
-  /// Frosted white used for pills and badges on a pastel card.
   static const Color frost = Color(0x8CFFFFFF);
 }
 
-/// The surface every Home card sits on: a soft rounded face and a gentle
-/// floating shadow, with no outline. Tappable with a proper ripple.
 class HomeCard extends StatelessWidget {
   const HomeCard({
     super.key,
@@ -37,8 +24,6 @@ class HomeCard extends StatelessWidget {
 
   final Widget child;
   final VoidCallback? onTap;
-
-  /// Use one of [gradient] or [color]. Neither gives the plain card colour.
   final Gradient? gradient;
   final Color? color;
   final EdgeInsetsGeometry? padding;
@@ -88,7 +73,6 @@ class HomeCard extends StatelessWidget {
   }
 }
 
-/// Soft pill used for small labels on cards.
 class HomePill extends StatelessWidget {
   const HomePill({
     super.key,
@@ -137,7 +121,6 @@ class HomePill extends StatelessWidget {
   }
 }
 
-/// Loading and message states, in the same card style.
 class HomeInfoCard extends StatelessWidget {
   const HomeInfoCard.loading({super.key})
     : title = null,
@@ -157,6 +140,8 @@ class HomeInfoCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     if (title == null) {
       return const HomeCard(
         child: SizedBox(
@@ -180,7 +165,7 @@ class HomeInfoCard extends StatelessWidget {
           ),
           if (onRetry != null) ...[
             SizedBox(height: AppSpacing.tight),
-            TextButton(onPressed: onRetry, child: const Text('Try again')),
+            TextButton(onPressed: onRetry, child: Text(l10n.commonRetry)),
           ],
         ],
       ),

@@ -1,18 +1,13 @@
 import 'package:bloom/core/theme/app_colors.dart';
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
-
 import 'package:bloom/features/home/presentation/widgets/home_card.dart';
-import 'package:bloom/features/home/presentation/widgets/home_text.dart';
 import 'package:bloom/features/support/features/mood_tracker/data/models/mood_type.dart';
 import 'package:bloom/features/support/features/mood_tracker/presentation/widgets/mood_image.dart';
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
-/// Mood check-in: a soft badge on the left, a gentle prompt on the right.
-///
-/// Today's mood is shown in words, taken from the enum's name. If you give
-/// `MoodType` its own emoji or label later, swap [_moodWords] for it.
 class MoodCheckInCard extends StatelessWidget {
   const MoodCheckInCard({
     super.key,
@@ -25,19 +20,29 @@ class MoodCheckInCard extends StatelessWidget {
   final VoidCallback onTap;
   final String? assetPath;
 
-  static String _moodWords(MoodType mood) => humanise(mood.name);
+  static String _moodWords(MoodType mood, AppLocalizations l10n) {
+    return switch (mood) {
+      MoodType.good => l10n.moodGood,
+      MoodType.calm => l10n.moodCalm,
+      MoodType.okay => l10n.moodOkay,
+      MoodType.worried => l10n.moodWorried,
+      MoodType.anxious => l10n.moodAnxious,
+      MoodType.sad => l10n.moodSad,
+    };
+  }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final checkedIn = mood != null;
+
     const lavender = AppColor.deepLavender;
 
     final title = checkedIn
-        ? 'You’re feeling ${_moodWords(mood!)} today'
-        : 'How are you feeling today?';
-    final message = checkedIn
-        ? 'Thanks for checking in. It’s good to notice how you feel.'
-        : 'A quick check-in helps you notice how you’re doing.';
+        ? l10n.homeMoodFeelingToday(_moodWords(mood!, l10n))
+        : l10n.moodTrackerPrompt;
+
+    final message = checkedIn ? l10n.homeMoodThanks : l10n.homeMoodQuickCheckIn;
 
     return HomeCard(
       onTap: onTap,
@@ -46,7 +51,6 @@ class MoodCheckInCard extends StatelessWidget {
       padding: EdgeInsets.zero,
       child: Row(
         children: [
-          // Soft lavender wedge behind the badge, like a half-moon.
           Container(
             padding: EdgeInsets.all(8),
             child: Column(
@@ -57,7 +61,6 @@ class MoodCheckInCard extends StatelessWidget {
                   height: 60,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    // Always white, in light and dark mode.
                     color: Colors.white,
                     boxShadow: [
                       BoxShadow(
@@ -79,7 +82,7 @@ class MoodCheckInCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  checkedIn ? 'Checked in today' : 'Not yet today',
+                  checkedIn ? l10n.homeMoodCheckedIn : l10n.homeMoodNotYet,
                   textAlign: TextAlign.center,
                   style: context.text.labelSmall?.copyWith(
                     color: HomeInk.soft,

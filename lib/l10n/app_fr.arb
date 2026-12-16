@@ -82,5 +82,84 @@
   "settingsLogOutConfirmTitle": "Se déconnecter de Bloom ?",
   "settingsLogOutConfirmMessage": "Vous devrez vous reconnecter pour utiliser Bloom.",
   "settingsCancel": "Annuler",
-  "settingsLogOutError": "Impossible de se déconnecter. Veuillez réessayer."
+  "settingsLogOutError": "Impossible de se déconnecter. Veuillez réessayer.",
+  "homeGreetingMorning": "Bonjour",
+  "homeGreetingAfternoon": "Bon après-midi",
+  "homeGreetingEvening": "Bonsoir",
+  "homeHeaderTitle": "Mon accueil",
+  "homeOpenProfile": "Ouvrir votre profil",
+  "homeNotifications": "Notifications",
+  "homeNotificationsNew": "Nouvelles notifications",
+  "homeTagline": "Un peu plus de soutien, à chaque étape.",
+  "homePregnancyInfoMessage": "Vos informations de grossesse apparaîtront ici.",
+  "homePregnancyLoadErrorTitle": "Impossible de charger votre grossesse",
+  "homeYourPregnancy": "Votre grossesse",
+  "homeDueDateUnavailable": "Votre date prévue d’accouchement n’est pas encore disponible.",
+  "homeTrimester": "Trimestre {number}",
+  "@homeTrimester": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "homeWeeks": "{count, plural, one{1 semaine} other{{count} semaines}}",
+  "@homeWeeks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeExtraDays": "{count, plural, one{et 1 jour} other{et {count} jours}}",
+  "@homeExtraDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeDaysToGo": "{count, plural, one{1 jour restant} other{{count} jours restants}}",
+  "@homeDaysToGo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeDueToday": "Accouchement prévu aujourd’hui",
+  "homePastDue": "Votre date prévue est passée",
+  "homeBabyGrowing": "Votre bébé grandit",
+  "homePhrTitle": "Mon dossier médical",
+  "homePhrSubtitle": "Gardez vos documents médicaux de grossesse au même endroit.",
+  "homePhrEmpty": "Enregistrez vos échographies, résultats d’analyses et documents médicaux.",
+  "homePhrRecordsSaved": "{count, plural, one{1 document enregistré} other{{count} documents enregistrés}}",
+  "@homePhrRecordsSaved": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeHey": "Coucou",
+  "homeDailySupportTitle": "Prenez un moment\npour vous",
+  "homeDailySupportTitleWithName": "\npour prendre un moment pour vous",
+  "homeTakeFiveMinutes": "Prenez 5 minutes",
+  "homeMoodFeelingToday": "Vous vous sentez {mood} aujourd’hui",
+  "@homeMoodFeelingToday": {
+    "placeholders": {
+      "mood": {
+        "type": "String"
+      }
+    }
+  },
+  "homeMoodThanks": "Merci d’avoir partagé votre humeur. C’est important de reconnaître vos émotions.",
+  "homeMoodQuickCheckIn": "Un petit point sur votre humeur vous aide à prendre conscience de vos émotions.",
+  "homeMoodCheckedIn": "Humeur enregistrée aujourd’hui",
+  "homeMoodNotYet": "Pas encore aujourd’hui",
+  "homeSafetyTalkPrompt": "Avez-vous besoin de parler à quelqu’un ?",
+  "homeSafetyTrustedCircle": "Consultez votre cercle de soutien",
+  "homeSafetyAddPeople": "Ajoutez des personnes sur qui compter",
+  "homeSafetyReachOut": "Contacter",
+  "homeSafetyAddSomeone": "Ajouter quelqu’un"
 }

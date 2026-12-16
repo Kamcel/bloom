@@ -265,4 +265,157 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsLogOutError => 'Couldn’t log out. Please try again.';
+
+  @override
+  String get homeGreetingMorning => 'Good morning';
+
+  @override
+  String get homeGreetingAfternoon => 'Good afternoon';
+
+  @override
+  String get homeGreetingEvening => 'Good evening';
+
+  @override
+  String get homeHeaderTitle => 'My home';
+
+  @override
+  String get homeOpenProfile => 'Open your profile';
+
+  @override
+  String get homeNotifications => 'Notifications';
+
+  @override
+  String get homeNotificationsNew => 'Notifications, new';
+
+  @override
+  String get homeTagline => 'A little more supported, every step of the way.';
+
+  @override
+  String get homePregnancyInfoMessage =>
+      'Your pregnancy information will appear here.';
+
+  @override
+  String get homePregnancyLoadErrorTitle => 'We couldn’t load your pregnancy';
+
+  @override
+  String get homeYourPregnancy => 'Your pregnancy';
+
+  @override
+  String get homeDueDateUnavailable =>
+      'Your estimated due date isn’t available yet.';
+
+  @override
+  String homeTrimester(int number) {
+    return 'Trimester $number';
+  }
+
+  @override
+  String homeWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count weeks',
+      one: '1 week',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homeExtraDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'and $count days',
+      one: 'and 1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homeDaysToGo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days to go',
+      one: '1 day to go',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeDueToday => 'Due today';
+
+  @override
+  String get homePastDue => 'Past your due date';
+
+  @override
+  String get homeBabyGrowing => 'Your baby is growing';
+
+  @override
+  String get homePhrTitle => 'My Health Records';
+
+  @override
+  String get homePhrSubtitle =>
+      'Keep your pregnancy health documents in one place.';
+
+  @override
+  String get homePhrEmpty =>
+      'Store your scan results, test reports and medical documents.';
+
+  @override
+  String homePhrRecordsSaved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count records saved',
+      one: '1 record saved',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeHey => 'Hey';
+
+  @override
+  String get homeDailySupportTitle => 'Take a moment\nfor yourself';
+
+  @override
+  String get homeDailySupportTitleWithName => '\ntake a moment for yourself';
+
+  @override
+  String get homeTakeFiveMinutes => 'Take 5 minutes';
+
+  @override
+  String homeMoodFeelingToday(String mood) {
+    return 'You’re feeling $mood today';
+  }
+
+  @override
+  String get homeMoodThanks =>
+      'Thanks for checking in. It’s good to notice how you feel.';
+
+  @override
+  String get homeMoodQuickCheckIn =>
+      'A quick check-in helps you notice how you’re doing.';
+
+  @override
+  String get homeMoodCheckedIn => 'Checked in today';
+
+  @override
+  String get homeMoodNotYet => 'Not yet today';
+
+  @override
+  String get homeSafetyTalkPrompt => 'Do you need to talk to someone?';
+
+  @override
+  String get homeSafetyTrustedCircle => 'Check your trusted circle';
+
+  @override
+  String get homeSafetyAddPeople => 'Add people you can count on';
+
+  @override
+  String get homeSafetyReachOut => 'Reach out';
+
+  @override
+  String get homeSafetyAddSomeone => 'Add someone';
 }

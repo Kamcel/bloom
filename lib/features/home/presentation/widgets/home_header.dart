@@ -3,20 +3,11 @@ import 'dart:ui' show lerpDouble;
 import 'package:bloom/core/theme/app_colors.dart';
 import 'package:bloom/core/theme/app_utils.dart';
 import 'package:bloom/features/home/presentation/widgets/home_text.dart';
-
 import 'package:bloom/features/profile/presentation/widgets/profile_avatar.dart';
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
-/// The Home header as a pinned sliver.
-///
-/// Expanded: a big two-line greeting on the left, with a large avatar and
-/// notification bell on the right.
-/// Scrolling: the avatar and bell shrink and glide up into the app bar, the
-/// greeting fades up and away, and "My home" fades in on the left.
-///
-/// Everything is driven by one number, `t`, from 0 (expanded) to 1
-/// (collapsed), taken from how far the list has scrolled.
 class HomeHeaderDelegate extends SliverPersistentHeaderDelegate {
   HomeHeaderDelegate({
     required this.topInset,
@@ -31,30 +22,19 @@ class HomeHeaderDelegate extends SliverPersistentHeaderDelegate {
     this.onBellTap,
   });
 
-  /// Status bar height. The header draws behind it.
   final double topInset;
   final double horizontalPadding;
-
-  /// "Good morning"
   final String greeting;
   final DayPart dayPart;
-
-  /// Null shows just the greeting, with no name.
   final String? firstName;
-
   final String? avatarName;
   final String? avatarUrl;
   final bool hasUnread;
   final VoidCallback? onAvatarTap;
   final VoidCallback? onBellTap;
 
-  /// Height of the bar once collapsed (below the status bar).
   static const double toolbarHeight = 64;
-
-  /// Height of the header when fully open (below the status bar).
   static const double expandedHeight = 148;
-
-  /// How far she has to scroll for the header to finish collapsing.
   static const double collapseRange = expandedHeight - toolbarHeight;
 
   static const double _avatarOpen = 60;
@@ -86,6 +66,7 @@ class HomeHeaderDelegate extends SliverPersistentHeaderDelegate {
     double shrinkOffset,
     bool overlapsContent,
   ) {
+    final l10n = AppLocalizations.of(context)!;
     final t = (shrinkOffset / collapseRange).clamp(0.0, 1.0);
 
     final size = lerpDouble(_avatarOpen, _avatarClosed, t)!;
@@ -103,7 +84,6 @@ class HomeHeaderDelegate extends SliverPersistentHeaderDelegate {
       child: Stack(
         clipBehavior: Clip.hardEdge,
         children: [
-          // A faint blush at the top that fades as the header closes.
           Positioned.fill(
             child: Opacity(
               opacity: 1 - t,
@@ -121,10 +101,6 @@ class HomeHeaderDelegate extends SliverPersistentHeaderDelegate {
               ),
             ),
           ),
-
-          // A hairline appears along the bottom once it's the app bar. A
-          // shadow would be painted over by the content scrolling under the
-          // pinned header, so a line inside the header is used instead.
           Positioned(
             left: 0,
             right: 0,
@@ -134,8 +110,6 @@ class HomeHeaderDelegate extends SliverPersistentHeaderDelegate {
               color: AppColor.deepPlum.withValues(alpha: 0.09 * t),
             ),
           ),
-
-          // Big greeting, fading up and away.
           Positioned(
             left: horizontalPadding,
             right: horizontalPadding + actionsWidth + 12,
@@ -155,8 +129,6 @@ class HomeHeaderDelegate extends SliverPersistentHeaderDelegate {
               ),
             ),
           ),
-
-          // "My home", fading in on the left of the app bar.
           Positioned(
             left: horizontalPadding,
             top: topInset,
@@ -170,7 +142,7 @@ class HomeHeaderDelegate extends SliverPersistentHeaderDelegate {
                   child: Align(
                     alignment: Alignment.centerLeft,
                     child: Text(
-                      'My home',
+                      l10n.homeHeaderTitle,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: context.text.titleLarge?.copyWith(
@@ -183,8 +155,6 @@ class HomeHeaderDelegate extends SliverPersistentHeaderDelegate {
               ),
             ),
           ),
-
-          // Avatar and bell: shrink and glide up as she scrolls.
           Positioned(
             right: horizontalPadding,
             top: centerY - size / 2,
@@ -244,7 +214,6 @@ class _Greeting extends StatelessWidget {
     final name = firstName;
     final icon = PhosphorIcon(_icon, color: context.colors.highlight, size: 26);
 
-    // No name yet: just "Good Morning" and the sun. Never a placeholder name.
     if (name == null) {
       return Column(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -309,11 +278,12 @@ class _AvatarButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final ring = lerpDouble(3, 2, t)!;
 
     return Semantics(
       button: true,
-      label: 'Open your profile',
+      label: l10n.homeOpenProfile,
       child: GestureDetector(
         onTap: onTap,
         child: Container(
@@ -357,11 +327,12 @@ class _BellButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final deepPlum = AppColor.deepPlum;
 
     return Semantics(
       button: true,
-      label: hasUnread ? 'Notifications, new' : 'Notifications',
+      label: hasUnread ? l10n.homeNotificationsNew : l10n.homeNotifications,
       child: GestureDetector(
         onTap: onTap,
         child: Container(

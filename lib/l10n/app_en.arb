@@ -82,5 +82,84 @@
   "settingsLogOutConfirmTitle": "Log out of Bloom?",
   "settingsLogOutConfirmMessage": "You’ll need to sign in again to use Bloom.",
   "settingsCancel": "Cancel",
-  "settingsLogOutError": "Couldn’t log out. Please try again."
+  "settingsLogOutError": "Couldn’t log out. Please try again.",
+  "homeGreetingMorning": "Good morning",
+  "homeGreetingAfternoon": "Good afternoon",
+  "homeGreetingEvening": "Good evening",
+  "homeHeaderTitle": "My home",
+  "homeOpenProfile": "Open your profile",
+  "homeNotifications": "Notifications",
+  "homeNotificationsNew": "Notifications, new",
+  "homeTagline": "A little more supported, every step of the way.",
+  "homePregnancyInfoMessage": "Your pregnancy information will appear here.",
+  "homePregnancyLoadErrorTitle": "We couldn’t load your pregnancy",
+  "homeYourPregnancy": "Your pregnancy",
+  "homeDueDateUnavailable": "Your estimated due date isn’t available yet.",
+  "homeTrimester": "Trimester {number}",
+  "@homeTrimester": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "homeWeeks": "{count, plural, one{1 week} other{{count} weeks}}",
+  "@homeWeeks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeExtraDays": "{count, plural, one{and 1 day} other{and {count} days}}",
+  "@homeExtraDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeDaysToGo": "{count, plural, one{1 day to go} other{{count} days to go}}",
+  "@homeDaysToGo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeDueToday": "Due today",
+  "homePastDue": "Past your due date",
+  "homeBabyGrowing": "Your baby is growing",
+  "homePhrTitle": "My Health Records",
+  "homePhrSubtitle": "Keep your pregnancy health documents in one place.",
+  "homePhrEmpty": "Store your scan results, test reports and medical documents.",
+  "homePhrRecordsSaved": "{count, plural, one{1 record saved} other{{count} records saved}}",
+  "@homePhrRecordsSaved": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeHey": "Hey",
+  "homeDailySupportTitle": "Take a moment\nfor yourself",
+  "homeDailySupportTitleWithName": "\ntake a moment for yourself",
+  "homeTakeFiveMinutes": "Take 5 minutes",
+  "homeMoodFeelingToday": "You’re feeling {mood} today",
+  "@homeMoodFeelingToday": {
+    "placeholders": {
+      "mood": {
+        "type": "String"
+      }
+    }
+  },
+  "homeMoodThanks": "Thanks for checking in. It’s good to notice how you feel.",
+  "homeMoodQuickCheckIn": "A quick check-in helps you notice how you’re doing.",
+  "homeMoodCheckedIn": "Checked in today",
+  "homeMoodNotYet": "Not yet today",
+  "homeSafetyTalkPrompt": "Do you need to talk to someone?",
+  "homeSafetyTrustedCircle": "Check your trusted circle",
+  "homeSafetyAddPeople": "Add people you can count on",
+  "homeSafetyReachOut": "Reach out",
+  "homeSafetyAddSomeone": "Add someone"
 }

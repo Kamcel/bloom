@@ -270,4 +270,157 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get settingsLogOutError =>
       'No se pudo cerrar sesión. Inténtalo de nuevo.';
+
+  @override
+  String get homeGreetingMorning => 'Buenos días';
+
+  @override
+  String get homeGreetingAfternoon => 'Buenas tardes';
+
+  @override
+  String get homeGreetingEvening => 'Buenas noches';
+
+  @override
+  String get homeHeaderTitle => 'Mi inicio';
+
+  @override
+  String get homeOpenProfile => 'Abrir tu perfil';
+
+  @override
+  String get homeNotifications => 'Notificaciones';
+
+  @override
+  String get homeNotificationsNew => 'Nuevas notificaciones';
+
+  @override
+  String get homeTagline => 'Un poco más de apoyo en cada etapa.';
+
+  @override
+  String get homePregnancyInfoMessage =>
+      'La información de tu embarazo aparecerá aquí.';
+
+  @override
+  String get homePregnancyLoadErrorTitle => 'No se pudo cargar tu embarazo';
+
+  @override
+  String get homeYourPregnancy => 'Tu embarazo';
+
+  @override
+  String get homeDueDateUnavailable =>
+      'Tu fecha estimada de parto aún no está disponible.';
+
+  @override
+  String homeTrimester(int number) {
+    return 'Trimestre $number';
+  }
+
+  @override
+  String homeWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count semanas',
+      one: '1 semana',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homeExtraDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'y $count días',
+      one: 'y 1 día',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homeDaysToGo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count días restantes',
+      one: '1 día restante',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeDueToday => 'Parto previsto para hoy';
+
+  @override
+  String get homePastDue => 'Tu fecha estimada de parto ya pasó';
+
+  @override
+  String get homeBabyGrowing => 'Tu bebé está creciendo';
+
+  @override
+  String get homePhrTitle => 'Mis registros médicos';
+
+  @override
+  String get homePhrSubtitle =>
+      'Guarda tus documentos médicos del embarazo en un solo lugar.';
+
+  @override
+  String get homePhrEmpty =>
+      'Guarda los resultados de tus ecografías, análisis e informes médicos.';
+
+  @override
+  String homePhrRecordsSaved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count registros guardados',
+      one: '1 registro guardado',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeHey => 'Hola';
+
+  @override
+  String get homeDailySupportTitle => 'Tómate un momento\npara ti';
+
+  @override
+  String get homeDailySupportTitleWithName => '\ntómate un momento para ti';
+
+  @override
+  String get homeTakeFiveMinutes => 'Dedica 5 minutos';
+
+  @override
+  String homeMoodFeelingToday(String mood) {
+    return 'Hoy te sientes $mood';
+  }
+
+  @override
+  String get homeMoodThanks =>
+      'Gracias por compartir cómo te sientes. Es bueno reconocer tus emociones.';
+
+  @override
+  String get homeMoodQuickCheckIn =>
+      'Un breve registro te ayuda a darte cuenta de cómo te encuentras.';
+
+  @override
+  String get homeMoodCheckedIn => 'Estado de ánimo registrado hoy';
+
+  @override
+  String get homeMoodNotYet => 'Todavía no hoy';
+
+  @override
+  String get homeSafetyTalkPrompt => '¿Necesitas hablar con alguien?';
+
+  @override
+  String get homeSafetyTrustedCircle => 'Consulta tu círculo de apoyo';
+
+  @override
+  String get homeSafetyAddPeople => 'Añade personas con las que puedas contar';
+
+  @override
+  String get homeSafetyReachOut => 'Contactar';
+
+  @override
+  String get homeSafetyAddSomeone => 'Añadir a alguien';
 }

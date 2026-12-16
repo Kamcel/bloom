@@ -5,17 +5,11 @@ import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
 import 'package:bloom/core/utils/edd_calculator.dart';
 import 'package:bloom/features/home/presentation/widgets/home_baby_size.dart';
-
 import 'package:bloom/features/home/presentation/widgets/home_card.dart';
-import 'package:bloom/features/home/presentation/widgets/home_text.dart';
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
-/// The hero card: trimester, how far along she is, days to go, and a ring
-/// that fills as the pregnancy goes on, with the baby's size inside it.
-///
-/// All the numbers come from core `edd_calculator.dart` (`gestationalAge`,
-/// `daysUntilDue`, `trimester`), so Home always agrees with the rest of Bloom.
 class PregnancyOverviewCard extends StatelessWidget {
   const PregnancyOverviewCard({
     super.key,
@@ -27,39 +21,46 @@ class PregnancyOverviewCard extends StatelessWidget {
 
   final DateTime? dueDate;
   final VoidCallback onTap;
-
-  /// Null shows "Your baby is growing" and a gentle icon.
   final BabySize? babySize;
-
-  /// For tests and previews. Defaults to the current time.
   final DateTime? now;
 
   static const double _ring = 132;
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final edd = dueDate;
+
     if (edd == null) {
-      return const HomeInfoCard.message(
-        title: 'Your pregnancy',
-        message: 'Your estimated due date isn’t available yet.',
+      return HomeInfoCard.message(
+        title: l10n.homeYourPregnancy,
+        message: l10n.homeDueDateUnavailable,
       );
     }
 
     final age = gestationalAge(edd, now: now);
     final toGo = daysUntilDue(edd, now: now);
     final progress = ((age.weeks * 7 + age.days) / 280).clamp(0.0, 1.0);
-    final extra = extraDaysText(age.days);
+
+    final weeksLabel = l10n.homeWeeks(age.weeks);
+    final extra = age.days > 0 ? l10n.homeExtraDays(age.days) : null;
+
+    final daysLabel = toGo > 0
+        ? l10n.homeDaysToGo(toGo)
+        : toGo == 0
+        ? l10n.homeDueToday
+        : l10n.homePastDue;
+
+    final trimesterLabel = l10n.homeTrimester(trimester(edd, now: now));
 
     const ink = HomeInk.text;
 
     return HomeCard(
       onTap: onTap,
       semanticLabel:
-          'Your pregnancy. ${age.weeks} weeks'
-          '${extra == null ? '' : ' $extra'}. ${daysToGoText(toGo)}. '
-          '${babyCaption(babySize?.name)}',
-      // Pastel pink easing into a touch of purple. Same in light and dark.
+          '${l10n.homeYourPregnancy}. $weeksLabel'
+          '${extra == null ? '' : ' $extra'}. '
+          '$daysLabel. ${l10n.homeBabyGrowing}.',
       gradient: LinearGradient(
         begin: Alignment.topLeft,
         end: Alignment.bottomRight,
@@ -77,10 +78,10 @@ class PregnancyOverviewCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                HomePill(label: 'Trimester ${trimester(edd, now: now)}'),
+                HomePill(label: trimesterLabel),
                 SizedBox(height: AppSpacing.standard),
                 Text(
-                  '${age.weeks} weeks',
+                  weeksLabel,
                   style: context.text.headlineLarge?.copyWith(
                     color: ink,
                     fontSize: 38,
@@ -98,10 +99,8 @@ class PregnancyOverviewCard extends StatelessWidget {
                   ),
                 SizedBox(height: AppSpacing.tight),
                 Text(
-                  daysToGoText(toGo),
-                  style: context.text.bodyMedium?.copyWith(
-                    color: HomeInk.soft,
-                  ),
+                  daysLabel,
+                  style: context.text.bodyMedium?.copyWith(color: HomeInk.soft),
                 ),
               ],
             ),
@@ -155,8 +154,6 @@ class _ProgressRing extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(10, 10, 10, 8),
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              // Always white, so the fruit sits on a clean circle in dark
-              // mode too.
               color: Colors.white,
               boxShadow: [
                 BoxShadow(
@@ -168,21 +165,7 @@ class _ProgressRing extends StatelessWidget {
             ),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                _BabyImage(babySize: babySize),
-
-                // Text(
-                //   babyCaption(babySize?.name),
-                //   textAlign: TextAlign.center,
-                //   maxLines: 3,
-                //   overflow: TextOverflow.ellipsis,
-                //   style: context.text.labelSmall?.copyWith(
-                //     color: ink,
-                //     fontSize: 10,
-                //     height: 1.2,
-                //   ),
-                // ),
-              ],
+              children: [_BabyImage(babySize: babySize)],
             ),
           ),
         ],
@@ -253,6 +236,7 @@ class _RingPainter extends CustomPainter {
       ..color = color;
 
     canvas.drawArc(rect, 0, 2 * math.pi, false, trackPaint);
+
     if (progress > 0) {
       canvas.drawArc(
         rect,
