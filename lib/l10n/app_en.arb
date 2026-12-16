@@ -162,4 +162,54 @@
   "homeSafetyAddPeople": "Add people you can count on",
   "homeSafetyReachOut": "Reach out",
   "homeSafetyAddSomeone": "Add someone"
+,
+  "pregnancyScreenTitle": "My Pregnancy",
+  "pregnancyScreenSubtitle": "Your journey, week by week",
+  "pregnancyNotFoundTitle": "Pregnancy Not Found",
+  "pregnancyNotFoundMessage": "It seems you don't have any pregnancy information available.",
+  "pregnancyNoContentTitle": "No Content Available",
+  "pregnancyNoContentMessage": "There is no content available for your current pregnancy status.",
+  "pregnancyJourneyTitle": "Your pregnancy journey",
+  "pregnancyCurrentWeekBanner": "You are currently {currentWeek} weeks pregnant. You are viewing week {selectedWeek}.",
+  "@pregnancyCurrentWeekBanner": {
+    "placeholders": {
+      "currentWeek": {"type": "int"},
+      "selectedWeek": {"type": "int"}
+    }
+  },
+  "pregnancyDatesUnavailable": "Your pregnancy dates are not available yet. You can still explore the weekly information below.",
+  "pregnancyBabyThisWeek": "Your baby this week",
+  "pregnancyBabyGrowthSubtitle": "A little look at how your baby is growing.",
+  "pregnancyBodyThisWeek": "Your body this week",
+  "pregnancyBodyChangesSubtitle": "Changes you may notice as your pregnancy progresses.",
+  "pregnancyGuidanceTitle": "A little guidance",
+  "pregnancyGuidanceSubtitle": "Helpful things to keep in mind this week.",
+  "pregnancyLearnMoreTitle": "Learn more",
+  "pregnancyLearnMoreSubtitle": "Explore more about your pregnancy.",
+  "pregnancyHormonesTitle": "Understanding pregnancy hormones",
+  "pregnancyHormonesFallback": "Hormonal changes support your pregnancy and may contribute to changes in your body and emotions.",
+  "pregnancyContractionsTitle": "Understanding contractions",
+  "pregnancyContractionsFallback": "Contractions can feel different throughout pregnancy. If you are concerned about pain, bleeding, fluid leakage, or regular contractions, contact your maternity care team.",
+  "pregnancyLoadingSemantics": "Loading your pregnancy information",
+  "pregnancyWeekLabel": "Week {week}",
+  "@pregnancyWeekLabel": {
+    "placeholders": {
+      "week": {"type": "int"}
+    }
+  },
+  "pregnancyBeginning": "Your pregnancy journey is beginning",
+  "pregnancyFirstTrimester": "First trimester",
+  "pregnancySecondTrimester": "Second trimester",
+  "pregnancyThirdTrimester": "Third trimester",
+  "pregnancyGlanceTitle": "Pregnancy at a glance",
+  "pregnancyGlanceSubtitle": "General reference information for this week.",
+  "pregnancySize": "Size",
+  "pregnancyWeight": "Weight",
+  "pregnancyHcg": "HCG",
+  "pregnancyHeartRate": "Heart rate",
+  "pregnancyNotAvailable": "Not available",
+  "pregnancyExerciseEmpty": "No exercise suggestion is available for this week yet.",
+  "pregnancyExerciseError": "We could not load this exercise suggestion.",
+  "pregnancyExerciseRetry": "Try again",
+  "pregnancyExerciseBenefit": "Why it may help"
 }
