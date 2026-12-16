@@ -819,6 +819,234 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add someone'**
   String get homeSafetyAddSomeone;
+
+  /// No description provided for @pregnancyScreenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My Pregnancy'**
+  String get pregnancyScreenTitle;
+
+  /// No description provided for @pregnancyScreenSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your journey, week by week'**
+  String get pregnancyScreenSubtitle;
+
+  /// No description provided for @pregnancyNotFoundTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pregnancy Not Found'**
+  String get pregnancyNotFoundTitle;
+
+  /// No description provided for @pregnancyNotFoundMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'It seems you don\'t have any pregnancy information available.'**
+  String get pregnancyNotFoundMessage;
+
+  /// No description provided for @pregnancyNoContentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No Content Available'**
+  String get pregnancyNoContentTitle;
+
+  /// No description provided for @pregnancyNoContentMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no content available for your current pregnancy status.'**
+  String get pregnancyNoContentMessage;
+
+  /// No description provided for @pregnancyJourneyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your pregnancy journey'**
+  String get pregnancyJourneyTitle;
+
+  /// No description provided for @pregnancyCurrentWeekBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'You are currently {currentWeek} weeks pregnant. You are viewing week {selectedWeek}.'**
+  String pregnancyCurrentWeekBanner(int currentWeek, int selectedWeek);
+
+  /// No description provided for @pregnancyDatesUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Your pregnancy dates are not available yet. You can still explore the weekly information below.'**
+  String get pregnancyDatesUnavailable;
+
+  /// No description provided for @pregnancyBabyThisWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Your baby this week'**
+  String get pregnancyBabyThisWeek;
+
+  /// No description provided for @pregnancyBabyGrowthSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A little look at how your baby is growing.'**
+  String get pregnancyBabyGrowthSubtitle;
+
+  /// No description provided for @pregnancyBodyThisWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Your body this week'**
+  String get pregnancyBodyThisWeek;
+
+  /// No description provided for @pregnancyBodyChangesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes you may notice as your pregnancy progresses.'**
+  String get pregnancyBodyChangesSubtitle;
+
+  /// No description provided for @pregnancyGuidanceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A little guidance'**
+  String get pregnancyGuidanceTitle;
+
+  /// No description provided for @pregnancyGuidanceSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Helpful things to keep in mind this week.'**
+  String get pregnancyGuidanceSubtitle;
+
+  /// No description provided for @pregnancyLearnMoreTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn more'**
+  String get pregnancyLearnMoreTitle;
+
+  /// No description provided for @pregnancyLearnMoreSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore more about your pregnancy.'**
+  String get pregnancyLearnMoreSubtitle;
+
+  /// No description provided for @pregnancyHormonesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Understanding pregnancy hormones'**
+  String get pregnancyHormonesTitle;
+
+  /// No description provided for @pregnancyHormonesFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'Hormonal changes support your pregnancy and may contribute to changes in your body and emotions.'**
+  String get pregnancyHormonesFallback;
+
+  /// No description provided for @pregnancyContractionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Understanding contractions'**
+  String get pregnancyContractionsTitle;
+
+  /// No description provided for @pregnancyContractionsFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'Contractions can feel different throughout pregnancy. If you are concerned about pain, bleeding, fluid leakage, or regular contractions, contact your maternity care team.'**
+  String get pregnancyContractionsFallback;
+
+  /// No description provided for @pregnancyLoadingSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading your pregnancy information'**
+  String get pregnancyLoadingSemantics;
+
+  /// No description provided for @pregnancyWeekLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Week {week}'**
+  String pregnancyWeekLabel(int week);
+
+  /// No description provided for @pregnancyBeginning.
+  ///
+  /// In en, this message translates to:
+  /// **'Your pregnancy journey is beginning'**
+  String get pregnancyBeginning;
+
+  /// No description provided for @pregnancyFirstTrimester.
+  ///
+  /// In en, this message translates to:
+  /// **'First trimester'**
+  String get pregnancyFirstTrimester;
+
+  /// No description provided for @pregnancySecondTrimester.
+  ///
+  /// In en, this message translates to:
+  /// **'Second trimester'**
+  String get pregnancySecondTrimester;
+
+  /// No description provided for @pregnancyThirdTrimester.
+  ///
+  /// In en, this message translates to:
+  /// **'Third trimester'**
+  String get pregnancyThirdTrimester;
+
+  /// No description provided for @pregnancyGlanceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pregnancy at a glance'**
+  String get pregnancyGlanceTitle;
+
+  /// No description provided for @pregnancyGlanceSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'General reference information for this week.'**
+  String get pregnancyGlanceSubtitle;
+
+  /// No description provided for @pregnancySize.
+  ///
+  /// In en, this message translates to:
+  /// **'Size'**
+  String get pregnancySize;
+
+  /// No description provided for @pregnancyWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight'**
+  String get pregnancyWeight;
+
+  /// No description provided for @pregnancyHcg.
+  ///
+  /// In en, this message translates to:
+  /// **'HCG'**
+  String get pregnancyHcg;
+
+  /// No description provided for @pregnancyHeartRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Heart rate'**
+  String get pregnancyHeartRate;
+
+  /// No description provided for @pregnancyNotAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Not available'**
+  String get pregnancyNotAvailable;
+
+  /// No description provided for @pregnancyExerciseEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No exercise suggestion is available for this week yet.'**
+  String get pregnancyExerciseEmpty;
+
+  /// No description provided for @pregnancyExerciseError.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not load this exercise suggestion.'**
+  String get pregnancyExerciseError;
+
+  /// No description provided for @pregnancyExerciseRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get pregnancyExerciseRetry;
+
+  /// No description provided for @pregnancyExerciseBenefit.
+  ///
+  /// In en, this message translates to:
+  /// **'Why it may help'**
+  String get pregnancyExerciseBenefit;
 }
 
 class _AppLocalizationsDelegate

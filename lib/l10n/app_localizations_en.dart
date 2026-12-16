@@ -418,4 +418,133 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeSafetyAddSomeone => 'Add someone';
+
+  @override
+  String get pregnancyScreenTitle => 'My Pregnancy';
+
+  @override
+  String get pregnancyScreenSubtitle => 'Your journey, week by week';
+
+  @override
+  String get pregnancyNotFoundTitle => 'Pregnancy Not Found';
+
+  @override
+  String get pregnancyNotFoundMessage =>
+      'It seems you don\'t have any pregnancy information available.';
+
+  @override
+  String get pregnancyNoContentTitle => 'No Content Available';
+
+  @override
+  String get pregnancyNoContentMessage =>
+      'There is no content available for your current pregnancy status.';
+
+  @override
+  String get pregnancyJourneyTitle => 'Your pregnancy journey';
+
+  @override
+  String pregnancyCurrentWeekBanner(int currentWeek, int selectedWeek) {
+    return 'You are currently $currentWeek weeks pregnant. You are viewing week $selectedWeek.';
+  }
+
+  @override
+  String get pregnancyDatesUnavailable =>
+      'Your pregnancy dates are not available yet. You can still explore the weekly information below.';
+
+  @override
+  String get pregnancyBabyThisWeek => 'Your baby this week';
+
+  @override
+  String get pregnancyBabyGrowthSubtitle =>
+      'A little look at how your baby is growing.';
+
+  @override
+  String get pregnancyBodyThisWeek => 'Your body this week';
+
+  @override
+  String get pregnancyBodyChangesSubtitle =>
+      'Changes you may notice as your pregnancy progresses.';
+
+  @override
+  String get pregnancyGuidanceTitle => 'A little guidance';
+
+  @override
+  String get pregnancyGuidanceSubtitle =>
+      'Helpful things to keep in mind this week.';
+
+  @override
+  String get pregnancyLearnMoreTitle => 'Learn more';
+
+  @override
+  String get pregnancyLearnMoreSubtitle => 'Explore more about your pregnancy.';
+
+  @override
+  String get pregnancyHormonesTitle => 'Understanding pregnancy hormones';
+
+  @override
+  String get pregnancyHormonesFallback =>
+      'Hormonal changes support your pregnancy and may contribute to changes in your body and emotions.';
+
+  @override
+  String get pregnancyContractionsTitle => 'Understanding contractions';
+
+  @override
+  String get pregnancyContractionsFallback =>
+      'Contractions can feel different throughout pregnancy. If you are concerned about pain, bleeding, fluid leakage, or regular contractions, contact your maternity care team.';
+
+  @override
+  String get pregnancyLoadingSemantics => 'Loading your pregnancy information';
+
+  @override
+  String pregnancyWeekLabel(int week) {
+    return 'Week $week';
+  }
+
+  @override
+  String get pregnancyBeginning => 'Your pregnancy journey is beginning';
+
+  @override
+  String get pregnancyFirstTrimester => 'First trimester';
+
+  @override
+  String get pregnancySecondTrimester => 'Second trimester';
+
+  @override
+  String get pregnancyThirdTrimester => 'Third trimester';
+
+  @override
+  String get pregnancyGlanceTitle => 'Pregnancy at a glance';
+
+  @override
+  String get pregnancyGlanceSubtitle =>
+      'General reference information for this week.';
+
+  @override
+  String get pregnancySize => 'Size';
+
+  @override
+  String get pregnancyWeight => 'Weight';
+
+  @override
+  String get pregnancyHcg => 'HCG';
+
+  @override
+  String get pregnancyHeartRate => 'Heart rate';
+
+  @override
+  String get pregnancyNotAvailable => 'Not available';
+
+  @override
+  String get pregnancyExerciseEmpty =>
+      'No exercise suggestion is available for this week yet.';
+
+  @override
+  String get pregnancyExerciseError =>
+      'We could not load this exercise suggestion.';
+
+  @override
+  String get pregnancyExerciseRetry => 'Try again';
+
+  @override
+  String get pregnancyExerciseBenefit => 'Why it may help';
 }

@@ -426,4 +426,135 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get homeSafetyAddSomeone => 'Ajouter quelqu’un';
+
+  @override
+  String get pregnancyScreenTitle => 'Ma grossesse';
+
+  @override
+  String get pregnancyScreenSubtitle => 'Votre parcours, semaine après semaine';
+
+  @override
+  String get pregnancyNotFoundTitle => 'Grossesse introuvable';
+
+  @override
+  String get pregnancyNotFoundMessage =>
+      'Aucune information sur votre grossesse ne semble disponible.';
+
+  @override
+  String get pregnancyNoContentTitle => 'Aucun contenu disponible';
+
+  @override
+  String get pregnancyNoContentMessage =>
+      'Aucun contenu n’est disponible pour votre situation actuelle.';
+
+  @override
+  String get pregnancyJourneyTitle => 'Votre parcours de grossesse';
+
+  @override
+  String pregnancyCurrentWeekBanner(int currentWeek, int selectedWeek) {
+    return 'Vous êtes actuellement enceinte de $currentWeek semaines. Vous consultez la semaine $selectedWeek.';
+  }
+
+  @override
+  String get pregnancyDatesUnavailable =>
+      'Les dates de votre grossesse ne sont pas encore disponibles. Vous pouvez tout de même explorer les informations des différentes semaines.';
+
+  @override
+  String get pregnancyBabyThisWeek => 'Votre bébé cette semaine';
+
+  @override
+  String get pregnancyBabyGrowthSubtitle =>
+      'Découvrez comment votre bébé grandit.';
+
+  @override
+  String get pregnancyBodyThisWeek => 'Votre corps cette semaine';
+
+  @override
+  String get pregnancyBodyChangesSubtitle =>
+      'Les changements que vous pourriez remarquer au fil de votre grossesse.';
+
+  @override
+  String get pregnancyGuidanceTitle => 'Quelques conseils';
+
+  @override
+  String get pregnancyGuidanceSubtitle =>
+      'Quelques points utiles à garder à l’esprit cette semaine.';
+
+  @override
+  String get pregnancyLearnMoreTitle => 'En savoir plus';
+
+  @override
+  String get pregnancyLearnMoreSubtitle =>
+      'Découvrez d’autres informations sur votre grossesse.';
+
+  @override
+  String get pregnancyHormonesTitle => 'Comprendre les hormones de grossesse';
+
+  @override
+  String get pregnancyHormonesFallback =>
+      'Les changements hormonaux contribuent au bon déroulement de votre grossesse et peuvent influencer votre corps et vos émotions.';
+
+  @override
+  String get pregnancyContractionsTitle => 'Comprendre les contractions';
+
+  @override
+  String get pregnancyContractionsFallback =>
+      'Les contractions peuvent être ressenties différemment au cours de la grossesse. En cas de douleur, de saignement, de perte de liquide ou de contractions régulières, contactez votre équipe médicale.';
+
+  @override
+  String get pregnancyLoadingSemantics =>
+      'Chargement des informations sur votre grossesse';
+
+  @override
+  String pregnancyWeekLabel(int week) {
+    return 'Semaine $week';
+  }
+
+  @override
+  String get pregnancyBeginning => 'Votre parcours de grossesse commence';
+
+  @override
+  String get pregnancyFirstTrimester => 'Premier trimestre';
+
+  @override
+  String get pregnancySecondTrimester => 'Deuxième trimestre';
+
+  @override
+  String get pregnancyThirdTrimester => 'Troisième trimestre';
+
+  @override
+  String get pregnancyGlanceTitle => 'Votre grossesse en bref';
+
+  @override
+  String get pregnancyGlanceSubtitle =>
+      'Informations générales de référence pour cette semaine.';
+
+  @override
+  String get pregnancySize => 'Taille';
+
+  @override
+  String get pregnancyWeight => 'Poids';
+
+  @override
+  String get pregnancyHcg => 'HCG';
+
+  @override
+  String get pregnancyHeartRate => 'Rythme cardiaque';
+
+  @override
+  String get pregnancyNotAvailable => 'Non disponible';
+
+  @override
+  String get pregnancyExerciseEmpty =>
+      'Aucun exercice n’est encore proposé pour cette semaine.';
+
+  @override
+  String get pregnancyExerciseError =>
+      'Impossible de charger cette suggestion d’exercice.';
+
+  @override
+  String get pregnancyExerciseRetry => 'Réessayer';
+
+  @override
+  String get pregnancyExerciseBenefit => 'Pourquoi cela peut aider';
 }

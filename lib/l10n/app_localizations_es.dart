@@ -423,4 +423,136 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get homeSafetyAddSomeone => 'Añadir a alguien';
+
+  @override
+  String get pregnancyScreenTitle => 'Mi embarazo';
+
+  @override
+  String get pregnancyScreenSubtitle => 'Tu recorrido, semana a semana';
+
+  @override
+  String get pregnancyNotFoundTitle => 'Embarazo no encontrado';
+
+  @override
+  String get pregnancyNotFoundMessage =>
+      'Parece que no hay información disponible sobre tu embarazo.';
+
+  @override
+  String get pregnancyNoContentTitle => 'No hay contenido disponible';
+
+  @override
+  String get pregnancyNoContentMessage =>
+      'No hay contenido disponible para tu estado actual del embarazo.';
+
+  @override
+  String get pregnancyJourneyTitle => 'Tu recorrido por el embarazo';
+
+  @override
+  String pregnancyCurrentWeekBanner(int currentWeek, int selectedWeek) {
+    return 'Actualmente estás embarazada de $currentWeek semanas. Estás viendo la semana $selectedWeek.';
+  }
+
+  @override
+  String get pregnancyDatesUnavailable =>
+      'Las fechas de tu embarazo aún no están disponibles. Puedes explorar la información de las distintas semanas.';
+
+  @override
+  String get pregnancyBabyThisWeek => 'Tu bebé esta semana';
+
+  @override
+  String get pregnancyBabyGrowthSubtitle =>
+      'Descubre cómo está creciendo tu bebé.';
+
+  @override
+  String get pregnancyBodyThisWeek => 'Tu cuerpo esta semana';
+
+  @override
+  String get pregnancyBodyChangesSubtitle =>
+      'Cambios que podrías notar a medida que avanza tu embarazo.';
+
+  @override
+  String get pregnancyGuidanceTitle => 'Un poco de orientación';
+
+  @override
+  String get pregnancyGuidanceSubtitle =>
+      'Algunas cosas útiles que debes tener en cuenta esta semana.';
+
+  @override
+  String get pregnancyLearnMoreTitle => 'Más información';
+
+  @override
+  String get pregnancyLearnMoreSubtitle => 'Descubre más sobre tu embarazo.';
+
+  @override
+  String get pregnancyHormonesTitle =>
+      'Cómo entender las hormonas del embarazo';
+
+  @override
+  String get pregnancyHormonesFallback =>
+      'Los cambios hormonales ayudan a mantener tu embarazo y pueden influir en tu cuerpo y tus emociones.';
+
+  @override
+  String get pregnancyContractionsTitle => 'Cómo entender las contracciones';
+
+  @override
+  String get pregnancyContractionsFallback =>
+      'Las contracciones pueden sentirse de distintas maneras durante el embarazo. Si te preocupan el dolor, el sangrado, la pérdida de líquido o las contracciones regulares, contacta con tu equipo médico.';
+
+  @override
+  String get pregnancyLoadingSemantics =>
+      'Cargando la información de tu embarazo';
+
+  @override
+  String pregnancyWeekLabel(int week) {
+    return 'Semana $week';
+  }
+
+  @override
+  String get pregnancyBeginning =>
+      'Tu recorrido por el embarazo está comenzando';
+
+  @override
+  String get pregnancyFirstTrimester => 'Primer trimestre';
+
+  @override
+  String get pregnancySecondTrimester => 'Segundo trimestre';
+
+  @override
+  String get pregnancyThirdTrimester => 'Tercer trimestre';
+
+  @override
+  String get pregnancyGlanceTitle => 'Tu embarazo de un vistazo';
+
+  @override
+  String get pregnancyGlanceSubtitle =>
+      'Información general de referencia para esta semana.';
+
+  @override
+  String get pregnancySize => 'Tamaño';
+
+  @override
+  String get pregnancyWeight => 'Peso';
+
+  @override
+  String get pregnancyHcg => 'HCG';
+
+  @override
+  String get pregnancyHeartRate => 'Ritmo cardíaco';
+
+  @override
+  String get pregnancyNotAvailable => 'No disponible';
+
+  @override
+  String get pregnancyExerciseEmpty =>
+      'Todavía no hay sugerencias de ejercicio para esta semana.';
+
+  @override
+  String get pregnancyExerciseError =>
+      'No se pudo cargar esta sugerencia de ejercicio.';
+
+  @override
+  String get pregnancyExerciseRetry => 'Intentar de nuevo';
+
+  @override
+  String get pregnancyExerciseBenefit => 'Por qué puede ayudar';
 }
