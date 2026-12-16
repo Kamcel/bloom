@@ -4,9 +4,9 @@ import 'package:bloom/features/my_pregnancy/presentation/utils/pregnancy_formatt
 import 'package:bloom/features/my_pregnancy/presentation/widgets/section_heading.dart';
 import 'package:bloom/features/my_pregnancy/presentation/widgets/stat_card.dart';
 import 'package:bloom/features/my_pregnancy/presentation/widgets/stat_grid.dart';
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
-/// "Pregnancy at a glance": heading plus the four reference tiles.
 class PregnancyGlanceSection extends StatelessWidget {
   const PregnancyGlanceSection({super.key, required this.week});
 
@@ -14,39 +14,52 @@ class PregnancyGlanceSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final cardColor = context.colors.card;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const SectionHeading(
-          title: 'Pregnancy at a glance',
-          subtitle: 'General reference information for this week.',
+        SectionHeading(
+          title: l10n.pregnancyGlanceTitle,
+          subtitle: l10n.pregnancyGlanceSubtitle,
         ),
         StatGrid(
           children: [
             StatCard(
               statIcon: const Icon(Icons.straighten_rounded),
-              title: 'Size',
-              stat: formatMeasurement(week.fetalLength),
+              title: l10n.pregnancySize,
+              stat: formatMeasurement(
+                week.fetalLength,
+                notAvailable: l10n.pregnancyNotAvailable,
+              ),
               backgroundColor: cardColor,
             ),
             StatCard(
               statIcon: const Icon(Icons.monitor_weight_outlined),
-              title: 'Weight',
-              stat: formatMeasurement(week.fetalWeight),
+              title: l10n.pregnancyWeight,
+              stat: formatMeasurement(
+                week.fetalWeight,
+                notAvailable: l10n.pregnancyNotAvailable,
+              ),
               backgroundColor: cardColor,
             ),
             StatCard(
               statIcon: const Icon(Icons.science_outlined),
-              title: 'HCG',
-              stat: formatRange(week.hcgRange),
+              title: l10n.pregnancyHcg,
+              stat: formatRange(
+                week.hcgRange,
+                notAvailable: l10n.pregnancyNotAvailable,
+              ),
               backgroundColor: cardColor,
             ),
             StatCard(
               statIcon: const Icon(Icons.favorite_outline_rounded),
-              title: 'Heart rate',
-              stat: formatHeartRate(week),
+              title: l10n.pregnancyHeartRate,
+              stat: formatHeartRate(
+                week,
+                notAvailable: l10n.pregnancyNotAvailable,
+              ),
               backgroundColor: cardColor,
             ),
           ],
