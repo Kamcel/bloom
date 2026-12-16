@@ -1,6 +1,7 @@
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
 import 'package:bloom/features/my_pregnancy/data/models/pregnancy_week_data.dart';
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 class WeekOverview extends StatelessWidget {
@@ -10,7 +11,9 @@ class WeekOverview extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final isBeforeConception = week.weekNumber <= 2;
+
     final imagePath = isBeforeConception
         ? 'assets/images/bloom_illustration_no_mask.webp'
         : week.fetalAssetPath;
@@ -28,13 +31,13 @@ class WeekOverview extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Week ${week.weekNumber}',
+                l10n.pregnancyWeekLabel(week.weekNumber),
                 style: context.text.headlineMedium,
               ),
               const SizedBox(height: AppSpacing.tight),
               Text(
                 isBeforeConception
-                    ? 'Your pregnancy journey is beginning'
+                    ? l10n.pregnancyBeginning
                     : week.fetalStageLabel ?? week.fruitName,
                 style: context.text.bodyMedium?.copyWith(
                   color: context.colors.textSecondary,
