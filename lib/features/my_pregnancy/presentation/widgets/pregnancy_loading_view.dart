@@ -1,22 +1,20 @@
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/widgets/blank_box.dart';
-
 import 'package:bloom/features/my_pregnancy/presentation/widgets/stat_grid.dart';
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
-/// Mirrors [PregnancySuccessView] with plain blank boxes (no shimmer).
-/// Keep the spacing here in step with the success layout.
 class PregnancyLoadingView extends StatelessWidget {
   const PregnancyLoadingView({super.key, this.showGlance = true});
 
-  /// Success hides "Pregnancy at a glance" for weeks 1-2, so set this to
-  /// false if you'd rather the placeholder match that first screen exactly.
   final bool showGlance;
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     return Semantics(
-      label: 'Loading your pregnancy information',
+      label: l10n.pregnancyLoadingSemantics,
       child: ExcludeSemantics(
         child: ListView(
           physics: const NeverScrollableScrollPhysics(),
@@ -29,7 +27,10 @@ class PregnancyLoadingView extends StatelessWidget {
             if (showGlance) ...[
               const _HeadingBlank(),
               StatGrid(
-                children: List.generate(4, (_) => const BlankBox(height: 130)),
+                children: List.generate(
+                  4,
+                  (_) => const BlankBox(height: 130),
+                ),
               ),
             ],
             const _HeadingBlank(),
