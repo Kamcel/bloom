@@ -9,8 +9,11 @@ String formatNumber(num value) {
       : value.toString();
 }
 
-String formatMeasurement(PregnancyMeasurement? measurement) {
-  if (measurement == null) return notAvailableText;
+String formatMeasurement(
+  PregnancyMeasurement? measurement, {
+  String notAvailable = notAvailableText,
+}) {
+  if (measurement == null) return notAvailable;
 
   final unit = switch (measurement.unit) {
     MeasurementUnit.mm => 'mm',
@@ -25,23 +28,29 @@ String formatMeasurement(PregnancyMeasurement? measurement) {
   return '${formatNumber(measurement.value)} $unit'.trim();
 }
 
-/// [range] is left dynamic because it is whichever range model the week
-/// data uses (it needs minValue, maxValue and unit).
-String formatRange(dynamic range) {
-  if (range == null) return notAvailableText;
+String formatRange(
+  dynamic range, {
+  String notAvailable = notAvailableText,
+}) {
+  if (range == null) return notAvailable;
 
   return '${formatNumber(range.minValue)}–'
       '${formatNumber(range.maxValue)} ${range.unit}';
 }
 
-String formatHeartRate(PregnancyWeekData week) {
+String formatHeartRate(
+  PregnancyWeekData week, {
+  String notAvailable = notAvailableText,
+}) {
   final range = week.fetalHeartRateRange;
-  if (range != null) return formatRange(range);
+  if (range != null) {
+    return formatRange(range, notAvailable: notAvailable);
+  }
 
   final estimate = week.fetalHeartRateEstimate;
   if (estimate != null) {
     return '${formatNumber(estimate.value)} ${estimate.unit}';
   }
 
-  return notAvailableText;
+  return notAvailable;
 }
