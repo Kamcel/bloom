@@ -2,6 +2,7 @@ import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
 import 'package:bloom/features/my_pregnancy/data/models/pregnancy_exercise.dart';
 import 'package:bloom/features/my_pregnancy/presentation/provider/pregnancy_provider.dart';
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -12,11 +13,14 @@ class PregnancyExerciseSection extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
     final exerciseState = ref.watch(pregnancyExerciseContentProvider);
 
     return exerciseState.when(
       loading: () => const _ExerciseLoadingState(),
       error: (_, _) => _ExerciseErrorState(
+        message: l10n.pregnancyExerciseError,
+        retryLabel: l10n.pregnancyExerciseRetry,
         onRetry: () => ref.invalidate(pregnancyExerciseContentProvider),
       ),
       data: (exercises) {
@@ -25,10 +29,15 @@ class PregnancyExerciseSection extends ConsumerWidget {
             .toList();
 
         if (matches.isEmpty) {
-          return const _ExerciseEmptyState();
+          return _ExerciseEmptyState(
+            message: l10n.pregnancyExerciseEmpty,
+          );
         }
 
-        return _ExerciseSuccessState(exercise: matches.first);
+        return _ExerciseSuccessState(
+          exercise: matches.first,
+          benefitLabel: l10n.pregnancyExerciseBenefit,
+        );
       },
     );
   }
@@ -84,26 +93,35 @@ class _SkeletonLine extends StatelessWidget {
 }
 
 class _ExerciseEmptyState extends StatelessWidget {
-  const _ExerciseEmptyState();
+  const _ExerciseEmptyState({required this.message});
+
+  final String message;
 
   @override
   Widget build(BuildContext context) {
-    return const _ExerciseMessage(
-      message: 'No exercise suggestion is available for this week yet.',
-    );
+    return _ExerciseMessage(message: message);
   }
 }
 
 class _ExerciseErrorState extends StatelessWidget {
-  const _ExerciseErrorState({required this.onRetry});
+  const _ExerciseErrorState({
+    required this.message,
+    required this.retryLabel,
+    required this.onRetry,
+  });
 
+  final String message;
+  final String retryLabel;
   final VoidCallback onRetry;
 
   @override
   Widget build(BuildContext context) {
     return _ExerciseMessage(
-      message: 'We could not load this exercise suggestion.',
-      action: TextButton(onPressed: onRetry, child: const Text('Try again')),
+      message: message,
+      action: TextButton(
+        onPressed: onRetry,
+        child: Text(retryLabel),
+      ),
     );
   }
 }
@@ -138,9 +156,13 @@ class _ExerciseMessage extends StatelessWidget {
 }
 
 class _ExerciseSuccessState extends StatelessWidget {
-  const _ExerciseSuccessState({required this.exercise});
+  const _ExerciseSuccessState({
+    required this.exercise,
+    required this.benefitLabel,
+  });
 
   final PregnancyExercise exercise;
+  final String benefitLabel;
 
   @override
   Widget build(BuildContext context) {
@@ -169,17 +191,26 @@ class _ExerciseSuccessState extends StatelessWidget {
         children: [
           Align(
             alignment: Alignment.centerLeft,
-            child: Text(exercise.description, style: context.text.bodyMedium),
+            child: Text(
+              exercise.description,
+              style: context.text.bodyMedium,
+            ),
           ),
           const SizedBox(height: AppSpacing.standard),
           Align(
             alignment: Alignment.centerLeft,
-            child: Text('Why it may help', style: context.text.titleSmall),
+            child: Text(
+              benefitLabel,
+              style: context.text.titleSmall,
+            ),
           ),
           const SizedBox(height: AppSpacing.tight),
           Align(
             alignment: Alignment.centerLeft,
-            child: Text(exercise.advantage, style: context.text.bodyMedium),
+            child: Text(
+              exercise.advantage,
+              style: context.text.bodyMedium,
+            ),
           ),
         ],
       ),
