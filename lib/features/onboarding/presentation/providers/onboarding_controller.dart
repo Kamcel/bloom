@@ -50,20 +50,12 @@ class OnboardingController extends _$OnboardingController {
   }
 
   // ---------------------------------------------------------------------------
-  // Personal information
+  // Personal information (DOB removed for MVP)
   // ---------------------------------------------------------------------------
 
   String? validatePersonalInformation(OnboardingData data) {
     if (data.name == null || data.name!.trim().isEmpty) {
       return 'Please enter your name.';
-    }
-
-    if (data.dateOfBirth == null) {
-      return 'Please select your date of birth.';
-    }
-
-    if (data.dateOfBirth!.isAfter(DateTime.now())) {
-      return 'Date of birth cannot be in the future.';
     }
 
     if (data.country == null || data.country!.trim().isEmpty) {
@@ -82,7 +74,8 @@ class OnboardingController extends _$OnboardingController {
   }
 
   void updateName(String? name) {
-    _updateData((data) => data.copyWith(name: name));
+    if (name == null || name.trim().isEmpty) return;
+    _updateData((data) => data.copyWith(name: name.trim()));
   }
 
   void updateDOB(DateTime? dob) {
@@ -111,8 +104,6 @@ class OnboardingController extends _$OnboardingController {
     _updateData((data) => data.copyWith(datingMethod: method));
   }
 
-  // Last menstrual period
-
   void updateLastMenstrualPeriod(DateTime? date) {
     _updateData((data) => data.copyWith(lastMenstrualPeriod: date));
   }
@@ -125,13 +116,9 @@ class OnboardingController extends _$OnboardingController {
     _updateData((data) => data.copyWith(cycleLengthDays: days));
   }
 
-  // Conception
-
   void updateConceptionDate(DateTime? date) {
     _updateData((data) => data.copyWith(conceptionDate: date));
   }
-
-  // IVF
 
   void updateIVFTransferDate(DateTime? date) {
     _updateData((data) => data.copyWith(ivfTransferDate: date));
@@ -140,8 +127,6 @@ class OnboardingController extends _$OnboardingController {
   void updateIVFEmbryoAge(int? days) {
     _updateData((data) => data.copyWith(ivfEmbryoAgeDays: days));
   }
-
-  // Ultrasound
 
   void updateUltrasoundDate(DateTime? date) {
     _updateData((data) => data.copyWith(ultrasoundDate: date));
@@ -155,8 +140,6 @@ class OnboardingController extends _$OnboardingController {
     _updateData((data) => data.copyWith(ultrasoundGestationalDays: days));
   }
 
-  // Due dates
-
   void updateKnownDueDate(DateTime? date) {
     _updateData((data) => data.copyWith(knownDueDate: date));
   }
@@ -164,8 +147,6 @@ class OnboardingController extends _$OnboardingController {
   void updateProviderConfirmedDueDate(DateTime? date) {
     _updateData((data) => data.copyWith(providerConfirmedDueDate: date));
   }
-
-  // Pregnancy history
 
   void updateFirstPregnancy(bool? isFirstPregnancy) {
     _updateData((data) => data.copyWith(isFirstPregnancy: isFirstPregnancy));
@@ -299,7 +280,8 @@ class OnboardingController extends _$OnboardingController {
           edd: dateOnly(date),
           method: DatingMethod.knownDueDate,
           confidence: DatingConfidence.low,
-          note: 'This date was provided by you and has not been confirmed by a healthcare professional.',
+          note:
+              'This date was provided by you and has not been confirmed by a healthcare professional.',
         );
 
       case DatingMethod.providerConfirmed:
@@ -444,6 +426,24 @@ class OnboardingController extends _$OnboardingController {
     await saveProgress();
   }
 
+  Future<void> skipStep() async {
+    final current = state.asData?.value;
+    if (current == null) return;
+
+    if (current.currentStep >= totalSteps - 1) return;
+
+    _debounceTimer?.cancel();
+
+    state = AsyncData((
+      data: current.data,
+      currentStep: current.currentStep + 1,
+      isSaving: current.isSaving,
+      isSubmitting: current.isSubmitting,
+    ));
+
+    await saveProgress();
+  }
+
   Future<void> previousStep() async {
     final current = state.asData?.value;
     if (current == null || current.currentStep == 0) return;
@@ -464,16 +464,18 @@ class OnboardingController extends _$OnboardingController {
   // Onboarding completion
   // ---------------------------------------------------------------------------
 
-  Future<void> completeOnboarding() async {
+  Future<void> completeOnboarding({bool allowIncomplete = false}) async {
     final current = state.asData?.value;
 
     if (current == null || current.isSubmitting) return;
 
-    if (current.currentStep != totalSteps - 1) return;
+    if (!allowIncomplete) {
+      if (current.currentStep != totalSteps - 1) return;
 
-    if (validatePersonalInformation(current.data) != null) return;
+      if (validatePersonalInformation(current.data) != null) return;
 
-    if (validatePregnancyInformation(current.data) != null) return;
+      if (validatePregnancyInformation(current.data) != null) return;
+    }
 
     _debounceTimer?.cancel();
 

@@ -91,19 +91,44 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     }
 
     try {
-      debugPrint('Finishing onboarding...');
-
       await controller.completeOnboarding();
-
-      debugPrint('Onboarding completion method returned.');
+      widget.onCompleted?.call();
 
       if (!mounted) return;
-
-      debugPrint('Navigating to sign-up.');
-
-      context.go(Routes.signUpScreen);
+      context.go(Routes.homeScreen);
     } catch (e, stack) {
       debugPrint('Finish onboarding error: $e');
+      debugPrintStack(stackTrace: stack);
+
+      _showMessage('We could not save your progress. Please try again.');
+    }
+  }
+
+  Future<void> _skipStepOrFinish() async {
+    final controller = ref.read(onboardingControllerProvider.notifier);
+    final onboardingState = ref.read(onboardingControllerProvider).value;
+
+    if (onboardingState == null || onboardingState.isSubmitting) return;
+
+    if (onboardingState.currentStep < OnboardingController.totalSteps - 1) {
+      try {
+        await controller.skipStep();
+      } catch (e, stack) {
+        debugPrint('Skip step error: $e');
+        debugPrintStack(stackTrace: stack);
+        _showMessage('We could not save your progress.');
+      }
+      return;
+    }
+
+    try {
+      await controller.completeOnboarding(allowIncomplete: true);
+      widget.onCompleted?.call();
+
+      if (!mounted) return;
+      context.go(Routes.homeScreen);
+    } catch (e, stack) {
+      debugPrint('Skip onboarding error: $e');
       debugPrintStack(stackTrace: stack);
 
       _showMessage('We could not save your progress. Please try again.');
@@ -235,7 +260,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                   ),
                   Gap.vMin,
                   TextButton(
-                    onPressed: view.submitting ? null : _goNextOrFinish,
+                    onPressed: view.submitting ? null : _skipStepOrFinish,
                     child: const Text('Skip for now'),
                   ),
                 ],

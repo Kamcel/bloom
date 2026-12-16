@@ -1,14 +1,12 @@
 import 'package:bloom/core/router/routes.dart';
 import 'package:bloom/core/theme/app_dimension.dart';
-
 import 'package:bloom/core/theme/app_utils.dart';
-
 import 'package:bloom/core/widgets/app_button.dart';
 import 'package:bloom/features/auth/data/models/auth_state.dart';
 import 'package:bloom/features/auth/presentation/providers/auth_controller.dart';
 import 'package:bloom/features/auth/presentation/widgets/auth_textfield.dart';
 import 'package:bloom/features/auth/presentation/widgets/logo_and_tagline.dart';
-import 'package:bloom/features/onboarding/presentation/providers/onboarding_provider.dart';
+import 'package:bloom/features/onboarding/presentation/providers/onboarding_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -23,6 +21,7 @@ class SignUpScreen extends ConsumerStatefulWidget {
 }
 
 class _SignUpScreenState extends ConsumerState<SignUpScreen> {
+  final TextEditingController _nameController = TextEditingController();
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
   final TextEditingController _confirmPasswordController =
@@ -31,12 +30,10 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
 
   bool _isChecked = false;
 
-  // Validation booleans
   bool _isEmailValid = false;
   bool _isPasswordValid = false;
   bool _isConfirmPasswordValid = false;
 
-  // ── Password rule trackers ────────────────────────────────────────────────
   bool _hasMinLength = false;
   bool _hasUpperCase = false;
   bool _hasLowerCase = false;
@@ -44,19 +41,24 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
   bool _hasSpecialChar = false;
   bool _showPasswordRules = false;
 
-  // ── Visibility toggles ────────────────────────────────────────────────────
   bool _isPasswordVisible = false;
   bool _isConfirmPasswordVisible = false;
 
   @override
   void dispose() {
+    _nameController.dispose();
     _emailController.dispose();
     _passwordController.dispose();
     _confirmPasswordController.dispose();
     super.dispose();
   }
 
-  // ── Email ─────────────────────────────────────────────────────────────────
+  String? _validateName(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return 'First name is required';
+    }
+    return null;
+  }
 
   void _onEmailChanged(String value) {
     setState(() {
@@ -73,8 +75,6 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
     }
     return null;
   }
-
-  // ── Password ──────────────────────────────────────────────────────────────
 
   void _onPasswordChanged(String value) {
     setState(() {
@@ -113,8 +113,6 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
     return null;
   }
 
-  // ── Confirm password ──────────────────────────────────────────────────────
-
   void _onConfirmPasswordChanged(String value) {
     setState(() {
       _isConfirmPasswordValid =
@@ -127,8 +125,6 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
     if (value != _passwordController.text) return 'Passwords do not match';
     return null;
   }
-
-  // ── Border colour helpers ─────────────────────────────────────────────────
 
   Color _emailBorderColor(ColorScheme colors, {bool focused = false}) {
     if (_emailController.text.isEmpty) {
@@ -154,8 +150,6 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
     return _isConfirmPasswordValid ? Colors.green : colors.error;
   }
 
-  // ── Actions ───────────────────────────────────────────────────────────────
-
   Future<void> _onSignUpPressed() async {
     if (!(_formKey.currentState?.validate() ?? false)) return;
 
@@ -167,20 +161,13 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
       );
       return;
     }
-    // The name was collected during onboarding and is read from storage.
-    // (The onboarding controller is already gone by the time this screen
-    // opens, so reading it here would return nothing.)
-    final name = await _savedOnboardingName();
-    if (!mounted) return;
 
-    if (name == null || name.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Your name is missing. Please complete onboarding'),
-        ),
-      );
-      return;
-    }
+    final name = _nameController.text.trim();
+
+    // Seed name into onboarding controller before signUp so it is available
+    // immediately when auth transitions to the post-auth onboarding screen.
+    ref.read(onboardingControllerProvider.notifier).updateName(name);
+
     await ref
         .read(authControllerProvider.notifier)
         .signUp(
@@ -188,18 +175,6 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
           email: _emailController.text.trim(),
           password: _passwordController.text,
         );
-  }
-
-  Future<String?> _savedOnboardingName() async {
-    try {
-      final progress = await ref
-          .read(onboardingRepositoryProvider)
-          .loadProgress();
-
-      return progress?.data.name?.trim();
-    } catch (_) {
-      return null;
-    }
   }
 
   Future<void> _onGoogleSignInPressed() async {
@@ -220,9 +195,24 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
-    ref.listen(authControllerProvider, (previous, next) {
+
+    ref.listen<AuthState>(authControllerProvider, (previous, next) {
       next.maybeWhen(
+        authenticated: (user) {
+          if (!mounted) return;
+          if (user.name.isNotEmpty) {
+            ref
+                .read(onboardingControllerProvider.notifier)
+                .updateName(user.name);
+          }
+          context.go(Routes.onboardingScreen);
+        },
         emailVerificationPending: (message) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(message)),
+          );
+        },
+        authError: (message) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(content: Text(message), backgroundColor: colors.error),
           );
@@ -230,16 +220,12 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
         orElse: () {},
       );
     });
-    {}
 
     final authState = ref.watch(authControllerProvider);
-
     final isLoading = authState.maybeWhen(
       authLoading: () => true,
       orElse: () => false,
     );
-
-    final anyLoading = isLoading;
 
     return Scaffold(
       backgroundColor: colors.surface,
@@ -262,7 +248,28 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                   key: _formKey,
                   child: Column(
                     children: [
-                      // Email
+                      AuthTextfield(
+                        controller: _nameController,
+                        validator: _validateName,
+                        keyboardType: TextInputType.name,
+                        textInputAction: TextInputAction.next,
+                        inputDecoration: InputDecoration(
+                          labelText: 'First Name',
+                          hintText: 'Enter your first name',
+                          prefixIcon: PhosphorIcon(
+                            PhosphorIcons.user,
+                            color: colors.primary,
+                          ),
+                          filled: true,
+                          fillColor: colors.surface,
+                          enabledBorder: _border(colors.outlineVariant),
+                          focusedBorder: _border(colors.primary),
+                          errorBorder: _border(colors.error),
+                          focusedErrorBorder: _border(colors.error),
+                        ),
+                      ),
+                      Gap.vMin,
+
                       AuthTextfield(
                         controller: _emailController,
                         validator: _validateEmail,
@@ -289,7 +296,6 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                       ),
                       Gap.vMin,
 
-                      // Password
                       AuthTextfield(
                         controller: _passwordController,
                         validator: _validatePassword,
@@ -324,7 +330,6 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                         ),
                       ),
 
-                      // Password rules checklist (shown once)
                       if (_showPasswordRules) ...[
                         const SizedBox(height: AppSpacing.standard),
                         _buildPasswordRule(
@@ -347,7 +352,6 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                       ],
                       Gap.vMin,
 
-                      // Confirm Password
                       AuthTextfield(
                         controller: _confirmPasswordController,
                         validator: _validateConfirmPassword,
@@ -388,7 +392,6 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                   ),
                 ),
 
-                // Terms checkbox
                 CheckboxListTile(
                   controlAffinity: ListTileControlAffinity.leading,
                   title: const Text('I agree to terms & conditions'),
@@ -402,11 +405,10 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
 
                 Gap.vBreathing,
 
-                // Sign Up button
                 AppButton(
                   label: 'Sign Up',
                   isLoading: isLoading,
-                  isEnabled: !anyLoading,
+                  isEnabled: !isLoading,
                   onPressed: _onSignUpPressed,
                 ),
 
@@ -419,7 +421,6 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(999),
                     ),
-
                     Buttons.google,
                     onPressed: _onGoogleSignInPressed,
                   ),
@@ -435,7 +436,7 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                       style: Theme.of(context).textTheme.bodyMedium,
                     ),
                     GestureDetector(
-                      onTap: anyLoading ? null : _onLoginNavigationPressed,
+                      onTap: isLoading ? null : _onLoginNavigationPressed,
                       child: Text(
                         'Log In',
                         style: Theme.of(context).textTheme.bodyMedium?.copyWith(

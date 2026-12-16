@@ -6,6 +6,8 @@ import 'package:bloom/features/auth/data/models/auth_state.dart';
 import 'package:bloom/features/auth/presentation/providers/auth_controller.dart';
 import 'package:bloom/features/auth/presentation/widgets/auth_textfield.dart';
 import 'package:bloom/features/auth/presentation/widgets/logo_and_tagline.dart';
+import 'package:bloom/features/onboarding/presentation/providers/onboarding_controller.dart';
+import 'package:bloom/features/onboarding/presentation/providers/onboarding_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -35,8 +37,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     super.dispose();
   }
 
-  // EMAIL
-
   void _onEmailChanged(String value) {
     setState(() {
       _isEmailValid =
@@ -57,8 +57,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     return null;
   }
 
-  // PASSWORD
-
   String? _validatePassword(String? value) {
     if (value == null || value.isEmpty) {
       return 'Password is required';
@@ -66,8 +64,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
     return null;
   }
-
-  // BORDER HELPERS
 
   Color _emailBorderColor(ColorScheme colors, {bool focused = false}) {
     if (_emailController.text.isEmpty) {
@@ -92,8 +88,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     );
   }
 
-  // AUTHENTICATION
-
   Future<void> _onLoginPressed() async {
     if (!(_formKey.currentState?.validate() ?? false)) return;
 
@@ -109,8 +103,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     await ref.read(authControllerProvider.notifier).signInWithGoogle();
   }
 
-  // NAVIGATION
-
   void _onForgotPasswordPressed() {
     context.push(Routes.forgotPasswordScreen);
   }
@@ -119,21 +111,34 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     context.go(Routes.signUpScreen);
   }
 
+  Future<void> _handleAuthenticated(String authName) async {
+    if (authName.isNotEmpty) {
+      ref.read(onboardingControllerProvider.notifier).updateName(authName);
+    }
+
+    final completed = await ref
+        .read(onboardingRepositoryProvider)
+        .isOnboardingCompleted();
+
+    if (!mounted) return;
+    context.go(completed ? Routes.homeScreen : Routes.onboardingScreen);
+  }
+
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
 
-    // Listen for authentication feedback.
     ref.listen<AuthState>(authControllerProvider, (previous, next) {
       next.maybeWhen(
-        authenticated: (_) {
+        authenticated: (user) {
           if (!mounted) return;
-          context.go(Routes.homeScreen);
+          _handleAuthenticated(user.name);
         },
         emailVerificationPending: (message) {
-          ScaffoldMessenger.of(context)
-              .showSnackBar(SnackBar(content: Text(message)));
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(SnackBar(content: Text(message)));
         },
         authError: (message) {
           ScaffoldMessenger.of(context).showSnackBar(
@@ -176,7 +181,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   key: _formKey,
                   child: Column(
                     children: [
-                      // EMAIL
                       AuthTextfield(
                         controller: _emailController,
                         validator: _validateEmail,
@@ -204,7 +208,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
                       Gap.vMin,
 
-                      // PASSWORD
                       AuthTextfield(
                         controller: _passwordController,
                         validator: _validatePassword,
@@ -243,7 +246,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   ),
                 ),
 
-                // FORGOT PASSWORD
                 Align(
                   alignment: Alignment.centerRight,
                   child: TextButton(
@@ -260,7 +262,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
                 Gap.vMin,
 
-                // LOG IN
                 AppButton(
                   label: 'Log In',
                   isLoading: isLoading,
@@ -270,7 +271,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
                 Gap.vMin,
 
-                // GOOGLE SIGN IN
                 SizedBox(
                   width: double.infinity,
                   height: AppSize.buttonLarge,
@@ -278,13 +278,11 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(999),
                     ),
-
                     Buttons.google,
                     onPressed: _onGoogleLoginPressed,
                   ),
                 ),
                 Gap.vGroup,
-                // SIGN UP NAVIGATION
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [

@@ -63,7 +63,6 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
     _isInitializing = true;
 
     try {
-      // Handle an existing password-recovery session.
       final authState = ref.read(authControllerProvider);
 
       final isRecovering = authState.maybeWhen(
@@ -76,37 +75,36 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
         return;
       }
 
-      // Check the existing Supabase session.
       final authRepository = ref.read(authRepositoryProvider);
       final user = await authRepository.getCurrentUser();
 
       if (!mounted || _didNavigate) return;
 
+      final onboardingRepository = ref.read(onboardingRepositoryProvider);
+      final onboardingCompleted = await onboardingRepository
+          .isOnboardingCompleted();
+
+      if (!mounted || _didNavigate) return;
+
       if (user != null) {
         if (user.emailVerifiedAt != null) {
-          _navigate(Routes.homeScreen);
+          _navigate(
+            onboardingCompleted ? Routes.homeScreen : Routes.onboardingScreen,
+          );
         } else {
           _navigate(Routes.loginScreen);
         }
         return;
       }
 
-      // No authenticated session: check onboarding completion.
-      final onboardingRepository = ref.read(onboardingRepositoryProvider);
-
-      final onboardingCompleted = await onboardingRepository
-          .isOnboardingCompleted();
-
-      if (!mounted || _didNavigate) return;
-
-      _navigate(onboardingCompleted ? Routes.loginScreen : Routes.welcome1);
+      _navigate(Routes.welcome);
     } catch (error, stackTrace) {
       debugPrint('App initialization failed: $error');
       debugPrintStack(stackTrace: stackTrace);
 
       if (!mounted || _didNavigate) return;
 
-      _navigate(Routes.loginScreen);
+      _navigate(Routes.welcome);
     }
   }
 
