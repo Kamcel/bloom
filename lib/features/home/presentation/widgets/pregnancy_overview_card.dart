@@ -32,9 +32,49 @@ class PregnancyOverviewCard extends StatelessWidget {
     final edd = dueDate;
 
     if (edd == null) {
-      return HomeInfoCard.message(
-        title: l10n.homeYourPregnancy,
-        message: l10n.homeDueDateUnavailable,
+      // Keep the missing-date state actionable. The whole card opens the
+      // same calculator used by every other due-date entry point.
+      return HomeCard(
+        onTap: onTap,
+        semanticLabel:
+            '${l10n.homeYourPregnancy}. ${l10n.homeDueDateUnavailable}. '
+            'Tap to add or update your due date.',
+        child: Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    l10n.homeYourPregnancy,
+                    style: context.text.titleMedium,
+                  ),
+                  SizedBox(height: AppSpacing.tight),
+                  Text(
+                    l10n.homeDueDateUnavailable,
+                    style: context.text.bodyMedium?.copyWith(
+                      color: context.colors.textSecondary,
+                    ),
+                  ),
+                  SizedBox(height: AppSpacing.tight),
+                  Text(
+                    'Tap to add your due date',
+                    style: context.text.labelLarge?.copyWith(
+                      color: context.colors.primary,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            SizedBox(width: AppSpacing.tight),
+            Icon(
+              PhosphorIconsRegular.calendarPlus,
+              size: 30,
+              color: context.colors.primary,
+            ),
+          ],
+        ),
       );
     }
 

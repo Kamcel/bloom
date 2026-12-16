@@ -31,22 +31,27 @@ class PregnancyLocalDataSourceImpl implements PregnancyLocalDataSource {
 
   @override
   Future<PregnancyRecord?> initializeFromOnboarding() async {
-    // 1. The permanent record always wins.
+    // The permanent record always wins.
     final existing = await _dao.getPregnancy();
     if (existing != null) return _toRecord(existing);
 
-    // 2. Only completed onboarding counts, never half-answered progress.
+    // Only completed onboarding counts, never half-answered progress.
     if (!await _onboarding.isOnboardingComplete()) return null;
+
     final progress = await _onboarding.loadProgress();
     if (progress == null) return null;
 
-    // 3. A record without any due date is useless, and writing it would
-    //    block a later, correct transfer. Skip it.
+    // A pregnancy record must exist even when the user does not know
+    // their due date yet. DatingMethod.unknown is a valid state.
+    // This allows the Due Date Calculator to open as an editable form
+    // instead of trapping the user on an empty state.
     final record = _fromOnboarding(progress.data);
-    if (record.effectiveDueDate == null) return null;
 
     await _dao.insertIfAbsent(_toCompanion(record));
-    return getPregnancy();
+
+    // Read back the permanent row. This also handles a concurrent insert.
+    final saved = await _dao.getPregnancy();
+    return saved == null ? null : _toRecord(saved);
   }
 
   @override
@@ -54,14 +59,14 @@ class PregnancyLocalDataSourceImpl implements PregnancyLocalDataSource {
     final updated = await _dao.updatePregnancy(_toCompanion(record));
     if (!updated) {
       throw StateError(
-        'No pregnancy record to update. Call initializeFromOnboarding first.',
+        'No pregnancy record to update. Initialize the pregnancy record first.',
       );
     }
   }
 }
 
-// ---- Mapping: only pregnancy facts cross over; name, date of birth and
-// ---- location stay with onboarding/account; week and day are derived.
+// Mapping: only pregnancy facts cross over; name, date of birth and
+// location stay with onboarding/account; week and day are derived.
 
 DateTime? _dateOnly(DateTime? d) =>
     d == null ? null : DateTime.utc(d.year, d.month, d.day);

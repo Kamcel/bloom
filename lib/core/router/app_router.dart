@@ -66,13 +66,13 @@ class _AuthRefreshListenable extends ChangeNotifier {
   }
 }
 
-/// Public routes that do not require an authenticated session.
+/// Routes available without a verified session.
+/// Onboarding is intentionally excluded: it is an authenticated setup flow.
 const Set<String> _publicRoutes = {
   Routes.splash,
   Routes.welcome1,
   Routes.welcome2,
   Routes.welcome3,
-  Routes.onboardingScreen,
   Routes.signUpScreen,
   Routes.loginScreen,
   Routes.forgotPasswordScreen,
@@ -87,10 +87,8 @@ GoRouter createRouter({String? initialLocation}) {
   return GoRouter(
     initialLocation: initialLocation ?? Routes.splash,
     refreshListenable: authRefresh,
-
     redirect: (context, state) {
       final location = state.matchedLocation;
-
       final currentUser = supabase.auth.currentUser;
 
       final isAuthenticated =
@@ -112,19 +110,25 @@ GoRouter createRouter({String? initialLocation}) {
         return null;
       }
 
-      // Authenticated users should not revisit onboarding or auth screens.
+      // Onboarding is available to authenticated users who have not completed
+      // setup. It must not be treated as an auth-only screen and redirected
+      // straight back to Home.
+      if (location == Routes.onboardingScreen) {
+        return isAuthenticated ? null : Routes.loginScreen;
+      }
+
+      // Authenticated users should not revisit login/signup screens.
       if (isAuthenticated && _publicRoutes.contains(location)) {
         return Routes.homeScreen;
       }
 
-      // Every non-public route requires a verified session.
+      // Every other non-public route requires a verified session.
       if (!isAuthenticated && !_publicRoutes.contains(location)) {
         return Routes.loginScreen;
       }
 
       return null;
     },
-
     routes: [
       ShellRoute(
         builder: (context, state, child) {
@@ -135,52 +139,42 @@ GoRouter createRouter({String? initialLocation}) {
             path: Routes.splash,
             builder: (context, state) => const SplashScreen(),
           ),
-
           GoRoute(
             path: Routes.welcome1,
             builder: (context, state) => const WelcomeScreen1(),
           ),
-
           GoRoute(
             path: Routes.welcome2,
             builder: (context, state) => const WelcomeScreen2(),
           ),
-
           GoRoute(
             path: Routes.welcome3,
             builder: (context, state) => const WelcomeScreen3(),
           ),
-
           GoRoute(
             path: Routes.onboardingScreen,
             builder: (context, state) => const OnboardingScreen(),
           ),
-
           GoRoute(
             path: Routes.signUpScreen,
             builder: (context, state) => const SignUpScreen(),
           ),
-
           GoRoute(
             path: Routes.loginScreen,
             builder: (context, state) => const LoginScreen(),
           ),
-
           GoRoute(
             path: Routes.forgotPasswordScreen,
             builder: (context, state) => const ForgotPasswordScreen(),
           ),
-
           GoRoute(
             path: Routes.resetPasswordScreen,
             builder: (context, state) {
               final extra = state.extra;
               final email = extra is String ? extra : '';
-
               return ResetPasswordEmailSentScreen(email: email);
             },
           ),
-
           GoRoute(
             path: Routes.createNewPasswordScreen,
             builder: (context, state) => const CreateNewPasswordScreen(),
@@ -191,17 +185,14 @@ GoRouter createRouter({String? initialLocation}) {
             path: Routes.journalScreen,
             builder: (context, state) => const JournalScreen(),
           ),
-
           GoRoute(
             path: Routes.moodCheckInScreen,
             builder: (context, state) => const MoodCheckInScreen(),
           ),
-
           GoRoute(
             path: Routes.moodHistoryScreen,
             builder: (context, state) => const MoodHistoryScreen(),
           ),
-
           GoRoute(
             path: Routes.sharedExperiencesScreen,
             builder: (context, state) => const SharedExperiencesScreen(),
@@ -212,7 +203,6 @@ GoRouter createRouter({String? initialLocation}) {
             path: Routes.contractionTrackerScreen,
             builder: (context, state) => const ContractionTrackerScreen(),
           ),
-
           GoRoute(
             path: Routes.movementHomeScreen,
             builder: (context, state) => MovementHomeScreen(
@@ -221,41 +211,33 @@ GoRouter createRouter({String? initialLocation}) {
               },
             ),
           ),
-
           GoRoute(
             path: Routes.movementHistoryScreen,
             builder: (context, state) => const MovementHistoryScreen(),
           ),
-
           GoRoute(
             path: Routes.movementSessionDetailsScreen,
             builder: (context, state) {
               final sessionId = state.pathParameters['sessionId'] ?? '';
-
               return MovementSessionDetailsScreen(sessionId: sessionId);
             },
           ),
-
           GoRoute(
             path: Routes.phrHomeScreen,
             builder: (context, state) => const PhrHomeScreen(),
           ),
-
           GoRoute(
             path: Routes.safetyCircleScreen,
             builder: (context, state) => const SafetyCircleScreen(),
           ),
-
           GoRoute(
             path: Routes.dueDateCalculatorScreen,
             builder: (context, state) => const DueDateCalculatorScreen(),
           ),
-
           GoRoute(
             path: Routes.preparationCheckListScreen,
             builder: (context, state) => const PreparationChecklistScreen(),
           ),
-
           GoRoute(
             path: Routes.learnScreen,
             builder: (context, state) => const LearnScreen(),
@@ -266,7 +248,6 @@ GoRouter createRouter({String? initialLocation}) {
             path: Routes.settingsScreen,
             builder: (context, state) {
               final userId = supabase.auth.currentUser?.id ?? '';
-
               return SettingsScreen(
                 userId: userId,
                 onChangeAvatar: () => pickAndUploadAvatar(userId),
@@ -286,7 +267,6 @@ GoRouter createRouter({String? initialLocation}) {
                     path: Routes.homeScreen,
                     builder: (context, state) {
                       final userId = supabase.auth.currentUser?.id ?? '';
-
                       return HomeScreen(
                         userId: userId,
                         onOpenProfile: () {
@@ -297,7 +277,6 @@ GoRouter createRouter({String? initialLocation}) {
                   ),
                 ],
               ),
-
               StatefulShellBranch(
                 routes: [
                   GoRoute(
@@ -306,13 +285,11 @@ GoRouter createRouter({String? initialLocation}) {
                       final week = state.extra is int
                           ? state.extra as int
                           : null;
-
                       return MyPregnancyScreen(initialWeek: week);
                     },
                   ),
                 ],
               ),
-
               StatefulShellBranch(
                 routes: [
                   GoRoute(
@@ -321,7 +298,6 @@ GoRouter createRouter({String? initialLocation}) {
                   ),
                 ],
               ),
-
               StatefulShellBranch(
                 routes: [
                   GoRoute(
@@ -330,14 +306,12 @@ GoRouter createRouter({String? initialLocation}) {
                   ),
                 ],
               ),
-
               StatefulShellBranch(
                 routes: [
                   GoRoute(
                     path: Routes.profileScreen,
                     builder: (context, state) {
                       final userId = supabase.auth.currentUser?.id ?? '';
-
                       return ProfileScreen(
                         userId: userId,
                         onChangeAvatar: () => pickAndUploadAvatar(userId),
