@@ -12,18 +12,35 @@ part 'user_profile_providers.g.dart';
 @riverpod
 UserProfileRepository userProfileRepository(Ref ref) {
   final database = ref.watch(appDatabaseProvider);
-  return UserProfileRepository(database.userProfileDao);
+
+  return UserProfileRepository(
+    database.userProfileDao,
+    Supabase.instance.client,
+  );
 }
 
-/// Ensures the local profile contains available onboarding information.
+/// Restores the cloud profile or migrates the existing local profile.
 ///
-/// Existing user-edited values are preserved. Missing personal information
-/// is filled from onboarding, with Supabase Auth used as a name fallback.
+/// Priority:
+/// 1. Existing Supabase profile.
+/// 2. Locally edited profile name.
+/// 3. Saved onboarding name.
+/// 4. Google/Auth name as a fallback.
 @riverpod
 Stream<UserProfile?> userProfile(Ref ref, String userId) async* {
   final repository = ref.watch(userProfileRepositoryProvider);
 
-  final existing = await repository.getProfile(userId);
+  // Cloud profile always wins when it exists.
+  final remote = await repository.getRemoteProfile(userId);
+
+  if (remote != null) {
+    await repository.cacheProfile(remote);
+    yield* repository.watchProfile(userId);
+    return;
+  }
+
+  // No cloud profile: inspect the existing local profile.
+  final local = await repository.getLocalProfile(userId);
 
   OnboardingData? onboarding;
 
@@ -34,7 +51,7 @@ Stream<UserProfile?> userProfile(Ref ref, String userId) async* {
 
     onboarding = progress?.data;
   } catch (_) {
-    // Onboarding may be unavailable. Continue with existing data or auth.
+    // Continue with local profile or Auth fallback.
   }
 
   final currentUser = Supabase.instance.client.auth.currentUser;
@@ -43,43 +60,40 @@ Stream<UserProfile?> userProfile(Ref ref, String userId) async* {
       ? currentUser?.userMetadata ?? <String, dynamic>{}
       : <String, dynamic>{};
 
-  final rawAuthName =
-      metadata['name'] ??
+  final rawAuthName = metadata['name'] ??
       metadata['full_name'] ??
       metadata['display_name'] ??
       metadata['display-name'];
 
-  final authName = rawAuthName is String ? _clean(rawAuthName) : null;
+  final authName =
+      rawAuthName is String ? _clean(rawAuthName) : null;
+
   final onboardingName = _clean(onboarding?.name);
+  final localName = _clean(local?.name);
 
-  UserProfile? profileToSave;
+  final localNameIsAuthName = localName != null &&
+      authName != null &&
+      localName.toLowerCase() == authName.toLowerCase();
 
-  if (existing == null) {
-    final name = onboardingName ?? authName;
+  final preferredName = localName != null && !localNameIsAuthName
+      ? localName
+      : onboardingName ?? localName ?? authName;
 
-    if (name != null) {
-      profileToSave = UserProfile(
-        userId: userId,
-        name: name,
-        dateOfBirth: onboarding?.dateOfBirth,
-        country: _clean(onboarding?.country),
-        state: _clean(onboarding?.state),
-        city: _clean(onboarding?.city),
-      );
-    }
-  } else {
-    profileToSave = existing.copyWith(
-      name: _clean(existing.name) ?? onboardingName ?? authName ?? existing.name,
-      dateOfBirth: existing.dateOfBirth ?? onboarding?.dateOfBirth,
-      country: _clean(existing.country) ?? _clean(onboarding?.country),
-      state: _clean(existing.state) ?? _clean(onboarding?.state),
-      city: _clean(existing.city) ?? _clean(onboarding?.city),
+  if (preferredName != null) {
+    final profile = UserProfile(
+      userId: userId,
+      name: preferredName,
+      dateOfBirth: local?.dateOfBirth ?? onboarding?.dateOfBirth,
+      country: _clean(local?.country) ?? _clean(onboarding?.country),
+      state: _clean(local?.state) ?? _clean(onboarding?.state),
+      city: _clean(local?.city) ?? _clean(onboarding?.city),
+      avatarUrl: local?.avatarUrl,
+      createdAt: local?.createdAt,
+      updatedAt: local?.updatedAt,
     );
-  }
 
-  // Avoid unnecessary database writes.
-  if (profileToSave != null && profileToSave != existing) {
-    await repository.saveProfile(profileToSave);
+    // Save the migrated profile to Supabase and update the local cache.
+    await repository.saveProfile(profile);
   }
 
   yield* repository.watchProfile(userId);
