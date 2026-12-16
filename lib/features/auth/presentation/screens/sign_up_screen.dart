@@ -200,17 +200,12 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
       next.maybeWhen(
         authenticated: (user) {
           if (!mounted) return;
-          if (user.name.isNotEmpty) {
-            ref
-                .read(onboardingControllerProvider.notifier)
-                .updateName(user.name);
-          }
+
           context.go(Routes.onboardingScreen);
         },
         emailVerificationPending: (message) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(message)),
-          );
+          ScaffoldMessenger.of(context)
+              .showSnackBar(SnackBar(content: Text(message)));
         },
         authError: (message) {
           ScaffoldMessenger.of(context).showSnackBar(

@@ -47,7 +47,7 @@ final class PregnancyWeekContentControllerProvider
 }
 
 String _$pregnancyWeekContentControllerHash() =>
-    r'1a85cb444a54f0b2a34ac5f40086c50d042f572b';
+    r'94e4c4c70e629cd8c67cf6f136ba55b59329076f';
 
 abstract class _$PregnancyWeekContentController
     extends $Notifier<PregnancyWeekContentState> {

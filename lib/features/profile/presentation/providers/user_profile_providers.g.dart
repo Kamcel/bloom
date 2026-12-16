@@ -55,20 +55,26 @@ final class UserProfileRepositoryProvider
 }
 
 String _$userProfileRepositoryHash() =>
-    r'38828daf57982b79cc69dbf4ecef929b337185da';
+    r'35aa273fe207e4a228b3e7b3e2634cae8bf92423';
 
-/// Ensures a local profile exists before Home or Profile watches it.
+/// Restores the cloud profile or migrates the existing local profile.
 ///
-/// On first use, onboarding data takes priority. Supabase Auth metadata
-/// provides a fallback for users without local onboarding progress.
+/// Priority:
+/// 1. Existing Supabase profile.
+/// 2. Locally edited profile name.
+/// 3. Saved onboarding name.
+/// 4. Google/Auth name as a fallback.
 
 @ProviderFor(userProfile)
 final userProfileProvider = UserProfileFamily._();
 
-/// Ensures a local profile exists before Home or Profile watches it.
+/// Restores the cloud profile or migrates the existing local profile.
 ///
-/// On first use, onboarding data takes priority. Supabase Auth metadata
-/// provides a fallback for users without local onboarding progress.
+/// Priority:
+/// 1. Existing Supabase profile.
+/// 2. Locally edited profile name.
+/// 3. Saved onboarding name.
+/// 4. Google/Auth name as a fallback.
 
 final class UserProfileProvider
     extends
@@ -78,10 +84,13 @@ final class UserProfileProvider
           Stream<UserProfile?>
         >
     with $FutureModifier<UserProfile?>, $StreamProvider<UserProfile?> {
-  /// Ensures a local profile exists before Home or Profile watches it.
+  /// Restores the cloud profile or migrates the existing local profile.
   ///
-  /// On first use, onboarding data takes priority. Supabase Auth metadata
-  /// provides a fallback for users without local onboarding progress.
+  /// Priority:
+  /// 1. Existing Supabase profile.
+  /// 2. Locally edited profile name.
+  /// 3. Saved onboarding name.
+  /// 4. Google/Auth name as a fallback.
   UserProfileProvider._({
     required UserProfileFamily super.from,
     required String super.argument,
@@ -126,12 +135,15 @@ final class UserProfileProvider
   }
 }
 
-String _$userProfileHash() => r'eda624b405b10412db78622c7613aae6bf23da66';
+String _$userProfileHash() => r'c25e18a1328639413246851021c17513cb6b0227';
 
-/// Ensures a local profile exists before Home or Profile watches it.
+/// Restores the cloud profile or migrates the existing local profile.
 ///
-/// On first use, onboarding data takes priority. Supabase Auth metadata
-/// provides a fallback for users without local onboarding progress.
+/// Priority:
+/// 1. Existing Supabase profile.
+/// 2. Locally edited profile name.
+/// 3. Saved onboarding name.
+/// 4. Google/Auth name as a fallback.
 
 final class UserProfileFamily extends $Family
     with $FunctionalFamilyOverride<Stream<UserProfile?>, String> {
@@ -144,10 +156,13 @@ final class UserProfileFamily extends $Family
         isAutoDispose: true,
       );
 
-  /// Ensures a local profile exists before Home or Profile watches it.
+  /// Restores the cloud profile or migrates the existing local profile.
   ///
-  /// On first use, onboarding data takes priority. Supabase Auth metadata
-  /// provides a fallback for users without local onboarding progress.
+  /// Priority:
+  /// 1. Existing Supabase profile.
+  /// 2. Locally edited profile name.
+  /// 3. Saved onboarding name.
+  /// 4. Google/Auth name as a fallback.
 
   UserProfileProvider call(String userId) =>
       UserProfileProvider._(argument: userId, from: this);

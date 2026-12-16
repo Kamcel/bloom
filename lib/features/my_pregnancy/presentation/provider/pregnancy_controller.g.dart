@@ -42,7 +42,7 @@ final class PregnancyControllerProvider
 }
 
 String _$pregnancyControllerHash() =>
-    r'e1df5d84674f3d10f0cdea6f58faa8c3325608c5';
+    r'34d53bfd6b2388b21ca0f509f77f6b9a6e943196';
 
 abstract class _$PregnancyController extends $Notifier<PregnancyState> {
   PregnancyState build();

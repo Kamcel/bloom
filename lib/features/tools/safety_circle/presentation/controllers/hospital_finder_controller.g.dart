@@ -42,7 +42,7 @@ final class HospitalFinderControllerProvider
 }
 
 String _$hospitalFinderControllerHash() =>
-    r'67432220c2bd749009074ff4ac6884cfc04865b5';
+    r'1daa89dd8dadae5cfbf0f617090cc76dbc54fae6';
 
 abstract class _$HospitalFinderController
     extends $Notifier<HospitalSearchState> {

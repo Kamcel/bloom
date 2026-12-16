@@ -6,7 +6,6 @@ import 'package:bloom/features/auth/data/models/auth_state.dart';
 import 'package:bloom/features/auth/presentation/providers/auth_controller.dart';
 import 'package:bloom/features/auth/presentation/widgets/auth_textfield.dart';
 import 'package:bloom/features/auth/presentation/widgets/logo_and_tagline.dart';
-import 'package:bloom/features/onboarding/presentation/providers/onboarding_controller.dart';
 import 'package:bloom/features/onboarding/presentation/providers/onboarding_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -111,16 +110,13 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     context.go(Routes.signUpScreen);
   }
 
-  Future<void> _handleAuthenticated(String authName) async {
-    if (authName.isNotEmpty) {
-      ref.read(onboardingControllerProvider.notifier).updateName(authName);
-    }
-
+  Future<void> _handleAuthenticated() async {
     final completed = await ref
         .read(onboardingRepositoryProvider)
         .isOnboardingCompleted();
 
     if (!mounted) return;
+
     context.go(completed ? Routes.homeScreen : Routes.onboardingScreen);
   }
 
@@ -133,12 +129,11 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       next.maybeWhen(
         authenticated: (user) {
           if (!mounted) return;
-          _handleAuthenticated(user.name);
+          _handleAuthenticated();
         },
         emailVerificationPending: (message) {
-          ScaffoldMessenger.of(
-            context,
-          ).showSnackBar(SnackBar(content: Text(message)));
+          ScaffoldMessenger.of(context)
+              .showSnackBar(SnackBar(content: Text(message)));
         },
         authError: (message) {
           ScaffoldMessenger.of(context).showSnackBar(
