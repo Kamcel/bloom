@@ -3,29 +3,18 @@ import 'package:bloom/features/onboarding/data/storage/onboarding_storage.dart';
 
 class OnboardingRepository {
   const OnboardingRepository(this._storage);
-
   final OnboardingStorage _storage;
 
-  Future<void> saveProgress({
-    required OnboardingData data,
-    required int currentStep,
-  }) {
-    return _storage.saveProgress(data: data, currentStep: currentStep);
-  }
+  Future<void> saveProgress({required OnboardingData data, required int currentStep}) =>
+      _storage.saveProgress(data: data, currentStep: currentStep);
 
-  Future<({OnboardingData data, int currentStep})?> loadProgress() {
-    return _storage.loadProgress();
-  }
+  Future<({OnboardingData data, int currentStep})?> loadProgress() =>
+      _storage.loadProgress();
 
-  Future<void> completeOnboarding() {
-    return _storage.completeOnboarding();
-  }
+  Future<void> completeOnboarding({required OnboardingData data}) =>
+      _storage.completeOnboarding(data: data);
 
-  Future<void> clearProgress() {
-    return _storage.clearProgress();
-  }
+  Future<void> clearProgress() => _storage.clearProgress();
 
-  Future<bool> isOnboardingCompleted() {
-    return _storage.isOnboardingComplete();
-  }
+  Future<bool> isOnboardingCompleted() => _storage.isOnboardingComplete();
 }

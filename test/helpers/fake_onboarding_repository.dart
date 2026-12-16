@@ -30,7 +30,7 @@ class FakeOnboardingRepository implements OnboardingRepository {
   Future<Progress?> loadProgress() async => progress;
 
   @override
-  Future<void> completeOnboarding() async {
+  Future<void> completeOnboarding(data: current.data) async {
     completeCalls++;
     if (completeDelay > Duration.zero) {
       await Future<void>.delayed(completeDelay);

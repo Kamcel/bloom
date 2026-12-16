@@ -9,47 +9,28 @@ abstract class OnboardingData with _$OnboardingData {
   const OnboardingData._();
 
   const factory OnboardingData({
-    // Personal information
     String? name,
+    // Retained for compatibility/future use; not collected or required in MVP.
     DateTime? dateOfBirth,
     String? country,
     String? state,
     String? city,
-
-    // Pregnancy dating method
     DatingMethod? datingMethod,
-
-    // Last menstrual period
     DateTime? lastMenstrualPeriod,
     bool? cyclesRegular,
     int? cycleLengthDays,
-
-    // Conception
     DateTime? conceptionDate,
-
-    // IVF
     DateTime? ivfTransferDate,
     int? ivfEmbryoAgeDays,
-
-    // Ultrasound
     DateTime? ultrasoundDate,
     int? ultrasoundGestationalWeeks,
     int? ultrasoundGestationalDays,
-
-    // Due date supplied by the user
     DateTime? knownDueDate,
-
-    // Due date confirmed by a healthcare professional
     DateTime? providerConfirmedDueDate,
-
-    // Calculated result
     DateTime? estimatedDueDate,
-
-    // Retained for existing pregnancy information
     int? pregnancyWeek,
     int? pregnancyDay,
-
-    // Pregnancy history
+    // V2: retained in the model; not collected in MVP.
     bool? isFirstPregnancy,
   }) = _OnboardingData;
 
@@ -58,16 +39,11 @@ abstract class OnboardingData with _$OnboardingData {
 
   bool get isPersonalInfoValid {
     final hasValidName = name?.trim().isNotEmpty ?? false;
-    final dob = dateOfBirth;
-    final hasValidDOB = dob != null && !dob.isAfter(DateTime.now());
     final hasValidCountry = country?.trim().isNotEmpty ?? false;
     final hasValidState = state?.trim().isNotEmpty ?? false;
     final hasValidCity = city?.trim().isNotEmpty ?? false;
 
-    return hasValidName &&
-        hasValidDOB &&
-        hasValidCountry &&
-        hasValidState &&
-        hasValidCity;
+    // DOB is deliberately not part of MVP validation.
+    return hasValidName && hasValidCountry && hasValidState && hasValidCity;
   }
 }

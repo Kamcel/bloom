@@ -280,8 +280,7 @@ class OnboardingController extends _$OnboardingController {
           edd: dateOnly(date),
           method: DatingMethod.knownDueDate,
           confidence: DatingConfidence.low,
-          note:
-              'This date was provided by you and has not been confirmed by a healthcare professional.',
+          note: 'This date was provided by you and has not been confirmed by a healthcare professional.',
         );
 
       case DatingMethod.providerConfirmed:
@@ -490,7 +489,7 @@ class OnboardingController extends _$OnboardingController {
       await saveProgress();
 
       final repository = ref.read(onboardingRepositoryProvider);
-      await repository.completeOnboarding();
+      await repository.completeOnboarding(data: current.data);
     } finally {
       final latest = state.asData?.value;
 
