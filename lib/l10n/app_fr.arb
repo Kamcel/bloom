@@ -162,4 +162,54 @@
   "homeSafetyAddPeople": "Ajoutez des personnes sur qui compter",
   "homeSafetyReachOut": "Contacter",
   "homeSafetyAddSomeone": "Ajouter quelqu’un"
+,
+  "pregnancyScreenTitle": "Ma grossesse",
+  "pregnancyScreenSubtitle": "Votre parcours, semaine après semaine",
+  "pregnancyNotFoundTitle": "Grossesse introuvable",
+  "pregnancyNotFoundMessage": "Aucune information sur votre grossesse ne semble disponible.",
+  "pregnancyNoContentTitle": "Aucun contenu disponible",
+  "pregnancyNoContentMessage": "Aucun contenu n’est disponible pour votre situation actuelle.",
+  "pregnancyJourneyTitle": "Votre parcours de grossesse",
+  "pregnancyCurrentWeekBanner": "Vous êtes actuellement enceinte de {currentWeek} semaines. Vous consultez la semaine {selectedWeek}.",
+  "@pregnancyCurrentWeekBanner": {
+    "placeholders": {
+      "currentWeek": {"type": "int"},
+      "selectedWeek": {"type": "int"}
+    }
+  },
+  "pregnancyDatesUnavailable": "Les dates de votre grossesse ne sont pas encore disponibles. Vous pouvez tout de même explorer les informations des différentes semaines.",
+  "pregnancyBabyThisWeek": "Votre bébé cette semaine",
+  "pregnancyBabyGrowthSubtitle": "Découvrez comment votre bébé grandit.",
+  "pregnancyBodyThisWeek": "Votre corps cette semaine",
+  "pregnancyBodyChangesSubtitle": "Les changements que vous pourriez remarquer au fil de votre grossesse.",
+  "pregnancyGuidanceTitle": "Quelques conseils",
+  "pregnancyGuidanceSubtitle": "Quelques points utiles à garder à l’esprit cette semaine.",
+  "pregnancyLearnMoreTitle": "En savoir plus",
+  "pregnancyLearnMoreSubtitle": "Découvrez d’autres informations sur votre grossesse.",
+  "pregnancyHormonesTitle": "Comprendre les hormones de grossesse",
+  "pregnancyHormonesFallback": "Les changements hormonaux contribuent au bon déroulement de votre grossesse et peuvent influencer votre corps et vos émotions.",
+  "pregnancyContractionsTitle": "Comprendre les contractions",
+  "pregnancyContractionsFallback": "Les contractions peuvent être ressenties différemment au cours de la grossesse. En cas de douleur, de saignement, de perte de liquide ou de contractions régulières, contactez votre équipe médicale.",
+  "pregnancyLoadingSemantics": "Chargement des informations sur votre grossesse",
+  "pregnancyWeekLabel": "Semaine {week}",
+  "@pregnancyWeekLabel": {
+    "placeholders": {
+      "week": {"type": "int"}
+    }
+  },
+  "pregnancyBeginning": "Votre parcours de grossesse commence",
+  "pregnancyFirstTrimester": "Premier trimestre",
+  "pregnancySecondTrimester": "Deuxième trimestre",
+  "pregnancyThirdTrimester": "Troisième trimestre",
+  "pregnancyGlanceTitle": "Votre grossesse en bref",
+  "pregnancyGlanceSubtitle": "Informations générales de référence pour cette semaine.",
+  "pregnancySize": "Taille",
+  "pregnancyWeight": "Poids",
+  "pregnancyHcg": "HCG",
+  "pregnancyHeartRate": "Rythme cardiaque",
+  "pregnancyNotAvailable": "Non disponible",
+  "pregnancyExerciseEmpty": "Aucun exercice n’est encore proposé pour cette semaine.",
+  "pregnancyExerciseError": "Impossible de charger cette suggestion d’exercice.",
+  "pregnancyExerciseRetry": "Réessayer",
+  "pregnancyExerciseBenefit": "Pourquoi cela peut aider"
 }
