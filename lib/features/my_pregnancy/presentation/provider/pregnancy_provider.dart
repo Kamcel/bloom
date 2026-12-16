@@ -1,4 +1,6 @@
 import 'package:bloom/core/database/providers/database_provider.dart';
+import 'package:bloom/core/models/app_language.dart';
+import 'package:bloom/core/providers/app_language_provider.dart';
 import 'package:bloom/features/my_pregnancy/data/content/pregnancy_exercise_data_source.dart';
 import 'package:bloom/features/my_pregnancy/data/content/pregnancy_exercise_data_source_implementation.dart';
 import 'package:bloom/features/my_pregnancy/data/content/pregnancy_week_content_data_source.dart';
@@ -33,31 +35,48 @@ PregnancyLocalDataSource pregnancyLocalDataSource(Ref ref) {
 PregnancyRepository pregnancyRepository(Ref ref) {
   final localDataSource = ref.watch(pregnancyLocalDataSourceProvider);
 
-  return PregnancyRepositoryImplementation(localDataSource: localDataSource);
+  return PregnancyRepositoryImplementation(
+    localDataSource: localDataSource,
+  );
 }
 
 @riverpod
 PregnancyWeekContentDataSource pregnancyWeekContentDataSource(Ref ref) {
-  return PregnancyWeekContentDataSourceImplementation();
+  final language =
+      ref.watch(appLanguageControllerProvider).value ?? AppLanguage.english;
+
+  return PregnancyWeekContentDataSourceImplementation(
+    localeCode: language.code,
+  );
 }
 
 @riverpod
 PregnancyWeekContentRepository pregnancyWeekContentRepository(Ref ref) {
   final dataSource = ref.watch(pregnancyWeekContentDataSourceProvider);
 
-  return PregnancyWeekContentRepositoryImplementation(dataSource: dataSource);
+  return PregnancyWeekContentRepositoryImplementation(
+    dataSource: dataSource,
+  );
 }
 
 final pregnancyExerciseDataSourceProvider =
     Provider<PregnancyExerciseDataSource>((ref) {
-      return PregnancyExerciseDataSourceImplementation();
+      final language =
+          ref.watch(appLanguageControllerProvider).value ??
+          AppLanguage.english;
+
+      return PregnancyExerciseDataSourceImplementation(
+        localeCode: language.code,
+      );
     });
 
 final pregnancyExerciseRepositoryProvider =
     Provider<PregnancyExerciseRepository>((ref) {
       final dataSource = ref.watch(pregnancyExerciseDataSourceProvider);
 
-      return PregnancyExerciseRepositoryImplementation(dataSource: dataSource);
+      return PregnancyExerciseRepositoryImplementation(
+        dataSource: dataSource,
+      );
     });
 
 final pregnancyExerciseContentProvider =

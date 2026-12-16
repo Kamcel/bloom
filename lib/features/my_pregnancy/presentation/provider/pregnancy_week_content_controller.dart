@@ -11,6 +11,9 @@ part 'pregnancy_week_content_controller.g.dart';
 class PregnancyWeekContentController extends _$PregnancyWeekContentController {
   @override
   PregnancyWeekContentState build() {
+    // Subscribe to repository changes, including a change of app language.
+    ref.watch(pregnancyWeekContentRepositoryProvider);
+
     unawaited(Future<void>.microtask(loadPregnancyWeeks));
 
     return const PregnancyWeekContentState.initial();
@@ -35,6 +38,7 @@ class PregnancyWeekContentController extends _$PregnancyWeekContentController {
         stackTrace,
         context: 'Load pregnancy week content',
       );
+
       state = PregnancyWeekContentState.error(
         message: BloomErrorMessage.from(
           error,
