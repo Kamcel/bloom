@@ -162,4 +162,54 @@
   "homeSafetyAddPeople": "Añade personas con las que puedas contar",
   "homeSafetyReachOut": "Contactar",
   "homeSafetyAddSomeone": "Añadir a alguien"
+,
+  "pregnancyScreenTitle": "Mi embarazo",
+  "pregnancyScreenSubtitle": "Tu recorrido, semana a semana",
+  "pregnancyNotFoundTitle": "Embarazo no encontrado",
+  "pregnancyNotFoundMessage": "Parece que no hay información disponible sobre tu embarazo.",
+  "pregnancyNoContentTitle": "No hay contenido disponible",
+  "pregnancyNoContentMessage": "No hay contenido disponible para tu estado actual del embarazo.",
+  "pregnancyJourneyTitle": "Tu recorrido por el embarazo",
+  "pregnancyCurrentWeekBanner": "Actualmente estás embarazada de {currentWeek} semanas. Estás viendo la semana {selectedWeek}.",
+  "@pregnancyCurrentWeekBanner": {
+    "placeholders": {
+      "currentWeek": {"type": "int"},
+      "selectedWeek": {"type": "int"}
+    }
+  },
+  "pregnancyDatesUnavailable": "Las fechas de tu embarazo aún no están disponibles. Puedes explorar la información de las distintas semanas.",
+  "pregnancyBabyThisWeek": "Tu bebé esta semana",
+  "pregnancyBabyGrowthSubtitle": "Descubre cómo está creciendo tu bebé.",
+  "pregnancyBodyThisWeek": "Tu cuerpo esta semana",
+  "pregnancyBodyChangesSubtitle": "Cambios que podrías notar a medida que avanza tu embarazo.",
+  "pregnancyGuidanceTitle": "Un poco de orientación",
+  "pregnancyGuidanceSubtitle": "Algunas cosas útiles que debes tener en cuenta esta semana.",
+  "pregnancyLearnMoreTitle": "Más información",
+  "pregnancyLearnMoreSubtitle": "Descubre más sobre tu embarazo.",
+  "pregnancyHormonesTitle": "Cómo entender las hormonas del embarazo",
+  "pregnancyHormonesFallback": "Los cambios hormonales ayudan a mantener tu embarazo y pueden influir en tu cuerpo y tus emociones.",
+  "pregnancyContractionsTitle": "Cómo entender las contracciones",
+  "pregnancyContractionsFallback": "Las contracciones pueden sentirse de distintas maneras durante el embarazo. Si te preocupan el dolor, el sangrado, la pérdida de líquido o las contracciones regulares, contacta con tu equipo médico.",
+  "pregnancyLoadingSemantics": "Cargando la información de tu embarazo",
+  "pregnancyWeekLabel": "Semana {week}",
+  "@pregnancyWeekLabel": {
+    "placeholders": {
+      "week": {"type": "int"}
+    }
+  },
+  "pregnancyBeginning": "Tu recorrido por el embarazo está comenzando",
+  "pregnancyFirstTrimester": "Primer trimestre",
+  "pregnancySecondTrimester": "Segundo trimestre",
+  "pregnancyThirdTrimester": "Tercer trimestre",
+  "pregnancyGlanceTitle": "Tu embarazo de un vistazo",
+  "pregnancyGlanceSubtitle": "Información general de referencia para esta semana.",
+  "pregnancySize": "Tamaño",
+  "pregnancyWeight": "Peso",
+  "pregnancyHcg": "HCG",
+  "pregnancyHeartRate": "Ritmo cardíaco",
+  "pregnancyNotAvailable": "No disponible",
+  "pregnancyExerciseEmpty": "Todavía no hay sugerencias de ejercicio para esta semana.",
+  "pregnancyExerciseError": "No se pudo cargar esta sugerencia de ejercicio.",
+  "pregnancyExerciseRetry": "Intentar de nuevo",
+  "pregnancyExerciseBenefit": "Por qué puede ayudar"
 }
