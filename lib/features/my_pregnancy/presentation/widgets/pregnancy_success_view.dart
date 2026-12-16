@@ -13,11 +13,11 @@ import 'package:bloom/features/my_pregnancy/presentation/widgets/pregnancy_exerc
 import 'package:bloom/features/my_pregnancy/presentation/widgets/pregnancy_glance_section.dart';
 import 'package:bloom/features/my_pregnancy/presentation/widgets/section_heading.dart';
 import 'package:bloom/features/my_pregnancy/presentation/widgets/week_overview.dart';
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// Shown once both the pregnancy record and the weekly content have loaded.
-/// Owns the selected-week state, so the screen itself stays stateless.
+/// Shown once both the pregnancy record and weekly content have loaded.
 class PregnancySuccessView extends ConsumerStatefulWidget {
   const PregnancySuccessView({
     super.key,
@@ -27,8 +27,6 @@ class PregnancySuccessView extends ConsumerStatefulWidget {
   });
 
   final PregnancyRecord record;
-
-  /// Must not be empty. The screen shows the "content unavailable" view first.
   final List<PregnancyWeekData> weeks;
   final int? initialWeek;
 
@@ -37,7 +35,8 @@ class PregnancySuccessView extends ConsumerStatefulWidget {
       _PregnancySuccessViewState();
 }
 
-class _PregnancySuccessViewState extends ConsumerState<PregnancySuccessView> {
+class _PregnancySuccessViewState
+    extends ConsumerState<PregnancySuccessView> {
   int? _selectedWeek;
 
   @override
@@ -53,6 +52,8 @@ class _PregnancySuccessViewState extends ConsumerState<PregnancySuccessView> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     final availableWeeks = widget.weeks.map((w) => w.weekNumber).toList()
       ..sort();
 
@@ -61,7 +62,6 @@ class _PregnancySuccessViewState extends ConsumerState<PregnancySuccessView> {
     final minWeek = availableWeeks.first;
     final maxWeek = availableWeeks.last;
 
-    // Start the selector at the first available week.
     final selectedWeek =
         _selectedWeek != null && availableWeeks.contains(_selectedWeek)
         ? _selectedWeek!
@@ -75,7 +75,7 @@ class _PregnancySuccessViewState extends ConsumerState<PregnancySuccessView> {
         padding: const EdgeInsets.only(bottom: AppSpacing.breathing),
         children: [
           HorizontalStepSelector(
-            title: 'Your pregnancy journey',
+            title: l10n.pregnancyJourneyTitle,
             weeks: availableWeeks,
             selectedWeek: selectedWeek,
             onChanged: (value) => setState(() => _selectedWeek = value),
@@ -88,63 +88,54 @@ class _PregnancySuccessViewState extends ConsumerState<PregnancySuccessView> {
               currentWeek >= minWeek &&
               currentWeek <= maxWeek)
             InfoBanner(
-              message:
-                  'You are currently $currentWeek weeks pregnant. '
-                  'You are viewing week $selectedWeek.',
+              message: l10n.pregnancyCurrentWeekBanner(
+                currentWeek,
+                selectedWeek,
+              ),
             ),
 
           if (currentWeek == null)
-            const InfoBanner(
-              message:
-                  'Your pregnancy dates are not available yet. '
-                  'You can still explore the weekly information below.',
-            ),
+            InfoBanner(message: l10n.pregnancyDatesUnavailable),
 
           WeekOverview(week: week),
 
-          const SectionHeading(
-            title: 'Your baby this week',
-            subtitle: 'A little look at how your baby is growing.',
+          SectionHeading(
+            title: l10n.pregnancyBabyThisWeek,
+            subtitle: l10n.pregnancyBabyGrowthSubtitle,
           ),
           InformationCard(content: week.babyDevelopment),
 
-          // Fetal measurements are only displayed from Week 3.
           if (week.weekNumber >= 3) PregnancyGlanceSection(week: week),
 
-          const SectionHeading(
-            title: 'Your body this week',
-            subtitle: 'Changes you may notice as your pregnancy progresses.',
+          SectionHeading(
+            title: l10n.pregnancyBodyThisWeek,
+            subtitle: l10n.pregnancyBodyChangesSubtitle,
           ),
           InformationCard(content: week.maternalChanges),
 
-          const SectionHeading(
-            title: 'A little guidance',
-            subtitle: 'Helpful things to keep in mind this week.',
+          SectionHeading(
+            title: l10n.pregnancyGuidanceTitle,
+            subtitle: l10n.pregnancyGuidanceSubtitle,
           ),
           ...week.tips.map((tip) => InformationCard(content: tip)),
 
-          const SectionHeading(
-            title: 'Learn more',
-            subtitle: 'Explore more about your pregnancy.',
+          SectionHeading(
+            title: l10n.pregnancyLearnMoreTitle,
+            subtitle: l10n.pregnancyLearnMoreSubtitle,
           ),
           PregnancyExerciseSection(weekNumber: selectedWeek),
 
           ExpandableInformation(
-            title: 'Understanding pregnancy hormones',
+            title: l10n.pregnancyHormonesTitle,
             icon: Icons.bubble_chart_outlined,
             content: week.hcgInfo,
-            fallback:
-                'Hormonal changes support your pregnancy and may '
-                'contribute to changes in your body and emotions.',
+            fallback: l10n.pregnancyHormonesFallback,
           ),
           ExpandableInformation(
-            title: 'Understanding contractions',
+            title: l10n.pregnancyContractionsTitle,
             icon: Icons.waves_rounded,
             content: week.contractionInfo,
-            fallback:
-                'Contractions can feel different throughout pregnancy. '
-                'If you are concerned about pain, bleeding, fluid leakage, '
-                'or regular contractions, contact your maternity care team.',
+            fallback: l10n.pregnancyContractionsFallback,
           ),
         ],
       ),
