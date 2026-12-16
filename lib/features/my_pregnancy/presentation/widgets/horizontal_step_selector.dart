@@ -1,20 +1,18 @@
 import 'package:bloom/core/theme/app_dimension.dart';
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 enum _Trimester {
-  first('First trimester', Color(0xFFFF9800)),
-  second('Second trimester', Color(0xFF84B87E)),
-  third('Third trimester', Color(0xFF6BA6DF));
+  first(Color(0xFFFF9800)),
+  second(Color(0xFF84B87E)),
+  third(Color(0xFF6BA6DF));
 
-  const _Trimester(this.label, this.selectedColor);
+  const _Trimester(this.selectedColor);
 
-  final String label;
   final Color selectedColor;
 
   Color get unselectedColor => selectedColor.withValues(alpha: 0.5);
 
-  // Matches trimester() in dating util:
-  // 1 = to 13w6d (<= 13), 2 = 14w0d to 27w6d (14..27), 3 = 28w0d onwards (>= 28).
   static _Trimester fromWeek(int week) {
     if (week <= 13) return _Trimester.first;
     if (week <= 27) return _Trimester.second;
@@ -51,7 +49,8 @@ class HorizontalStepSelector extends StatefulWidget {
   final Color? textColor;
 
   @override
-  State<HorizontalStepSelector> createState() => _HorizontalStepSelectorState();
+  State<HorizontalStepSelector> createState() =>
+      _HorizontalStepSelectorState();
 }
 
 class _HorizontalStepSelectorState extends State<HorizontalStepSelector> {
@@ -130,7 +129,15 @@ class _HorizontalStepSelectorState extends State<HorizontalStepSelector> {
     }
   }
 
-  List<Widget> _buildStripChildren() {
+  String _trimesterLabel(AppLocalizations l10n, _Trimester trimester) {
+    return switch (trimester) {
+      _Trimester.first => l10n.pregnancyFirstTrimester,
+      _Trimester.second => l10n.pregnancySecondTrimester,
+      _Trimester.third => l10n.pregnancyThirdTrimester,
+    };
+  }
+
+  List<Widget> _buildStripChildren(AppLocalizations l10n) {
     final children = <Widget>[];
     _Trimester? previousTrimester;
 
@@ -142,13 +149,16 @@ class _HorizontalStepSelectorState extends State<HorizontalStepSelector> {
         if (children.isNotEmpty) {
           children.add(SizedBox(width: widget.spacing));
         }
+
         children.add(
           _TrimesterInlineHeader(
-            trimester: trimester,
+            label: _trimesterLabel(l10n, trimester),
+            color: trimester.selectedColor,
             width: widget.headerWidth,
             height: widget.tileHeight,
           ),
         );
+
         previousTrimester = trimester;
       }
 
@@ -174,6 +184,7 @@ class _HorizontalStepSelectorState extends State<HorizontalStepSelector> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final currentIndex = widget.weeks.indexOf(widget.selectedWeek);
     final canGoBack = currentIndex > 0;
     final canGoForward =
@@ -222,7 +233,7 @@ class _HorizontalStepSelectorState extends State<HorizontalStepSelector> {
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.center,
-              children: _buildStripChildren(),
+              children: _buildStripChildren(l10n),
             ),
           ),
         ],
@@ -233,12 +244,14 @@ class _HorizontalStepSelectorState extends State<HorizontalStepSelector> {
 
 class _TrimesterInlineHeader extends StatelessWidget {
   const _TrimesterInlineHeader({
-    required this.trimester,
+    required this.label,
+    required this.color,
     required this.width,
     required this.height,
   });
 
-  final _Trimester trimester;
+  final String label;
+  final Color color;
   final double width;
   final double height;
 
@@ -254,14 +267,14 @@ class _TrimesterInlineHeader extends StatelessWidget {
             width: 3,
             height: 24,
             decoration: BoxDecoration(
-              color: trimester.selectedColor,
+              color: color,
               borderRadius: BorderRadius.circular(2),
             ),
           ),
           const SizedBox(width: 8),
           Expanded(
             child: Text(
-              trimester.label,
+              label,
               maxLines: 2,
               style: const TextStyle(
                 fontSize: 13,
