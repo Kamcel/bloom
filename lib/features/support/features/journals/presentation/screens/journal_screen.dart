@@ -14,16 +14,14 @@ import 'package:bloom/features/support/features/journals/presentation/widgets/jo
 import 'package:bloom/features/support/features/journals/presentation/widgets/journal_loading_view.dart';
 import 'package:bloom/features/support/features/journals/presentation/widgets/journal_search_field.dart';
 import 'package:bloom/features/support/features/journals/presentation/widgets/journal_type_filters.dart';
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
-/// Owns the filter and the "view all" toggle, and picks which state to show.
 class JournalScreen extends ConsumerStatefulWidget {
   const JournalScreen({super.key, this.initialType});
 
-  /// Opens with this type chip already selected, e.g. the Assessment section
-  /// when arriving from Support. Null shows everything.
   final JournalEntryType? initialType;
 
   @override
@@ -55,19 +53,21 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
   }
 
   Future<bool> _confirmDelete(JournalEntry entry) async {
+    final l10n = AppLocalizations.of(context)!;
+
     final confirmed = await showDialog<bool>(
       context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Delete this entry?'),
-        content: const Text('This can’t be undone.'),
+      builder: (dialogContext) => AlertDialog(
+        title: Text(l10n.journalDeleteConfirmTitle),
+        content: Text(l10n.journalDeleteConfirmMessage),
         actions: [
           TextButton(
-            onPressed: () => Navigator.of(context).pop(false),
-            child: const Text('Cancel'),
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: Text(l10n.commonCancel),
           ),
           TextButton(
-            onPressed: () => Navigator.of(context).pop(true),
-            child: const Text('Delete'),
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: Text(l10n.commonDelete),
           ),
         ],
       ),
@@ -76,17 +76,13 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
     if (confirmed != true || !mounted) return false;
 
     try {
-      // ADAPT: use your controller's real delete method name.
       await ref.read(journalControllerProvider.notifier).deleteEntry(entry.id);
-    } catch (_) {
-      // fall through to the error check below
-    }
+    } catch (_) {}
 
     if (ref.read(journalControllerProvider).hasError) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Could not delete that entry.')),
-        );
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(l10n.journalDeleteError)));
       }
       return false;
     }
@@ -96,17 +92,17 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final entriesAsync = ref.watch(journalEntriesProvider);
 
     return Scaffold(
       appBar: CustomAppBar(
         showBack: true,
         showSkip: false,
-        title: 'The Journal',
+        title: l10n.journalTitle,
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: _openEditor,
-
         child: PhosphorIcon(PhosphorIcons.plus),
       ),
       body: SafeArea(
@@ -117,11 +113,9 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // const SizedBox(height: AppSpacing.standard),
-              // JournalHeader(onAdd: _openEditor),
               const SizedBox(height: AppSpacing.tight),
               Text(
-                'Your thoughts, always within reach.',
+                l10n.journalTagline,
                 style: context.text.bodyMedium?.copyWith(
                   color: context.colors.textSecondary,
                 ),
@@ -129,16 +123,19 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
               const SizedBox(height: AppSpacing.group),
               JournalSearchField(
                 controller: _searchController,
-                onChanged: (value) =>
-                    setState(() => _filter = _filter.withQuery(value)),
+                onChanged: (value) {
+                  setState(() => _filter = _filter.withQuery(value));
+                },
               ),
               const SizedBox(height: AppSpacing.standard),
               JournalTypeFilters(
                 selectedType: _filter.type,
-                onChanged: (type) => setState(() {
-                  _filter = _filter.withType(type);
-                  _showAll = false;
-                }),
+                onChanged: (type) {
+                  setState(() {
+                    _filter = _filter.withType(type);
+                    _showAll = false;
+                  });
+                },
               ),
               const SizedBox(height: AppSpacing.group),
               Expanded(
@@ -151,9 +148,9 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                     final filtered = _filter.apply(entries);
 
                     if (filtered.isEmpty) {
-                      return const AppEmptyView(
-                        title: 'No Entries Found',
-                        message: 'Start by adding your first journal entry.',
+                      return AppEmptyView(
+                        title: l10n.journalNoEntriesTitle,
+                        message: l10n.journalNoEntriesMessage,
                       );
                     }
 
@@ -161,8 +158,9 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                       entries: filtered,
                       isFiltered: _filter.isActive,
                       showAll: _showAll,
-                      onToggleShowAll: () =>
-                          setState(() => _showAll = !_showAll),
+                      onToggleShowAll: () {
+                        setState(() => _showAll = !_showAll);
+                      },
                       onOpenEntry: _openEntry,
                       onDeleteEntry: _confirmDelete,
                     );

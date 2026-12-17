@@ -19,7 +19,10 @@ class JournalEntryTypeField extends StatelessWidget {
       decoration: const InputDecoration(),
       items: [
         for (final type in JournalEntryType.values)
-          DropdownMenuItem(value: type, child: Text(type.label)),
+          DropdownMenuItem(
+            value: type,
+            child: Text(type.localizedLabel(context)),
+          ),
       ],
       onChanged: (selected) {
         if (selected != null) onChanged(selected);

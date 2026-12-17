@@ -2,10 +2,9 @@ import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/features/support/features/journals/data/models/journal_entry.dart';
 import 'package:bloom/features/support/features/journals/presentation/widgets/journal_entry_card.dart';
 import 'package:bloom/features/support/features/journals/presentation/widgets/journal_section_heading.dart';
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
-/// The success view. Receives entries that are already filtered, and decides
-/// only how many to show.
 class JournalEntryList extends StatelessWidget {
   const JournalEntryList({
     super.key,
@@ -28,6 +27,7 @@ class JournalEntryList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final canCollapse = entries.length > collapsedCount;
     final visible = showAll ? entries : entries.take(collapsedCount).toList();
 
@@ -35,9 +35,11 @@ class JournalEntryList extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: AppSpacing.breathing),
       children: [
         JournalSectionHeading(
-          title: isFiltered ? 'Search results' : 'Recent entries',
+          title: isFiltered
+              ? l10n.journalSearchResults
+              : l10n.journalRecentEntries,
           actionLabel: canCollapse
-              ? (showAll ? 'Show less' : 'View all')
+              ? (showAll ? l10n.journalShowLess : l10n.journalViewAll)
               : null,
           onAction: onToggleShowAll,
         ),
@@ -55,7 +57,7 @@ class JournalEntryList extends StatelessWidget {
                   color: Colors.red,
                   borderRadius: AppRadius.cardAll,
                 ),
-                child: Icon(Icons.delete_outline, color: Colors.white),
+                child: const Icon(Icons.delete_outline, color: Colors.white),
               ),
               confirmDismiss: (_) => onDeleteEntry(entry),
               child: JournalEntryCard(

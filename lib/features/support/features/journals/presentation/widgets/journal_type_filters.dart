@@ -2,6 +2,7 @@ import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
 import 'package:bloom/features/support/features/journals/data/models/journal_entry_type.dart';
 import 'package:bloom/features/support/features/journals/utils/journal_entry_presentation.dart';
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 class JournalTypeFilters extends StatelessWidget {
@@ -16,13 +17,15 @@ class JournalTypeFilters extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     return SizedBox(
       height: 40,
       child: ListView(
         scrollDirection: Axis.horizontal,
         children: [
           _FilterChip(
-            label: 'All',
+            label: l10n.journalFilterAll,
             selected: selectedType == null,
             onTap: () => onChanged(null),
           ),
@@ -30,7 +33,7 @@ class JournalTypeFilters extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(left: AppSpacing.tight),
               child: _FilterChip(
-                label: type.label,
+                label: type.localizedLabel(context),
                 selected: selectedType == type,
                 onTap: () => onChanged(type),
               ),

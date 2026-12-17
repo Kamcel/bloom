@@ -713,4 +713,112 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get supportFinish => 'Terminer';
+
+  @override
+  String get journalTitle => 'Mon journal';
+
+  @override
+  String get journalTagline => 'Vos pensées, toujours à portée de main.';
+
+  @override
+  String get journalSearchHint => 'Rechercher une entrée';
+
+  @override
+  String get journalFilterAll => 'Tout';
+
+  @override
+  String get journalNoEntriesTitle => 'Aucune entrée trouvée';
+
+  @override
+  String get journalNoEntriesMessage =>
+      'Commencez par ajouter votre première entrée.';
+
+  @override
+  String get journalSearchResults => 'Résultats de recherche';
+
+  @override
+  String get journalRecentEntries => 'Entrées récentes';
+
+  @override
+  String get journalShowLess => 'Afficher moins';
+
+  @override
+  String get journalViewAll => 'Tout afficher';
+
+  @override
+  String get journalDeleteConfirmTitle => 'Supprimer cette entrée ?';
+
+  @override
+  String get journalDeleteConfirmMessage => 'Cette action est irréversible.';
+
+  @override
+  String get journalDeleteError => 'Impossible de supprimer cette entrée.';
+
+  @override
+  String get journalNewEntry => 'Nouvelle entrée';
+
+  @override
+  String get journalEditEntry => 'Modifier l’entrée';
+
+  @override
+  String get journalEditTooltip => 'Modifier l’entrée';
+
+  @override
+  String get journalMakeSpace => 'Prenez le temps d’exprimer vos pensées.';
+
+  @override
+  String get journalPrivateEntry =>
+      'Cette entrée est privée et vous appartient.';
+
+  @override
+  String get journalOnlyYou => 'Vous seule pouvez voir cette entrée.';
+
+  @override
+  String get journalEntryType => 'Type d’entrée';
+
+  @override
+  String get journalTitleLabel => 'Titre';
+
+  @override
+  String get journalTitleHint => 'Donnez un titre à votre entrée (facultatif)';
+
+  @override
+  String get journalThoughts => 'Vos pensées';
+
+  @override
+  String get journalThoughtsHint => 'Commencez à écrire...';
+
+  @override
+  String get journalValidation => 'Écrivez quelque chose avant d’enregistrer.';
+
+  @override
+  String get journalSaveChanges => 'Enregistrer les modifications';
+
+  @override
+  String get journalSaveEntry => 'Enregistrer l’entrée';
+
+  @override
+  String get journalSaveError =>
+      'Impossible d’enregistrer votre entrée. Veuillez réessayer.';
+
+  @override
+  String get journalLoading => 'Chargement de votre journal';
+
+  @override
+  String get journalLoadError => 'Impossible de charger votre journal.';
+
+  @override
+  String get journalPrivateQuestion => 'Question personnelle';
+
+  @override
+  String get journalAssessment => 'Évaluation';
+
+  @override
+  String get journalMoodNote => 'Note d’humeur';
+
+  @override
+  String get journalPersonalReflection => 'Réflexion personnelle';
+
+  @override
+  String get journalSavedSupport => 'Soutien enregistré';
 }

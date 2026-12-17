@@ -1,18 +1,21 @@
 import 'package:bloom/core/theme/app_colors.dart';
 import 'package:bloom/features/support/features/journals/data/models/journal_entry.dart';
 import 'package:bloom/features/support/features/journals/data/models/journal_entry_type.dart';
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
-/// How each entry type looks. Replaces the three free functions
-/// (journalEntryTypeLabel / Icon / Color): use type.label, type.icon, type.color.
 extension JournalEntryTypePresentation on JournalEntryType {
-  String get label => switch (this) {
-    JournalEntryType.privateQuestion => 'Private question',
-    JournalEntryType.assessmentHistory => 'Assessment',
-    JournalEntryType.moodNote => 'Mood note',
-    JournalEntryType.privateReflection => 'Personal reflection',
-    JournalEntryType.savedSupportInfo => 'Saved support',
-  };
+  String localizedLabel(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
+    return switch (this) {
+      JournalEntryType.privateQuestion => l10n.journalPrivateQuestion,
+      JournalEntryType.assessmentHistory => l10n.journalAssessment,
+      JournalEntryType.moodNote => l10n.journalMoodNote,
+      JournalEntryType.privateReflection => l10n.journalPersonalReflection,
+      JournalEntryType.savedSupportInfo => l10n.journalSavedSupport,
+    };
+  }
 
   IconData get icon => switch (this) {
     JournalEntryType.privateQuestion => Icons.question_answer_outlined,
@@ -32,7 +35,9 @@ extension JournalEntryTypePresentation on JournalEntryType {
 }
 
 extension JournalEntryDisplay on JournalEntry {
-  /// The title, or the type label when no title was written.
-  String get displayTitle =>
-      title?.trim().isNotEmpty == true ? title! : entryType.label;
+  String displayTitle(BuildContext context) {
+    return title?.trim().isNotEmpty == true
+        ? title!
+        : entryType.localizedLabel(context);
+  }
 }

@@ -6,19 +6,19 @@ import 'package:bloom/features/support/features/journals/presentation/screens/jo
 import 'package:bloom/features/support/features/journals/presentation/widgets/journal_privacy_note.dart';
 import 'package:bloom/features/support/features/journals/utils/journal_entry_presentation.dart';
 import 'package:bloom/features/support/features/journals/utils/journal_formatters.dart';
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class JournalEntryDetailScreen extends ConsumerWidget {
   const JournalEntryDetailScreen({super.key, required this.entry});
 
-  /// The entry as it was when the screen opened.
   final JournalEntry entry;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    // Re-read the live entry so the screen refreshes after an edit,
-    // and fall back to the snapshot while loading or if it vanished.
+    final l10n = AppLocalizations.of(context)!;
+
     final live =
         ref
             .watch(journalEntriesProvider)
@@ -32,15 +32,17 @@ class JournalEntryDetailScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('The Journal'),
+        title: Text(l10n.journalTitle),
         actions: [
           IconButton(
-            tooltip: 'Edit entry',
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(
-                builder: (_) => JournalEntryFormScreen(entry: live),
-              ),
-            ),
+            tooltip: l10n.journalEditTooltip,
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => JournalEntryFormScreen(entry: live),
+                ),
+              );
+            },
             icon: const Icon(Icons.edit_outlined),
           ),
         ],
@@ -54,7 +56,10 @@ class JournalEntryDetailScreen extends ConsumerWidget {
             AppSpacing.breathing,
           ),
           children: [
-            Text(live.displayTitle, style: context.text.headlineMedium),
+            Text(
+              live.displayTitle(context),
+              style: context.text.headlineMedium,
+            ),
             const SizedBox(height: AppSpacing.tight),
             Text(
               formatEntryTimestamp(live.createdAt),

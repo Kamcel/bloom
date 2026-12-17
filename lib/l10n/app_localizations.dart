@@ -1317,6 +1317,216 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Finish'**
   String get supportFinish;
+
+  /// No description provided for @journalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The Journal'**
+  String get journalTitle;
+
+  /// No description provided for @journalTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Your thoughts, always within reach.'**
+  String get journalTagline;
+
+  /// No description provided for @journalSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search an entry'**
+  String get journalSearchHint;
+
+  /// No description provided for @journalFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get journalFilterAll;
+
+  /// No description provided for @journalNoEntriesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No entries found'**
+  String get journalNoEntriesTitle;
+
+  /// No description provided for @journalNoEntriesMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Start by adding your first journal entry.'**
+  String get journalNoEntriesMessage;
+
+  /// No description provided for @journalSearchResults.
+  ///
+  /// In en, this message translates to:
+  /// **'Search results'**
+  String get journalSearchResults;
+
+  /// No description provided for @journalRecentEntries.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent entries'**
+  String get journalRecentEntries;
+
+  /// No description provided for @journalShowLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Show less'**
+  String get journalShowLess;
+
+  /// No description provided for @journalViewAll.
+  ///
+  /// In en, this message translates to:
+  /// **'View all'**
+  String get journalViewAll;
+
+  /// No description provided for @journalDeleteConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this entry?'**
+  String get journalDeleteConfirmTitle;
+
+  /// No description provided for @journalDeleteConfirmMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This can’t be undone.'**
+  String get journalDeleteConfirmMessage;
+
+  /// No description provided for @journalDeleteError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not delete that entry.'**
+  String get journalDeleteError;
+
+  /// No description provided for @journalNewEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'New entry'**
+  String get journalNewEntry;
+
+  /// No description provided for @journalEditEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit entry'**
+  String get journalEditEntry;
+
+  /// No description provided for @journalEditTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit entry'**
+  String get journalEditTooltip;
+
+  /// No description provided for @journalMakeSpace.
+  ///
+  /// In en, this message translates to:
+  /// **'Make space for your thoughts.'**
+  String get journalMakeSpace;
+
+  /// No description provided for @journalPrivateEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'This entry is private and belongs to you.'**
+  String get journalPrivateEntry;
+
+  /// No description provided for @journalOnlyYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Only you can see this entry.'**
+  String get journalOnlyYou;
+
+  /// No description provided for @journalEntryType.
+  ///
+  /// In en, this message translates to:
+  /// **'Entry type'**
+  String get journalEntryType;
+
+  /// No description provided for @journalTitleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get journalTitleLabel;
+
+  /// No description provided for @journalTitleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Give your entry a title (optional)'**
+  String get journalTitleHint;
+
+  /// No description provided for @journalThoughts.
+  ///
+  /// In en, this message translates to:
+  /// **'Your thoughts'**
+  String get journalThoughts;
+
+  /// No description provided for @journalThoughtsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Start writing...'**
+  String get journalThoughtsHint;
+
+  /// No description provided for @journalValidation.
+  ///
+  /// In en, this message translates to:
+  /// **'Write something before saving.'**
+  String get journalValidation;
+
+  /// No description provided for @journalSaveChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Save changes'**
+  String get journalSaveChanges;
+
+  /// No description provided for @journalSaveEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Save entry'**
+  String get journalSaveEntry;
+
+  /// No description provided for @journalSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Your entry could not be saved. Please try again.'**
+  String get journalSaveError;
+
+  /// No description provided for @journalLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading your journal'**
+  String get journalLoading;
+
+  /// No description provided for @journalLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn’t load your journal.'**
+  String get journalLoadError;
+
+  /// No description provided for @journalPrivateQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Private question'**
+  String get journalPrivateQuestion;
+
+  /// No description provided for @journalAssessment.
+  ///
+  /// In en, this message translates to:
+  /// **'Assessment'**
+  String get journalAssessment;
+
+  /// No description provided for @journalMoodNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Mood note'**
+  String get journalMoodNote;
+
+  /// No description provided for @journalPersonalReflection.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal reflection'**
+  String get journalPersonalReflection;
+
+  /// No description provided for @journalSavedSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved support'**
+  String get journalSavedSupport;
 }
 
 class _AppLocalizationsDelegate

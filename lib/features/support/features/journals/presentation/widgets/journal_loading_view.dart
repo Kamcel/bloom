@@ -1,15 +1,17 @@
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/widgets/blank_box.dart';
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
-/// Mirrors JournalEntryList with plain blank boxes (no shimmer).
 class JournalLoadingView extends StatelessWidget {
   const JournalLoadingView({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     return Semantics(
-      label: 'Loading your journal',
+      label: l10n.journalLoading,
       child: ExcludeSemantics(
         child: ListView(
           physics: const NeverScrollableScrollPhysics(),

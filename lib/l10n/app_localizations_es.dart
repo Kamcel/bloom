@@ -707,4 +707,110 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get supportFinish => 'Finalizar';
+
+  @override
+  String get journalTitle => 'Mi diario';
+
+  @override
+  String get journalTagline => 'Tus pensamientos, siempre a tu alcance.';
+
+  @override
+  String get journalSearchHint => 'Buscar una entrada';
+
+  @override
+  String get journalFilterAll => 'Todas';
+
+  @override
+  String get journalNoEntriesTitle => 'No se encontraron entradas';
+
+  @override
+  String get journalNoEntriesMessage => 'Empieza añadiendo tu primera entrada.';
+
+  @override
+  String get journalSearchResults => 'Resultados de búsqueda';
+
+  @override
+  String get journalRecentEntries => 'Entradas recientes';
+
+  @override
+  String get journalShowLess => 'Ver menos';
+
+  @override
+  String get journalViewAll => 'Ver todas';
+
+  @override
+  String get journalDeleteConfirmTitle => '¿Eliminar esta entrada?';
+
+  @override
+  String get journalDeleteConfirmMessage => 'Esta acción no se puede deshacer.';
+
+  @override
+  String get journalDeleteError => 'No se pudo eliminar esta entrada.';
+
+  @override
+  String get journalNewEntry => 'Nueva entrada';
+
+  @override
+  String get journalEditEntry => 'Editar entrada';
+
+  @override
+  String get journalEditTooltip => 'Editar entrada';
+
+  @override
+  String get journalMakeSpace => 'Haz espacio para tus pensamientos.';
+
+  @override
+  String get journalPrivateEntry => 'Esta entrada es privada y te pertenece.';
+
+  @override
+  String get journalOnlyYou => 'Solo tú puedes ver esta entrada.';
+
+  @override
+  String get journalEntryType => 'Tipo de entrada';
+
+  @override
+  String get journalTitleLabel => 'Título';
+
+  @override
+  String get journalTitleHint => 'Ponle un título a tu entrada (opcional)';
+
+  @override
+  String get journalThoughts => 'Tus pensamientos';
+
+  @override
+  String get journalThoughtsHint => 'Empieza a escribir...';
+
+  @override
+  String get journalValidation => 'Escribe algo antes de guardar.';
+
+  @override
+  String get journalSaveChanges => 'Guardar cambios';
+
+  @override
+  String get journalSaveEntry => 'Guardar entrada';
+
+  @override
+  String get journalSaveError =>
+      'No se pudo guardar tu entrada. Inténtalo de nuevo.';
+
+  @override
+  String get journalLoading => 'Cargando tu diario';
+
+  @override
+  String get journalLoadError => 'No se pudo cargar tu diario.';
+
+  @override
+  String get journalPrivateQuestion => 'Pregunta privada';
+
+  @override
+  String get journalAssessment => 'Evaluación';
+
+  @override
+  String get journalMoodNote => 'Nota de ánimo';
+
+  @override
+  String get journalPersonalReflection => 'Reflexión personal';
+
+  @override
+  String get journalSavedSupport => 'Apoyo guardado';
 }

@@ -1,5 +1,6 @@
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 class JournalErrorView extends StatelessWidget {
@@ -9,6 +10,8 @@ class JournalErrorView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(AppSpacing.group),
@@ -21,13 +24,13 @@ class JournalErrorView extends StatelessWidget {
               height: 200,
               width: 400,
             ),
-            // const Icon(Icons.error_outline_rounded, size: 40),
             const SizedBox(height: AppSpacing.standard),
             Text(
-              'We couldn’t load your journal.',
+              l10n.journalLoadError,
               style: context.text.titleMedium,
+              textAlign: TextAlign.center,
             ),
-            TextButton(onPressed: onRetry, child: const Text('Try again')),
+            TextButton(onPressed: onRetry, child: Text(l10n.commonRetry)),
           ],
         ),
       ),

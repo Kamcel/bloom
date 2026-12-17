@@ -1,3 +1,4 @@
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 class JournalSaveButton extends StatelessWidget {
@@ -14,6 +15,8 @@ class JournalSaveButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     return FilledButton(
       onPressed: isLoading ? null : onPressed,
       child: isLoading
@@ -22,7 +25,7 @@ class JournalSaveButton extends StatelessWidget {
               width: 20,
               child: CircularProgressIndicator(strokeWidth: 2),
             )
-          : Text(isEditing ? 'Save changes' : 'Save entry'),
+          : Text(isEditing ? l10n.journalSaveChanges : l10n.journalSaveEntry),
     );
   }
 }

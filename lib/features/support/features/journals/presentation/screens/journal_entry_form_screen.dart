@@ -7,6 +7,7 @@ import 'package:bloom/features/support/features/journals/presentation/widgets/jo
 import 'package:bloom/features/support/features/journals/presentation/widgets/journal_form_section.dart';
 import 'package:bloom/features/support/features/journals/presentation/widgets/journal_privacy_note.dart';
 import 'package:bloom/features/support/features/journals/presentation/widgets/journal_save_button.dart';
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
@@ -14,7 +15,6 @@ import 'package:uuid/uuid.dart';
 class JournalEntryFormScreen extends ConsumerStatefulWidget {
   const JournalEntryFormScreen({super.key, this.entry});
 
-  /// Null when creating a new entry.
   final JournalEntry? entry;
 
   @override
@@ -25,6 +25,7 @@ class JournalEntryFormScreen extends ConsumerStatefulWidget {
 class _JournalEntryFormScreenState
     extends ConsumerState<JournalEntryFormScreen> {
   final _formKey = GlobalKey<FormState>();
+
   late final TextEditingController _titleController;
   late final TextEditingController _bodyController;
   late JournalEntryType _entryType;
@@ -76,12 +77,11 @@ class _JournalEntryFormScreenState
 
     if (!mounted) return;
 
+    final l10n = AppLocalizations.of(context)!;
+
     if (ref.read(journalControllerProvider).hasError) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Your entry could not be saved. Please try again.'),
-        ),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(l10n.journalSaveError)));
       return;
     }
 
@@ -90,10 +90,13 @@ class _JournalEntryFormScreenState
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final isSaving = ref.watch(journalControllerProvider).isLoading;
 
     return Scaffold(
-      appBar: AppBar(title: Text(_isEditing ? 'Edit entry' : 'New entry')),
+      appBar: AppBar(
+        title: Text(_isEditing ? l10n.journalEditEntry : l10n.journalNewEntry),
+      ),
       body: SafeArea(
         child: Form(
           key: _formKey,
@@ -105,45 +108,38 @@ class _JournalEntryFormScreenState
               AppSpacing.breathing,
             ),
             children: [
-              Text(
-                'Make space for your thoughts.',
-                style: context.text.headlineSmall,
-              ),
+              Text(l10n.journalMakeSpace, style: context.text.headlineSmall),
               const SizedBox(height: AppSpacing.tight),
-              const JournalPrivacyNote(
-                message: 'This entry is private and belongs to you.',
-              ),
+              JournalPrivacyNote(message: l10n.journalPrivateEntry),
               const SizedBox(height: AppSpacing.group),
               JournalFormSection(
-                label: 'Entry type',
+                label: l10n.journalEntryType,
                 child: JournalEntryTypeField(
                   value: _entryType,
                   onChanged: (type) => setState(() => _entryType = type),
                 ),
               ),
               JournalFormSection(
-                label: 'Title',
+                label: l10n.journalTitleLabel,
                 child: TextFormField(
                   controller: _titleController,
                   textCapitalization: TextCapitalization.sentences,
-                  decoration: const InputDecoration(
-                    hintText: 'Give your entry a title (optional)',
-                  ),
+                  decoration: InputDecoration(hintText: l10n.journalTitleHint),
                 ),
               ),
               JournalFormSection(
-                label: 'Your thoughts',
+                label: l10n.journalThoughts,
                 child: TextFormField(
                   controller: _bodyController,
                   minLines: 10,
                   maxLines: null,
                   textCapitalization: TextCapitalization.sentences,
-                  decoration: const InputDecoration(
-                    hintText: 'Start writing...',
+                  decoration: InputDecoration(
+                    hintText: l10n.journalThoughtsHint,
                     alignLabelWithHint: true,
                   ),
                   validator: (value) => value == null || value.trim().isEmpty
-                      ? 'Write something before saving.'
+                      ? l10n.journalValidation
                       : null,
                 ),
               ),

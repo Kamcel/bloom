@@ -20,8 +20,6 @@ class JournalEntryCard extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onTap,
-        // IntrinsicHeight lets the card grow with its text instead of
-        // clipping it, while the stripe keeps its 142 minimum.
         child: IntrinsicHeight(
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -83,7 +81,7 @@ class _CardContent extends StatelessWidget {
             children: [
               Expanded(
                 child: Text(
-                  entry.displayTitle,
+                  entry.displayTitle(context),
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: context.text.titleMedium,
@@ -98,7 +96,7 @@ class _CardContent extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.tight),
           Text(
-            entry.entryType.label,
+            entry.entryType.localizedLabel(context),
             style: context.text.labelSmall?.copyWith(
               color: context.colors.secondary,
             ),

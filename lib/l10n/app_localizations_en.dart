@@ -702,4 +702,111 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get supportFinish => 'Finish';
+
+  @override
+  String get journalTitle => 'The Journal';
+
+  @override
+  String get journalTagline => 'Your thoughts, always within reach.';
+
+  @override
+  String get journalSearchHint => 'Search an entry';
+
+  @override
+  String get journalFilterAll => 'All';
+
+  @override
+  String get journalNoEntriesTitle => 'No entries found';
+
+  @override
+  String get journalNoEntriesMessage =>
+      'Start by adding your first journal entry.';
+
+  @override
+  String get journalSearchResults => 'Search results';
+
+  @override
+  String get journalRecentEntries => 'Recent entries';
+
+  @override
+  String get journalShowLess => 'Show less';
+
+  @override
+  String get journalViewAll => 'View all';
+
+  @override
+  String get journalDeleteConfirmTitle => 'Delete this entry?';
+
+  @override
+  String get journalDeleteConfirmMessage => 'This can’t be undone.';
+
+  @override
+  String get journalDeleteError => 'Could not delete that entry.';
+
+  @override
+  String get journalNewEntry => 'New entry';
+
+  @override
+  String get journalEditEntry => 'Edit entry';
+
+  @override
+  String get journalEditTooltip => 'Edit entry';
+
+  @override
+  String get journalMakeSpace => 'Make space for your thoughts.';
+
+  @override
+  String get journalPrivateEntry => 'This entry is private and belongs to you.';
+
+  @override
+  String get journalOnlyYou => 'Only you can see this entry.';
+
+  @override
+  String get journalEntryType => 'Entry type';
+
+  @override
+  String get journalTitleLabel => 'Title';
+
+  @override
+  String get journalTitleHint => 'Give your entry a title (optional)';
+
+  @override
+  String get journalThoughts => 'Your thoughts';
+
+  @override
+  String get journalThoughtsHint => 'Start writing...';
+
+  @override
+  String get journalValidation => 'Write something before saving.';
+
+  @override
+  String get journalSaveChanges => 'Save changes';
+
+  @override
+  String get journalSaveEntry => 'Save entry';
+
+  @override
+  String get journalSaveError =>
+      'Your entry could not be saved. Please try again.';
+
+  @override
+  String get journalLoading => 'Loading your journal';
+
+  @override
+  String get journalLoadError => 'We couldn’t load your journal.';
+
+  @override
+  String get journalPrivateQuestion => 'Private question';
+
+  @override
+  String get journalAssessment => 'Assessment';
+
+  @override
+  String get journalMoodNote => 'Mood note';
+
+  @override
+  String get journalPersonalReflection => 'Personal reflection';
+
+  @override
+  String get journalSavedSupport => 'Saved support';
 }
