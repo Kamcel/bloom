@@ -2,10 +2,9 @@ import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
 import 'package:bloom/features/support/features/mood_tracker/data/models/mood_type.dart';
 import 'package:bloom/features/support/features/mood_tracker/presentation/widgets/mood_image.dart';
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
-/// The saved state. Worried, anxious or sad also get a gentle offer of
-/// support, which can always be dismissed.
 class MoodSavedView extends StatelessWidget {
   const MoodSavedView({
     super.key,
@@ -26,6 +25,8 @@ class MoodSavedView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     return ListView(
       padding: const EdgeInsets.fromLTRB(
         AppInsets.screenHorizontal,
@@ -37,13 +38,13 @@ class MoodSavedView extends StatelessWidget {
         Center(child: MoodImage(mood: mood, size: 112)),
         const SizedBox(height: AppSpacing.group),
         Text(
-          'Saved. Thank you for checking in.',
+          l10n.moodCheckInSavedTitle,
           textAlign: TextAlign.center,
           style: context.text.headlineSmall,
         ),
         const SizedBox(height: AppSpacing.tight),
         Text(
-          'Noticing how you feel is a kind thing to do for yourself.',
+          l10n.moodCheckInSavedMessage,
           textAlign: TextAlign.center,
           style: context.text.bodyMedium?.copyWith(
             color: context.colors.textSecondary,
@@ -59,12 +60,12 @@ class MoodSavedView extends StatelessWidget {
         const SizedBox(height: AppSpacing.group),
         OutlinedButton(
           onPressed: onBackToSupport,
-          child: const Text('Back to Support'),
+          child: Text(l10n.moodCheckInBackSupport),
         ),
         Center(
           child: TextButton(
             onPressed: onViewHistory,
-            child: const Text('See my mood history'),
+            child: Text(l10n.moodCheckInViewHistory),
           ),
         ),
       ],
@@ -80,6 +81,8 @@ class _SupportOffer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     return Container(
       padding: const EdgeInsets.all(AppSpacing.standard),
       decoration: BoxDecoration(
@@ -90,20 +93,21 @@ class _SupportOffer extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Would you like to talk through what’s on your mind?',
+            l10n.moodCheckInSupportQuestion,
             style: context.text.titleMedium,
           ),
           const SizedBox(height: AppSpacing.standard),
-          Row(
+          Wrap(
+            spacing: AppSpacing.tight,
+            runSpacing: AppSpacing.tight,
             children: [
               FilledButton(
                 onPressed: onExplore,
-                child: const Text('Explore support'),
+                child: Text(l10n.moodCheckInExploreSupport),
               ),
-              const SizedBox(width: AppSpacing.tight),
               TextButton(
                 onPressed: onMaybeLater,
-                child: const Text('Maybe later'),
+                child: Text(l10n.moodCheckInMaybeLater),
               ),
             ],
           ),

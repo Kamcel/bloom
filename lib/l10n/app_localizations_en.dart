@@ -1027,4 +1027,224 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get calmPracticeMuscleRelaxationDescription =>
       'Gently tighten and let go of one muscle group at a time to feel the difference.';
+
+  @override
+  String get moodCheckInAppBar => 'Mood check-in';
+
+  @override
+  String get moodCheckInTitle => 'How are you feeling today?';
+
+  @override
+  String get moodCheckInIntro =>
+      'Pick the one that fits best right now. There are no wrong answers.';
+
+  @override
+  String get moodCheckInUpdatedIntro =>
+      'You’ve already checked in today. You can change it if how you feel has shifted.';
+
+  @override
+  String get moodCheckInSave => 'Save check-in';
+
+  @override
+  String get moodCheckInUpdate => 'Update check-in';
+
+  @override
+  String get moodCheckInHistory => 'View mood history';
+
+  @override
+  String get moodCheckInNotePrompt =>
+      'Would you like to add anything about how you’re feeling? (optional)';
+
+  @override
+  String get moodCheckInNoteHint => 'Only if you want to…';
+
+  @override
+  String get moodCheckInSaveError =>
+      'Your check-in could not be saved. Please try again.';
+
+  @override
+  String get moodCheckInSavedTitle => 'Saved. Thank you for checking in.';
+
+  @override
+  String get moodCheckInSavedMessage =>
+      'Noticing how you feel is a kind thing to do for yourself.';
+
+  @override
+  String get moodCheckInBackSupport => 'Back to Support';
+
+  @override
+  String get moodCheckInViewHistory => 'See my mood history';
+
+  @override
+  String get moodCheckInSupportQuestion =>
+      'Would you like to talk through what’s on your mind?';
+
+  @override
+  String get moodCheckInExploreSupport => 'Explore support';
+
+  @override
+  String get moodCheckInMaybeLater => 'Maybe later';
+
+  @override
+  String get moodHistoryTitle => 'Mood history';
+
+  @override
+  String get moodHistoryEmptyTitle => 'No check-ins yet';
+
+  @override
+  String get moodHistoryEmptyMessage =>
+      'Your check-ins will appear here. There’s no pressure. You can start whenever you like.';
+
+  @override
+  String get moodHistoryDeleteTitle => 'Delete this check-in?';
+
+  @override
+  String get moodHistoryDeleteMessage =>
+      'It will be removed from your mood history.';
+
+  @override
+  String get moodHistoryCancel => 'Cancel';
+
+  @override
+  String get moodHistoryDelete => 'Delete';
+
+  @override
+  String get moodHistoryDeleteError => 'Could not delete that check-in.';
+
+  @override
+  String get moodHistoryRetry => 'Try again';
+
+  @override
+  String get moodHistoryLoadError => 'We couldn’t load your mood history.';
+
+  @override
+  String get moodHistoryLoading => 'Loading your mood history';
+
+  @override
+  String get moodHistoryWeek => 'Week';
+
+  @override
+  String get moodHistoryMonth => 'Month';
+
+  @override
+  String get moodHistoryPrevious => 'Previous';
+
+  @override
+  String get moodHistoryNext => 'Next';
+
+  @override
+  String get moodHistoryGlance => 'Mood at a glance';
+
+  @override
+  String get moodHistoryCheckIns => 'Check-ins';
+
+  @override
+  String get moodHistoryNotesWritten => 'Notes written';
+
+  @override
+  String get moodHistoryMostOften => 'Most often';
+
+  @override
+  String get moodHistoryLatest => 'Latest';
+
+  @override
+  String get moodHistoryTimelineTitle => 'Your check-ins';
+
+  @override
+  String get moodHistoryTimelineCaption =>
+      'This is a record of your check-ins, for your own reflection.';
+
+  @override
+  String get moodHistoryNoEntriesPeriod =>
+      'No check-ins in this period. That’s completely okay.';
+
+  @override
+  String get moodHistoryMore => 'More';
+
+  @override
+  String get moodHistoryDayNoCheckIn => 'No check-in';
+
+  @override
+  String moodHistoryDayDetails(String day, String mood) {
+    return '$day, $mood';
+  }
+
+  @override
+  String get experienceFeedTitle => 'Shared experiences';
+
+  @override
+  String get experienceFeedSubtitle =>
+      'Real stories from women on the same journey.';
+
+  @override
+  String get experienceFeedMyStories => 'My stories';
+
+  @override
+  String get experienceFeedShareStory => 'Share your story';
+
+  @override
+  String get experienceFeedEmptyTitle => 'No experiences found';
+
+  @override
+  String get experienceFeedEmptyMessage =>
+      'Check back later for more stories from the community.';
+
+  @override
+  String get experienceFeedRefreshError =>
+      'Couldn’t refresh just now. Showing the stories saved on this device.';
+
+  @override
+  String get experienceFeedIntroTitle => 'Pregnancy comes with questions.';
+
+  @override
+  String get experienceFeedIntroMessage =>
+      'Sometimes hearing from another woman makes the journey feel a little less lonely.';
+
+  @override
+  String get experienceFeedReadStory => 'Read story';
+
+  @override
+  String get experienceFeedDetailTitle => 'Shared experience';
+
+  @override
+  String get experienceFeedShareOwn => 'Share your own experience';
+
+  @override
+  String get experienceFeedLoading => 'Loading shared experiences';
+
+  @override
+  String get experienceFeedError => 'We couldn’t load the shared experiences.';
+
+  @override
+  String get experienceFeedRetry => 'Try again';
+
+  @override
+  String get experienceCategoryAll => 'All';
+
+  @override
+  String get experienceCategoryPregnancy => 'Pregnancy journey';
+
+  @override
+  String get experienceCategoryEmotional => 'Emotional wellbeing';
+
+  @override
+  String get experienceCategoryPhysical => 'Physical changes';
+
+  @override
+  String get experienceCategoryRelationships => 'Relationships';
+
+  @override
+  String get experienceCategoryAntenatal => 'Antenatal care';
+
+  @override
+  String get experienceCategoryBirthPrep => 'Birth preparation';
+
+  @override
+  String get experienceCategoryLabour => 'Labour and birth';
+
+  @override
+  String get experienceAttributionAnonymous => 'Anonymous';
+
+  @override
+  String get experienceAttributionNamed => 'Display name';
 }

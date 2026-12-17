@@ -1,7 +1,6 @@
 import 'package:bloom/core/theme/app_utils.dart';
 import 'package:bloom/features/support/features/shared_experience/data/models/experience_category.dart';
 import 'package:bloom/features/support/features/shared_experience/presentation/provider/experience_presentation.dart';
-
 import 'package:flutter/material.dart';
 
 class ExperienceCategoryPill extends StatelessWidget {
@@ -22,7 +21,10 @@ class ExperienceCategoryPill extends StatelessWidget {
         children: [
           Icon(category.icon, size: 14, color: context.colors.textPrimary),
           const SizedBox(width: 6),
-          Text(category.label, style: context.text.labelSmall),
+          Text(
+            category.localizedLabel(context),
+            style: context.text.labelSmall,
+          ),
         ],
       ),
     );

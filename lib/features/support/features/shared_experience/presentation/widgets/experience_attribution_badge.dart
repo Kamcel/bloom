@@ -1,9 +1,8 @@
 import 'package:bloom/core/theme/app_utils.dart';
 import 'package:bloom/features/support/features/shared_experience/data/models/experience_attribution.dart';
-import 'package:bloom/features/support/features/shared_experience/utils/experience_formatters.dart';
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
-/// A small avatar and the name a story is shared under.
 class ExperienceAttributionBadge extends StatelessWidget {
   const ExperienceAttributionBadge({
     super.key,
@@ -16,8 +15,15 @@ class ExperienceAttributionBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final label = attributionLabel(attribution, displayName);
-    final isAnonymous = label == 'Anonymous';
+    final l10n = AppLocalizations.of(context)!;
+
+    final label = attribution == ExperienceAttribution.anonymous
+        ? l10n.experienceAttributionAnonymous
+        : (displayName?.trim().isNotEmpty == true
+              ? displayName!.trim()
+              : l10n.experienceAttributionNamed);
+
+    final isAnonymous = attribution == ExperienceAttribution.anonymous;
 
     return Row(
       mainAxisSize: MainAxisSize.min,

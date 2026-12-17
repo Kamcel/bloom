@@ -5,6 +5,7 @@ import 'package:bloom/features/support/features/shared_experience/presentation/w
 import 'package:bloom/features/support/features/shared_experience/presentation/widgets/experience_category_pill.dart';
 import 'package:bloom/features/support/features/shared_experience/presentation/widgets/experience_tag_chips.dart';
 import 'package:bloom/features/support/features/shared_experience/utils/experience_formatters.dart';
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 class ExperienceCard extends StatelessWidget {
@@ -19,6 +20,8 @@ class ExperienceCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     return Material(
       color: context.colors.card,
       borderRadius: AppRadius.cardAll,
@@ -71,7 +74,7 @@ class ExperienceCard extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    'Read story',
+                    l10n.experienceFeedReadStory,
                     style: context.text.labelMedium?.copyWith(
                       color: context.colors.primary,
                     ),

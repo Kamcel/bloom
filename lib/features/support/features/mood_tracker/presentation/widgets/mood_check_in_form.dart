@@ -3,9 +3,9 @@ import 'package:bloom/core/theme/app_utils.dart';
 import 'package:bloom/features/support/features/mood_tracker/data/models/mood_type.dart';
 import 'package:bloom/features/support/features/mood_tracker/presentation/widgets/mood_note_field.dart';
 import 'package:bloom/features/support/features/mood_tracker/presentation/widgets/mood_picker_grid.dart';
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
-/// The check-in state: pick one mood, optionally add a note, save.
 class MoodCheckInForm extends StatelessWidget {
   const MoodCheckInForm({
     super.key,
@@ -21,8 +21,6 @@ class MoodCheckInForm extends StatelessWidget {
   final MoodType? selected;
   final ValueChanged<MoodType> onSelected;
   final TextEditingController noteController;
-
-  /// True when today already has a check-in, so saving updates it.
   final bool isUpdating;
   final bool isSaving;
   final VoidCallback onSave;
@@ -30,6 +28,8 @@ class MoodCheckInForm extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     return ListView(
       padding: const EdgeInsets.fromLTRB(
         AppInsets.screenHorizontal,
@@ -38,12 +38,10 @@ class MoodCheckInForm extends StatelessWidget {
         AppSpacing.breathing,
       ),
       children: [
-        Text('How are you feeling today?', style: context.text.headlineMedium),
+        Text(l10n.moodCheckInTitle, style: context.text.headlineMedium),
         const SizedBox(height: AppSpacing.tight),
         Text(
-          isUpdating
-              ? 'You’ve already checked in today. You can change it if how you feel has shifted.'
-              : 'Pick the one that fits best right now. There are no wrong answers.',
+          isUpdating ? l10n.moodCheckInUpdatedIntro : l10n.moodCheckInIntro,
           style: context.text.bodyMedium?.copyWith(
             color: context.colors.textSecondary,
           ),
@@ -61,12 +59,14 @@ class MoodCheckInForm extends StatelessWidget {
                   width: 20,
                   child: CircularProgressIndicator(strokeWidth: 2),
                 )
-              : Text(isUpdating ? 'Update check-in' : 'Save check-in'),
+              : Text(
+                  isUpdating ? l10n.moodCheckInUpdate : l10n.moodCheckInSave,
+                ),
         ),
         Center(
           child: TextButton(
             onPressed: onOpenHistory,
-            child: const Text('View mood history'),
+            child: Text(l10n.moodCheckInHistory),
           ),
         ),
       ],

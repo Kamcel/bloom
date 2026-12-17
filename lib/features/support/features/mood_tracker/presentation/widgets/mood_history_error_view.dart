@@ -1,5 +1,6 @@
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 class MoodHistoryErrorView extends StatelessWidget {
@@ -9,6 +10,8 @@ class MoodHistoryErrorView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(AppSpacing.group),
@@ -18,11 +21,11 @@ class MoodHistoryErrorView extends StatelessWidget {
             const Icon(Icons.error_outline_rounded, size: 40),
             const SizedBox(height: AppSpacing.standard),
             Text(
-              'We couldn’t load your mood history.',
+              l10n.moodHistoryLoadError,
               textAlign: TextAlign.center,
               style: context.text.titleMedium,
             ),
-            TextButton(onPressed: onRetry, child: const Text('Try again')),
+            TextButton(onPressed: onRetry, child: Text(l10n.moodHistoryRetry)),
           ],
         ),
       ),

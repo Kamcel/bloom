@@ -7,8 +7,6 @@ import 'package:bloom/features/support/features/mood_tracker/presentation/widget
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
-/// Opens a small sheet with one day's check-in. Used when a day is tapped on
-/// the grid or the calendar.
 Future<void> showMoodDaySheet(BuildContext context, MoodEntry entry) {
   return showModalBottomSheet<void>(
     context: context,
@@ -25,6 +23,7 @@ class _MoodDaySheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final note = entry.note?.trim() ?? '';
+    final locale = Localizations.localeOf(context).toString();
 
     return SafeArea(
       child: Padding(
@@ -39,9 +38,15 @@ class _MoodDaySheet extends StatelessWidget {
           children: [
             MoodImage(mood: entry.mood, size: 88),
             const SizedBox(height: AppSpacing.standard),
-            Text(entry.mood.label, style: context.text.titleLarge),
             Text(
-              DateFormat('EEEE, MMMM d').format(moodEntryDay(entry)),
+              entry.mood.localizedLabel(context),
+              style: context.text.titleLarge,
+            ),
+            Text(
+              DateFormat(
+                'EEEE, d MMMM yyyy',
+                locale,
+              ).format(moodEntryDay(entry)),
               style: context.text.bodySmall,
             ),
             if (note.isNotEmpty) ...[

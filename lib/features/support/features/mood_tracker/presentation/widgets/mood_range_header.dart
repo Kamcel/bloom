@@ -1,9 +1,10 @@
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
 import 'package:bloom/features/support/features/mood_tracker/presentation/utils/mood_date_range.dart';
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 
-/// Week / Month switch plus the previous / next period arrows.
 class MoodRangeHeader extends StatelessWidget {
   const MoodRangeHeader({
     super.key,
@@ -16,20 +17,37 @@ class MoodRangeHeader extends StatelessWidget {
   final MoodDateRange range;
   final ValueChanged<MoodRangeKind> onKindChanged;
   final VoidCallback onPrevious;
-
-  /// Null when the period already contains today.
   final VoidCallback? onNext;
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final locale = Localizations.localeOf(context).toString();
+
+    final dateLabel = switch (range.kind) {
+      MoodRangeKind.week =>
+        '${DateFormat('MMM d', locale).format(range.start)} – '
+            '${DateFormat('MMM d', locale).format(range.end)}',
+      MoodRangeKind.month => DateFormat(
+        'MMMM yyyy',
+        locale,
+      ).format(range.start),
+    };
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         SegmentedButton<MoodRangeKind>(
           showSelectedIcon: false,
-          segments: const [
-            ButtonSegment(value: MoodRangeKind.week, label: Text('Week')),
-            ButtonSegment(value: MoodRangeKind.month, label: Text('Month')),
+          segments: [
+            ButtonSegment(
+              value: MoodRangeKind.week,
+              label: Text(l10n.moodHistoryWeek),
+            ),
+            ButtonSegment(
+              value: MoodRangeKind.month,
+              label: Text(l10n.moodHistoryMonth),
+            ),
           ],
           selected: {range.kind},
           onSelectionChanged: (selection) => onKindChanged(selection.first),
@@ -44,17 +62,21 @@ class MoodRangeHeader extends StatelessWidget {
           child: Row(
             children: [
               IconButton(
-                tooltip: 'Previous',
+                tooltip: l10n.moodHistoryPrevious,
                 onPressed: onPrevious,
                 icon: const Icon(Icons.chevron_left_rounded),
               ),
               Expanded(
                 child: Center(
-                  child: Text(range.label, style: context.text.titleMedium),
+                  child: Text(
+                    dateLabel,
+                    style: context.text.titleMedium,
+                    textAlign: TextAlign.center,
+                  ),
                 ),
               ),
               IconButton(
-                tooltip: 'Next',
+                tooltip: l10n.moodHistoryNext,
                 onPressed: onNext,
                 icon: const Icon(Icons.chevron_right_rounded),
               ),

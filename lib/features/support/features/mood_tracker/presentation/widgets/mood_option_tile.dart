@@ -20,11 +20,12 @@ class MoodOptionTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final color = mood.color(context);
+    final label = mood.localizedLabel(context);
 
     return Semantics(
       button: true,
       selected: selected,
-      label: mood.label,
+      label: label,
       excludeSemantics: true,
       child: Material(
         color: selected ? color.withValues(alpha: 0.18) : context.colors.card,
@@ -45,7 +46,7 @@ class MoodOptionTile extends StatelessWidget {
               children: [
                 MoodImage(mood: mood),
                 const SizedBox(height: AppSpacing.tight),
-                Text(mood.label, style: context.text.labelLarge),
+                Text(label, style: context.text.labelLarge),
               ],
             ),
           ),

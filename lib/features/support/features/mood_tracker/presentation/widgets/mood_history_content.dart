@@ -11,11 +11,9 @@ import 'package:bloom/features/support/features/mood_tracker/presentation/widget
 import 'package:bloom/features/support/features/mood_tracker/presentation/widgets/mood_range_header.dart';
 import 'package:bloom/features/support/features/mood_tracker/presentation/widgets/mood_stat_grid.dart';
 import 'package:bloom/features/support/features/mood_tracker/presentation/widgets/mood_timeline_chart.dart';
-
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
-/// The success view. Works out what falls inside the chosen period and lays
-/// out the sections. Everything it shows is passed in or derived here.
 class MoodHistoryContent extends StatelessWidget {
   const MoodHistoryContent({
     super.key,
@@ -36,13 +34,15 @@ class MoodHistoryContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Newest first, limited to the chosen period.
+    final l10n = AppLocalizations.of(context)!;
+
     final inRange =
-        entries.where((e) => range.contains(moodEntryDay(e))).toList()
+        entries.where((entry) => range.contains(moodEntryDay(entry))).toList()
           ..sort((a, b) => b.date.compareTo(a.date));
-    final byDate = {for (final e in inRange) e.date: e};
-    // The grid and calendar look beyond the chosen period, so they get everything.
-    final allByDate = {for (final e in entries) e.date: e};
+
+    final byDate = {for (final entry in inRange) entry.date: entry};
+    final allByDate = {for (final entry in entries) entry.date: entry};
+
     void openDay(MoodEntry entry) => showMoodDaySheet(context, entry);
 
     return ListView(
@@ -58,7 +58,6 @@ class MoodHistoryContent extends StatelessWidget {
           onNext: onNext,
         ),
         const SizedBox(height: AppSpacing.group),
-        // Week: contribution grid. Month: calendar with the mood images.
         if (range.kind == MoodRangeKind.week)
           MoodContributionGrid(
             range: range,
@@ -69,13 +68,13 @@ class MoodHistoryContent extends StatelessWidget {
           MoodMonthCalendar(range: range, byDate: allByDate, onDayTap: openDay),
         const SizedBox(height: AppSpacing.standard),
         if (inRange.isEmpty)
-          const _NothingInThisPeriod()
+          _NothingInThisPeriod(message: l10n.moodHistoryNoEntriesPeriod)
         else ...[
           MoodStatsGrid(summary: MoodSummary.from(inRange)),
           const SizedBox(height: AppSpacing.standard),
           MoodTimelineChart(range: range, byDate: byDate),
           const SizedBox(height: AppSpacing.group),
-          Text('Check-ins', style: context.text.titleLarge),
+          Text(l10n.moodHistoryCheckIns, style: context.text.titleLarge),
           const SizedBox(height: AppSpacing.standard),
           for (final entry in inRange)
             Padding(
@@ -92,7 +91,9 @@ class MoodHistoryContent extends StatelessWidget {
 }
 
 class _NothingInThisPeriod extends StatelessWidget {
-  const _NothingInThisPeriod();
+  const _NothingInThisPeriod({required this.message});
+
+  final String message;
 
   @override
   Widget build(BuildContext context) {
@@ -103,7 +104,7 @@ class _NothingInThisPeriod extends StatelessWidget {
         borderRadius: AppRadius.cardAll,
       ),
       child: Text(
-        'No check-ins in this period. That’s completely okay.',
+        message,
         textAlign: TextAlign.center,
         style: context.text.bodyMedium?.copyWith(
           color: context.colors.textSecondary,

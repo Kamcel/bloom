@@ -3,9 +3,9 @@ import 'package:bloom/core/theme/app_utils.dart';
 import 'package:bloom/features/support/features/shared_experience/data/models/experience_category.dart';
 import 'package:bloom/features/support/features/shared_experience/data/models/experience_status.dart';
 import 'package:bloom/features/support/features/shared_experience/data/models/experience_sync_status.dart';
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
-/// How each topic looks and reads.
 extension ExperienceCategoryPresentation on ExperienceCategory {
   String get label => switch (this) {
     ExperienceCategory.pregnancyJourney => 'Pregnancy journey',
@@ -16,6 +16,19 @@ extension ExperienceCategoryPresentation on ExperienceCategory {
     ExperienceCategory.birthPreparation => 'Birth preparation',
     ExperienceCategory.labourAndBirth => 'Labour and birth',
   };
+  String localizedLabel(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
+    return switch (this) {
+      ExperienceCategory.pregnancyJourney => l10n.experienceCategoryPregnancy,
+      ExperienceCategory.emotionalWellbeing => l10n.experienceCategoryEmotional,
+      ExperienceCategory.physicalChanges => l10n.experienceCategoryPhysical,
+      ExperienceCategory.relationships => l10n.experienceCategoryRelationships,
+      ExperienceCategory.antenatalCare => l10n.experienceCategoryAntenatal,
+      ExperienceCategory.birthPreparation => l10n.experienceCategoryBirthPrep,
+      ExperienceCategory.labourAndBirth => l10n.experienceCategoryLabour,
+    };
+  }
 
   IconData get icon => switch (this) {
     ExperienceCategory.pregnancyJourney => Icons.timeline_rounded,
@@ -38,7 +51,6 @@ extension ExperienceCategoryPresentation on ExperienceCategory {
   };
 }
 
-/// Where a submission is in moderation, in plain words.
 extension ExperienceModerationPresentation on ExperienceModerationStatus {
   String get label => switch (this) {
     ExperienceModerationStatus.draft => 'Draft',
@@ -57,8 +69,7 @@ extension ExperienceModerationPresentation on ExperienceModerationStatus {
       'Our team is reading it carefully.',
     ExperienceModerationStatus.approved =>
       'Shared with other women. Thank you.',
-    ExperienceModerationStatus.rejected =>
-      'It wasn’t approved this time.',
+    ExperienceModerationStatus.rejected => 'It wasn’t approved this time.',
   };
 
   IconData get icon => switch (this) {
@@ -79,7 +90,6 @@ extension ExperienceModerationPresentation on ExperienceModerationStatus {
 }
 
 extension ExperienceSyncPresentation on ExperienceSyncStatus {
-  /// A short line for upload problems or waits. Null when nothing needs saying.
   String? get note => switch (this) {
     ExperienceSyncStatus.localOnly => null,
     ExperienceSyncStatus.pending => 'Waiting to upload',

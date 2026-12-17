@@ -2,6 +2,7 @@ import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
 import 'package:bloom/features/support/features/shared_experience/data/models/experience_category.dart';
 import 'package:bloom/features/support/features/shared_experience/presentation/provider/experience_presentation.dart';
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 class ExperienceCategoryFilters extends StatelessWidget {
@@ -16,13 +17,15 @@ class ExperienceCategoryFilters extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     return SizedBox(
       height: 40,
       child: ListView(
         scrollDirection: Axis.horizontal,
         children: [
           _FilterChip(
-            label: 'All',
+            label: l10n.experienceCategoryAll,
             selected: selected == null,
             onTap: () => onChanged(null),
           ),
@@ -30,7 +33,7 @@ class ExperienceCategoryFilters extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(left: AppSpacing.tight),
               child: _FilterChip(
-                label: category.label,
+                label: category.localizedLabel(context),
                 selected: selected == category,
                 onTap: () => onChanged(category),
               ),

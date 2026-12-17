@@ -6,12 +6,10 @@ import 'package:bloom/features/support/features/mood_tracker/presentation/utils/
 import 'package:bloom/features/support/features/mood_tracker/presentation/utils/mood_date_utils.dart';
 import 'package:bloom/features/support/features/mood_tracker/presentation/utils/mood_presentation.dart';
 import 'package:bloom/features/support/features/mood_tracker/presentation/widgets/mood_image.dart';
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
-/// One row per mood, one column per day, a dot where you checked in.
-/// The rows are the same order as the picker, not a ranking. Deliberately no
-/// average line: it would turn feelings into a score.
 class MoodTimelineChart extends StatelessWidget {
   const MoodTimelineChart({
     super.key,
@@ -27,6 +25,8 @@ class MoodTimelineChart extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final locale = Localizations.localeOf(context).toString();
     final days = range.days;
     final dot = days.length <= 7 ? 12.0 : 7.0;
 
@@ -39,7 +39,7 @@ class MoodTimelineChart extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Your check-ins', style: context.text.titleMedium),
+          Text(l10n.moodHistoryTimelineTitle, style: context.text.titleMedium),
           const SizedBox(height: AppSpacing.standard),
           for (final mood in MoodType.values)
             SizedBox(
@@ -78,7 +78,10 @@ class MoodTimelineChart extends StatelessWidget {
                     child: _showLabel(day, days.length)
                         ? Text(
                             days.length <= 7
-                                ? DateFormat('E').format(day).substring(0, 1)
+                                ? DateFormat(
+                                    'E',
+                                    locale,
+                                  ).format(day).substring(0, 1)
                                 : '${day.day}',
                             style: context.text.labelSmall,
                           )
@@ -89,7 +92,7 @@ class MoodTimelineChart extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.tight),
           Text(
-            'This is a record of your check-ins, for your own reflection.',
+            l10n.moodHistoryTimelineCaption,
             style: context.text.bodySmall?.copyWith(
               color: context.colors.textSecondary,
             ),
@@ -99,7 +102,6 @@ class MoodTimelineChart extends StatelessWidget {
     );
   }
 
-  /// A week labels every day; a month labels the 1st, 8th, 15th, 22nd, 29th.
   bool _showLabel(DateTime day, int count) =>
       count <= 7 || (day.day - 1) % 7 == 0;
 }

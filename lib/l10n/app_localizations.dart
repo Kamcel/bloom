@@ -1917,6 +1917,414 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Gently tighten and let go of one muscle group at a time to feel the difference.'**
   String get calmPracticeMuscleRelaxationDescription;
+
+  /// No description provided for @moodCheckInAppBar.
+  ///
+  /// In en, this message translates to:
+  /// **'Mood check-in'**
+  String get moodCheckInAppBar;
+
+  /// No description provided for @moodCheckInTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How are you feeling today?'**
+  String get moodCheckInTitle;
+
+  /// No description provided for @moodCheckInIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the one that fits best right now. There are no wrong answers.'**
+  String get moodCheckInIntro;
+
+  /// No description provided for @moodCheckInUpdatedIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'You’ve already checked in today. You can change it if how you feel has shifted.'**
+  String get moodCheckInUpdatedIntro;
+
+  /// No description provided for @moodCheckInSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save check-in'**
+  String get moodCheckInSave;
+
+  /// No description provided for @moodCheckInUpdate.
+  ///
+  /// In en, this message translates to:
+  /// **'Update check-in'**
+  String get moodCheckInUpdate;
+
+  /// No description provided for @moodCheckInHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'View mood history'**
+  String get moodCheckInHistory;
+
+  /// No description provided for @moodCheckInNotePrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Would you like to add anything about how you’re feeling? (optional)'**
+  String get moodCheckInNotePrompt;
+
+  /// No description provided for @moodCheckInNoteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Only if you want to…'**
+  String get moodCheckInNoteHint;
+
+  /// No description provided for @moodCheckInSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Your check-in could not be saved. Please try again.'**
+  String get moodCheckInSaveError;
+
+  /// No description provided for @moodCheckInSavedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved. Thank you for checking in.'**
+  String get moodCheckInSavedTitle;
+
+  /// No description provided for @moodCheckInSavedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Noticing how you feel is a kind thing to do for yourself.'**
+  String get moodCheckInSavedMessage;
+
+  /// No description provided for @moodCheckInBackSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Support'**
+  String get moodCheckInBackSupport;
+
+  /// No description provided for @moodCheckInViewHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'See my mood history'**
+  String get moodCheckInViewHistory;
+
+  /// No description provided for @moodCheckInSupportQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Would you like to talk through what’s on your mind?'**
+  String get moodCheckInSupportQuestion;
+
+  /// No description provided for @moodCheckInExploreSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore support'**
+  String get moodCheckInExploreSupport;
+
+  /// No description provided for @moodCheckInMaybeLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Maybe later'**
+  String get moodCheckInMaybeLater;
+
+  /// No description provided for @moodHistoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mood history'**
+  String get moodHistoryTitle;
+
+  /// No description provided for @moodHistoryEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No check-ins yet'**
+  String get moodHistoryEmptyTitle;
+
+  /// No description provided for @moodHistoryEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your check-ins will appear here. There’s no pressure. You can start whenever you like.'**
+  String get moodHistoryEmptyMessage;
+
+  /// No description provided for @moodHistoryDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this check-in?'**
+  String get moodHistoryDeleteTitle;
+
+  /// No description provided for @moodHistoryDeleteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'It will be removed from your mood history.'**
+  String get moodHistoryDeleteMessage;
+
+  /// No description provided for @moodHistoryCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get moodHistoryCancel;
+
+  /// No description provided for @moodHistoryDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get moodHistoryDelete;
+
+  /// No description provided for @moodHistoryDeleteError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not delete that check-in.'**
+  String get moodHistoryDeleteError;
+
+  /// No description provided for @moodHistoryRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get moodHistoryRetry;
+
+  /// No description provided for @moodHistoryLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn’t load your mood history.'**
+  String get moodHistoryLoadError;
+
+  /// No description provided for @moodHistoryLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading your mood history'**
+  String get moodHistoryLoading;
+
+  /// No description provided for @moodHistoryWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Week'**
+  String get moodHistoryWeek;
+
+  /// No description provided for @moodHistoryMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get moodHistoryMonth;
+
+  /// No description provided for @moodHistoryPrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous'**
+  String get moodHistoryPrevious;
+
+  /// No description provided for @moodHistoryNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get moodHistoryNext;
+
+  /// No description provided for @moodHistoryGlance.
+  ///
+  /// In en, this message translates to:
+  /// **'Mood at a glance'**
+  String get moodHistoryGlance;
+
+  /// No description provided for @moodHistoryCheckIns.
+  ///
+  /// In en, this message translates to:
+  /// **'Check-ins'**
+  String get moodHistoryCheckIns;
+
+  /// No description provided for @moodHistoryNotesWritten.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes written'**
+  String get moodHistoryNotesWritten;
+
+  /// No description provided for @moodHistoryMostOften.
+  ///
+  /// In en, this message translates to:
+  /// **'Most often'**
+  String get moodHistoryMostOften;
+
+  /// No description provided for @moodHistoryLatest.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest'**
+  String get moodHistoryLatest;
+
+  /// No description provided for @moodHistoryTimelineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your check-ins'**
+  String get moodHistoryTimelineTitle;
+
+  /// No description provided for @moodHistoryTimelineCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'This is a record of your check-ins, for your own reflection.'**
+  String get moodHistoryTimelineCaption;
+
+  /// No description provided for @moodHistoryNoEntriesPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'No check-ins in this period. That’s completely okay.'**
+  String get moodHistoryNoEntriesPeriod;
+
+  /// No description provided for @moodHistoryMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get moodHistoryMore;
+
+  /// No description provided for @moodHistoryDayNoCheckIn.
+  ///
+  /// In en, this message translates to:
+  /// **'No check-in'**
+  String get moodHistoryDayNoCheckIn;
+
+  /// No description provided for @moodHistoryDayDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}, {mood}'**
+  String moodHistoryDayDetails(String day, String mood);
+
+  /// No description provided for @experienceFeedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared experiences'**
+  String get experienceFeedTitle;
+
+  /// No description provided for @experienceFeedSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Real stories from women on the same journey.'**
+  String get experienceFeedSubtitle;
+
+  /// No description provided for @experienceFeedMyStories.
+  ///
+  /// In en, this message translates to:
+  /// **'My stories'**
+  String get experienceFeedMyStories;
+
+  /// No description provided for @experienceFeedShareStory.
+  ///
+  /// In en, this message translates to:
+  /// **'Share your story'**
+  String get experienceFeedShareStory;
+
+  /// No description provided for @experienceFeedEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No experiences found'**
+  String get experienceFeedEmptyTitle;
+
+  /// No description provided for @experienceFeedEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Check back later for more stories from the community.'**
+  String get experienceFeedEmptyMessage;
+
+  /// No description provided for @experienceFeedRefreshError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t refresh just now. Showing the stories saved on this device.'**
+  String get experienceFeedRefreshError;
+
+  /// No description provided for @experienceFeedIntroTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pregnancy comes with questions.'**
+  String get experienceFeedIntroTitle;
+
+  /// No description provided for @experienceFeedIntroMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Sometimes hearing from another woman makes the journey feel a little less lonely.'**
+  String get experienceFeedIntroMessage;
+
+  /// No description provided for @experienceFeedReadStory.
+  ///
+  /// In en, this message translates to:
+  /// **'Read story'**
+  String get experienceFeedReadStory;
+
+  /// No description provided for @experienceFeedDetailTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared experience'**
+  String get experienceFeedDetailTitle;
+
+  /// No description provided for @experienceFeedShareOwn.
+  ///
+  /// In en, this message translates to:
+  /// **'Share your own experience'**
+  String get experienceFeedShareOwn;
+
+  /// No description provided for @experienceFeedLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading shared experiences'**
+  String get experienceFeedLoading;
+
+  /// No description provided for @experienceFeedError.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn’t load the shared experiences.'**
+  String get experienceFeedError;
+
+  /// No description provided for @experienceFeedRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get experienceFeedRetry;
+
+  /// No description provided for @experienceCategoryAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get experienceCategoryAll;
+
+  /// No description provided for @experienceCategoryPregnancy.
+  ///
+  /// In en, this message translates to:
+  /// **'Pregnancy journey'**
+  String get experienceCategoryPregnancy;
+
+  /// No description provided for @experienceCategoryEmotional.
+  ///
+  /// In en, this message translates to:
+  /// **'Emotional wellbeing'**
+  String get experienceCategoryEmotional;
+
+  /// No description provided for @experienceCategoryPhysical.
+  ///
+  /// In en, this message translates to:
+  /// **'Physical changes'**
+  String get experienceCategoryPhysical;
+
+  /// No description provided for @experienceCategoryRelationships.
+  ///
+  /// In en, this message translates to:
+  /// **'Relationships'**
+  String get experienceCategoryRelationships;
+
+  /// No description provided for @experienceCategoryAntenatal.
+  ///
+  /// In en, this message translates to:
+  /// **'Antenatal care'**
+  String get experienceCategoryAntenatal;
+
+  /// No description provided for @experienceCategoryBirthPrep.
+  ///
+  /// In en, this message translates to:
+  /// **'Birth preparation'**
+  String get experienceCategoryBirthPrep;
+
+  /// No description provided for @experienceCategoryLabour.
+  ///
+  /// In en, this message translates to:
+  /// **'Labour and birth'**
+  String get experienceCategoryLabour;
+
+  /// No description provided for @experienceAttributionAnonymous.
+  ///
+  /// In en, this message translates to:
+  /// **'Anonymous'**
+  String get experienceAttributionAnonymous;
+
+  /// No description provided for @experienceAttributionNamed.
+  ///
+  /// In en, this message translates to:
+  /// **'Display name'**
+  String get experienceAttributionNamed;
 }
 
 class _AppLocalizationsDelegate

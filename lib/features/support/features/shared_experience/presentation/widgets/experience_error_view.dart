@@ -1,26 +1,24 @@
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 class ExperienceErrorView extends StatelessWidget {
-  const ExperienceErrorView({
-    super.key,
-    required this.onRetry,
-    this.message = 'We couldn’t load the shared experiences.',
-  });
+  const ExperienceErrorView({super.key, required this.onRetry, this.message});
 
   final VoidCallback onRetry;
-  final String message;
+  final String? message;
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(AppSpacing.group),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            // const Icon(Icons.error_outline_rounded, size: 40),
             Image.asset(
               'assets/images/state_images/bloom_error.webp',
               fit: BoxFit.cover,
@@ -29,11 +27,14 @@ class ExperienceErrorView extends StatelessWidget {
             ),
             const SizedBox(height: AppSpacing.standard),
             Text(
-              message,
+              message ?? l10n.experienceFeedError,
               textAlign: TextAlign.center,
               style: context.text.titleMedium,
             ),
-            TextButton(onPressed: onRetry, child: const Text('Try again')),
+            TextButton(
+              onPressed: onRetry,
+              child: Text(l10n.experienceFeedRetry),
+            ),
           ],
         ),
       ),

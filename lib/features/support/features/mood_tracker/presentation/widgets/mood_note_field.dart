@@ -1,5 +1,6 @@
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 class MoodNoteField extends StatelessWidget {
@@ -9,13 +10,12 @@ class MoodNoteField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          'Would you like to add anything about how you’re feeling? (optional)',
-          style: context.text.titleSmall,
-        ),
+        Text(l10n.moodCheckInNotePrompt, style: context.text.titleSmall),
         const SizedBox(height: AppSpacing.tight),
         TextField(
           controller: controller,
@@ -23,7 +23,7 @@ class MoodNoteField extends StatelessWidget {
           maxLines: 5,
           maxLength: 300,
           textCapitalization: TextCapitalization.sentences,
-          decoration: const InputDecoration(hintText: 'Only if you want to…'),
+          decoration: InputDecoration(hintText: l10n.moodCheckInNoteHint),
         ),
       ],
     );

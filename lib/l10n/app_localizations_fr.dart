@@ -1042,4 +1042,229 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get calmPracticeMuscleRelaxationDescription =>
       'Contractez doucement un groupe musculaire, puis relâchez-le pour ressentir la différence.';
+
+  @override
+  String get moodCheckInAppBar => 'Point sur mon humeur';
+
+  @override
+  String get moodCheckInTitle => 'Comment vous sentez-vous aujourd’hui ?';
+
+  @override
+  String get moodCheckInIntro =>
+      'Choisissez ce qui correspond le mieux à votre ressenti. Il n’y a pas de mauvaise réponse.';
+
+  @override
+  String get moodCheckInUpdatedIntro =>
+      'Vous avez déjà fait le point aujourd’hui. Vous pouvez modifier votre réponse si votre ressenti a changé.';
+
+  @override
+  String get moodCheckInSave => 'Enregistrer';
+
+  @override
+  String get moodCheckInUpdate => 'Modifier mon humeur';
+
+  @override
+  String get moodCheckInHistory => 'Voir mon historique';
+
+  @override
+  String get moodCheckInNotePrompt =>
+      'Souhaitez-vous ajouter quelques mots sur votre ressenti ? (facultatif)';
+
+  @override
+  String get moodCheckInNoteHint => 'Seulement si vous le souhaitez…';
+
+  @override
+  String get moodCheckInSaveError =>
+      'Impossible d’enregistrer votre réponse. Veuillez réessayer.';
+
+  @override
+  String get moodCheckInSavedTitle =>
+      'Enregistré. Merci d’avoir partagé votre ressenti.';
+
+  @override
+  String get moodCheckInSavedMessage =>
+      'Prendre conscience de ses émotions est une belle attention envers soi-même.';
+
+  @override
+  String get moodCheckInBackSupport => 'Retour au soutien';
+
+  @override
+  String get moodCheckInViewHistory => 'Voir mon historique d’humeur';
+
+  @override
+  String get moodCheckInSupportQuestion =>
+      'Souhaitez-vous parler de ce qui vous préoccupe ?';
+
+  @override
+  String get moodCheckInExploreSupport => 'Explorer les ressources';
+
+  @override
+  String get moodCheckInMaybeLater => 'Peut-être plus tard';
+
+  @override
+  String get moodHistoryTitle => 'Historique de mon humeur';
+
+  @override
+  String get moodHistoryEmptyTitle => 'Aucun point sur votre humeur';
+
+  @override
+  String get moodHistoryEmptyMessage =>
+      'Vos points sur votre humeur apparaîtront ici. Rien ne presse. Vous pouvez commencer quand vous le souhaitez.';
+
+  @override
+  String get moodHistoryDeleteTitle => 'Supprimer ce point sur votre humeur ?';
+
+  @override
+  String get moodHistoryDeleteMessage =>
+      'Il sera supprimé de votre historique.';
+
+  @override
+  String get moodHistoryCancel => 'Annuler';
+
+  @override
+  String get moodHistoryDelete => 'Supprimer';
+
+  @override
+  String get moodHistoryDeleteError =>
+      'Impossible de supprimer ce point sur votre humeur.';
+
+  @override
+  String get moodHistoryRetry => 'Réessayer';
+
+  @override
+  String get moodHistoryLoadError =>
+      'Impossible de charger votre historique d’humeur.';
+
+  @override
+  String get moodHistoryLoading => 'Chargement de votre historique d’humeur';
+
+  @override
+  String get moodHistoryWeek => 'Semaine';
+
+  @override
+  String get moodHistoryMonth => 'Mois';
+
+  @override
+  String get moodHistoryPrevious => 'Précédent';
+
+  @override
+  String get moodHistoryNext => 'Suivant';
+
+  @override
+  String get moodHistoryGlance => 'Votre humeur en un coup d’œil';
+
+  @override
+  String get moodHistoryCheckIns => 'Points enregistrés';
+
+  @override
+  String get moodHistoryNotesWritten => 'Notes écrites';
+
+  @override
+  String get moodHistoryMostOften => 'Le plus fréquent';
+
+  @override
+  String get moodHistoryLatest => 'Le plus récent';
+
+  @override
+  String get moodHistoryTimelineTitle => 'Vos points sur votre humeur';
+
+  @override
+  String get moodHistoryTimelineCaption =>
+      'Cet historique vous permet de garder une trace de vos ressentis et d’y réfléchir.';
+
+  @override
+  String get moodHistoryNoEntriesPeriod =>
+      'Aucun point enregistré pendant cette période. Ce n’est pas grave.';
+
+  @override
+  String get moodHistoryMore => 'Plus';
+
+  @override
+  String get moodHistoryDayNoCheckIn => 'Aucun point enregistré';
+
+  @override
+  String moodHistoryDayDetails(String day, String mood) {
+    return '$day, $mood';
+  }
+
+  @override
+  String get experienceFeedTitle => 'Expériences partagées';
+
+  @override
+  String get experienceFeedSubtitle =>
+      'Des témoignages de femmes qui vivent un parcours similaire.';
+
+  @override
+  String get experienceFeedMyStories => 'Mes témoignages';
+
+  @override
+  String get experienceFeedShareStory => 'Partager votre témoignage';
+
+  @override
+  String get experienceFeedEmptyTitle => 'Aucun témoignage trouvé';
+
+  @override
+  String get experienceFeedEmptyMessage =>
+      'Revenez plus tard pour découvrir d’autres témoignages de la communauté.';
+
+  @override
+  String get experienceFeedRefreshError =>
+      'Actualisation impossible pour le moment. Voici les témoignages enregistrés sur cet appareil.';
+
+  @override
+  String get experienceFeedIntroTitle =>
+      'La grossesse soulève beaucoup de questions.';
+
+  @override
+  String get experienceFeedIntroMessage =>
+      'Entendre le témoignage d’une autre femme peut parfois rendre ce parcours moins solitaire.';
+
+  @override
+  String get experienceFeedReadStory => 'Lire le témoignage';
+
+  @override
+  String get experienceFeedDetailTitle => 'Témoignage partagé';
+
+  @override
+  String get experienceFeedShareOwn => 'Partager votre propre expérience';
+
+  @override
+  String get experienceFeedLoading => 'Chargement des témoignages';
+
+  @override
+  String get experienceFeedError =>
+      'Impossible de charger les expériences partagées.';
+
+  @override
+  String get experienceFeedRetry => 'Réessayer';
+
+  @override
+  String get experienceCategoryAll => 'Tout';
+
+  @override
+  String get experienceCategoryPregnancy => 'Parcours de grossesse';
+
+  @override
+  String get experienceCategoryEmotional => 'Bien-être émotionnel';
+
+  @override
+  String get experienceCategoryPhysical => 'Changements physiques';
+
+  @override
+  String get experienceCategoryRelationships => 'Relations';
+
+  @override
+  String get experienceCategoryAntenatal => 'Suivi prénatal';
+
+  @override
+  String get experienceCategoryBirthPrep => 'Préparation à la naissance';
+
+  @override
+  String get experienceCategoryLabour => 'Travail et accouchement';
+
+  @override
+  String get experienceAttributionAnonymous => 'Anonyme';
+
+  @override
+  String get experienceAttributionNamed => 'Nom d’affichage';
 }

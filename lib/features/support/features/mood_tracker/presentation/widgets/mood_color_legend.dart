@@ -4,7 +4,6 @@ import 'package:bloom/features/support/features/mood_tracker/data/models/mood_ty
 import 'package:bloom/features/support/features/mood_tracker/presentation/utils/mood_presentation.dart';
 import 'package:flutter/material.dart';
 
-/// Which colour means which mood.
 class MoodColorLegend extends StatelessWidget {
   const MoodColorLegend({super.key});
 
@@ -27,7 +26,10 @@ class MoodColorLegend extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 6),
-              Text(mood.label, style: context.text.labelSmall),
+              Text(
+                mood.localizedLabel(context),
+                style: context.text.labelSmall,
+              ),
             ],
           ),
       ],

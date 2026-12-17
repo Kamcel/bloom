@@ -8,9 +8,9 @@ import 'package:bloom/features/support/features/shared_experience/presentation/w
 import 'package:bloom/features/support/features/shared_experience/presentation/widgets/experience_disclaimer_note.dart';
 import 'package:bloom/features/support/features/shared_experience/presentation/widgets/experience_tag_chips.dart';
 import 'package:bloom/features/support/features/shared_experience/utils/experience_formatters.dart';
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
-/// One full story. Plain reading layout.
 class ExperienceDetailScreen extends StatelessWidget {
   const ExperienceDetailScreen({super.key, required this.experience});
 
@@ -18,9 +18,11 @@ class ExperienceDetailScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     return Scaffold(
       appBar: CustomAppBar(
-        title: 'Shared experience',
+        title: l10n.experienceFeedDetailTitle,
         showBack: true,
         showSkip: false,
       ),
@@ -68,7 +70,7 @@ class ExperienceDetailScreen extends StatelessWidget {
             const SizedBox(height: AppSpacing.group),
             OutlinedButton(
               onPressed: () => ShareExperienceScreen.open(context),
-              child: const Text('Share your own experience'),
+              child: Text(l10n.experienceFeedShareOwn),
             ),
           ],
         ),
