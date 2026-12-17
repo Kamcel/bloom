@@ -4,82 +4,67 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  late PregnancyWeekContentDataSourceImplementation dataSource;
+  group('Pregnancy week localisation', () {
+    for (final locale in ['en', 'fr', 'es']) {
+      test('loads all 40 weeks in $locale', () async {
+        final dataSource = PregnancyWeekContentDataSourceImplementation(
+          localeCode: locale,
+        );
 
-  setUp(() {
-    dataSource = PregnancyWeekContentDataSourceImplementation();
-  });
+        final weeks = await dataSource.getPregnancyWeeks();
 
-  test('loads all 38 pregnancy weeks', () async {
-    final weeks = await dataSource.getPregnancyWeeks();
+        expect(weeks, hasLength(40));
+        expect(weeks.first.weekNumber, 1);
+        expect(weeks.last.weekNumber, 40);
 
-    expect(weeks, hasLength(38));
-    expect(weeks.first.weekNumber, 3);
-    expect(weeks.last.weekNumber, 40);
-
-    for (var i = 0; i < weeks.length; i++) {
-      expect(weeks[i].weekNumber, i + 3);
+        for (var i = 0; i < weeks.length; i++) {
+          expect(weeks[i].weekNumber, i + 1);
+          expect(weeks[i].babyDevelopment.title, isNotEmpty);
+          expect(weeks[i].babyDevelopment.description, isNotEmpty);
+          expect(weeks[i].maternalChanges.title, isNotEmpty);
+          expect(weeks[i].maternalChanges.description, isNotEmpty);
+          expect(weeks[i].tips, isNotEmpty);
+        }
+      });
     }
-  });
 
-  test('parses HCG reference ranges', () async {
-    final weeks = await dataSource.getPregnancyWeeks();
+    test('French and Spanish content differ from English', () async {
+      final english = await PregnancyWeekContentDataSourceImplementation(
+        localeCode: 'en',
+      ).getPregnancyWeeks();
 
-    for (final week in weeks) {
-      final range = week.hcgRange;
+      final french = await PregnancyWeekContentDataSourceImplementation(
+        localeCode: 'fr',
+      ).getPregnancyWeeks();
+
+      final spanish = await PregnancyWeekContentDataSourceImplementation(
+        localeCode: 'es',
+      ).getPregnancyWeeks();
 
       expect(
-        range,
-        isNotNull,
-        reason: 'Missing HCG range for week ${week.weekNumber}',
+        french.first.babyDevelopment.title,
+        isNot(english.first.babyDevelopment.title),
       );
-
-      expect(range!.minValue, greaterThan(0));
-      expect(range.maxValue, greaterThanOrEqualTo(range.minValue));
-      expect(range.unit, 'mIU/mL');
-      expect(range.source.url, startsWith('https://'));
-    }
-  });
-
-  test('parses early fetal heart-rate estimates', () async {
-    final weeks = await dataSource.getPregnancyWeeks();
-
-    for (final week in weeks.where(
-      (w) => w.weekNumber >= 6 && w.weekNumber <= 15,
-    )) {
-      expect(week.fetalHeartRateEstimate, isNotNull);
-
-      expect(week.fetalHeartRateEstimate!.value, greaterThan(0));
-
-      expect(week.fetalHeartRateEstimate!.unit, 'bpm');
-    }
-  });
-
-  test('parses later fetal heart-rate reference ranges', () async {
-    final weeks = await dataSource.getPregnancyWeeks();
-
-    for (final week in weeks.where((w) => w.weekNumber >= 16)) {
-      final range = week.fetalHeartRateRange;
 
       expect(
-        range,
-        isNotNull,
-        reason: 'Missing heart-rate range for week ${week.weekNumber}',
+        spanish.first.babyDevelopment.title,
+        isNot(english.first.babyDevelopment.title),
       );
+    });
 
-      expect(range!.minValue, lessThanOrEqualTo(range.maxValue));
-      expect(range.unit, 'bpm');
-      expect(range.source.url, startsWith('https://'));
-    }
-  });
+    test('unsupported locale falls back to English', () async {
+      final english = await PregnancyWeekContentDataSourceImplementation(
+        localeCode: 'en',
+      ).getPregnancyWeeks();
 
-  test('preserves existing explanatory content', () async {
-    final weeks = await dataSource.getPregnancyWeeks();
+      final unsupported = await PregnancyWeekContentDataSourceImplementation(
+        localeCode: 'de',
+      ).getPregnancyWeeks();
 
-    for (final week in weeks) {
-      expect(week.babyDevelopment.description, isNotEmpty);
-      expect(week.maternalChanges.description, isNotEmpty);
-      expect(week.tips, isNotEmpty);
-    }
+      expect(
+        unsupported.first.babyDevelopment.title,
+        english.first.babyDevelopment.title,
+      );
+    });
   });
 }

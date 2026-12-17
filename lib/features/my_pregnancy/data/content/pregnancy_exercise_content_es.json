@@ -1,0 +1,672 @@
+[
+    {
+        "week": 1,
+        "trimester": 1,
+        "name": "Contracciones del suelo pélvico (ejercicios de Kegel)",
+        "duration": "5 a 10 minutos al día (3 series de 10 repeticiones)",
+        "description": "Siéntate o acuéstate cómodamente y aprieta y eleva suavemente los músculos que usarías para retener gases u orina. Mantén la contracción de 3 a 5 segundos sin contener la respiración y luego relájate por completo durante unos 5 segundos.",
+        "advantage": "Ayuda a fortalecer el suelo pélvico, lo que puede reducir el riesgo de pérdidas de orina después del parto.",
+        "sources": [
+            {
+                "name": "Pelvic floor muscle exercises - HSE",
+                "url": "https://www.hse.ie/pregnancy-birth/keeping-well/exercises/",
+                "publisher": "Health Service Executive (Ireland)"
+            },
+            {
+                "name": "A guide to pelvic floor exercises - Tommy's",
+                "url": "https://www.tommys.org/pregnancy-information/im-pregnant/exercise-in-pregnancy/pelvic-floor-exercises",
+                "publisher": "Tommy's"
+            }
+        ]
+    },
+    {
+        "week": 2,
+        "trimester": 1,
+        "name": "Paseo suave diario",
+        "duration": "20 minutos, 5 días a la semana",
+        "description": "Camina a un ritmo fácil y relajado sobre una superficie plana y uniforme, moviendo los brazos con naturalidad y manteniendo una postura erguida.",
+        "advantage": "Una forma suave de empezar a crear el hábito de una actividad regular.",
+        "sources": [
+            {
+                "name": "Exercise in pregnancy - NHS",
+                "url": "https://www.nhs.uk/pregnancy/keeping-well/exercise/",
+                "publisher": "NHS"
+            }
+        ]
+    },
+    {
+        "week": 3,
+        "trimester": 1,
+        "name": "Respiración diafragmática (respiración profunda con el vientre)",
+        "duration": "10 minutos al día",
+        "description": "Siéntate erguida con una mano en el pecho y otra en las costillas. Inspira por la nariz de modo que las costillas se expandan hacia fuera y luego espira lentamente con los labios fruncidos.",
+        "advantage": "Una forma tranquila y de poco esfuerzo para desacelerar y relajarte.",
+        "sources": [
+            {
+                "name": "Exercise in pregnancy - NHS",
+                "url": "https://www.nhs.uk/pregnancy/keeping-well/exercise/",
+                "publisher": "NHS"
+            }
+        ]
+    },
+    {
+        "week": 4,
+        "trimester": 1,
+        "name": "Caminata a paso ligero",
+        "duration": "30 minutos, 5 días a la semana (o tres caminatas de 10 minutos)",
+        "description": "Camina lo bastante rápido para aumentar ligeramente el ritmo cardíaco, pero pudiendo hablar con comodidad, aunque no cantar.",
+        "advantage": "Cuenta para los 150 minutos semanales de actividad moderada que recomienda el NHS.",
+        "sources": [
+            {
+                "name": "Exercise in pregnancy - NHS",
+                "url": "https://www.nhs.uk/pregnancy/keeping-well/exercise/",
+                "publisher": "NHS"
+            }
+        ]
+    },
+    {
+        "week": 5,
+        "trimester": 1,
+        "name": "Sentadillas con el peso del cuerpo",
+        "duration": "10 a 15 minutos, 2 días a la semana (2 series de 12 repeticiones)",
+        "description": "Colócate de pie con los pies separados a la anchura de los hombros, lleva las caderas hacia atrás como si te sentaras en una silla, baja solo hasta donde te resulte cómodo y luego empuja con los talones para ponerte de pie.",
+        "advantage": "Cuenta como actividad de fortalecimiento muscular, que el NHS recomienda dos veces por semana.",
+        "sources": [
+            {
+                "name": "Exercise in pregnancy - NHS",
+                "url": "https://www.nhs.uk/pregnancy/keeping-well/exercise/",
+                "publisher": "NHS"
+            }
+        ]
+    },
+    {
+        "week": 6,
+        "trimester": 1,
+        "name": "Paseos cortos por intervalos",
+        "duration": "15 minutos, dos veces al día",
+        "description": "Da dos paseos cortos y cómodos en los momentos del día en que te sientas menos cansada o con menos náuseas, y bebe agua antes y después.",
+        "advantage": "Te mantiene en movimiento en periodos cortos, adaptados a cómo te sientas.",
+        "sources": [
+            {
+                "name": "Exercise in pregnancy - NHS",
+                "url": "https://www.nhs.uk/pregnancy/keeping-well/exercise/",
+                "publisher": "NHS"
+            }
+        ]
+    },
+    {
+        "week": 7,
+        "trimester": 1,
+        "name": "Estiramientos de columna gato-vaca",
+        "duration": "10 minutos al día",
+        "description": "A cuatro apoyos, con las muñecas debajo de los hombros, inspira dejando que el vientre se relaje y elevando el pecho (vaca) y luego espira redondeando suavemente la espalda (gato).",
+        "advantage": "Un estiramiento suave que a muchas personas les resulta cómodo.",
+        "sources": [
+            {
+                "name": "Exercise in pregnancy - NHS",
+                "url": "https://www.nhs.uk/pregnancy/keeping-well/exercise/",
+                "publisher": "NHS"
+            }
+        ]
+    },
+    {
+        "week": 8,
+        "trimester": 1,
+        "name": "Bicicleta estática en posición erguida",
+        "duration": "25 minutos, 3 días a la semana",
+        "description": "Ajusta el asiento de modo que la rodilla quede ligeramente flexionada en la parte baja de cada pedalada, y pedalea con un esfuerzo moderado y constante.",
+        "advantage": "Una forma de bajo impacto de mejorar tu forma física, que cuenta para tu actividad moderada semanal.",
+        "sources": [
+            {
+                "name": "Exercise in pregnancy - NHS",
+                "url": "https://www.nhs.uk/pregnancy/keeping-well/exercise/",
+                "publisher": "NHS"
+            },
+            {
+                "name": "Keeping active during and after pregnancy - NHS Borders",
+                "url": "https://www.nhsborders.scot.nhs.uk/media/365948/Keeping-active-during-and-after-pregnancy.pdf",
+                "publisher": "NHS Borders"
+            }
+        ]
+    },
+    {
+        "week": 9,
+        "trimester": 1,
+        "name": "Natación suave a crol o con tabla",
+        "duration": "30 minutos, 3 días a la semana",
+        "description": "Nada largos lentos y fáciles a crol, o sujeta una tabla de natación de espuma con los brazos extendidos y bate suavemente las piernas, descansando en el borde siempre que lo necesites.",
+        "advantage": "El agua sostiene tu peso y puede aliviar la presión sobre los músculos y las articulaciones.",
+        "sources": [
+            {
+                "name": "Exercise in pregnancy - NHS",
+                "url": "https://www.nhs.uk/pregnancy/keeping-well/exercise/",
+                "publisher": "NHS"
+            },
+            {
+                "name": "Exercising in pregnancy - NHS Start for Life",
+                "url": "https://www.nhs.uk/start-for-life/pregnancy/exercising-in-pregnancy/",
+                "publisher": "NHS"
+            }
+        ]
+    },
+    {
+        "week": 10,
+        "trimester": 1,
+        "name": "Flexiones en la pared y press de hombros sentada",
+        "duration": "20 minutos, 2 días a la semana (2 series de 12 repeticiones de cada uno)",
+        "description": "Haz flexiones de pie con las manos apoyadas en una pared, a la anchura de los hombros, y luego eleva mancuernas ligeras por encima de la cabeza sentada con la espalda recta en una silla resistente. Usa pesos ligeros.",
+        "advantage": "Cuenta como actividad de fortalecimiento muscular para los brazos, el pecho y los hombros.",
+        "sources": [
+            {
+                "name": "Exercise in pregnancy - NHS",
+                "url": "https://www.nhs.uk/pregnancy/keeping-well/exercise/",
+                "publisher": "NHS"
+            }
+        ]
+    },
+    {
+        "week": 11,
+        "trimester": 1,
+        "name": "Yoga prenatal básico",
+        "duration": "30 minutos, 2 días a la semana",
+        "description": "Pasa con suavidad por posturas de pie como el guerrero II, el triángulo y la postura del niño, en una sala fresca y bien ventilada, y evita las torsiones profundas. Dile a tu profesor o profesora de yoga que estás embarazada.",
+        "advantage": "El yoga cuenta para tu actividad semanal y puede incluir estiramientos y fortalecimiento suaves.",
+        "sources": [
+            {
+                "name": "Exercise in pregnancy - NHS",
+                "url": "https://www.nhs.uk/pregnancy/keeping-well/exercise/",
+                "publisher": "NHS"
+            }
+        ]
+    },
+    {
+        "week": 12,
+        "trimester": 1,
+        "name": "Caminata a paso ligero al aire libre o en cinta",
+        "duration": "30 minutos, 5 días a la semana",
+        "description": "Camina a un ritmo ligero y constante por un camino llano o en una cinta sin inclinación, con los hombros relajados y el abdomen ligeramente activado.",
+        "advantage": "Cuenta para tus 150 minutos semanales de actividad moderada.",
+        "sources": [
+            {
+                "name": "Exercise in pregnancy - NHS",
+                "url": "https://www.nhs.uk/pregnancy/keeping-well/exercise/",
+                "publisher": "NHS"
+            }
+        ]
+    },
+    {
+        "week": 13,
+        "trimester": 1,
+        "name": "Ejercicio acuático (aquaeróbic)",
+        "duration": "30 minutos, 3 días a la semana",
+        "description": "Colócate en agua que te llegue al pecho y marcha, da pasos laterales y mueve los brazos barriendo el agua contra su resistencia. Una clase de ejercicio acuático para embarazadas con un instructor cualificado es una buena opción.",
+        "advantage": "El agua sostiene tu peso y las clases las dirigen instructores que conocen bien el embarazo.",
+        "sources": [
+            {
+                "name": "Exercise in pregnancy - NHS",
+                "url": "https://www.nhs.uk/pregnancy/keeping-well/exercise/",
+                "publisher": "NHS"
+            },
+            {
+                "name": "Exercising in pregnancy - NHS Start for Life",
+                "url": "https://www.nhs.uk/start-for-life/pregnancy/exercising-in-pregnancy/",
+                "publisher": "NHS"
+            }
+        ]
+    },
+    {
+        "week": 14,
+        "trimester": 2,
+        "name": "Bird-dog a cuatro apoyos",
+        "duration": "15 minutos, 2 días a la semana (2 series de 10 repeticiones por lado)",
+        "description": "Colócate a cuatro apoyos y extiende lentamente el brazo derecho hacia delante y la pierna izquierda hacia atrás, manteniendo las caderas niveladas; haz una breve pausa y cambia de lado.",
+        "advantage": "Cuenta como actividad de fortalecimiento muscular fácil de hacer sobre una esterilla.",
+        "sources": [
+            {
+                "name": "Exercise in pregnancy - NHS",
+                "url": "https://www.nhs.uk/pregnancy/keeping-well/exercise/",
+                "publisher": "NHS"
+            }
+        ]
+    },
+    {
+        "week": 15,
+        "trimester": 2,
+        "name": "Caminata suave en cinta con inclinación",
+        "duration": "30 minutos, 5 días a la semana",
+        "description": "Ajusta una cinta de correr a una inclinación baja del 2 al 4 % y camina a un ritmo constante que te permita conversar, sin agarrarte con fuerza a los pasamanos.",
+        "advantage": "Una forma constante de mantener tu actividad moderada semanal.",
+        "sources": [
+            {
+                "name": "Exercise in pregnancy - NHS",
+                "url": "https://www.nhs.uk/pregnancy/keeping-well/exercise/",
+                "publisher": "NHS"
+            }
+        ]
+    },
+    {
+        "week": 16,
+        "trimester": 2,
+        "name": "Elevaciones de pierna de lado y «almejas» (clamshells)",
+        "duration": "20 minutos, 2 días a la semana (2 series de 12 repeticiones por lado)",
+        "description": "Acuéstate de lado con las rodillas flexionadas. Para las «almejas» (clamshells), eleva la rodilla de arriba manteniendo los pies juntos; después estira la pierna de arriba y súbela y bájala con suavidad. A partir de las 16 semanas, aproximadamente, el NHS aconseja evitar los ejercicios que te mantengan tumbada boca arriba más de unos pocos minutos, por lo que las posturas de lado son una buena alternativa.",
+        "advantage": "Fortalece las caderas y las piernas sin tumbarte boca arriba.",
+        "sources": [
+            {
+                "name": "Exercise in pregnancy - NHS",
+                "url": "https://www.nhs.uk/pregnancy/keeping-well/exercise/",
+                "publisher": "NHS"
+            },
+            {
+                "name": "Exercising in pregnancy - NHS Start for Life",
+                "url": "https://www.nhs.uk/start-for-life/pregnancy/exercising-in-pregnancy/",
+                "publisher": "NHS"
+            }
+        ]
+    },
+    {
+        "week": 17,
+        "trimester": 2,
+        "name": "Pilates prenatal adaptado",
+        "duration": "30 minutos, 2 días a la semana",
+        "description": "Prueba inclinaciones suaves de la pelvis, círculos con la pierna tumbada de lado y torsiones de columna sentada, espirando mientras metes suavemente la parte baja del abdomen. Una clase prenatal con un instructor cualificado es lo ideal.",
+        "advantage": "Un fortalecimiento suave que cuenta como actividad de fortalecimiento muscular cuando se hace con regularidad.",
+        "sources": [
+            {
+                "name": "Exercise in pregnancy - NHS",
+                "url": "https://www.nhs.uk/pregnancy/keeping-well/exercise/",
+                "publisher": "NHS"
+            }
+        ]
+    },
+    {
+        "week": 18,
+        "trimester": 2,
+        "name": "Press inclinado con mancuernas en banco",
+        "duration": "20 minutos, 2 días a la semana (2 series de 12 repeticiones)",
+        "description": "Ajusta un banco a una inclinación de 30 a 45°, reclínate con los pies bien apoyados en el suelo y empuja mancuernas ligeras hacia arriba desde la altura del pecho. Usa pesos ligeros y evita tumbarte boca arriba.",
+        "advantage": "Cuenta como actividad de fortalecimiento muscular y evita la posición tumbada boca arriba.",
+        "sources": [
+            {
+                "name": "Exercise in pregnancy - NHS",
+                "url": "https://www.nhs.uk/pregnancy/keeping-well/exercise/",
+                "publisher": "NHS"
+            },
+            {
+                "name": "Exercising in pregnancy - NHS Start for Life",
+                "url": "https://www.nhs.uk/start-for-life/pregnancy/exercising-in-pregnancy/",
+                "publisher": "NHS"
+            }
+        ]
+    },
+    {
+        "week": 19,
+        "trimester": 2,
+        "name": "Bicicleta estática con manillar ajustado",
+        "duration": "30 minutos, 4 días a la semana",
+        "description": "Sube el manillar para mantenerte bastante erguida y dejar espacio a tu barriga, y pedalea con un esfuerzo constante que todavía te permita hablar.",
+        "advantage": "Una forma de bajo impacto de mantener tu forma física dejando espacio a tu barriga.",
+        "sources": [
+            {
+                "name": "Exercise in pregnancy - NHS",
+                "url": "https://www.nhs.uk/pregnancy/keeping-well/exercise/",
+                "publisher": "NHS"
+            },
+            {
+                "name": "Keeping active during and after pregnancy - NHS Borders",
+                "url": "https://www.nhsborders.scot.nhs.uk/media/365948/Keeping-active-during-and-after-pregnancy.pdf",
+                "publisher": "NHS Borders"
+            }
+        ]
+    },
+    {
+        "week": 20,
+        "trimester": 2,
+        "name": "Remo sentada con banda elástica",
+        "duration": "20 minutos, 2 días a la semana (2 series de 15 repeticiones)",
+        "description": "Siéntate erguida con las piernas extendidas o en una silla, pasa una banda elástica alrededor de un anclaje firme o de tus pies y tira de las asas hacia las costillas juntando suavemente los omóplatos.",
+        "advantage": "Cuenta como actividad de fortalecimiento muscular para la espalda y los hombros.",
+        "sources": [
+            {
+                "name": "Exercise in pregnancy - NHS",
+                "url": "https://www.nhs.uk/pregnancy/keeping-well/exercise/",
+                "publisher": "NHS"
+            }
+        ]
+    },
+    {
+        "week": 21,
+        "trimester": 2,
+        "name": "Caminar en el agua",
+        "duration": "35 minutos, 3 días a la semana",
+        "description": "Camina a buen ritmo por agua que te llegue entre la cintura y el pecho, en una piscina donde hagas pie con comodidad, con amplios movimientos de brazos y elevando las rodillas.",
+        "advantage": "El agua sostiene tu peso y puede aliviar la presión sobre los músculos y las articulaciones.",
+        "sources": [
+            {
+                "name": "Exercise in pregnancy - NHS",
+                "url": "https://www.nhs.uk/pregnancy/keeping-well/exercise/",
+                "publisher": "NHS"
+            },
+            {
+                "name": "Exercising in pregnancy - NHS Start for Life",
+                "url": "https://www.nhs.uk/start-for-life/pregnancy/exercising-in-pregnancy/",
+                "publisher": "NHS"
+            }
+        ]
+    },
+    {
+        "week": 22,
+        "trimester": 2,
+        "name": "Sentadillas sumo con piernas separadas",
+        "duration": "15 minutos, 2 días a la semana (2 series de 12 repeticiones)",
+        "description": "Colócate de pie con los pies más separados que la anchura de los hombros y las puntas hacia fuera unos 45 grados, baja las caderas en línea recta con el pecho elevado y vuelve a ponerte de pie.",
+        "advantage": "Cuenta como actividad de fortalecimiento muscular para las piernas.",
+        "sources": [
+            {
+                "name": "Exercise in pregnancy - NHS",
+                "url": "https://www.nhs.uk/pregnancy/keeping-well/exercise/",
+                "publisher": "NHS"
+            }
+        ]
+    },
+    {
+        "week": 23,
+        "trimester": 2,
+        "name": "Elevaciones de talones de pie con apoyo en la pared",
+        "duration": "10 minutos al día (3 series de 15 repeticiones)",
+        "description": "Colócate de frente a una pared con las yemas de los dedos apoyadas en ella para mantener el equilibrio, sube lentamente sobre las puntas de los pies, haz una pausa de 2 segundos y baja los talones.",
+        "advantage": "Un ejercicio suave para fortalecer la parte baja de las piernas.",
+        "sources": [
+            {
+                "name": "Exercise in pregnancy - NHS",
+                "url": "https://www.nhs.uk/pregnancy/keeping-well/exercise/",
+                "publisher": "NHS"
+            }
+        ]
+    },
+    {
+        "week": 24,
+        "trimester": 2,
+        "name": "Largos de natación tranquilos",
+        "duration": "30 minutos, 3 días a la semana",
+        "description": "Nada largos sin prisa, a crol o de costado, descansando en el borde siempre que necesites recuperar el aliento.",
+        "advantage": "El agua sostiene tu peso y puede aliviar la presión sobre los músculos y las articulaciones.",
+        "sources": [
+            {
+                "name": "Exercise in pregnancy - NHS",
+                "url": "https://www.nhs.uk/pregnancy/keeping-well/exercise/",
+                "publisher": "NHS"
+            },
+            {
+                "name": "Exercising in pregnancy - NHS Start for Life",
+                "url": "https://www.nhs.uk/start-for-life/pregnancy/exercising-in-pregnancy/",
+                "publisher": "NHS"
+            }
+        ]
+    },
+    {
+        "week": 25,
+        "trimester": 2,
+        "name": "Sentadillas con apoyo en una silla",
+        "duration": "20 minutos, 2 días a la semana (2 series de 12 repeticiones)",
+        "description": "Colócate de pie delante de una silla resistente, baja las caderas hasta rozar el asiento y vuelve a ponerte de pie, usando la silla o una pared para mantener el equilibrio si lo necesitas.",
+        "advantage": "Cuenta como actividad de fortalecimiento muscular, con una silla como apoyo.",
+        "sources": [
+            {
+                "name": "Exercise in pregnancy - NHS",
+                "url": "https://www.nhs.uk/pregnancy/keeping-well/exercise/",
+                "publisher": "NHS"
+            }
+        ]
+    },
+    {
+        "week": 26,
+        "trimester": 2,
+        "name": "Inclinaciones de pelvis de pie o a cuatro apoyos",
+        "duration": "15 minutos al día",
+        "description": "A cuatro apoyos, o de pie con las rodillas ligeramente flexionadas, espira mientras metes suavemente el coxis hacia dentro y luego inspira para volver a la posición neutra.",
+        "advantage": "Un movimiento suave que a muchas personas les resulta agradable para la espalda.",
+        "sources": [
+            {
+                "name": "Exercise in pregnancy - 111 Wales (NHS Wales)",
+                "url": "https://111.wales.nhs.uk/livewell/pregnancy/exercise",
+                "publisher": "NHS Wales"
+            },
+            {
+                "name": "Exercise in pregnancy - NHS",
+                "url": "https://www.nhs.uk/pregnancy/keeping-well/exercise/",
+                "publisher": "NHS"
+            }
+        ]
+    },
+    {
+        "week": 27,
+        "trimester": 2,
+        "name": "Caminata a paso ligero a ritmo moderado",
+        "duration": "30 minutos, 5 días a la semana",
+        "description": "Camina con calzado amortiguado que sujete bien el pie, a un ritmo constante que te resulte moderadamente exigente pero que te permita hablar.",
+        "advantage": "Cuenta para tu actividad moderada semanal.",
+        "sources": [
+            {
+                "name": "Exercise in pregnancy - NHS",
+                "url": "https://www.nhs.uk/pregnancy/keeping-well/exercise/",
+                "publisher": "NHS"
+            }
+        ]
+    },
+    {
+        "week": 28,
+        "trimester": 3,
+        "name": "Bicicleta estática reclinada",
+        "duration": "25 minutos, 3 días a la semana",
+        "description": "Siéntate en una bicicleta reclinada con respaldo completo, ajusta los pedales para que las rodillas queden ligeramente flexionadas y pedalea con suavidad.",
+        "advantage": "Una forma de bajo impacto de mantener tu forma física con la espalda bien apoyada.",
+        "sources": [
+            {
+                "name": "Exercise in pregnancy - NHS",
+                "url": "https://www.nhs.uk/pregnancy/keeping-well/exercise/",
+                "publisher": "NHS"
+            },
+            {
+                "name": "Keeping active during and after pregnancy - NHS Borders",
+                "url": "https://www.nhsborders.scot.nhs.uk/media/365948/Keeping-active-during-and-after-pregnancy.pdf",
+                "publisher": "NHS Borders"
+            }
+        ]
+    },
+    {
+        "week": 29,
+        "trimester": 3,
+        "name": "Ángeles en la pared y aperturas de pecho",
+        "duration": "15 minutos al día (2 series de 10 repeticiones)",
+        "description": "Colócate de pie con la espalda, las caderas y la cabeza contra una pared, levanta los brazos formando una W y luego deslízalos lentamente hacia arriba hasta formar una Y, sin arquear la espalda.",
+        "advantage": "Una forma suave de mover los hombros y el pecho y de mantenerte erguida.",
+        "sources": [
+            {
+                "name": "Exercise in pregnancy - NHS",
+                "url": "https://www.nhs.uk/pregnancy/keeping-well/exercise/",
+                "publisher": "NHS"
+            }
+        ]
+    },
+    {
+        "week": 30,
+        "trimester": 3,
+        "name": "Caminata de pasos cortos y bajo impacto",
+        "duration": "25 minutos, 5 días a la semana",
+        "description": "Camina por un terreno llano dando pasos algo más cortos de lo habitual y manteniendo la pelvis nivelada. Si notas dolor en la pelvis, coméntaselo a tu matrona.",
+        "advantage": "Te permite caminar a un ritmo cómodo y controlado.",
+        "sources": [
+            {
+                "name": "Exercise in pregnancy - NHS",
+                "url": "https://www.nhs.uk/pregnancy/keeping-well/exercise/",
+                "publisher": "NHS"
+            }
+        ]
+    },
+    {
+        "week": 31,
+        "trimester": 3,
+        "name": "Flotación suave en la piscina",
+        "duration": "30 minutos, 3 días a la semana",
+        "description": "En una piscina donde hagas pie, coloca un churro de piscina bajo los brazos y flota moviendo suavemente las piernas. Hazlo durante poco tiempo y sin esfuerzo, y ten a alguien cerca.",
+        "advantage": "El agua sostiene tu peso, algo que a muchas personas les resulta relajante.",
+        "sources": [
+            {
+                "name": "Exercise in pregnancy - NHS",
+                "url": "https://www.nhs.uk/pregnancy/keeping-well/exercise/",
+                "publisher": "NHS"
+            },
+            {
+                "name": "Exercising in pregnancy - NHS Start for Life",
+                "url": "https://www.nhs.uk/start-for-life/pregnancy/exercising-in-pregnancy/",
+                "publisher": "NHS"
+            }
+        ]
+    },
+    {
+        "week": 32,
+        "trimester": 3,
+        "name": "Curl de bíceps sentada y separaciones con banda elástica",
+        "duration": "20 minutos, 2 días a la semana (2 series de 12 repeticiones)",
+        "description": "Siéntate erguida en un banco o en una pelota de estabilidad, flexiona mancuernas ligeras hacia los hombros y luego separa una banda elástica ligera a la altura del pecho.",
+        "advantage": "Cuenta como actividad de fortalecimiento muscular para los brazos y la parte alta de la espalda.",
+        "sources": [
+            {
+                "name": "Exercise in pregnancy - NHS",
+                "url": "https://www.nhs.uk/pregnancy/keeping-well/exercise/",
+                "publisher": "NHS"
+            }
+        ]
+    },
+    {
+        "week": 33,
+        "trimester": 3,
+        "name": "Aperturas de cadera de lado y estiramientos con almohada",
+        "duration": "20 minutos al día",
+        "description": "Acuéstate de lado (a muchas personas les resulta cómodo el lado izquierdo) con una almohada entre las rodillas. Extiende suavemente la pierna de arriba hacia delante sobre un cojín alargado y mantén cada estiramiento unos 30 segundos por lado.",
+        "advantage": "Un estiramiento suave y apoyado para las caderas.",
+        "sources": [
+            {
+                "name": "Exercise in pregnancy - NHS",
+                "url": "https://www.nhs.uk/pregnancy/keeping-well/exercise/",
+                "publisher": "NHS"
+            },
+            {
+                "name": "Exercising in pregnancy - NHS Start for Life",
+                "url": "https://www.nhs.uk/start-for-life/pregnancy/exercising-in-pregnancy/",
+                "publisher": "NHS"
+            }
+        ]
+    },
+    {
+        "week": 34,
+        "trimester": 3,
+        "name": "Relajación del suelo pélvico y contracciones lentas sostenidas (Kegel)",
+        "duration": "10 minutos al día (2 series de 8 repeticiones)",
+        "description": "Inspira dejando que el suelo pélvico se relaje y luego elévalo suavemente durante unos 3 segundos mientras espiras, dedicando aproximadamente el doble de tiempo a relajar que a contraer.",
+        "advantage": "Ejercita tanto la contracción como la relajación completa del suelo pélvico.",
+        "sources": [
+            {
+                "name": "Pelvic floor muscle exercises - HSE",
+                "url": "https://www.hse.ie/pregnancy-birth/keeping-well/exercises/",
+                "publisher": "Health Service Executive (Ireland)"
+            },
+            {
+                "name": "A guide to pelvic floor exercises - Tommy's",
+                "url": "https://www.tommys.org/pregnancy-information/im-pregnant/exercise-in-pregnancy/pelvic-floor-exercises",
+                "publisher": "Tommy's"
+            }
+        ]
+    },
+    {
+        "week": 35,
+        "trimester": 3,
+        "name": "Círculos de pelvis sentada en una pelota de parto",
+        "duration": "15 minutos al día",
+        "description": "Siéntate en el centro de una pelota de ejercicio antiexplosión con los pies bien separados en el suelo y haz rodar lentamente las caderas en círculos en ambos sentidos. Ten una pared o una silla resistente al alcance de la mano.",
+        "advantage": "Una forma suave de mantener las caderas en movimiento.",
+        "sources": [
+            {
+                "name": "Exercise in pregnancy - NHS",
+                "url": "https://www.nhs.uk/pregnancy/keeping-well/exercise/",
+                "publisher": "NHS"
+            }
+        ]
+    },
+    {
+        "week": 36,
+        "trimester": 3,
+        "name": "Paseo suave por superficie llana",
+        "duration": "20 minutos, 5 días a la semana",
+        "description": "Camina a un ritmo relajado por caminos lisos y uniformes, preferiblemente en las horas más frescas del día, y detente a descansar siempre que lo necesites.",
+        "advantage": "Te mantiene suavemente activa mientras te sientas bien y cómoda.",
+        "sources": [
+            {
+                "name": "Exercise in pregnancy - NHS",
+                "url": "https://www.nhs.uk/pregnancy/keeping-well/exercise/",
+                "publisher": "NHS"
+            }
+        ]
+    },
+    {
+        "week": 37,
+        "trimester": 3,
+        "name": "Balanceos de cadera en forma de ocho en una pelota de parto",
+        "duration": "15 minutos al día",
+        "description": "Siéntate erguida en una pelota de parto con las manos sobre los muslos y dibuja con la pelvis un ocho fluido mientras respiras despacio. Ten una pared o una silla resistente al alcance de la mano.",
+        "advantage": "Una forma suave de mantener las caderas en movimiento mientras respiras despacio.",
+        "sources": [
+            {
+                "name": "Exercise in pregnancy - NHS",
+                "url": "https://www.nhs.uk/pregnancy/keeping-well/exercise/",
+                "publisher": "NHS"
+            }
+        ]
+    },
+    {
+        "week": 38,
+        "trimester": 3,
+        "name": "Sentadillas profundas con apoyo (Malasana)",
+        "duration": "5 a 10 minutos al día (mantén de 30 a 45 segundos cada vez)",
+        "description": "Colócate de pie con los pies bien separados y las puntas hacia fuera, y baja a una sentadilla apoyándote en bloques de yoga apilados o sujetándote a una silla resistente. Permanece solo el tiempo que te resulte cómodo y omite este ejercicio si te causa dolor, mareo o sensación de presión.",
+        "advantage": "Una postura en cuclillas con apoyo en la que puedes entrar y salir a tu propio ritmo.",
+        "sources": [
+            {
+                "name": "Exercise in pregnancy - NHS",
+                "url": "https://www.nhs.uk/pregnancy/keeping-well/exercise/",
+                "publisher": "NHS"
+            }
+        ]
+    },
+    {
+        "week": 39,
+        "trimester": 3,
+        "name": "Descansos inclinada hacia delante sobre una pelota de parto con respiración del parto",
+        "duration": "15 minutos al día",
+        "description": "Arrodíllate sobre una esterilla blanda y apoya el pecho y los brazos sobre una pelota de parto, meciéndote suavemente y respirando despacio, con espiraciones largas y tranquilas.",
+        "advantage": "Una postura cómoda y con apoyo para practicar la respiración lenta.",
+        "sources": [
+            {
+                "name": "Exercise in pregnancy - NHS",
+                "url": "https://www.nhs.uk/pregnancy/keeping-well/exercise/",
+                "publisher": "NHS"
+            }
+        ]
+    },
+    {
+        "week": 40,
+        "trimester": 3,
+        "name": "Paseos tranquilos y estiramientos de mariposa sentada",
+        "duration": "15 minutos al día",
+        "description": "Da un paseo tranquilo de 10 minutos y luego siéntate erguida con las plantas de los pies juntas y las rodillas cayendo suavemente hacia fuera durante unos 5 minutos.",
+        "advantage": "Una forma tranquila de relajarte y mantenerte suavemente activa.",
+        "sources": [
+            {
+                "name": "Exercise in pregnancy - NHS",
+                "url": "https://www.nhs.uk/pregnancy/keeping-well/exercise/",
+                "publisher": "NHS"
+            }
+        ]
+    }
+]
