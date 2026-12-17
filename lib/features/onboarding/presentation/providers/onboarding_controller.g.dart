@@ -34,7 +34,7 @@ final class OnboardingControllerProvider
 }
 
 String _$onboardingControllerHash() =>
-    r'43cd1c7f10415f273d8d342c5c0b882d0f3ab7d7';
+    r'3bfc0a5f033fb4b4d1462bd19b12687561962e54';
 
 abstract class _$OnboardingController extends $AsyncNotifier<OnboardingState> {
   FutureOr<OnboardingState> build();

@@ -57,24 +57,20 @@ final class UserProfileRepositoryProvider
 String _$userProfileRepositoryHash() =>
     r'35aa273fe207e4a228b3e7b3e2634cae8bf92423';
 
-/// Restores the cloud profile or migrates the existing local profile.
+/// Restores the cloud profile and repairs missing fields using
+/// the saved onboarding information.
 ///
-/// Priority:
-/// 1. Existing Supabase profile.
-/// 2. Locally edited profile name.
-/// 3. Saved onboarding name.
-/// 4. Google/Auth name as a fallback.
+/// Existing profile values are preserved.
+/// Missing profile values are filled from onboarding.
 
 @ProviderFor(userProfile)
 final userProfileProvider = UserProfileFamily._();
 
-/// Restores the cloud profile or migrates the existing local profile.
+/// Restores the cloud profile and repairs missing fields using
+/// the saved onboarding information.
 ///
-/// Priority:
-/// 1. Existing Supabase profile.
-/// 2. Locally edited profile name.
-/// 3. Saved onboarding name.
-/// 4. Google/Auth name as a fallback.
+/// Existing profile values are preserved.
+/// Missing profile values are filled from onboarding.
 
 final class UserProfileProvider
     extends
@@ -84,13 +80,11 @@ final class UserProfileProvider
           Stream<UserProfile?>
         >
     with $FutureModifier<UserProfile?>, $StreamProvider<UserProfile?> {
-  /// Restores the cloud profile or migrates the existing local profile.
+  /// Restores the cloud profile and repairs missing fields using
+  /// the saved onboarding information.
   ///
-  /// Priority:
-  /// 1. Existing Supabase profile.
-  /// 2. Locally edited profile name.
-  /// 3. Saved onboarding name.
-  /// 4. Google/Auth name as a fallback.
+  /// Existing profile values are preserved.
+  /// Missing profile values are filled from onboarding.
   UserProfileProvider._({
     required UserProfileFamily super.from,
     required String super.argument,
@@ -135,15 +129,13 @@ final class UserProfileProvider
   }
 }
 
-String _$userProfileHash() => r'c25e18a1328639413246851021c17513cb6b0227';
+String _$userProfileHash() => r'5cd22a4bfa36764e2a4eeb646484c5b67b8a10c8';
 
-/// Restores the cloud profile or migrates the existing local profile.
+/// Restores the cloud profile and repairs missing fields using
+/// the saved onboarding information.
 ///
-/// Priority:
-/// 1. Existing Supabase profile.
-/// 2. Locally edited profile name.
-/// 3. Saved onboarding name.
-/// 4. Google/Auth name as a fallback.
+/// Existing profile values are preserved.
+/// Missing profile values are filled from onboarding.
 
 final class UserProfileFamily extends $Family
     with $FunctionalFamilyOverride<Stream<UserProfile?>, String> {
@@ -156,13 +148,11 @@ final class UserProfileFamily extends $Family
         isAutoDispose: true,
       );
 
-  /// Restores the cloud profile or migrates the existing local profile.
+  /// Restores the cloud profile and repairs missing fields using
+  /// the saved onboarding information.
   ///
-  /// Priority:
-  /// 1. Existing Supabase profile.
-  /// 2. Locally edited profile name.
-  /// 3. Saved onboarding name.
-  /// 4. Google/Auth name as a fallback.
+  /// Existing profile values are preserved.
+  /// Missing profile values are filled from onboarding.
 
   UserProfileProvider call(String userId) =>
       UserProfileProvider._(argument: userId, from: this);
