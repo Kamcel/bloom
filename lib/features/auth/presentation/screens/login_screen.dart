@@ -6,7 +6,6 @@ import 'package:bloom/features/auth/data/models/auth_state.dart';
 import 'package:bloom/features/auth/presentation/providers/auth_controller.dart';
 import 'package:bloom/features/auth/presentation/widgets/auth_textfield.dart';
 import 'package:bloom/features/auth/presentation/widgets/logo_and_tagline.dart';
-import 'package:bloom/features/onboarding/presentation/providers/onboarding_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -110,16 +109,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     context.go(Routes.signUpScreen);
   }
 
-  Future<void> _handleAuthenticated() async {
-    final completed = await ref
-        .read(onboardingRepositoryProvider)
-        .isOnboardingCompleted();
-
-    if (!mounted) return;
-
-    context.go(completed ? Routes.homeScreen : Routes.onboardingScreen);
-  }
-
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
@@ -129,7 +118,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       next.maybeWhen(
         authenticated: (user) {
           if (!mounted) return;
-          _handleAuthenticated();
+          context.go(Routes.splash);
         },
         emailVerificationPending: (message) {
           ScaffoldMessenger.of(context)
@@ -169,9 +158,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   tagline:
                       'Welcome back, let us take it one gentle step at a time',
                 ),
-
                 const SizedBox(height: AppSpacing.breathing),
-
                 Form(
                   key: _formKey,
                   child: Column(
@@ -200,9 +187,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                           focusedErrorBorder: _border(colors.error),
                         ),
                       ),
-
                       Gap.vMin,
-
                       AuthTextfield(
                         controller: _passwordController,
                         validator: _validatePassword,
@@ -240,7 +225,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     ],
                   ),
                 ),
-
                 Align(
                   alignment: Alignment.centerRight,
                   child: TextButton(
@@ -254,18 +238,14 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     ),
                   ),
                 ),
-
                 Gap.vMin,
-
                 AppButton(
                   label: 'Log In',
                   isLoading: isLoading,
                   isEnabled: !isLoading,
                   onPressed: _onLoginPressed,
                 ),
-
                 Gap.vMin,
-
                 SizedBox(
                   width: double.infinity,
                   height: AppSize.buttonLarge,

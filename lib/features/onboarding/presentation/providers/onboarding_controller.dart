@@ -6,6 +6,7 @@ import 'package:bloom/core/utils/edd_calculator.dart';
 import 'package:bloom/features/onboarding/data/models/onboarding_data.dart';
 import 'package:bloom/features/onboarding/presentation/providers/onboarding_provider.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 part 'onboarding_controller.g.dart';
 
@@ -41,8 +42,17 @@ class OnboardingController extends _$OnboardingController {
       );
     }
 
+    // No saved onboarding progress: retrieve the name
+    // saved during account creation in Supabase Auth metadata.
+    final userMetadata =
+        Supabase.instance.client.auth.currentUser?.userMetadata;
+    final rawName = userMetadata?['name'];
+    final name = rawName is String && rawName.trim().isNotEmpty
+        ? rawName.trim()
+        : null;
+
     return (
-      data: const OnboardingData(),
+      data: OnboardingData(name: name),
       currentStep: 0,
       isSaving: false,
       isSubmitting: false,

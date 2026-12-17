@@ -117,9 +117,11 @@ GoRouter createRouter({String? initialLocation}) {
         return isAuthenticated ? null : Routes.loginScreen;
       }
 
-      // Authenticated users should not revisit login/signup screens.
+      // Authenticated users should pass through SplashScreen.
+      // SplashScreen checks onboarding and restores pregnancy data
+      // before deciding whether to open onboarding or Home.
       if (isAuthenticated && _publicRoutes.contains(location)) {
-        return Routes.homeScreen;
+        return Routes.splash;
       }
 
       // Every other non-public route requires a verified session.
