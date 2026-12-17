@@ -1,4 +1,5 @@
 import 'package:bloom/core/theme/app_dimension.dart';
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 class CalmSessionControls extends StatelessWidget {
@@ -19,11 +20,13 @@ class CalmSessionControls extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     return Row(
       children: [
         OutlinedButton(
           onPressed: isFirst || isBusy ? null : onPrevious,
-          child: const Text('Previous'),
+          child: Text(l10n.calmPrevious),
         ),
         const SizedBox(width: AppSpacing.tight),
         Expanded(
@@ -35,7 +38,7 @@ class CalmSessionControls extends StatelessWidget {
                     width: 20,
                     child: CircularProgressIndicator(strokeWidth: 2),
                   )
-                : Text(isLast ? 'Finish' : 'Next'),
+                : Text(isLast ? l10n.calmFinish : l10n.calmNext),
           ),
         ),
       ],

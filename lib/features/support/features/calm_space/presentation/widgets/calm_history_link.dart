@@ -1,5 +1,6 @@
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 class CalmHistoryLink extends StatelessWidget {
@@ -9,6 +10,8 @@ class CalmHistoryLink extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     return Material(
       color: Colors.transparent,
       borderRadius: AppRadius.cardAll,
@@ -16,10 +19,7 @@ class CalmHistoryLink extends StatelessWidget {
         borderRadius: AppRadius.cardAll,
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.standard,
-            vertical: AppSpacing.standard,
-          ),
+          padding: const EdgeInsets.all(AppSpacing.standard),
           child: Row(
             children: [
               Icon(Icons.history_rounded, color: context.colors.primary),
@@ -28,9 +28,9 @@ class CalmHistoryLink extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('My sessions', style: context.text.titleSmall),
+                    Text(l10n.calmHistoryTitle, style: context.text.titleSmall),
                     Text(
-                      'A private record of the moments you’ve taken',
+                      l10n.calmHistorySubtitle,
                       style: context.text.bodySmall?.copyWith(
                         color: context.colors.textSecondary,
                       ),

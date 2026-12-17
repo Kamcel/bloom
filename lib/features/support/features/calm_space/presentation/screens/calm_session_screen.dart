@@ -4,18 +4,17 @@ import 'package:bloom/features/support/features/calm_space/data/models/calm_prac
 import 'package:bloom/features/support/features/calm_space/data/models/calm_session.dart';
 import 'package:bloom/features/support/features/calm_space/presentation/controllers/calm_session_controller.dart';
 import 'package:bloom/features/support/features/calm_space/presentation/screens/calm_session_complete_screen.dart';
+import 'package:bloom/features/support/features/calm_space/presentation/utils/calm_practice_presentation.dart';
 import 'package:bloom/features/support/features/calm_space/presentation/widgets/breathing_orb.dart';
 import 'package:bloom/features/support/features/calm_space/presentation/widgets/calm_navigation.dart';
 import 'package:bloom/features/support/features/calm_space/presentation/widgets/calm_session_controls.dart';
 import 'package:bloom/features/support/features/calm_space/presentation/widgets/calm_session_progress.dart';
 import 'package:bloom/features/support/features/calm_space/presentation/widgets/calm_step_card.dart';
-
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
 
-/// One guided session, a step at a time. Quiet by design: no timers or scores.
-/// Leaving asks first, and nothing is saved unless you reach "Finish".
 class CalmSessionScreen extends ConsumerStatefulWidget {
   const CalmSessionScreen({super.key, required this.practice});
 
@@ -44,7 +43,6 @@ class _CalmSessionScreenState extends ConsumerState<CalmSessionScreen> {
   Future<void> _finish() async {
     setState(() => _saving = true);
 
-    // The repository needs the end to be after the start.
     final now = DateTime.now();
     final completedAt = now.isAfter(_startedAt)
         ? now
@@ -63,13 +61,11 @@ class _CalmSessionScreenState extends ConsumerState<CalmSessionScreen> {
 
     if (!mounted) return;
 
-    // The controller keeps errors in its state rather than throwing.
+    final l10n = AppLocalizations.of(context)!;
+
     if (ref.read(calmSessionControllerProvider).hasError) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Your session couldn’t be saved to your history.'),
-        ),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(l10n.calmSaveSessionError)));
     }
 
     Navigator.of(context).pushReplacement(
@@ -83,32 +79,35 @@ class _CalmSessionScreenState extends ConsumerState<CalmSessionScreen> {
   }
 
   Future<void> _confirmExit() async {
+    final l10n = AppLocalizations.of(context)!;
+
     final leave = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('End this session?'),
-        content: const Text(
-          'That’s okay. You can come back whenever you like.',
-        ),
+        title: Text(l10n.calmEndSessionTitle),
+        content: Text(l10n.calmEndSessionMessage),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(false),
-            child: const Text('Keep going'),
+            child: Text(l10n.calmKeepGoing),
           ),
           TextButton(
             onPressed: () => Navigator.of(context).pop(true),
-            child: const Text('End session'),
+            child: Text(l10n.calmEndSessionAction),
           ),
         ],
       ),
     );
 
-    if (leave == true && mounted) closeCalmFlow(context);
+    if (leave == true && mounted) {
+      closeCalmFlow(context);
+    }
   }
 
   @override
   Widget build(BuildContext context) {
-    // Keeps the auto-dispose controller alive while the session is saved.
+    final l10n = AppLocalizations.of(context)!;
+
     ref.watch(calmSessionControllerProvider);
 
     final step = _steps[_index];
@@ -123,11 +122,11 @@ class _CalmSessionScreenState extends ConsumerState<CalmSessionScreen> {
         appBar: AppBar(
           automaticallyImplyLeading: false,
           leading: IconButton(
-            tooltip: 'End session',
+            tooltip: l10n.calmEndSession,
             onPressed: _saving ? null : _confirmExit,
             icon: const Icon(Icons.close_rounded),
           ),
-          title: Text(widget.practice.title),
+          title: Text(widget.practice.id.localizedTitle(context)),
         ),
         body: SafeArea(
           child: Padding(
@@ -162,7 +161,7 @@ class _CalmSessionScreenState extends ConsumerState<CalmSessionScreen> {
                 ),
                 const SizedBox(height: AppSpacing.standard),
                 Text(
-                  'Take your time. There’s no rush.',
+                  l10n.calmNoRush,
                   style: context.text.bodySmall?.copyWith(
                     color: context.colors.textSecondary,
                   ),

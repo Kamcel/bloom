@@ -296,5 +296,101 @@
   "journalAssessment": "Évaluation",
   "journalMoodNote": "Note d’humeur",
   "journalPersonalReflection": "Réflexion personnelle",
-  "journalSavedSupport": "Soutien enregistré"
+  "journalSavedSupport": "Soutien enregistré",
+  "calmGreetingMorning": "Bonjour",
+  "calmGreetingAfternoon": "Bon après-midi",
+  "calmGreetingEvening": "Bonsoir",
+  "calmTakeMomentTitle": "Prenez un instant pour vous.",
+  "calmTakeMomentMessage": "Vous n’avez pas besoin de tout résoudre maintenant. Avançons doucement, une étape à la fois.",
+  "calmFeaturedEyebrow": "UN DOUX POINT DE DÉPART",
+  "calmMoreWays": "D’autres façons de vous apaiser",
+  "calmHistoryTitle": "Mes séances",
+  "calmHistorySubtitle": "Un historique privé des moments que vous vous êtes accordés",
+  "calmDisclaimer": "Ces exercices favorisent la détente. Ils ne traitent aucune affection. Si votre santé vous préoccupe, parlez-en à votre sage-femme ou à votre médecin.",
+  "calmBegin": "Commencer",
+  "calmBeginPractice": "Commencer · {details}",
+  "@calmBeginPractice": {
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "calmBeforeYouBegin": "Avant de commencer",
+  "calmWhatYouWillDo": "Ce que vous allez faire",
+  "calmNoRush": "Prenez votre temps. Rien ne presse.",
+  "calmCanStopAnytime": "Vous pouvez vous arrêter à tout moment. Il n’y a ni minuteur ni bonne façon de faire.",
+  "calmPrevious": "Précédent",
+  "calmNext": "Suivant",
+  "calmFinish": "Terminer",
+  "calmStepProgress": "Étape {current} sur {total}",
+  "@calmStepProgress": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "calmBreatheIn": "Inspirez",
+  "calmBreatheOut": "Expirez",
+  "calmBreathePrompt": "Inspirez doucement, expirez lentement",
+  "calmEndSession": "Terminer la séance",
+  "calmEndSessionTitle": "Terminer cette séance ?",
+  "calmEndSessionMessage": "Ce n’est pas grave. Vous pourrez revenir quand vous le souhaitez.",
+  "calmKeepGoing": "Continuer",
+  "calmEndSessionAction": "Terminer la séance",
+  "calmSaveSessionError": "Votre séance n’a pas pu être enregistrée dans votre historique.",
+  "calmCompleteTitle": "Bravo de vous être accordé ce moment.",
+  "calmTryAnother": "Essayer un autre exercice",
+  "calmViewSessions": "Voir mes séances",
+  "calmHistoryPrivate": "Cet historique est privé. Pas de score, simplement un souvenir.",
+  "calmHistoryEmptyTitle": "Aucune séance pour le moment",
+  "calmHistoryEmptyMessage": "Quand vous le souhaitez, l’Espace de calme est là. Rien ne presse.",
+  "calmHistoryLoading": "Chargement de vos séances",
+  "calmHistoryLoadError": "Impossible de charger vos séances.",
+  "calmHistoryDeleteTitle": "Supprimer cette séance ?",
+  "calmHistoryDeleteMessage": "Elle sera supprimée de votre historique.",
+  "calmHistoryRemove": "Supprimer",
+  "calmHistoryDeleteError": "Impossible de supprimer cette séance.",
+  "calmMenuMore": "Plus",
+  "calmDelete": "Supprimer",
+  "calmPracticeFallback": "Exercice de détente",
+  "calmSpacePreparingTitle": "L’Espace de calme est en préparation",
+  "calmSpacePreparingMessage": "Revenez bientôt.",
+  "calmSessionLengthUnderMinute": "Moins d’une minute",
+  "calmSessionLengthMinutes": "{count} min",
+  "@calmSessionLengthMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "calmStepCountOne": "1 étape",
+  "calmStepCountOther": "{count} étapes",
+  "@calmStepCountOther": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "calmPracticeBreathingTitle": "Respiration abdominale",
+  "calmPracticeBreathingTagline": "Une respiration lente et régulière",
+  "calmPracticeBreathingDescription": "Prenez quelques minutes pour respirer lentement et doucement. Suivez le cercle à votre rythme.",
+  "calmPracticeBodyScanTitle": "Balayage corporel",
+  "calmPracticeBodyScanTagline": "Détendre le corps de la tête aux pieds",
+  "calmPracticeBodyScanDescription": "Détendez votre corps progressivement, de la tête jusqu’aux pieds.",
+  "calmPracticeSelfCompassionTitle": "Un moment de douceur",
+  "calmPracticeSelfCompassionTagline": "Une réflexion douce et apaisante",
+  "calmPracticeSelfCompassionDescription": "Une courte réflexion paisible lorsque tout semble difficile ou incertain.",
+  "calmPracticeYogaNidraTitle": "Repos profond guidé",
+  "calmPracticeYogaNidraTagline": "Un repos profond accompagné",
+  "calmPracticeYogaNidraDescription": "Un moment de repos guidé plus long, inspiré du yoga nidra, pour vous aider à lâcher prise.",
+  "calmPracticeMuscleRelaxationTitle": "Contracter et relâcher",
+  "calmPracticeMuscleRelaxationTagline": "Relâcher les tensions progressivement",
+  "calmPracticeMuscleRelaxationDescription": "Contractez doucement un groupe musculaire, puis relâchez-le pour ressentir la différence."
 }

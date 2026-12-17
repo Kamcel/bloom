@@ -813,4 +813,223 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get journalSavedSupport => 'Apoyo guardado';
+
+  @override
+  String get calmGreetingMorning => 'Buenos días';
+
+  @override
+  String get calmGreetingAfternoon => 'Buenas tardes';
+
+  @override
+  String get calmGreetingEvening => 'Buenas tardes';
+
+  @override
+  String get calmTakeMomentTitle => 'Tómate un momento para ti.';
+
+  @override
+  String get calmTakeMomentMessage =>
+      'No tienes que resolverlo todo ahora mismo. Vamos paso a paso, con calma.';
+
+  @override
+  String get calmFeaturedEyebrow => 'UN BUEN LUGAR PARA EMPEZAR';
+
+  @override
+  String get calmMoreWays => 'Más formas de encontrar calma';
+
+  @override
+  String get calmHistoryTitle => 'Mis sesiones';
+
+  @override
+  String get calmHistorySubtitle =>
+      'Un registro privado de los momentos que te has dedicado';
+
+  @override
+  String get calmDisclaimer =>
+      'Estos ejercicios son para relajarte. No son un tratamiento médico. Si algo te preocupa sobre tu salud, habla con tu matrona o médico.';
+
+  @override
+  String get calmBegin => 'Comenzar';
+
+  @override
+  String calmBeginPractice(String details) {
+    return 'Comenzar · $details';
+  }
+
+  @override
+  String get calmBeforeYouBegin => 'Antes de empezar';
+
+  @override
+  String get calmWhatYouWillDo => 'Lo que harás';
+
+  @override
+  String get calmNoRush => 'Tómate tu tiempo. No hay prisa.';
+
+  @override
+  String get calmCanStopAnytime =>
+      'Puedes parar cuando quieras. No hay temporizador ni una forma correcta de hacerlo.';
+
+  @override
+  String get calmPrevious => 'Anterior';
+
+  @override
+  String get calmNext => 'Siguiente';
+
+  @override
+  String get calmFinish => 'Finalizar';
+
+  @override
+  String calmStepProgress(int current, int total) {
+    return 'Paso $current de $total';
+  }
+
+  @override
+  String get calmBreatheIn => 'Inhala';
+
+  @override
+  String get calmBreatheOut => 'Exhala';
+
+  @override
+  String get calmBreathePrompt => 'Inhala suavemente y exhala despacio';
+
+  @override
+  String get calmEndSession => 'Terminar sesión';
+
+  @override
+  String get calmEndSessionTitle => '¿Terminar esta sesión?';
+
+  @override
+  String get calmEndSessionMessage =>
+      'No pasa nada. Puedes volver cuando quieras.';
+
+  @override
+  String get calmKeepGoing => 'Continuar';
+
+  @override
+  String get calmEndSessionAction => 'Terminar sesión';
+
+  @override
+  String get calmSaveSessionError =>
+      'No se pudo guardar tu sesión en el historial.';
+
+  @override
+  String get calmCompleteTitle => 'Bien hecho por dedicarte este momento.';
+
+  @override
+  String get calmTryAnother => 'Probar otra práctica';
+
+  @override
+  String get calmViewSessions => 'Ver mis sesiones';
+
+  @override
+  String get calmHistoryPrivate =>
+      'Tu registro es privado. No hay puntuaciones, solo un recuerdo.';
+
+  @override
+  String get calmHistoryEmptyTitle => 'Aún no hay sesiones';
+
+  @override
+  String get calmHistoryEmptyMessage =>
+      'Cuando estés lista, el Espacio de calma estará aquí. Sin presión.';
+
+  @override
+  String get calmHistoryLoading => 'Cargando tus sesiones';
+
+  @override
+  String get calmHistoryLoadError => 'No pudimos cargar tus sesiones.';
+
+  @override
+  String get calmHistoryDeleteTitle => '¿Eliminar esta sesión?';
+
+  @override
+  String get calmHistoryDeleteMessage => 'Se eliminará de tu historial.';
+
+  @override
+  String get calmHistoryRemove => 'Eliminar';
+
+  @override
+  String get calmHistoryDeleteError => 'No se pudo eliminar esa sesión.';
+
+  @override
+  String get calmMenuMore => 'Más';
+
+  @override
+  String get calmDelete => 'Eliminar';
+
+  @override
+  String get calmPracticeFallback => 'Práctica de calma';
+
+  @override
+  String get calmSpacePreparingTitle =>
+      'Estamos preparando el Espacio de calma';
+
+  @override
+  String get calmSpacePreparingMessage => 'Vuelve pronto.';
+
+  @override
+  String get calmSessionLengthUnderMinute => 'Menos de un minuto';
+
+  @override
+  String calmSessionLengthMinutes(int count) {
+    return '$count min';
+  }
+
+  @override
+  String get calmStepCountOne => '1 paso';
+
+  @override
+  String calmStepCountOther(int count) {
+    return '$count pasos';
+  }
+
+  @override
+  String get calmPracticeBreathingTitle => 'Respiración abdominal profunda';
+
+  @override
+  String get calmPracticeBreathingTagline => 'Respiración lenta y constante';
+
+  @override
+  String get calmPracticeBreathingDescription =>
+      'Dedica unos minutos a respirar lenta y suavemente. Sigue el círculo a tu propio ritmo.';
+
+  @override
+  String get calmPracticeBodyScanTitle => 'Recorrido corporal';
+
+  @override
+  String get calmPracticeBodyScanTagline => 'Relaja el cuerpo de pies a cabeza';
+
+  @override
+  String get calmPracticeBodyScanDescription =>
+      'Relaja tu cuerpo poco a poco, desde la cabeza hasta los dedos de los pies.';
+
+  @override
+  String get calmPracticeSelfCompassionTitle => 'Un momento de amabilidad';
+
+  @override
+  String get calmPracticeSelfCompassionTagline =>
+      'Una reflexión tranquila y amable';
+
+  @override
+  String get calmPracticeSelfCompassionDescription =>
+      'Una breve reflexión tranquila para esos momentos en los que todo parece difícil o incierto.';
+
+  @override
+  String get calmPracticeYogaNidraTitle => 'Descanso profundo guiado';
+
+  @override
+  String get calmPracticeYogaNidraTagline => 'Descanso profundo guiado';
+
+  @override
+  String get calmPracticeYogaNidraDescription =>
+      'Un descanso guiado más largo, inspirado en el yoga nidra, para cuando necesites desconectar por completo.';
+
+  @override
+  String get calmPracticeMuscleRelaxationTitle => 'Tensar y relajar';
+
+  @override
+  String get calmPracticeMuscleRelaxationTagline =>
+      'Libera la tensión poco a poco';
+
+  @override
+  String get calmPracticeMuscleRelaxationDescription =>
+      'Tensa suavemente un grupo muscular y luego relájalo para notar la diferencia.';
 }

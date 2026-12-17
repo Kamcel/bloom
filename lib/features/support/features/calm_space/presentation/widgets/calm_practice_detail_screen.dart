@@ -6,10 +6,9 @@ import 'package:bloom/features/support/features/calm_space/presentation/widgets/
 import 'package:bloom/features/support/features/calm_space/presentation/widgets/calm_practice_header.dart';
 import 'package:bloom/features/support/features/calm_space/presentation/widgets/calm_safety_notes_card.dart';
 import 'package:bloom/features/support/features/calm_space/presentation/widgets/calm_step_overview.dart';
-
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
-/// Read about a practice, including its safety notes, before starting it.
 class CalmPracticeDetailScreen extends StatelessWidget {
   const CalmPracticeDetailScreen({super.key, required this.practice});
 
@@ -17,11 +16,13 @@ class CalmPracticeDetailScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     final steps = [...practice.steps]
       ..sort((a, b) => a.stepNumber.compareTo(b.stepNumber));
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Calm space')),
+      appBar: AppBar(title: Text(l10n.supportCalmSpaceTitle)),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.fromLTRB(
@@ -43,11 +44,11 @@ class CalmPracticeDetailScreen extends StatelessWidget {
                   : () => Navigator.of(context).push(
                       calmFlowRoute(CalmSessionScreen(practice: practice)),
                     ),
-              child: const Text('Begin'),
+              child: Text(l10n.calmBegin),
             ),
             const SizedBox(height: AppSpacing.tight),
             Text(
-              'You can stop at any time. There’s no timer and nothing to get right.',
+              l10n.calmCanStopAnytime,
               textAlign: TextAlign.center,
               style: context.text.bodySmall?.copyWith(
                 color: context.colors.textSecondary,

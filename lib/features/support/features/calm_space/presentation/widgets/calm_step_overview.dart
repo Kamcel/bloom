@@ -1,9 +1,9 @@
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
 import 'package:bloom/features/support/features/calm_space/data/models/calm_practice.dart';
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
-/// "What you'll do": the step titles only, so nothing is a surprise.
 class CalmStepOverview extends StatelessWidget {
   const CalmStepOverview({super.key, required this.steps});
 
@@ -11,10 +11,12 @@ class CalmStepOverview extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('What you’ll do', style: context.text.titleLarge),
+        Text(l10n.calmWhatYouWillDo, style: context.text.titleLarge),
         const SizedBox(height: AppSpacing.standard),
         for (final step in steps)
           Padding(
@@ -29,11 +31,18 @@ class CalmStepOverview extends StatelessWidget {
                 children: [
                   CircleAvatar(
                     radius: 14,
-                    backgroundColor: context.colors.primarySoft.withValues(alpha: 0.5),
-                    child: Text('${step.stepNumber}', style: context.text.labelMedium),
+                    backgroundColor: context.colors.primarySoft.withValues(
+                      alpha: 0.5,
+                    ),
+                    child: Text(
+                      '${step.stepNumber}',
+                      style: context.text.labelMedium,
+                    ),
                   ),
                   const SizedBox(width: AppSpacing.standard),
-                  Expanded(child: Text(step.title, style: context.text.bodyMedium)),
+                  Expanded(
+                    child: Text(step.title, style: context.text.bodyMedium),
+                  ),
                 ],
               ),
             ),

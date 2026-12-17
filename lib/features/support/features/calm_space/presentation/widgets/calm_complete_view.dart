@@ -2,11 +2,11 @@ import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
 import 'package:bloom/features/support/features/calm_space/data/models/calm_practice.dart';
 import 'package:bloom/features/support/features/calm_space/presentation/utils/calm_formatters.dart';
-
+import 'package:bloom/features/support/features/calm_space/presentation/utils/calm_practice_presentation.dart';
 import 'package:bloom/features/support/features/calm_space/presentation/widgets/calm_practice_image.dart';
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
-/// The gentle completion screen. No score, no streak, no praise for "how much".
 class CalmCompleteView extends StatelessWidget {
   const CalmCompleteView({
     super.key,
@@ -23,6 +23,8 @@ class CalmCompleteView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     return ListView(
       padding: const EdgeInsets.all(AppInsets.screenHorizontal),
       children: [
@@ -36,27 +38,25 @@ class CalmCompleteView extends StatelessWidget {
         ),
         const SizedBox(height: AppSpacing.group),
         Text(
-          'Well done for taking a moment for yourself.',
+          l10n.calmCompleteTitle,
           textAlign: TextAlign.center,
           style: context.text.headlineSmall,
         ),
         const SizedBox(height: AppSpacing.tight),
         Text(
-          '${practice.title} · ${formatSessionLength(duration)}',
+          '${practice.id.localizedTitle(context)} · '
+          '${formatSessionLength(context, duration)}',
           textAlign: TextAlign.center,
           style: context.text.bodyMedium?.copyWith(
             color: context.colors.textSecondary,
           ),
         ),
         const SizedBox(height: AppSpacing.breathing),
-        FilledButton(
-          onPressed: onTryAnother,
-          child: const Text('Try another practice'),
-        ),
+        FilledButton(onPressed: onTryAnother, child: Text(l10n.calmTryAnother)),
         const SizedBox(height: AppSpacing.tight),
         OutlinedButton(
           onPressed: onViewSessions,
-          child: const Text('View my sessions'),
+          child: Text(l10n.calmViewSessions),
         ),
       ],
     );

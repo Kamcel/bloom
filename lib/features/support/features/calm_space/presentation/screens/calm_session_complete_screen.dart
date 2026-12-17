@@ -1,11 +1,10 @@
 import 'package:bloom/features/support/features/calm_space/data/models/calm_practice.dart';
 import 'package:bloom/features/support/features/calm_space/presentation/widgets/calm_complete_view.dart';
-import 'package:bloom/features/support/features/calm_space/presentation/widgets/calm_history_screen.dart';
+import 'package:bloom/features/support/features/calm_space/presentation/screens/calm_history_screen.dart';
 import 'package:bloom/features/support/features/calm_space/presentation/widgets/calm_navigation.dart';
-
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
-/// Shown after the last step. Both buttons close the whole practice flow.
 class CalmSessionCompleteScreen extends StatelessWidget {
   const CalmSessionCompleteScreen({
     super.key,
@@ -18,12 +17,14 @@ class CalmSessionCompleteScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     return Scaffold(
       appBar: AppBar(
         automaticallyImplyLeading: false,
         actions: [
           IconButton(
-            tooltip: 'Close',
+            tooltip: l10n.commonClose,
             onPressed: () => closeCalmFlow(context),
             icon: const Icon(Icons.close_rounded),
           ),
@@ -35,7 +36,6 @@ class CalmSessionCompleteScreen extends StatelessWidget {
           duration: duration,
           onTryAnother: () => closeCalmFlow(context),
           onViewSessions: () {
-            // Keep the navigator: this screen is gone once the flow closes.
             final navigator = Navigator.of(context);
             closeCalmFlow(context);
             navigator.push(

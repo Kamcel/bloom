@@ -1527,6 +1527,396 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Saved support'**
   String get journalSavedSupport;
+
+  /// No description provided for @calmGreetingMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning'**
+  String get calmGreetingMorning;
+
+  /// No description provided for @calmGreetingAfternoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Good afternoon'**
+  String get calmGreetingAfternoon;
+
+  /// No description provided for @calmGreetingEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Good evening'**
+  String get calmGreetingEvening;
+
+  /// No description provided for @calmTakeMomentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a moment for yourself.'**
+  String get calmTakeMomentTitle;
+
+  /// No description provided for @calmTakeMomentMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'You don’t have to figure everything out right now. Let’s take one gentle step at a time.'**
+  String get calmTakeMomentMessage;
+
+  /// No description provided for @calmFeaturedEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'A GENTLE PLACE TO START'**
+  String get calmFeaturedEyebrow;
+
+  /// No description provided for @calmMoreWays.
+  ///
+  /// In en, this message translates to:
+  /// **'More ways to settle'**
+  String get calmMoreWays;
+
+  /// No description provided for @calmHistoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My sessions'**
+  String get calmHistoryTitle;
+
+  /// No description provided for @calmHistorySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A private record of the moments you’ve taken'**
+  String get calmHistorySubtitle;
+
+  /// No description provided for @calmDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'These exercises are for relaxation. They are not a treatment for any condition. If you are worried about your health, please talk to your midwife or doctor.'**
+  String get calmDisclaimer;
+
+  /// No description provided for @calmBegin.
+  ///
+  /// In en, this message translates to:
+  /// **'Begin'**
+  String get calmBegin;
+
+  /// No description provided for @calmBeginPractice.
+  ///
+  /// In en, this message translates to:
+  /// **'Begin · {details}'**
+  String calmBeginPractice(String details);
+
+  /// No description provided for @calmBeforeYouBegin.
+  ///
+  /// In en, this message translates to:
+  /// **'Before you begin'**
+  String get calmBeforeYouBegin;
+
+  /// No description provided for @calmWhatYouWillDo.
+  ///
+  /// In en, this message translates to:
+  /// **'What you’ll do'**
+  String get calmWhatYouWillDo;
+
+  /// No description provided for @calmNoRush.
+  ///
+  /// In en, this message translates to:
+  /// **'Take your time. There’s no rush.'**
+  String get calmNoRush;
+
+  /// No description provided for @calmCanStopAnytime.
+  ///
+  /// In en, this message translates to:
+  /// **'You can stop at any time. There’s no timer and nothing to get right.'**
+  String get calmCanStopAnytime;
+
+  /// No description provided for @calmPrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous'**
+  String get calmPrevious;
+
+  /// No description provided for @calmNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get calmNext;
+
+  /// No description provided for @calmFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish'**
+  String get calmFinish;
+
+  /// No description provided for @calmStepProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {current} of {total}'**
+  String calmStepProgress(int current, int total);
+
+  /// No description provided for @calmBreatheIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Breathe in'**
+  String get calmBreatheIn;
+
+  /// No description provided for @calmBreatheOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Breathe out'**
+  String get calmBreatheOut;
+
+  /// No description provided for @calmBreathePrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Breathe in gently, out slowly'**
+  String get calmBreathePrompt;
+
+  /// No description provided for @calmEndSession.
+  ///
+  /// In en, this message translates to:
+  /// **'End session'**
+  String get calmEndSession;
+
+  /// No description provided for @calmEndSessionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'End this session?'**
+  String get calmEndSessionTitle;
+
+  /// No description provided for @calmEndSessionMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'That’s okay. You can come back whenever you like.'**
+  String get calmEndSessionMessage;
+
+  /// No description provided for @calmKeepGoing.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep going'**
+  String get calmKeepGoing;
+
+  /// No description provided for @calmEndSessionAction.
+  ///
+  /// In en, this message translates to:
+  /// **'End session'**
+  String get calmEndSessionAction;
+
+  /// No description provided for @calmSaveSessionError.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session couldn’t be saved to your history.'**
+  String get calmSaveSessionError;
+
+  /// No description provided for @calmCompleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Well done for taking a moment for yourself.'**
+  String get calmCompleteTitle;
+
+  /// No description provided for @calmTryAnother.
+  ///
+  /// In en, this message translates to:
+  /// **'Try another practice'**
+  String get calmTryAnother;
+
+  /// No description provided for @calmViewSessions.
+  ///
+  /// In en, this message translates to:
+  /// **'View my sessions'**
+  String get calmViewSessions;
+
+  /// No description provided for @calmHistoryPrivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Private to you. There’s no score, just a record.'**
+  String get calmHistoryPrivate;
+
+  /// No description provided for @calmHistoryEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No sessions yet'**
+  String get calmHistoryEmptyTitle;
+
+  /// No description provided for @calmHistoryEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Whenever you’re ready, Calm Space is here. There’s no pressure.'**
+  String get calmHistoryEmptyMessage;
+
+  /// No description provided for @calmHistoryLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading your sessions'**
+  String get calmHistoryLoading;
+
+  /// No description provided for @calmHistoryLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn’t load your sessions.'**
+  String get calmHistoryLoadError;
+
+  /// No description provided for @calmHistoryDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this session?'**
+  String get calmHistoryDeleteTitle;
+
+  /// No description provided for @calmHistoryDeleteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'It will be removed from your history.'**
+  String get calmHistoryDeleteMessage;
+
+  /// No description provided for @calmHistoryRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get calmHistoryRemove;
+
+  /// No description provided for @calmHistoryDeleteError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not remove that session.'**
+  String get calmHistoryDeleteError;
+
+  /// No description provided for @calmMenuMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get calmMenuMore;
+
+  /// No description provided for @calmDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get calmDelete;
+
+  /// No description provided for @calmPracticeFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'Calm practice'**
+  String get calmPracticeFallback;
+
+  /// No description provided for @calmSpacePreparingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Calm Space is being prepared'**
+  String get calmSpacePreparingTitle;
+
+  /// No description provided for @calmSpacePreparingMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Please check back soon.'**
+  String get calmSpacePreparingMessage;
+
+  /// No description provided for @calmSessionLengthUnderMinute.
+  ///
+  /// In en, this message translates to:
+  /// **'Under a minute'**
+  String get calmSessionLengthUnderMinute;
+
+  /// No description provided for @calmSessionLengthMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} min'**
+  String calmSessionLengthMinutes(int count);
+
+  /// No description provided for @calmStepCountOne.
+  ///
+  /// In en, this message translates to:
+  /// **'1 step'**
+  String get calmStepCountOne;
+
+  /// No description provided for @calmStepCountOther.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} steps'**
+  String calmStepCountOther(int count);
+
+  /// No description provided for @calmPracticeBreathingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Deep belly breathing'**
+  String get calmPracticeBreathingTitle;
+
+  /// No description provided for @calmPracticeBreathingTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Slow, steady breathing'**
+  String get calmPracticeBreathingTagline;
+
+  /// No description provided for @calmPracticeBreathingDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'A few minutes of slow, gentle breathing. Follow the circle and go at your own pace.'**
+  String get calmPracticeBreathingDescription;
+
+  /// No description provided for @calmPracticeBodyScanTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Body scan'**
+  String get calmPracticeBodyScanTitle;
+
+  /// No description provided for @calmPracticeBodyScanTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Head-to-toe softening'**
+  String get calmPracticeBodyScanTagline;
+
+  /// No description provided for @calmPracticeBodyScanDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Soften your body one part at a time, from your head to your toes.'**
+  String get calmPracticeBodyScanDescription;
+
+  /// No description provided for @calmPracticeSelfCompassionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A kind moment'**
+  String get calmPracticeSelfCompassionTitle;
+
+  /// No description provided for @calmPracticeSelfCompassionTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Kind, quiet reflection'**
+  String get calmPracticeSelfCompassionTagline;
+
+  /// No description provided for @calmPracticeSelfCompassionDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'A short, quiet reflection for when things feel heavy or uncertain.'**
+  String get calmPracticeSelfCompassionDescription;
+
+  /// No description provided for @calmPracticeYogaNidraTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Guided deep rest'**
+  String get calmPracticeYogaNidraTitle;
+
+  /// No description provided for @calmPracticeYogaNidraTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Guided deep rest'**
+  String get calmPracticeYogaNidraTagline;
+
+  /// No description provided for @calmPracticeYogaNidraDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'A longer, guided rest, inspired by yoga nidra, for when you need to fully let go.'**
+  String get calmPracticeYogaNidraDescription;
+
+  /// No description provided for @calmPracticeMuscleRelaxationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tense and release'**
+  String get calmPracticeMuscleRelaxationTitle;
+
+  /// No description provided for @calmPracticeMuscleRelaxationTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Let tension go, bit by bit'**
+  String get calmPracticeMuscleRelaxationTagline;
+
+  /// No description provided for @calmPracticeMuscleRelaxationDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Gently tighten and let go of one muscle group at a time to feel the difference.'**
+  String get calmPracticeMuscleRelaxationDescription;
 }
 
 class _AppLocalizationsDelegate

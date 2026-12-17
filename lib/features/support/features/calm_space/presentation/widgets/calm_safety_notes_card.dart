@@ -1,8 +1,8 @@
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
-/// "Before you begin": the practice's own safety notes, shown before starting.
 class CalmSafetyNotesCard extends StatelessWidget {
   const CalmSafetyNotesCard({super.key, required this.notes});
 
@@ -11,6 +11,8 @@ class CalmSafetyNotesCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (notes.isEmpty) return const SizedBox.shrink();
+
+    final l10n = AppLocalizations.of(context)!;
 
     return Container(
       padding: const EdgeInsets.all(AppSpacing.group),
@@ -23,9 +25,13 @@ class CalmSafetyNotesCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(Icons.favorite_border_rounded, size: 20, color: context.colors.primary),
+              Icon(
+                Icons.favorite_border_rounded,
+                size: 20,
+                color: context.colors.primary,
+              ),
               const SizedBox(width: AppSpacing.tight),
-              Text('Before you begin', style: context.text.titleMedium),
+              Text(l10n.calmBeforeYouBegin, style: context.text.titleMedium),
             ],
           ),
           const SizedBox(height: AppSpacing.tight),

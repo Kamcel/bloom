@@ -296,5 +296,101 @@
   "journalAssessment": "Evaluación",
   "journalMoodNote": "Nota de ánimo",
   "journalPersonalReflection": "Reflexión personal",
-  "journalSavedSupport": "Apoyo guardado"
+  "journalSavedSupport": "Apoyo guardado",
+  "calmGreetingMorning": "Buenos días",
+  "calmGreetingAfternoon": "Buenas tardes",
+  "calmGreetingEvening": "Buenas tardes",
+  "calmTakeMomentTitle": "Tómate un momento para ti.",
+  "calmTakeMomentMessage": "No tienes que resolverlo todo ahora mismo. Vamos paso a paso, con calma.",
+  "calmFeaturedEyebrow": "UN BUEN LUGAR PARA EMPEZAR",
+  "calmMoreWays": "Más formas de encontrar calma",
+  "calmHistoryTitle": "Mis sesiones",
+  "calmHistorySubtitle": "Un registro privado de los momentos que te has dedicado",
+  "calmDisclaimer": "Estos ejercicios son para relajarte. No son un tratamiento médico. Si algo te preocupa sobre tu salud, habla con tu matrona o médico.",
+  "calmBegin": "Comenzar",
+  "calmBeginPractice": "Comenzar · {details}",
+  "@calmBeginPractice": {
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "calmBeforeYouBegin": "Antes de empezar",
+  "calmWhatYouWillDo": "Lo que harás",
+  "calmNoRush": "Tómate tu tiempo. No hay prisa.",
+  "calmCanStopAnytime": "Puedes parar cuando quieras. No hay temporizador ni una forma correcta de hacerlo.",
+  "calmPrevious": "Anterior",
+  "calmNext": "Siguiente",
+  "calmFinish": "Finalizar",
+  "calmStepProgress": "Paso {current} de {total}",
+  "@calmStepProgress": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "calmBreatheIn": "Inhala",
+  "calmBreatheOut": "Exhala",
+  "calmBreathePrompt": "Inhala suavemente y exhala despacio",
+  "calmEndSession": "Terminar sesión",
+  "calmEndSessionTitle": "¿Terminar esta sesión?",
+  "calmEndSessionMessage": "No pasa nada. Puedes volver cuando quieras.",
+  "calmKeepGoing": "Continuar",
+  "calmEndSessionAction": "Terminar sesión",
+  "calmSaveSessionError": "No se pudo guardar tu sesión en el historial.",
+  "calmCompleteTitle": "Bien hecho por dedicarte este momento.",
+  "calmTryAnother": "Probar otra práctica",
+  "calmViewSessions": "Ver mis sesiones",
+  "calmHistoryPrivate": "Tu registro es privado. No hay puntuaciones, solo un recuerdo.",
+  "calmHistoryEmptyTitle": "Aún no hay sesiones",
+  "calmHistoryEmptyMessage": "Cuando estés lista, el Espacio de calma estará aquí. Sin presión.",
+  "calmHistoryLoading": "Cargando tus sesiones",
+  "calmHistoryLoadError": "No pudimos cargar tus sesiones.",
+  "calmHistoryDeleteTitle": "¿Eliminar esta sesión?",
+  "calmHistoryDeleteMessage": "Se eliminará de tu historial.",
+  "calmHistoryRemove": "Eliminar",
+  "calmHistoryDeleteError": "No se pudo eliminar esa sesión.",
+  "calmMenuMore": "Más",
+  "calmDelete": "Eliminar",
+  "calmPracticeFallback": "Práctica de calma",
+  "calmSpacePreparingTitle": "Estamos preparando el Espacio de calma",
+  "calmSpacePreparingMessage": "Vuelve pronto.",
+  "calmSessionLengthUnderMinute": "Menos de un minuto",
+  "calmSessionLengthMinutes": "{count} min",
+  "@calmSessionLengthMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "calmStepCountOne": "1 paso",
+  "calmStepCountOther": "{count} pasos",
+  "@calmStepCountOther": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "calmPracticeBreathingTitle": "Respiración abdominal profunda",
+  "calmPracticeBreathingTagline": "Respiración lenta y constante",
+  "calmPracticeBreathingDescription": "Dedica unos minutos a respirar lenta y suavemente. Sigue el círculo a tu propio ritmo.",
+  "calmPracticeBodyScanTitle": "Recorrido corporal",
+  "calmPracticeBodyScanTagline": "Relaja el cuerpo de pies a cabeza",
+  "calmPracticeBodyScanDescription": "Relaja tu cuerpo poco a poco, desde la cabeza hasta los dedos de los pies.",
+  "calmPracticeSelfCompassionTitle": "Un momento de amabilidad",
+  "calmPracticeSelfCompassionTagline": "Una reflexión tranquila y amable",
+  "calmPracticeSelfCompassionDescription": "Una breve reflexión tranquila para esos momentos en los que todo parece difícil o incierto.",
+  "calmPracticeYogaNidraTitle": "Descanso profundo guiado",
+  "calmPracticeYogaNidraTagline": "Descanso profundo guiado",
+  "calmPracticeYogaNidraDescription": "Un descanso guiado más largo, inspirado en el yoga nidra, para cuando necesites desconectar por completo.",
+  "calmPracticeMuscleRelaxationTitle": "Tensar y relajar",
+  "calmPracticeMuscleRelaxationTagline": "Libera la tensión poco a poco",
+  "calmPracticeMuscleRelaxationDescription": "Tensa suavemente un grupo muscular y luego relájalo para notar la diferencia."
 }

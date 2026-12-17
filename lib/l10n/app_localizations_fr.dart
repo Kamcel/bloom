@@ -821,4 +821,225 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get journalSavedSupport => 'Soutien enregistré';
+
+  @override
+  String get calmGreetingMorning => 'Bonjour';
+
+  @override
+  String get calmGreetingAfternoon => 'Bon après-midi';
+
+  @override
+  String get calmGreetingEvening => 'Bonsoir';
+
+  @override
+  String get calmTakeMomentTitle => 'Prenez un instant pour vous.';
+
+  @override
+  String get calmTakeMomentMessage =>
+      'Vous n’avez pas besoin de tout résoudre maintenant. Avançons doucement, une étape à la fois.';
+
+  @override
+  String get calmFeaturedEyebrow => 'UN DOUX POINT DE DÉPART';
+
+  @override
+  String get calmMoreWays => 'D’autres façons de vous apaiser';
+
+  @override
+  String get calmHistoryTitle => 'Mes séances';
+
+  @override
+  String get calmHistorySubtitle =>
+      'Un historique privé des moments que vous vous êtes accordés';
+
+  @override
+  String get calmDisclaimer =>
+      'Ces exercices favorisent la détente. Ils ne traitent aucune affection. Si votre santé vous préoccupe, parlez-en à votre sage-femme ou à votre médecin.';
+
+  @override
+  String get calmBegin => 'Commencer';
+
+  @override
+  String calmBeginPractice(String details) {
+    return 'Commencer · $details';
+  }
+
+  @override
+  String get calmBeforeYouBegin => 'Avant de commencer';
+
+  @override
+  String get calmWhatYouWillDo => 'Ce que vous allez faire';
+
+  @override
+  String get calmNoRush => 'Prenez votre temps. Rien ne presse.';
+
+  @override
+  String get calmCanStopAnytime =>
+      'Vous pouvez vous arrêter à tout moment. Il n’y a ni minuteur ni bonne façon de faire.';
+
+  @override
+  String get calmPrevious => 'Précédent';
+
+  @override
+  String get calmNext => 'Suivant';
+
+  @override
+  String get calmFinish => 'Terminer';
+
+  @override
+  String calmStepProgress(int current, int total) {
+    return 'Étape $current sur $total';
+  }
+
+  @override
+  String get calmBreatheIn => 'Inspirez';
+
+  @override
+  String get calmBreatheOut => 'Expirez';
+
+  @override
+  String get calmBreathePrompt => 'Inspirez doucement, expirez lentement';
+
+  @override
+  String get calmEndSession => 'Terminer la séance';
+
+  @override
+  String get calmEndSessionTitle => 'Terminer cette séance ?';
+
+  @override
+  String get calmEndSessionMessage =>
+      'Ce n’est pas grave. Vous pourrez revenir quand vous le souhaitez.';
+
+  @override
+  String get calmKeepGoing => 'Continuer';
+
+  @override
+  String get calmEndSessionAction => 'Terminer la séance';
+
+  @override
+  String get calmSaveSessionError =>
+      'Votre séance n’a pas pu être enregistrée dans votre historique.';
+
+  @override
+  String get calmCompleteTitle => 'Bravo de vous être accordé ce moment.';
+
+  @override
+  String get calmTryAnother => 'Essayer un autre exercice';
+
+  @override
+  String get calmViewSessions => 'Voir mes séances';
+
+  @override
+  String get calmHistoryPrivate =>
+      'Cet historique est privé. Pas de score, simplement un souvenir.';
+
+  @override
+  String get calmHistoryEmptyTitle => 'Aucune séance pour le moment';
+
+  @override
+  String get calmHistoryEmptyMessage =>
+      'Quand vous le souhaitez, l’Espace de calme est là. Rien ne presse.';
+
+  @override
+  String get calmHistoryLoading => 'Chargement de vos séances';
+
+  @override
+  String get calmHistoryLoadError => 'Impossible de charger vos séances.';
+
+  @override
+  String get calmHistoryDeleteTitle => 'Supprimer cette séance ?';
+
+  @override
+  String get calmHistoryDeleteMessage =>
+      'Elle sera supprimée de votre historique.';
+
+  @override
+  String get calmHistoryRemove => 'Supprimer';
+
+  @override
+  String get calmHistoryDeleteError => 'Impossible de supprimer cette séance.';
+
+  @override
+  String get calmMenuMore => 'Plus';
+
+  @override
+  String get calmDelete => 'Supprimer';
+
+  @override
+  String get calmPracticeFallback => 'Exercice de détente';
+
+  @override
+  String get calmSpacePreparingTitle => 'L’Espace de calme est en préparation';
+
+  @override
+  String get calmSpacePreparingMessage => 'Revenez bientôt.';
+
+  @override
+  String get calmSessionLengthUnderMinute => 'Moins d’une minute';
+
+  @override
+  String calmSessionLengthMinutes(int count) {
+    return '$count min';
+  }
+
+  @override
+  String get calmStepCountOne => '1 étape';
+
+  @override
+  String calmStepCountOther(int count) {
+    return '$count étapes';
+  }
+
+  @override
+  String get calmPracticeBreathingTitle => 'Respiration abdominale';
+
+  @override
+  String get calmPracticeBreathingTagline =>
+      'Une respiration lente et régulière';
+
+  @override
+  String get calmPracticeBreathingDescription =>
+      'Prenez quelques minutes pour respirer lentement et doucement. Suivez le cercle à votre rythme.';
+
+  @override
+  String get calmPracticeBodyScanTitle => 'Balayage corporel';
+
+  @override
+  String get calmPracticeBodyScanTagline =>
+      'Détendre le corps de la tête aux pieds';
+
+  @override
+  String get calmPracticeBodyScanDescription =>
+      'Détendez votre corps progressivement, de la tête jusqu’aux pieds.';
+
+  @override
+  String get calmPracticeSelfCompassionTitle => 'Un moment de douceur';
+
+  @override
+  String get calmPracticeSelfCompassionTagline =>
+      'Une réflexion douce et apaisante';
+
+  @override
+  String get calmPracticeSelfCompassionDescription =>
+      'Une courte réflexion paisible lorsque tout semble difficile ou incertain.';
+
+  @override
+  String get calmPracticeYogaNidraTitle => 'Repos profond guidé';
+
+  @override
+  String get calmPracticeYogaNidraTagline => 'Un repos profond accompagné';
+
+  @override
+  String get calmPracticeYogaNidraDescription =>
+      'Un moment de repos guidé plus long, inspiré du yoga nidra, pour vous aider à lâcher prise.';
+
+  @override
+  String get calmPracticeMuscleRelaxationTitle => 'Contracter et relâcher';
+
+  @override
+  String get calmPracticeMuscleRelaxationTagline =>
+      'Relâcher les tensions progressivement';
+
+  @override
+  String get calmPracticeMuscleRelaxationDescription =>
+      'Contractez doucement un groupe musculaire, puis relâchez-le pour ressentir la différence.';
 }

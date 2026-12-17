@@ -3,10 +3,9 @@ import 'package:bloom/core/theme/app_utils.dart';
 import 'package:bloom/features/support/features/calm_space/data/models/calm_practice.dart';
 import 'package:bloom/features/support/features/calm_space/data/models/calm_session.dart';
 import 'package:bloom/features/support/features/calm_space/presentation/widgets/calm_session_tile.dart';
-
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
-/// The success view of My sessions. A record, not a scoreboard.
 class CalmSessionList extends StatelessWidget {
   const CalmSessionList({
     super.key,
@@ -21,6 +20,8 @@ class CalmSessionList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     return ListView(
       padding: const EdgeInsets.only(
         top: AppSpacing.standard,
@@ -37,7 +38,7 @@ class CalmSessionList extends StatelessWidget {
             const SizedBox(width: AppSpacing.tight),
             Expanded(
               child: Text(
-                'Private to you. There’s no score, just a record.',
+                l10n.calmHistoryPrivate,
                 style: context.text.bodySmall,
               ),
             ),

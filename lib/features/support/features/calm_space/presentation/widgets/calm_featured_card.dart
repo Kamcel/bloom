@@ -4,9 +4,9 @@ import 'package:bloom/features/support/features/calm_space/data/models/calm_prac
 import 'package:bloom/features/support/features/calm_space/presentation/utils/calm_formatters.dart';
 import 'package:bloom/features/support/features/calm_space/presentation/utils/calm_practice_presentation.dart';
 import 'package:bloom/features/support/features/calm_space/presentation/widgets/calm_practice_image.dart';
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
-/// The one practice offered up front, like the "Tonight" card in the inspiration.
 class CalmFeaturedCard extends StatelessWidget {
   const CalmFeaturedCard({
     super.key,
@@ -19,6 +19,8 @@ class CalmFeaturedCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     return Container(
       padding: const EdgeInsets.all(AppSpacing.group),
       decoration: BoxDecoration(
@@ -29,7 +31,7 @@ class CalmFeaturedCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'A GENTLE PLACE TO START',
+            l10n.calmFeaturedEyebrow,
             style: context.text.labelSmall?.copyWith(letterSpacing: 1.2),
           ),
           const SizedBox(height: AppSpacing.standard),
@@ -41,10 +43,13 @@ class CalmFeaturedCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(practice.title, style: context.text.titleLarge),
+                    Text(
+                      practice.id.localizedTitle(context),
+                      style: context.text.titleLarge,
+                    ),
                     const SizedBox(height: 2),
                     Text(
-                      '${practice.id.tagline} · ${practice.estimatedDurationMinutes} min',
+                      '${practice.id.localizedTagline(context)} · ${practice.estimatedDurationMinutes} min',
                       style: context.text.bodySmall?.copyWith(
                         color: context.colors.textSecondary,
                       ),
@@ -56,11 +61,16 @@ class CalmFeaturedCard extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.standard),
           Text(
-            practice.description,
+            practice.id.localizedDescription(context),
             style: context.text.bodyMedium?.copyWith(height: 1.5),
           ),
           const SizedBox(height: AppSpacing.standard),
-          FilledButton(onPressed: onBegin, child: Text('Begin · ${practiceMeta(practice)}')),
+          FilledButton(
+            onPressed: onBegin,
+            child: Text(
+              l10n.calmBeginPractice(practiceMeta(context, practice)),
+            ),
+          ),
         ],
       ),
     );

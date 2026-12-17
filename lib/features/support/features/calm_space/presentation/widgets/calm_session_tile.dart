@@ -3,7 +3,9 @@ import 'package:bloom/core/theme/app_utils.dart';
 import 'package:bloom/features/support/features/calm_space/data/models/calm_practice.dart';
 import 'package:bloom/features/support/features/calm_space/data/models/calm_session.dart';
 import 'package:bloom/features/support/features/calm_space/presentation/utils/calm_formatters.dart';
+import 'package:bloom/features/support/features/calm_space/presentation/utils/calm_practice_presentation.dart';
 import 'package:bloom/features/support/features/calm_space/presentation/widgets/calm_practice_image.dart';
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 class CalmSessionTile extends StatelessWidget {
@@ -15,13 +17,13 @@ class CalmSessionTile extends StatelessWidget {
   });
 
   final CalmSession session;
-
-  /// Null if the practice is no longer in the catalogue.
   final CalmPractice? practice;
   final VoidCallback onDelete;
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     return Container(
       padding: const EdgeInsets.all(AppSpacing.standard),
       decoration: BoxDecoration(
@@ -30,16 +32,25 @@ class CalmSessionTile extends StatelessWidget {
       ),
       child: Row(
         children: [
-          CalmPracticeImage(practiceId: session.practiceId, size: 48, radius: 14),
+          CalmPracticeImage(
+            practiceId: session.practiceId,
+            size: 48,
+            radius: 14,
+          ),
           const SizedBox(width: AppSpacing.standard),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(practice?.title ?? 'Calm practice', style: context.text.titleMedium),
+                Text(
+                  practice?.id.localizedTitle(context) ??
+                      l10n.calmPracticeFallback,
+                  style: context.text.titleMedium,
+                ),
                 const SizedBox(height: 2),
                 Text(
-                  '${formatSessionDate(session.completedAt)} · ${formatSessionLength(session.actualDuration)}',
+                  '${formatSessionDate(context, session.completedAt)} · '
+                  '${formatSessionLength(context, session.actualDuration)}',
                   style: context.text.bodySmall?.copyWith(
                     color: context.colors.textSecondary,
                   ),
@@ -48,10 +59,13 @@ class CalmSessionTile extends StatelessWidget {
             ),
           ),
           PopupMenuButton<_SessionAction>(
-            tooltip: 'More',
+            tooltip: l10n.calmMenuMore,
             onSelected: (_) => onDelete(),
-            itemBuilder: (_) => const [
-              PopupMenuItem(value: _SessionAction.delete, child: Text('Delete')),
+            itemBuilder: (_) => [
+              PopupMenuItem(
+                value: _SessionAction.delete,
+                child: Text(l10n.calmDelete),
+              ),
             ],
           ),
         ],

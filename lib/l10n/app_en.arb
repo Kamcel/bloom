@@ -296,5 +296,101 @@
   "journalAssessment": "Assessment",
   "journalMoodNote": "Mood note",
   "journalPersonalReflection": "Personal reflection",
-  "journalSavedSupport": "Saved support"
+  "journalSavedSupport": "Saved support",
+  "calmGreetingMorning": "Good morning",
+  "calmGreetingAfternoon": "Good afternoon",
+  "calmGreetingEvening": "Good evening",
+  "calmTakeMomentTitle": "Take a moment for yourself.",
+  "calmTakeMomentMessage": "You don’t have to figure everything out right now. Let’s take one gentle step at a time.",
+  "calmFeaturedEyebrow": "A GENTLE PLACE TO START",
+  "calmMoreWays": "More ways to settle",
+  "calmHistoryTitle": "My sessions",
+  "calmHistorySubtitle": "A private record of the moments you’ve taken",
+  "calmDisclaimer": "These exercises are for relaxation. They are not a treatment for any condition. If you are worried about your health, please talk to your midwife or doctor.",
+  "calmBegin": "Begin",
+  "calmBeginPractice": "Begin · {details}",
+  "@calmBeginPractice": {
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "calmBeforeYouBegin": "Before you begin",
+  "calmWhatYouWillDo": "What you’ll do",
+  "calmNoRush": "Take your time. There’s no rush.",
+  "calmCanStopAnytime": "You can stop at any time. There’s no timer and nothing to get right.",
+  "calmPrevious": "Previous",
+  "calmNext": "Next",
+  "calmFinish": "Finish",
+  "calmStepProgress": "Step {current} of {total}",
+  "@calmStepProgress": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "calmBreatheIn": "Breathe in",
+  "calmBreatheOut": "Breathe out",
+  "calmBreathePrompt": "Breathe in gently, out slowly",
+  "calmEndSession": "End session",
+  "calmEndSessionTitle": "End this session?",
+  "calmEndSessionMessage": "That’s okay. You can come back whenever you like.",
+  "calmKeepGoing": "Keep going",
+  "calmEndSessionAction": "End session",
+  "calmSaveSessionError": "Your session couldn’t be saved to your history.",
+  "calmCompleteTitle": "Well done for taking a moment for yourself.",
+  "calmTryAnother": "Try another practice",
+  "calmViewSessions": "View my sessions",
+  "calmHistoryPrivate": "Private to you. There’s no score, just a record.",
+  "calmHistoryEmptyTitle": "No sessions yet",
+  "calmHistoryEmptyMessage": "Whenever you’re ready, Calm Space is here. There’s no pressure.",
+  "calmHistoryLoading": "Loading your sessions",
+  "calmHistoryLoadError": "We couldn’t load your sessions.",
+  "calmHistoryDeleteTitle": "Remove this session?",
+  "calmHistoryDeleteMessage": "It will be removed from your history.",
+  "calmHistoryRemove": "Remove",
+  "calmHistoryDeleteError": "Could not remove that session.",
+  "calmMenuMore": "More",
+  "calmDelete": "Delete",
+  "calmPracticeFallback": "Calm practice",
+  "calmSpacePreparingTitle": "Calm Space is being prepared",
+  "calmSpacePreparingMessage": "Please check back soon.",
+  "calmSessionLengthUnderMinute": "Under a minute",
+  "calmSessionLengthMinutes": "{count} min",
+  "@calmSessionLengthMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "calmStepCountOne": "1 step",
+  "calmStepCountOther": "{count} steps",
+  "@calmStepCountOther": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "calmPracticeBreathingTitle": "Deep belly breathing",
+  "calmPracticeBreathingTagline": "Slow, steady breathing",
+  "calmPracticeBreathingDescription": "A few minutes of slow, gentle breathing. Follow the circle and go at your own pace.",
+  "calmPracticeBodyScanTitle": "Body scan",
+  "calmPracticeBodyScanTagline": "Head-to-toe softening",
+  "calmPracticeBodyScanDescription": "Soften your body one part at a time, from your head to your toes.",
+  "calmPracticeSelfCompassionTitle": "A kind moment",
+  "calmPracticeSelfCompassionTagline": "Kind, quiet reflection",
+  "calmPracticeSelfCompassionDescription": "A short, quiet reflection for when things feel heavy or uncertain.",
+  "calmPracticeYogaNidraTitle": "Guided deep rest",
+  "calmPracticeYogaNidraTagline": "Guided deep rest",
+  "calmPracticeYogaNidraDescription": "A longer, guided rest, inspired by yoga nidra, for when you need to fully let go.",
+  "calmPracticeMuscleRelaxationTitle": "Tense and release",
+  "calmPracticeMuscleRelaxationTagline": "Let tension go, bit by bit",
+  "calmPracticeMuscleRelaxationDescription": "Gently tighten and let go of one muscle group at a time to feel the difference."
 }

@@ -1,7 +1,7 @@
 import 'package:bloom/core/theme/app_utils.dart';
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
-/// One soft segment per step. Not a score: just where you are.
 class CalmSessionProgress extends StatelessWidget {
   const CalmSessionProgress({
     super.key,
@@ -14,8 +14,10 @@ class CalmSessionProgress extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     return Semantics(
-      label: 'Step ${currentIndex + 1} of $total',
+      label: l10n.calmStepProgress(currentIndex + 1, total),
       child: ExcludeSemantics(
         child: Row(
           children: [

@@ -6,11 +6,10 @@ import 'package:bloom/features/support/features/calm_space/presentation/provider
 import 'package:bloom/features/support/features/calm_space/presentation/widgets/calm_history_error_view.dart';
 import 'package:bloom/features/support/features/calm_space/presentation/widgets/calm_history_loading_view.dart';
 import 'package:bloom/features/support/features/calm_space/presentation/widgets/calm_session_list.dart';
-
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// Private session history: what you did and when. No scores, no streaks.
 class CalmHistoryScreen extends ConsumerStatefulWidget {
   const CalmHistoryScreen({super.key});
 
@@ -20,19 +19,21 @@ class CalmHistoryScreen extends ConsumerStatefulWidget {
 
 class _CalmHistoryScreenState extends ConsumerState<CalmHistoryScreen> {
   Future<void> _confirmDelete(CalmSession session) async {
+    final l10n = AppLocalizations.of(context)!;
+
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Remove this session?'),
-        content: const Text('It will be removed from your history.'),
+        title: Text(l10n.calmHistoryDeleteTitle),
+        content: Text(l10n.calmHistoryDeleteMessage),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(false),
-            child: const Text('Cancel'),
+            child: Text(l10n.commonCancel),
           ),
           TextButton(
             onPressed: () => Navigator.of(context).pop(true),
-            child: const Text('Remove'),
+            child: Text(l10n.calmHistoryRemove),
           ),
         ],
       ),
@@ -46,21 +47,23 @@ class _CalmHistoryScreenState extends ConsumerState<CalmHistoryScreen> {
 
     if (!deleted && mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Could not remove that session.')),
+        SnackBar(
+          content: Text(AppLocalizations.of(context)!.calmHistoryDeleteError),
+        ),
       );
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final historyAsync = ref.watch(calmSessionHistoryProvider);
     final practices = ref.watch(calmPracticesProvider);
 
-    // Keeps the auto-dispose controller alive while a delete is running.
     ref.watch(calmSessionControllerProvider);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('My sessions')),
+      appBar: AppBar(title: Text(l10n.calmHistoryTitle)),
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.symmetric(
@@ -73,15 +76,17 @@ class _CalmHistoryScreenState extends ConsumerState<CalmHistoryScreen> {
             ),
             data: (sessions) {
               if (sessions.isEmpty) {
-                return const AppEmptyView(
-                  title: 'No Sessions Found',
-                  message: 'Whenever you’re ready, Calm space is here. There’s no pressure.',
+                return AppEmptyView(
+                  title: l10n.calmHistoryEmptyTitle,
+                  message: l10n.calmHistoryEmptyMessage,
                 );
               }
 
               return CalmSessionList(
                 sessions: sessions,
-                practicesById: {for (final p in practices) p.id: p},
+                practicesById: {
+                  for (final practice in practices) practice.id: practice,
+                },
                 onDelete: _confirmDelete,
               );
             },

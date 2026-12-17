@@ -6,7 +6,6 @@ import 'package:bloom/features/support/features/calm_space/presentation/utils/ca
 import 'package:bloom/features/support/features/calm_space/presentation/widgets/calm_practice_image.dart';
 import 'package:flutter/material.dart';
 
-/// One practice in the list. Tap to read about it before starting.
 class CalmPracticeTile extends StatelessWidget {
   const CalmPracticeTile({
     super.key,
@@ -35,10 +34,14 @@ class CalmPracticeTile extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(practice.title, style: context.text.titleMedium),
+                    Text(
+                      practice.id.localizedTitle(context),
+                      style: context.text.titleMedium,
+                    ),
                     const SizedBox(height: 2),
                     Text(
-                      '${practice.id.tagline} · ${practiceMeta(practice)}',
+                      '${practice.id.localizedTagline(context)} · '
+                      '${practiceMeta(context, practice)}',
                       style: context.text.bodySmall?.copyWith(
                         color: context.colors.textSecondary,
                       ),
@@ -46,7 +49,11 @@ class CalmPracticeTile extends StatelessWidget {
                   ],
                 ),
               ),
-              Icon(Icons.info_outline_rounded, size: 20, color: context.colors.icon),
+              Icon(
+                Icons.info_outline_rounded,
+                size: 20,
+                color: context.colors.icon,
+              ),
               Icon(Icons.chevron_right_rounded, color: context.colors.icon),
             ],
           ),

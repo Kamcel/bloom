@@ -1,20 +1,31 @@
 import 'package:bloom/features/support/features/calm_space/data/models/calm_practice.dart';
+import 'package:bloom/l10n/app_localizations.dart';
+import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
-String calmGreeting(DateTime now) {
-  if (now.hour < 12) return 'Good morning';
-  if (now.hour < 17) return 'Good afternoon';
-  return 'Good evening';
+String stepCountLabel(BuildContext context, int count) {
+  final l10n = AppLocalizations.of(context)!;
+
+  return count == 1 ? l10n.calmStepCountOne : l10n.calmStepCountOther(count);
 }
 
-String stepCountLabel(int count) => count == 1 ? '1 step' : '$count steps';
+String practiceMeta(BuildContext context, CalmPractice practice) {
+  final l10n = AppLocalizations.of(context)!;
 
-/// "3 min · 6 steps"
-String practiceMeta(CalmPractice practice) =>
-    '${practice.estimatedDurationMinutes} min · ${stepCountLabel(practice.steps.length)}';
+  return '${l10n.calmSessionLengthMinutes(practice.estimatedDurationMinutes)}'
+      ' · ${stepCountLabel(context, practice.steps.length)}';
+}
 
-String formatSessionLength(Duration duration) =>
-    duration.inSeconds < 60 ? 'Under a minute' : '${duration.inMinutes} min';
+String formatSessionLength(BuildContext context, Duration duration) {
+  final l10n = AppLocalizations.of(context)!;
 
-String formatSessionDate(DateTime date) =>
-    DateFormat('EEE, MMM d · h:mm a').format(date);
+  return duration.inSeconds < 60
+      ? l10n.calmSessionLengthUnderMinute
+      : l10n.calmSessionLengthMinutes(duration.inMinutes);
+}
+
+String formatSessionDate(BuildContext context, DateTime date) {
+  final locale = Localizations.localeOf(context).toString();
+
+  return DateFormat('EEE, MMM d · h:mm a', locale).format(date);
+}

@@ -1,10 +1,9 @@
 import 'package:bloom/core/theme/app_colors.dart';
 import 'package:bloom/core/theme/app_utils.dart';
 import 'package:bloom/features/support/features/calm_space/data/models/calm_practice.dart';
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
-/// How each practice looks. Pictures: set [imageAsset] for a practice and the
-/// placeholder icon is replaced everywhere it appears.
 extension CalmPracticeIdPresentation on CalmPracticeId {
   String? get imageAsset => switch (this) {
     CalmPracticeId.deepBellyBreathing =>
@@ -19,7 +18,6 @@ extension CalmPracticeIdPresentation on CalmPracticeId {
       'assets/images/calm_space_images/progressive_muscle_relaxation.webp',
   };
 
-  /// The placeholder icon.
   IconData get icon => switch (this) {
     CalmPracticeId.deepBellyBreathing => Icons.air_rounded,
     CalmPracticeId.bodyScanRelaxation => Icons.self_improvement_rounded,
@@ -28,14 +26,46 @@ extension CalmPracticeIdPresentation on CalmPracticeId {
     CalmPracticeId.progressiveMuscleRelaxation => Icons.spa_outlined,
   };
 
-  /// A short line under the title, like "Steady focus" in the inspiration.
-  String get tagline => switch (this) {
-    CalmPracticeId.deepBellyBreathing => 'Slow, steady breathing',
-    CalmPracticeId.bodyScanRelaxation => 'Head-to-toe softening',
-    CalmPracticeId.selfCompassion => 'Kind, quiet reflection',
-    CalmPracticeId.prenatalYogaNidra => 'Guided deep rest',
-    CalmPracticeId.progressiveMuscleRelaxation => 'Let tension go, bit by bit',
-  };
+  String localizedTitle(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
+    return switch (this) {
+      CalmPracticeId.deepBellyBreathing => l10n.calmPracticeBreathingTitle,
+      CalmPracticeId.bodyScanRelaxation => l10n.calmPracticeBodyScanTitle,
+      CalmPracticeId.selfCompassion => l10n.calmPracticeSelfCompassionTitle,
+      CalmPracticeId.prenatalYogaNidra => l10n.calmPracticeYogaNidraTitle,
+      CalmPracticeId.progressiveMuscleRelaxation =>
+        l10n.calmPracticeMuscleRelaxationTitle,
+    };
+  }
+
+  String localizedTagline(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
+    return switch (this) {
+      CalmPracticeId.deepBellyBreathing => l10n.calmPracticeBreathingTagline,
+      CalmPracticeId.bodyScanRelaxation => l10n.calmPracticeBodyScanTagline,
+      CalmPracticeId.selfCompassion => l10n.calmPracticeSelfCompassionTagline,
+      CalmPracticeId.prenatalYogaNidra => l10n.calmPracticeYogaNidraTagline,
+      CalmPracticeId.progressiveMuscleRelaxation =>
+        l10n.calmPracticeMuscleRelaxationTagline,
+    };
+  }
+
+  String localizedDescription(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
+    return switch (this) {
+      CalmPracticeId.deepBellyBreathing =>
+        l10n.calmPracticeBreathingDescription,
+      CalmPracticeId.bodyScanRelaxation => l10n.calmPracticeBodyScanDescription,
+      CalmPracticeId.selfCompassion =>
+        l10n.calmPracticeSelfCompassionDescription,
+      CalmPracticeId.prenatalYogaNidra => l10n.calmPracticeYogaNidraDescription,
+      CalmPracticeId.progressiveMuscleRelaxation =>
+        l10n.calmPracticeMuscleRelaxationDescription,
+    };
+  }
 
   Color color(BuildContext context) => switch (this) {
     CalmPracticeId.deepBellyBreathing => AppColor.softSage,

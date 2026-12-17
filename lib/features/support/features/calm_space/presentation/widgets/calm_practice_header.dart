@@ -16,7 +16,6 @@ class CalmPracticeHeader extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // Large picture slot: swap via CalmPracticeIdPresentation.imageAsset.
         CalmPracticeImage(
           practiceId: practice.id,
           size: 180,
@@ -24,10 +23,13 @@ class CalmPracticeHeader extends StatelessWidget {
           radius: 28,
         ),
         const SizedBox(height: AppSpacing.group),
-        Text(practice.title, style: context.text.headlineMedium),
+        Text(
+          practice.id.localizedTitle(context),
+          style: context.text.headlineMedium,
+        ),
         const SizedBox(height: 2),
         Text(
-          practice.id.tagline,
+          practice.id.localizedDescription(context),
           style: context.text.bodyMedium?.copyWith(
             color: context.colors.textSecondary,
           ),
@@ -38,11 +40,11 @@ class CalmPracticeHeader extends StatelessWidget {
           children: [
             _InfoChip(
               icon: Icons.schedule_rounded,
-              label: '${practice.estimatedDurationMinutes} min',
+              label: practiceMeta(context, practice).split(' · ').first,
             ),
             _InfoChip(
               icon: Icons.format_list_numbered_rounded,
-              label: stepCountLabel(practice.steps.length),
+              label: stepCountLabel(context, practice.steps.length),
             ),
           ],
         ),
