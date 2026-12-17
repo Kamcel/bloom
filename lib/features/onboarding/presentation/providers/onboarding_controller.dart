@@ -18,7 +18,7 @@ typedef OnboardingState = ({
 
 @riverpod
 class OnboardingController extends _$OnboardingController {
-  static const int totalSteps = 3;
+  static const int totalSteps = 2;
 
   Timer? _debounceTimer;
   Future<void>? _saveOperation;
