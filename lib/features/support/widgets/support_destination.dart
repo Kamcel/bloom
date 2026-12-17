@@ -1,9 +1,8 @@
 import 'package:bloom/core/theme/app_colors.dart';
 import 'package:bloom/core/theme/app_utils.dart';
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
-/// The five things the Support page offers. How each one looks lives here, so
-/// the cards stay dumb and the screen only decides where each one goes.
 enum SupportDestination {
   assessment,
   journal,
@@ -13,23 +12,31 @@ enum SupportDestination {
 }
 
 extension SupportDestinationPresentation on SupportDestination {
-  String get title => switch (this) {
-    SupportDestination.assessment => 'Pregnancy assessment',
-    SupportDestination.journal => 'Journal',
-    SupportDestination.calmSpace => 'Calm space',
-    SupportDestination.moodTracker => 'Mood tracker',
-    SupportDestination.sharedExperiences => 'Shared experiences',
-  };
+  String title(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
 
-  /// One short line under the title on the four small cards.
-  String get subtitle => switch (this) {
-    SupportDestination.assessment =>
-      'Tell us what’s on your mind and explore relevant information.',
-    SupportDestination.journal => 'Your private thoughts',
-    SupportDestination.calmSpace => 'Take a moment to breathe',
-    SupportDestination.moodTracker => 'How are you feeling today?',
-    SupportDestination.sharedExperiences => 'Stories from other women',
-  };
+    return switch (this) {
+      SupportDestination.assessment => l10n.supportAssessmentTitle,
+      SupportDestination.journal => l10n.supportJournalTitle,
+      SupportDestination.calmSpace => l10n.supportCalmSpaceTitle,
+      SupportDestination.moodTracker => l10n.supportMoodTrackerTitle,
+      SupportDestination.sharedExperiences =>
+        l10n.supportSharedExperiencesTitle,
+    };
+  }
+
+  String subtitle(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
+    return switch (this) {
+      SupportDestination.assessment => l10n.supportAssessmentDescription,
+      SupportDestination.journal => l10n.supportJournalSubtitle,
+      SupportDestination.calmSpace => l10n.supportCalmSpaceSubtitle,
+      SupportDestination.moodTracker => l10n.supportMoodTrackerSubtitle,
+      SupportDestination.sharedExperiences =>
+        l10n.supportSharedExperiencesSubtitle,
+    };
+  }
 
   IconData get icon => switch (this) {
     SupportDestination.assessment => Icons.chat_bubble_outline_rounded,

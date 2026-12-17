@@ -1047,6 +1047,276 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Why it may help'**
   String get pregnancyExerciseBenefit;
+
+  /// No description provided for @supportTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'A little more supported, every step of the way.'**
+  String get supportTagline;
+
+  /// No description provided for @supportMoreWays.
+  ///
+  /// In en, this message translates to:
+  /// **'More ways to feel supported'**
+  String get supportMoreWays;
+
+  /// No description provided for @supportUrgentNote.
+  ///
+  /// In en, this message translates to:
+  /// **'If something feels urgent, please contact your maternity team or your local emergency services.'**
+  String get supportUrgentNote;
+
+  /// No description provided for @supportAssessmentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pregnancy assessment'**
+  String get supportAssessmentTitle;
+
+  /// No description provided for @supportAssessmentDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Bloom will help you explore relevant experiences, information and possible next steps.'**
+  String get supportAssessmentDescription;
+
+  /// No description provided for @supportAssessmentButton.
+  ///
+  /// In en, this message translates to:
+  /// **'View my assessments'**
+  String get supportAssessmentButton;
+
+  /// No description provided for @supportJournalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Journal'**
+  String get supportJournalTitle;
+
+  /// No description provided for @supportJournalSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your private thoughts'**
+  String get supportJournalSubtitle;
+
+  /// No description provided for @supportCalmSpaceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Calm space'**
+  String get supportCalmSpaceTitle;
+
+  /// No description provided for @supportCalmSpaceSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a moment to breathe'**
+  String get supportCalmSpaceSubtitle;
+
+  /// No description provided for @supportMoodTrackerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mood tracker'**
+  String get supportMoodTrackerTitle;
+
+  /// No description provided for @supportMoodTrackerSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How are you feeling today?'**
+  String get supportMoodTrackerSubtitle;
+
+  /// No description provided for @supportSharedExperiencesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared experiences'**
+  String get supportSharedExperiencesTitle;
+
+  /// No description provided for @supportSharedExperiencesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stories from other women'**
+  String get supportSharedExperiencesSubtitle;
+
+  /// No description provided for @supportAssessmentAppBar.
+  ///
+  /// In en, this message translates to:
+  /// **'Pregnancy support'**
+  String get supportAssessmentAppBar;
+
+  /// No description provided for @supportBeforeBegin.
+  ///
+  /// In en, this message translates to:
+  /// **'Before we begin'**
+  String get supportBeforeBegin;
+
+  /// No description provided for @supportSafetyIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Your safety matters. We’ll ask two important questions first. Your answers help us guide you towards appropriate support.'**
+  String get supportSafetyIntro;
+
+  /// No description provided for @supportImmediateDangerQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you in immediate danger or unable to keep yourself safe right now?'**
+  String get supportImmediateDangerQuestion;
+
+  /// No description provided for @supportSelfHarmQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Have you had thoughts of harming yourself or wishing you were no longer here?'**
+  String get supportSelfHarmQuestion;
+
+  /// No description provided for @supportAnswerYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get supportAnswerYes;
+
+  /// No description provided for @supportAnswerNo.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get supportAnswerNo;
+
+  /// No description provided for @supportAnswerNotSure.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sure'**
+  String get supportAnswerNotSure;
+
+  /// No description provided for @supportContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get supportContinue;
+
+  /// No description provided for @supportCrisisDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Bloom is a pregnancy companion, not an emergency or crisis service.'**
+  String get supportCrisisDisclaimer;
+
+  /// No description provided for @supportConcernsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What has been weighing on you?'**
+  String get supportConcernsTitle;
+
+  /// No description provided for @supportConcernsIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose anything that feels relevant. There are no right or wrong answers.'**
+  String get supportConcernsIntro;
+
+  /// No description provided for @supportConcernEmotions.
+  ///
+  /// In en, this message translates to:
+  /// **'My emotions and mental wellbeing'**
+  String get supportConcernEmotions;
+
+  /// No description provided for @supportConcernPreviousExperience.
+  ///
+  /// In en, this message translates to:
+  /// **'A previous difficult pregnancy or birth'**
+  String get supportConcernPreviousExperience;
+
+  /// No description provided for @supportConcernBodyChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes in my body or physical symptoms'**
+  String get supportConcernBodyChanges;
+
+  /// No description provided for @supportConcernRelationships.
+  ///
+  /// In en, this message translates to:
+  /// **'My relationships or support system'**
+  String get supportConcernRelationships;
+
+  /// No description provided for @supportConcernLabourFear.
+  ///
+  /// In en, this message translates to:
+  /// **'Fear or uncertainty about labour and birth'**
+  String get supportConcernLabourFear;
+
+  /// No description provided for @supportConcernAntenatalCare.
+  ///
+  /// In en, this message translates to:
+  /// **'Antenatal care and pregnancy information'**
+  String get supportConcernAntenatalCare;
+
+  /// No description provided for @supportUrgentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You deserve support right now.'**
+  String get supportUrgentTitle;
+
+  /// No description provided for @supportUrgentThanks.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you for telling us. You do not have to manage this alone. Your safety is more important than completing this assessment.'**
+  String get supportUrgentThanks;
+
+  /// No description provided for @supportUrgentInstructionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'If you may harm yourself, cannot keep yourself safe, or are in immediate danger:'**
+  String get supportUrgentInstructionsTitle;
+
+  /// No description provided for @supportUrgentInstructions.
+  ///
+  /// In en, this message translates to:
+  /// **'• Please do not stay alone. Move near someone you trust.\n• Tell them clearly that you need help right now.\n• Contact your local emergency services or go to the nearest hospital emergency department.\n• If possible, contact your maternity care team as well.'**
+  String get supportUrgentInstructions;
+
+  /// No description provided for @supportUrgentTrustedPerson.
+  ///
+  /// In en, this message translates to:
+  /// **'If you are unsure what to do, reach out to a trusted person or healthcare professional now. Bloom cannot provide crisis intervention or monitor your safety.'**
+  String get supportUrgentTrustedPerson;
+
+  /// No description provided for @supportOpenCareCircle.
+  ///
+  /// In en, this message translates to:
+  /// **'Open my Care Circle'**
+  String get supportOpenCareCircle;
+
+  /// No description provided for @supportCloseAssessment.
+  ///
+  /// In en, this message translates to:
+  /// **'Close assessment'**
+  String get supportCloseAssessment;
+
+  /// No description provided for @supportRecommendationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You are not alone in this.'**
+  String get supportRecommendationsTitle;
+
+  /// No description provided for @supportRecommendationsIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no need to figure everything out at once. Here are two ways to find support.'**
+  String get supportRecommendationsIntro;
+
+  /// No description provided for @supportStoriesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stories from women'**
+  String get supportStoriesTitle;
+
+  /// No description provided for @supportStoriesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore experiences shared by women on similar journeys.'**
+  String get supportStoriesSubtitle;
+
+  /// No description provided for @supportResourcesNote.
+  ///
+  /// In en, this message translates to:
+  /// **'These resources are optional. If your feelings are persistent, distressing, or affecting daily life, consider speaking with your midwife, doctor, or a qualified mental health professional.'**
+  String get supportResourcesNote;
+
+  /// No description provided for @supportFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish'**
+  String get supportFinish;
 }
 
 class _AppLocalizationsDelegate

@@ -555,4 +555,156 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get pregnancyExerciseBenefit => 'Por qué puede ayudar';
+
+  @override
+  String get supportTagline => 'Un poco más de apoyo en cada etapa del camino.';
+
+  @override
+  String get supportMoreWays => 'Más formas de sentirte acompañada';
+
+  @override
+  String get supportUrgentNote =>
+      'Si algo parece urgente, ponte en contacto con tu equipo de maternidad o con los servicios de emergencia locales.';
+
+  @override
+  String get supportAssessmentTitle => 'Evaluación del embarazo';
+
+  @override
+  String get supportAssessmentDescription =>
+      'Bloom te ayudará a explorar experiencias relevantes, información útil y posibles próximos pasos.';
+
+  @override
+  String get supportAssessmentButton => 'Ver mis evaluaciones';
+
+  @override
+  String get supportJournalTitle => 'Diario';
+
+  @override
+  String get supportJournalSubtitle => 'Tus pensamientos personales';
+
+  @override
+  String get supportCalmSpaceTitle => 'Espacio de calma';
+
+  @override
+  String get supportCalmSpaceSubtitle => 'Tómate un momento para respirar';
+
+  @override
+  String get supportMoodTrackerTitle => 'Seguimiento del estado de ánimo';
+
+  @override
+  String get supportMoodTrackerSubtitle => '¿Cómo te sientes hoy?';
+
+  @override
+  String get supportSharedExperiencesTitle => 'Experiencias compartidas';
+
+  @override
+  String get supportSharedExperiencesSubtitle => 'Historias de otras mujeres';
+
+  @override
+  String get supportAssessmentAppBar => 'Apoyo durante el embarazo';
+
+  @override
+  String get supportBeforeBegin => 'Antes de comenzar';
+
+  @override
+  String get supportSafetyIntro =>
+      'Tu seguridad es importante. Primero te haremos dos preguntas importantes. Tus respuestas nos ayudarán a orientarte hacia el apoyo adecuado.';
+
+  @override
+  String get supportImmediateDangerQuestion =>
+      '¿Estás en peligro inmediato o no puedes mantenerte a salvo en este momento?';
+
+  @override
+  String get supportSelfHarmQuestion =>
+      '¿Has pensado en hacerte daño o has deseado no estar aquí?';
+
+  @override
+  String get supportAnswerYes => 'Sí';
+
+  @override
+  String get supportAnswerNo => 'No';
+
+  @override
+  String get supportAnswerNotSure => 'No estoy segura';
+
+  @override
+  String get supportContinue => 'Continuar';
+
+  @override
+  String get supportCrisisDisclaimer =>
+      'Bloom es una aplicación de acompañamiento durante el embarazo, no un servicio de emergencia o crisis.';
+
+  @override
+  String get supportConcernsTitle => '¿Qué te preocupa últimamente?';
+
+  @override
+  String get supportConcernsIntro =>
+      'Elige todo lo que te parezca relevante. No hay respuestas correctas o incorrectas.';
+
+  @override
+  String get supportConcernEmotions => 'Mis emociones y mi bienestar mental';
+
+  @override
+  String get supportConcernPreviousExperience =>
+      'Una experiencia difícil en un embarazo o parto anterior';
+
+  @override
+  String get supportConcernBodyChanges =>
+      'Cambios en mi cuerpo o síntomas físicos';
+
+  @override
+  String get supportConcernRelationships => 'Mis relaciones o mi red de apoyo';
+
+  @override
+  String get supportConcernLabourFear => 'Miedo o incertidumbre sobre el parto';
+
+  @override
+  String get supportConcernAntenatalCare =>
+      'Atención prenatal e información sobre el embarazo';
+
+  @override
+  String get supportUrgentTitle => 'Mereces recibir apoyo ahora mismo.';
+
+  @override
+  String get supportUrgentThanks =>
+      'Gracias por contárnoslo. No tienes que afrontar esto sola. Tu seguridad es más importante que completar esta evaluación.';
+
+  @override
+  String get supportUrgentInstructionsTitle =>
+      'Si podrías hacerte daño, no puedes mantenerte a salvo o estás en peligro inmediato:';
+
+  @override
+  String get supportUrgentInstructions =>
+      '• No te quedes sola. Acércate a alguien de confianza.\n• Dile claramente que necesitas ayuda ahora mismo.\n• Contacta con los servicios de emergencia locales o acude al servicio de urgencias del hospital más cercano.\n• Si es posible, contacta también con tu equipo de maternidad.';
+
+  @override
+  String get supportUrgentTrustedPerson =>
+      'Si no sabes qué hacer, ponte en contacto ahora con alguien de confianza o con un profesional sanitario. Bloom no puede intervenir en una crisis ni supervisar tu seguridad.';
+
+  @override
+  String get supportOpenCareCircle => 'Abrir mi círculo de apoyo';
+
+  @override
+  String get supportCloseAssessment => 'Cerrar evaluación';
+
+  @override
+  String get supportRecommendationsTitle => 'No estás sola.';
+
+  @override
+  String get supportRecommendationsIntro =>
+      'No tienes que resolverlo todo de una vez. Aquí tienes dos formas de encontrar apoyo.';
+
+  @override
+  String get supportStoriesTitle => 'Historias de mujeres';
+
+  @override
+  String get supportStoriesSubtitle =>
+      'Explora experiencias compartidas por mujeres que viven un camino similar.';
+
+  @override
+  String get supportResourcesNote =>
+      'Estos recursos son opcionales. Si tus sentimientos persisten, te causan angustia o afectan tu vida diaria, considera hablar con tu matrona, médico o un profesional cualificado de salud mental.';
+
+  @override
+  String get supportFinish => 'Finalizar';
 }

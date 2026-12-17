@@ -161,8 +161,7 @@
   "homeSafetyTrustedCircle": "Consulta tu círculo de apoyo",
   "homeSafetyAddPeople": "Añade personas con las que puedas contar",
   "homeSafetyReachOut": "Contactar",
-  "homeSafetyAddSomeone": "Añadir a alguien"
-,
+  "homeSafetyAddSomeone": "Añadir a alguien",
   "pregnancyScreenTitle": "Mi embarazo",
   "pregnancyScreenSubtitle": "Tu recorrido, semana a semana",
   "pregnancyNotFoundTitle": "Embarazo no encontrado",
@@ -173,8 +172,12 @@
   "pregnancyCurrentWeekBanner": "Actualmente estás embarazada de {currentWeek} semanas. Estás viendo la semana {selectedWeek}.",
   "@pregnancyCurrentWeekBanner": {
     "placeholders": {
-      "currentWeek": {"type": "int"},
-      "selectedWeek": {"type": "int"}
+      "currentWeek": {
+        "type": "int"
+      },
+      "selectedWeek": {
+        "type": "int"
+      }
     }
   },
   "pregnancyDatesUnavailable": "Las fechas de tu embarazo aún no están disponibles. Puedes explorar la información de las distintas semanas.",
@@ -194,7 +197,9 @@
   "pregnancyWeekLabel": "Semana {week}",
   "@pregnancyWeekLabel": {
     "placeholders": {
-      "week": {"type": "int"}
+      "week": {
+        "type": "int"
+      }
     }
   },
   "pregnancyBeginning": "Tu recorrido por el embarazo está comenzando",
@@ -211,5 +216,50 @@
   "pregnancyExerciseEmpty": "Todavía no hay sugerencias de ejercicio para esta semana.",
   "pregnancyExerciseError": "No se pudo cargar esta sugerencia de ejercicio.",
   "pregnancyExerciseRetry": "Intentar de nuevo",
-  "pregnancyExerciseBenefit": "Por qué puede ayudar"
+  "pregnancyExerciseBenefit": "Por qué puede ayudar",
+  "supportTagline": "Un poco más de apoyo en cada etapa del camino.",
+  "supportMoreWays": "Más formas de sentirte acompañada",
+  "supportUrgentNote": "Si algo parece urgente, ponte en contacto con tu equipo de maternidad o con los servicios de emergencia locales.",
+  "supportAssessmentTitle": "Evaluación del embarazo",
+  "supportAssessmentDescription": "Bloom te ayudará a explorar experiencias relevantes, información útil y posibles próximos pasos.",
+  "supportAssessmentButton": "Ver mis evaluaciones",
+  "supportJournalTitle": "Diario",
+  "supportJournalSubtitle": "Tus pensamientos personales",
+  "supportCalmSpaceTitle": "Espacio de calma",
+  "supportCalmSpaceSubtitle": "Tómate un momento para respirar",
+  "supportMoodTrackerTitle": "Seguimiento del estado de ánimo",
+  "supportMoodTrackerSubtitle": "¿Cómo te sientes hoy?",
+  "supportSharedExperiencesTitle": "Experiencias compartidas",
+  "supportSharedExperiencesSubtitle": "Historias de otras mujeres",
+  "supportAssessmentAppBar": "Apoyo durante el embarazo",
+  "supportBeforeBegin": "Antes de comenzar",
+  "supportSafetyIntro": "Tu seguridad es importante. Primero te haremos dos preguntas importantes. Tus respuestas nos ayudarán a orientarte hacia el apoyo adecuado.",
+  "supportImmediateDangerQuestion": "¿Estás en peligro inmediato o no puedes mantenerte a salvo en este momento?",
+  "supportSelfHarmQuestion": "¿Has pensado en hacerte daño o has deseado no estar aquí?",
+  "supportAnswerYes": "Sí",
+  "supportAnswerNo": "No",
+  "supportAnswerNotSure": "No estoy segura",
+  "supportContinue": "Continuar",
+  "supportCrisisDisclaimer": "Bloom es una aplicación de acompañamiento durante el embarazo, no un servicio de emergencia o crisis.",
+  "supportConcernsTitle": "¿Qué te preocupa últimamente?",
+  "supportConcernsIntro": "Elige todo lo que te parezca relevante. No hay respuestas correctas o incorrectas.",
+  "supportConcernEmotions": "Mis emociones y mi bienestar mental",
+  "supportConcernPreviousExperience": "Una experiencia difícil en un embarazo o parto anterior",
+  "supportConcernBodyChanges": "Cambios en mi cuerpo o síntomas físicos",
+  "supportConcernRelationships": "Mis relaciones o mi red de apoyo",
+  "supportConcernLabourFear": "Miedo o incertidumbre sobre el parto",
+  "supportConcernAntenatalCare": "Atención prenatal e información sobre el embarazo",
+  "supportUrgentTitle": "Mereces recibir apoyo ahora mismo.",
+  "supportUrgentThanks": "Gracias por contárnoslo. No tienes que afrontar esto sola. Tu seguridad es más importante que completar esta evaluación.",
+  "supportUrgentInstructionsTitle": "Si podrías hacerte daño, no puedes mantenerte a salvo o estás en peligro inmediato:",
+  "supportUrgentInstructions": "• No te quedes sola. Acércate a alguien de confianza.\n• Dile claramente que necesitas ayuda ahora mismo.\n• Contacta con los servicios de emergencia locales o acude al servicio de urgencias del hospital más cercano.\n• Si es posible, contacta también con tu equipo de maternidad.",
+  "supportUrgentTrustedPerson": "Si no sabes qué hacer, ponte en contacto ahora con alguien de confianza o con un profesional sanitario. Bloom no puede intervenir en una crisis ni supervisar tu seguridad.",
+  "supportOpenCareCircle": "Abrir mi círculo de apoyo",
+  "supportCloseAssessment": "Cerrar evaluación",
+  "supportRecommendationsTitle": "No estás sola.",
+  "supportRecommendationsIntro": "No tienes que resolverlo todo de una vez. Aquí tienes dos formas de encontrar apoyo.",
+  "supportStoriesTitle": "Historias de mujeres",
+  "supportStoriesSubtitle": "Explora experiencias compartidas por mujeres que viven un camino similar.",
+  "supportResourcesNote": "Estos recursos son opcionales. Si tus sentimientos persisten, te causan angustia o afectan tu vida diaria, considera hablar con tu matrona, médico o un profesional cualificado de salud mental.",
+  "supportFinish": "Finalizar"
 }

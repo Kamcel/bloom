@@ -1,11 +1,8 @@
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
-
 import 'package:bloom/features/support/widgets/support_destination.dart';
 import 'package:flutter/material.dart';
 
-/// The small card, used four times: journal, calm space, mood tracker and
-/// shared experiences.
 class SupportFeatureCard extends StatelessWidget {
   const SupportFeatureCard({
     super.key,
@@ -20,13 +17,15 @@ class SupportFeatureCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final title = destination.title(context);
+    final subtitle = destination.subtitle(context);
+
     return Semantics(
       button: true,
-      label: '${destination.title}. ${destination.subtitle}',
+      label: '$title. $subtitle',
       excludeSemantics: true,
       child: Material(
         color: bgColor,
-        //color: context.colors.card,
         borderRadius: AppRadius.cardAll,
         clipBehavior: Clip.antiAlias,
         child: InkWell(
@@ -64,14 +63,14 @@ class SupportFeatureCard extends StatelessWidget {
                 ),
                 const SizedBox(height: AppSpacing.standard),
                 Text(
-                  destination.title,
+                  title,
                   style: context.text.titleMedium?.copyWith(
                     color: Colors.black87,
                   ),
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  destination.subtitle,
+                  subtitle,
                   style: context.text.bodySmall?.copyWith(
                     color: Colors.black87,
                   ),

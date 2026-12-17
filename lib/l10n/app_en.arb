@@ -161,8 +161,7 @@
   "homeSafetyTrustedCircle": "Check your trusted circle",
   "homeSafetyAddPeople": "Add people you can count on",
   "homeSafetyReachOut": "Reach out",
-  "homeSafetyAddSomeone": "Add someone"
-,
+  "homeSafetyAddSomeone": "Add someone",
   "pregnancyScreenTitle": "My Pregnancy",
   "pregnancyScreenSubtitle": "Your journey, week by week",
   "pregnancyNotFoundTitle": "Pregnancy Not Found",
@@ -173,8 +172,12 @@
   "pregnancyCurrentWeekBanner": "You are currently {currentWeek} weeks pregnant. You are viewing week {selectedWeek}.",
   "@pregnancyCurrentWeekBanner": {
     "placeholders": {
-      "currentWeek": {"type": "int"},
-      "selectedWeek": {"type": "int"}
+      "currentWeek": {
+        "type": "int"
+      },
+      "selectedWeek": {
+        "type": "int"
+      }
     }
   },
   "pregnancyDatesUnavailable": "Your pregnancy dates are not available yet. You can still explore the weekly information below.",
@@ -194,7 +197,9 @@
   "pregnancyWeekLabel": "Week {week}",
   "@pregnancyWeekLabel": {
     "placeholders": {
-      "week": {"type": "int"}
+      "week": {
+        "type": "int"
+      }
     }
   },
   "pregnancyBeginning": "Your pregnancy journey is beginning",
@@ -211,5 +216,50 @@
   "pregnancyExerciseEmpty": "No exercise suggestion is available for this week yet.",
   "pregnancyExerciseError": "We could not load this exercise suggestion.",
   "pregnancyExerciseRetry": "Try again",
-  "pregnancyExerciseBenefit": "Why it may help"
+  "pregnancyExerciseBenefit": "Why it may help",
+  "supportTagline": "A little more supported, every step of the way.",
+  "supportMoreWays": "More ways to feel supported",
+  "supportUrgentNote": "If something feels urgent, please contact your maternity team or your local emergency services.",
+  "supportAssessmentTitle": "Pregnancy assessment",
+  "supportAssessmentDescription": "Bloom will help you explore relevant experiences, information and possible next steps.",
+  "supportAssessmentButton": "View my assessments",
+  "supportJournalTitle": "Journal",
+  "supportJournalSubtitle": "Your private thoughts",
+  "supportCalmSpaceTitle": "Calm space",
+  "supportCalmSpaceSubtitle": "Take a moment to breathe",
+  "supportMoodTrackerTitle": "Mood tracker",
+  "supportMoodTrackerSubtitle": "How are you feeling today?",
+  "supportSharedExperiencesTitle": "Shared experiences",
+  "supportSharedExperiencesSubtitle": "Stories from other women",
+  "supportAssessmentAppBar": "Pregnancy support",
+  "supportBeforeBegin": "Before we begin",
+  "supportSafetyIntro": "Your safety matters. We’ll ask two important questions first. Your answers help us guide you towards appropriate support.",
+  "supportImmediateDangerQuestion": "Are you in immediate danger or unable to keep yourself safe right now?",
+  "supportSelfHarmQuestion": "Have you had thoughts of harming yourself or wishing you were no longer here?",
+  "supportAnswerYes": "Yes",
+  "supportAnswerNo": "No",
+  "supportAnswerNotSure": "Not sure",
+  "supportContinue": "Continue",
+  "supportCrisisDisclaimer": "Bloom is a pregnancy companion, not an emergency or crisis service.",
+  "supportConcernsTitle": "What has been weighing on you?",
+  "supportConcernsIntro": "Choose anything that feels relevant. There are no right or wrong answers.",
+  "supportConcernEmotions": "My emotions and mental wellbeing",
+  "supportConcernPreviousExperience": "A previous difficult pregnancy or birth",
+  "supportConcernBodyChanges": "Changes in my body or physical symptoms",
+  "supportConcernRelationships": "My relationships or support system",
+  "supportConcernLabourFear": "Fear or uncertainty about labour and birth",
+  "supportConcernAntenatalCare": "Antenatal care and pregnancy information",
+  "supportUrgentTitle": "You deserve support right now.",
+  "supportUrgentThanks": "Thank you for telling us. You do not have to manage this alone. Your safety is more important than completing this assessment.",
+  "supportUrgentInstructionsTitle": "If you may harm yourself, cannot keep yourself safe, or are in immediate danger:",
+  "supportUrgentInstructions": "• Please do not stay alone. Move near someone you trust.\n• Tell them clearly that you need help right now.\n• Contact your local emergency services or go to the nearest hospital emergency department.\n• If possible, contact your maternity care team as well.",
+  "supportUrgentTrustedPerson": "If you are unsure what to do, reach out to a trusted person or healthcare professional now. Bloom cannot provide crisis intervention or monitor your safety.",
+  "supportOpenCareCircle": "Open my Care Circle",
+  "supportCloseAssessment": "Close assessment",
+  "supportRecommendationsTitle": "You are not alone in this.",
+  "supportRecommendationsIntro": "There is no need to figure everything out at once. Here are two ways to find support.",
+  "supportStoriesTitle": "Stories from women",
+  "supportStoriesSubtitle": "Explore experiences shared by women on similar journeys.",
+  "supportResourcesNote": "These resources are optional. If your feelings are persistent, distressing, or affecting daily life, consider speaking with your midwife, doctor, or a qualified mental health professional.",
+  "supportFinish": "Finish"
 }
