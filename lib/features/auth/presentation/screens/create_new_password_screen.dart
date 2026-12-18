@@ -6,6 +6,7 @@ import 'package:bloom/features/auth/data/models/auth_state.dart';
 import 'package:bloom/features/auth/presentation/providers/auth_controller.dart';
 import 'package:bloom/features/auth/presentation/widgets/auth_textfield.dart';
 import 'package:bloom/features/auth/presentation/widgets/logo_and_tagline.dart';
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -70,31 +71,25 @@ class _CreateNewPasswordScreenState
     });
   }
 
-  String? _validatePassword(String? value) {
+  String? _validatePassword(String? value, AppLocalizations l10n) {
     if (value == null || value.isEmpty) {
-      return 'Password is required';
+      return l10n.newPasswordRequired;
     }
-
     if (value.length < 8) {
-      return 'Must be at least 8 characters';
+      return l10n.newPasswordMinLength;
     }
-
     if (!RegExp(r'[A-Z]').hasMatch(value)) {
-      return 'Must contain an uppercase letter';
+      return l10n.newPasswordUppercase;
     }
-
     if (!RegExp(r'[a-z]').hasMatch(value)) {
-      return 'Must contain a lowercase letter';
+      return l10n.newPasswordLowercase;
     }
-
     if (!RegExp(r'[0-9]').hasMatch(value)) {
-      return 'Must contain a number';
+      return l10n.newPasswordNumber;
     }
-
     if (!RegExp(r'[!@#$%^&*()?]').hasMatch(value)) {
-      return 'Must contain a special character';
+      return l10n.newPasswordSpecial;
     }
-
     return null;
   }
 
@@ -105,15 +100,13 @@ class _CreateNewPasswordScreenState
     });
   }
 
-  String? _validateConfirmPassword(String? value) {
+  String? _validateConfirmPassword(String? value, AppLocalizations l10n) {
     if (value == null || value.isEmpty) {
-      return 'Please confirm your password';
+      return l10n.newPasswordConfirmRequired;
     }
-
     if (value != _passwordController.text) {
-      return 'Passwords do not match';
+      return l10n.newPasswordMismatch;
     }
-
     return null;
   }
 
@@ -121,7 +114,6 @@ class _CreateNewPasswordScreenState
     if (_passwordController.text.isEmpty) {
       return focused ? colors.primary : colors.outlineVariant;
     }
-
     return _isPasswordValid ? Colors.green : colors.error;
   }
 
@@ -132,7 +124,6 @@ class _CreateNewPasswordScreenState
     if (_confirmPasswordController.text.isEmpty) {
       return focused ? colors.primary : colors.outlineVariant;
     }
-
     return _isConfirmPasswordValid ? Colors.green : colors.error;
   }
 
@@ -143,7 +134,7 @@ class _CreateNewPasswordScreenState
     );
   }
 
-  Future<void> _onUpdatePasswordPressed() async {
+  Future<void> _onUpdatePasswordPressed(AppLocalizations l10n) async {
     if (!(_formKey.currentState?.validate() ?? false)) return;
 
     await ref
@@ -158,17 +149,14 @@ class _CreateNewPasswordScreenState
 
     if (isAuthenticated) {
       // The reset link signed the user in. End that session so they log in
-      // with the new password instead of arriving at the login screen while
-      // already signed in.
+      // with the new password instead of arriving at login already signed in.
       await ref.read(authControllerProvider.notifier).signOut();
 
       if (!mounted) return;
 
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Your password has been updated. Please log in.'),
-        ),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.newPasswordUpdatedMessage)));
 
       context.go(Routes.loginScreen);
     }
@@ -178,6 +166,7 @@ class _CreateNewPasswordScreenState
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
+    final l10n = AppLocalizations.of(context)!;
 
     ref.listen<AuthState>(authControllerProvider, (previous, next) {
       next.maybeWhen(
@@ -205,129 +194,141 @@ class _CreateNewPasswordScreenState
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const LogoAndTagline(
+                LogoAndTagline(
                   logoUrl: 'assets/images/bloom_logo.svg',
-                  tagline: 'A little more supported, every step of the way',
+                  tagline: l10n.authSharedTagline,
                 ),
                 const SizedBox(height: AppSpacing.breathing),
                 Text(
-                  'Create a new password',
+                  l10n.newPasswordTitle,
                   style: textTheme.headlineSmall?.copyWith(
                     fontWeight: FontWeight.bold,
                   ),
                 ),
                 Gap.vMin,
                 Text(
-                  'Choose a new password for your account. '
-                  'Make sure it is secure and easy for you to remember.',
+                  l10n.newPasswordDescription,
                   style: textTheme.bodyMedium?.copyWith(
                     color: colors.onSurfaceVariant,
                   ),
                 ),
                 Gap.vBreathing,
-                Form(
-                  key: _formKey,
-                  child: Column(
-                    children: [
-                      AuthTextfield(
-                        controller: _passwordController,
-                        validator: _validatePassword,
-                        onChanged: _onPasswordChanged,
-                        obscureText: !_isPasswordVisible,
-                        textInputAction: TextInputAction.next,
-                        inputDecoration: InputDecoration(
-                          labelText: 'New Password',
-                          hintText: 'New Password',
-                          prefixIcon: PhosphorIcon(
-                            PhosphorIcons.lock,
-                            color: colors.primary,
-                          ),
-                          filled: true,
-                          fillColor: colors.surface,
-                          suffixIcon: GestureDetector(
-                            onTap: () => setState(() {
-                              _isPasswordVisible = !_isPasswordVisible;
-                            }),
-                            child: PhosphorIcon(
-                              _isPasswordVisible
-                                  ? PhosphorIcons.eyeSlash
-                                  : PhosphorIcons.eye,
+                AutofillGroup(
+                  child: Form(
+                    key: _formKey,
+                    child: Column(
+                      children: [
+                        AuthTextfield(
+                          controller: _passwordController,
+                          validator: (value) => _validatePassword(value, l10n),
+                          onChanged: _onPasswordChanged,
+                          obscureText: !_isPasswordVisible,
+                          textInputAction: TextInputAction.next,
+                          autofillHints: const [AutofillHints.newPassword],
+                          inputDecoration: InputDecoration(
+                            labelText: l10n.newPasswordLabel,
+                            hintText: l10n.newPasswordLabel,
+                            prefixIcon: PhosphorIcon(
+                              PhosphorIcons.lock,
+                              color: colors.primary,
                             ),
+                            filled: true,
+                            fillColor: colors.surface,
+                            suffixIcon: GestureDetector(
+                              onTap: () => setState(() {
+                                _isPasswordVisible = !_isPasswordVisible;
+                              }),
+                              child: PhosphorIcon(
+                                _isPasswordVisible
+                                    ? PhosphorIcons.eyeSlash
+                                    : PhosphorIcons.eye,
+                              ),
+                            ),
+                            enabledBorder: _border(
+                              _passwordBorderColor(colors),
+                            ),
+                            focusedBorder: _border(
+                              _passwordBorderColor(colors, focused: true),
+                            ),
+                            errorBorder: _border(colors.error),
+                            focusedErrorBorder: _border(colors.error),
                           ),
-                          enabledBorder: _border(_passwordBorderColor(colors)),
-                          focusedBorder: _border(
-                            _passwordBorderColor(colors, focused: true),
+                        ),
+                        if (_showPasswordRules) ...[
+                          const SizedBox(height: AppSpacing.standard),
+                          _buildPasswordRule(
+                            l10n.newPasswordRuleMinLength,
+                            _hasMinLength,
                           ),
-                          errorBorder: _border(colors.error),
-                          focusedErrorBorder: _border(colors.error),
-                        ),
-                      ),
-                      if (_showPasswordRules) ...[
-                        const SizedBox(height: AppSpacing.standard),
-                        _buildPasswordRule(
-                          'At least 8 characters',
-                          _hasMinLength,
-                        ),
-                        _buildPasswordRule(
-                          'At least one uppercase letter',
-                          _hasUpperCase,
-                        ),
-                        _buildPasswordRule(
-                          'At least one lowercase letter',
-                          _hasLowerCase,
-                        ),
-                        _buildPasswordRule('At least one number', _hasNumber),
-                        _buildPasswordRule(
-                          'At least one special character (!@#^&*?)',
-                          _hasSpecialChar,
+                          _buildPasswordRule(
+                            l10n.newPasswordRuleUppercase,
+                            _hasUpperCase,
+                          ),
+                          _buildPasswordRule(
+                            l10n.newPasswordRuleLowercase,
+                            _hasLowerCase,
+                          ),
+                          _buildPasswordRule(
+                            l10n.newPasswordRuleNumber,
+                            _hasNumber,
+                          ),
+                          _buildPasswordRule(
+                            l10n.newPasswordRuleSpecial,
+                            _hasSpecialChar,
+                          ),
+                        ],
+                        Gap.vMin,
+                        AuthTextfield(
+                          controller: _confirmPasswordController,
+                          validator: (value) =>
+                              _validateConfirmPassword(value, l10n),
+                          onChanged: _onConfirmPasswordChanged,
+                          obscureText: !_isConfirmPasswordVisible,
+                          textInputAction: TextInputAction.done,
+                          autofillHints: const [AutofillHints.newPassword],
+                          inputDecoration: InputDecoration(
+                            labelText: l10n.newPasswordConfirmLabel,
+                            hintText: l10n.newPasswordConfirmLabel,
+                            prefixIcon: PhosphorIcon(
+                              PhosphorIcons.lock,
+                              color: colors.primary,
+                            ),
+                            filled: true,
+                            fillColor: colors.surface,
+                            suffixIcon: GestureDetector(
+                              onTap: () => setState(() {
+                                _isConfirmPasswordVisible =
+                                    !_isConfirmPasswordVisible;
+                              }),
+                              child: PhosphorIcon(
+                                _isConfirmPasswordVisible
+                                    ? PhosphorIcons.eyeSlash
+                                    : PhosphorIcons.eye,
+                              ),
+                            ),
+                            enabledBorder: _border(
+                              _confirmPasswordBorderColor(colors),
+                            ),
+                            focusedBorder: _border(
+                              _confirmPasswordBorderColor(
+                                colors,
+                                focused: true,
+                              ),
+                            ),
+                            errorBorder: _border(colors.error),
+                            focusedErrorBorder: _border(colors.error),
+                          ),
                         ),
                       ],
-                      Gap.vMin,
-                      AuthTextfield(
-                        controller: _confirmPasswordController,
-                        validator: _validateConfirmPassword,
-                        onChanged: _onConfirmPasswordChanged,
-                        obscureText: !_isConfirmPasswordVisible,
-                        textInputAction: TextInputAction.done,
-                        inputDecoration: InputDecoration(
-                          labelText: 'Confirm Password',
-                          hintText: 'Confirm Password',
-                          prefixIcon: PhosphorIcon(
-                            PhosphorIcons.lock,
-                            color: colors.primary,
-                          ),
-                          filled: true,
-                          fillColor: colors.surface,
-                          suffixIcon: GestureDetector(
-                            onTap: () => setState(() {
-                              _isConfirmPasswordVisible =
-                                  !_isConfirmPasswordVisible;
-                            }),
-                            child: PhosphorIcon(
-                              _isConfirmPasswordVisible
-                                  ? PhosphorIcons.eyeSlash
-                                  : PhosphorIcons.eye,
-                            ),
-                          ),
-                          enabledBorder: _border(
-                            _confirmPasswordBorderColor(colors),
-                          ),
-                          focusedBorder: _border(
-                            _confirmPasswordBorderColor(colors, focused: true),
-                          ),
-                          errorBorder: _border(colors.error),
-                          focusedErrorBorder: _border(colors.error),
-                        ),
-                      ),
-                    ],
+                    ),
                   ),
                 ),
                 Gap.vBreathing,
                 AppButton(
-                  label: 'Update Password',
+                  label: l10n.newPasswordUpdateButton,
                   isLoading: isUpdating,
                   isEnabled: !isUpdating,
-                  onPressed: _onUpdatePasswordPressed,
+                  onPressed: () => _onUpdatePasswordPressed(l10n),
                 ),
               ],
             ),

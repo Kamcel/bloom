@@ -1374,5 +1374,197 @@
         "type": "int"
       }
     }
+  },
+  "loginWelcomeTagline": "Welcome back, let us take it one gentle step at a time",
+  "loginEmailLabel": "E-mail",
+  "loginEmailHint": "Email",
+  "loginPasswordLabel": "Password",
+  "loginPasswordHint": "Password",
+  "loginEmailRequired": "Email is required",
+  "loginEmailInvalid": "Enter a valid email",
+  "loginPasswordRequired": "Password is required",
+  "loginForgotPassword": "Forgot password?",
+  "loginButton": "Log In",
+  "loginNoAccount": "Don't have an account? ",
+  "loginSignUp": "Sign Up",
+  "authSharedTagline": "A little more supported, every step of the way",
+  "signUpTagline": "A little more supported, every step of the way",
+  "signUpNameRequired": "First name is required",
+  "signUpEmailRequired": "Email is required",
+  "signUpEmailInvalid": "Enter a valid email",
+  "signUpPasswordRequired": "Password is required",
+  "signUpPasswordMinLength": "Must be at least 8 characters",
+  "signUpPasswordUppercase": "Must contain an uppercase letter",
+  "signUpPasswordLowercase": "Must contain a lowercase letter",
+  "signUpPasswordNumber": "Must contain a number",
+  "signUpPasswordSpecial": "Must contain a special character",
+  "signUpConfirmPasswordRequired": "Please confirm your password",
+  "signUpPasswordsDoNotMatch": "Passwords do not match",
+  "signUpTermsRequired": "Please agree to the terms & conditions to continue",
+  "signUpFirstName": "First Name",
+  "signUpFirstNameHint": "Enter your first name",
+  "signUpEmailLabel": "E-mail",
+  "signUpEmailHint": "Email",
+  "signUpPasswordLabel": "Password",
+  "signUpPasswordHint": "Password",
+  "signUpRuleMinLength": "At least 8 characters",
+  "signUpRuleUppercase": "At least one uppercase letter",
+  "signUpRuleLowercase": "At least one lowercase letter",
+  "signUpRuleNumber": "At least one number",
+  "signUpRuleSpecial": "At least one special character (!@#^&*?)",
+  "signUpConfirmPassword": "Confirm Password",
+  "signUpTermsAgreement": "I agree to terms & conditions",
+  "signUpButton": "Sign Up",
+  "signUpAlreadyHaveAccount": "Already have an account? ",
+  "signUpLogin": "Log In",
+  "forgotPasswordEmailRequired": "Email is required",
+  "forgotPasswordEmailInvalid": "Enter a valid email",
+  "forgotPasswordTitle": "Forgot password?",
+  "forgotPasswordDescription": "It happens. Enter the email address associated with your account and we will send you a link to reset your password.",
+  "forgotPasswordEmailLabel": "E-mail",
+  "forgotPasswordEmailHint": "Email",
+  "forgotPasswordSendButton": "Send Reset Link",
+  "forgotPasswordBackToLogin": "Back to Log In",
+  "resetEmailSentAgain": "Reset email sent again.",
+  "resetEmailCheckTitle": "Check your email",
+  "resetEmailSentDescription": "We have sent a password reset link to:",
+  "resetEmailInstructions": "Open the link in your email to continue resetting your password. If you cannot find it, check your spam or junk folder.",
+  "resetEmailBackToLogin": "Back to Log In",
+  "resetEmailSending": "Sending...",
+  "resetEmailResend": "Resend email",
+  "newPasswordRequired": "Password is required",
+  "newPasswordMinLength": "Must be at least 8 characters",
+  "newPasswordUppercase": "Must contain an uppercase letter",
+  "newPasswordLowercase": "Must contain a lowercase letter",
+  "newPasswordNumber": "Must contain a number",
+  "newPasswordSpecial": "Must contain a special character",
+  "newPasswordConfirmRequired": "Please confirm your password",
+  "newPasswordMismatch": "Passwords do not match",
+  "newPasswordUpdatedMessage": "Your password has been updated. Please log in.",
+  "newPasswordTitle": "Create a new password",
+  "newPasswordDescription": "Choose a new password for your account. Make sure it is secure and easy for you to remember.",
+  "newPasswordLabel": "New Password",
+  "newPasswordRuleMinLength": "At least 8 characters",
+  "newPasswordRuleUppercase": "At least one uppercase letter",
+  "newPasswordRuleLowercase": "At least one lowercase letter",
+  "newPasswordRuleNumber": "At least one number",
+  "newPasswordRuleSpecial": "At least one special character (!@#^&*?)",
+  "newPasswordConfirmLabel": "Confirm Password",
+  "newPasswordUpdateButton": "Update Password",
+  "onboardingPersonalTitle": "Let's get to know you",
+  "onboardingPersonalSubtitle": "First we'd love to know a little about you. This helps make your Bloom experience feel more personal.",
+  "onboardingFirstName": "First Name",
+  "onboardingFirstNameHint": "Enter your first name",
+  "onboardingLocation": "Location",
+  "onboardingBack": "Back",
+  "onboardingStep": "Step {currentStep} of {totalSteps}",
+  "@onboardingStep": {
+    "placeholders": {
+      "currentStep": {
+        "type": "int"
+      },
+      "totalSteps": {
+        "type": "int"
+      }
+    }
+  },
+  "onboardingContinue": "Continue",
+  "onboardingFinish": "Finish",
+  "onboardingSkipForNow": "Skip for now",
+  "onboardingLoadError": "We could not load your onboarding progress.",
+  "onboardingTryAgain": "Try again",
+  "onboardingSaveProgressError": "We could not save your progress.",
+  "onboardingSaveTryAgainError": "We could not save your progress. Please try again.",
+  "onboardingErrorName": "Please enter your name.",
+  "onboardingErrorCountry": "Please select your country.",
+  "onboardingErrorState": "Please select your state.",
+  "onboardingErrorCity": "Please select your city.",
+  "onboardingErrorDatingMethod": "Please select how your pregnancy is dated.",
+  "onboardingErrorLastPeriod": "Please enter the first day of your last menstrual period.",
+  "onboardingErrorCycleRegularity": "Please tell us whether your menstrual cycles are regular.",
+  "onboardingErrorCycleLength": "Please enter a cycle length between 21 and 35 days.",
+  "onboardingErrorConceptionDate": "Please enter your conception date.",
+  "onboardingErrorTransferDate": "Please enter your embryo transfer date.",
+  "onboardingErrorEmbryoAge": "Embryo age must be 3, 5 or 6 days.",
+  "onboardingErrorUltrasoundDate": "Please enter your ultrasound date.",
+  "onboardingErrorGestationalWeeks": "Please enter the gestational weeks from your scan.",
+  "onboardingErrorGestationalDays": "Gestational days must be between 0 and 6.",
+  "onboardingErrorEstimatedDueDate": "Please enter your estimated due date.",
+  "onboardingErrorConfirmedDueDate": "Please enter the due date confirmed by your healthcare professional.",
+  "onboardingErrorCalculateDueDate": "We could not calculate your estimated due date. Please check your information.",
+  "onboardingErrorCheckDating": "Please check your pregnancy dating information.",
+  "onboardingPregnancyTitle": "Let's get to know your pregnancy",
+  "onboardingPregnancySubtitle": "This helps Bloom personalize your updates. Dates are estimates, and you can change them anytime.",
+  "onboardingDatingQuestion": "How would you like to calculate your due date?",
+  "onboardingDatingLmp": "Last menstrual period",
+  "onboardingDatingConception": "Conception date",
+  "onboardingDatingIvf": "IVF transfer",
+  "onboardingDatingUltrasound": "Ultrasound",
+  "onboardingDatingKnownDueDate": "I know my due date",
+  "onboardingDatingUnknown": "I don't know",
+  "onboardingDatingProviderConfirmed": "Confirmed by my healthcare provider",
+  "onboardingFirstDayLastPeriod": "First day of last menstrual period",
+  "onboardingConceptionDate": "Conception date",
+  "onboardingTransferDate": "Transfer date",
+  "onboardingScanDate": "Scan date",
+  "onboardingEstimatedDueDate": "Estimated due date",
+  "onboardingProviderConfirmedDueDate": "Provider-confirmed due date",
+  "onboardingSelectDate": "Select a date",
+  "onboardingCyclesRegularQuestion": "Are your menstrual cycles generally regular?",
+  "onboardingCyclesRegularYes": "Yes, they are regular",
+  "onboardingCyclesRegularNo": "No, they are irregular",
+  "onboardingCycleLengthQuestion": "What is your usual cycle length?",
+  "onboardingDays": "{days} days",
+  "@onboardingDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "onboardingWeeks": "Weeks",
+  "onboardingWeeksShort": "{weeks} wks",
+  "@onboardingWeeksShort": {
+    "placeholders": {
+      "weeks": {
+        "type": "int"
+      }
+    }
+  },
+  "onboardingDaysLabel": "Days",
+  "onboardingEmbryoAge": "Embryo age",
+  "onboardingEmbryoDay": "Day {day} embryo",
+  "@onboardingEmbryoDay": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "onboardingUnknownDatingGuidance": "No worries. You can continue without an estimated due date and add or confirm one with your healthcare provider later.",
+  "onboardingIrregularCycleGuidance": "Because your cycles are irregular, an LMP-based due date may be less reliable. An early ultrasound or dating confirmed by your healthcare provider is recommended.",
+  "onboardingUnusualCycleGuidance": "Your cycle length is outside the typical 21–35-day range. Bloom can use the length you provided, but please confirm your pregnancy dating with your healthcare provider.",
+  "onboardingDateCannotBeFuture": "This date cannot be in the future.",
+  "onboardingDateTooOld": "That date is too long ago for a current pregnancy.",
+  "onboardingInvalidGestationalWeeks": "Gestational weeks must be between 0 and 40.",
+  "onboardingGestationalAgeTooHigh": "Gestational age cannot exceed 40 weeks.",
+  "onboardingUserProvidedDueDateNote": "Based on the due date you provided; not independently confirmed.",
+  "onboardingIrregularDatingNote": "When cycles vary, a last-period date can be unreliable. A dating scan gives a more accurate date, and your midwife or doctor can confirm it.",
+  "onboardingConfidenceConfirmed": "Provider confirmed",
+  "onboardingConfidenceNeedsConfirmation": "Needs confirmation",
+  "onboardingConfidenceEstimated": "Estimated",
+  "onboardingGestationalAge": "{weeks}w {days}d • Trimester {trimester}",
+  "@onboardingGestationalAge": {
+    "placeholders": {
+      "weeks": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      },
+      "trimester": {
+        "type": "int"
+      }
+    }
   }
 }

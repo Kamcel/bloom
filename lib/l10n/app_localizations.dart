@@ -5997,6 +5997,894 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not specified'**
   String get profileDatingNotSpecified;
+
+  /// No description provided for @loginWelcomeTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back, let us take it one gentle step at a time'**
+  String get loginWelcomeTagline;
+
+  /// No description provided for @loginEmailLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'E-mail'**
+  String get loginEmailLabel;
+
+  /// No description provided for @loginEmailHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get loginEmailHint;
+
+  /// No description provided for @loginPasswordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get loginPasswordLabel;
+
+  /// No description provided for @loginPasswordHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get loginPasswordHint;
+
+  /// No description provided for @loginEmailRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Email is required'**
+  String get loginEmailRequired;
+
+  /// No description provided for @loginEmailInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email'**
+  String get loginEmailInvalid;
+
+  /// No description provided for @loginPasswordRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Password is required'**
+  String get loginPasswordRequired;
+
+  /// No description provided for @loginForgotPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot password?'**
+  String get loginForgotPassword;
+
+  /// No description provided for @loginButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Log In'**
+  String get loginButton;
+
+  /// No description provided for @loginNoAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t have an account? '**
+  String get loginNoAccount;
+
+  /// No description provided for @loginSignUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign Up'**
+  String get loginSignUp;
+
+  /// No description provided for @authSharedTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'A little more supported, every step of the way'**
+  String get authSharedTagline;
+
+  /// No description provided for @signUpTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'A little more supported, every step of the way'**
+  String get signUpTagline;
+
+  /// No description provided for @signUpNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'First name is required'**
+  String get signUpNameRequired;
+
+  /// No description provided for @signUpEmailRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Email is required'**
+  String get signUpEmailRequired;
+
+  /// No description provided for @signUpEmailInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email'**
+  String get signUpEmailInvalid;
+
+  /// No description provided for @signUpPasswordRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Password is required'**
+  String get signUpPasswordRequired;
+
+  /// No description provided for @signUpPasswordMinLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Must be at least 8 characters'**
+  String get signUpPasswordMinLength;
+
+  /// No description provided for @signUpPasswordUppercase.
+  ///
+  /// In en, this message translates to:
+  /// **'Must contain an uppercase letter'**
+  String get signUpPasswordUppercase;
+
+  /// No description provided for @signUpPasswordLowercase.
+  ///
+  /// In en, this message translates to:
+  /// **'Must contain a lowercase letter'**
+  String get signUpPasswordLowercase;
+
+  /// No description provided for @signUpPasswordNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Must contain a number'**
+  String get signUpPasswordNumber;
+
+  /// No description provided for @signUpPasswordSpecial.
+  ///
+  /// In en, this message translates to:
+  /// **'Must contain a special character'**
+  String get signUpPasswordSpecial;
+
+  /// No description provided for @signUpConfirmPasswordRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please confirm your password'**
+  String get signUpConfirmPasswordRequired;
+
+  /// No description provided for @signUpPasswordsDoNotMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords do not match'**
+  String get signUpPasswordsDoNotMatch;
+
+  /// No description provided for @signUpTermsRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please agree to the terms & conditions to continue'**
+  String get signUpTermsRequired;
+
+  /// No description provided for @signUpFirstName.
+  ///
+  /// In en, this message translates to:
+  /// **'First Name'**
+  String get signUpFirstName;
+
+  /// No description provided for @signUpFirstNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your first name'**
+  String get signUpFirstNameHint;
+
+  /// No description provided for @signUpEmailLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'E-mail'**
+  String get signUpEmailLabel;
+
+  /// No description provided for @signUpEmailHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get signUpEmailHint;
+
+  /// No description provided for @signUpPasswordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get signUpPasswordLabel;
+
+  /// No description provided for @signUpPasswordHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get signUpPasswordHint;
+
+  /// No description provided for @signUpRuleMinLength.
+  ///
+  /// In en, this message translates to:
+  /// **'At least 8 characters'**
+  String get signUpRuleMinLength;
+
+  /// No description provided for @signUpRuleUppercase.
+  ///
+  /// In en, this message translates to:
+  /// **'At least one uppercase letter'**
+  String get signUpRuleUppercase;
+
+  /// No description provided for @signUpRuleLowercase.
+  ///
+  /// In en, this message translates to:
+  /// **'At least one lowercase letter'**
+  String get signUpRuleLowercase;
+
+  /// No description provided for @signUpRuleNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'At least one number'**
+  String get signUpRuleNumber;
+
+  /// No description provided for @signUpRuleSpecial.
+  ///
+  /// In en, this message translates to:
+  /// **'At least one special character (!@#^&*?)'**
+  String get signUpRuleSpecial;
+
+  /// No description provided for @signUpConfirmPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm Password'**
+  String get signUpConfirmPassword;
+
+  /// No description provided for @signUpTermsAgreement.
+  ///
+  /// In en, this message translates to:
+  /// **'I agree to terms & conditions'**
+  String get signUpTermsAgreement;
+
+  /// No description provided for @signUpButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign Up'**
+  String get signUpButton;
+
+  /// No description provided for @signUpAlreadyHaveAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account? '**
+  String get signUpAlreadyHaveAccount;
+
+  /// No description provided for @signUpLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'Log In'**
+  String get signUpLogin;
+
+  /// No description provided for @forgotPasswordEmailRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Email is required'**
+  String get forgotPasswordEmailRequired;
+
+  /// No description provided for @forgotPasswordEmailInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email'**
+  String get forgotPasswordEmailInvalid;
+
+  /// No description provided for @forgotPasswordTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot password?'**
+  String get forgotPasswordTitle;
+
+  /// No description provided for @forgotPasswordDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'It happens. Enter the email address associated with your account and we will send you a link to reset your password.'**
+  String get forgotPasswordDescription;
+
+  /// No description provided for @forgotPasswordEmailLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'E-mail'**
+  String get forgotPasswordEmailLabel;
+
+  /// No description provided for @forgotPasswordEmailHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get forgotPasswordEmailHint;
+
+  /// No description provided for @forgotPasswordSendButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Send Reset Link'**
+  String get forgotPasswordSendButton;
+
+  /// No description provided for @forgotPasswordBackToLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Log In'**
+  String get forgotPasswordBackToLogin;
+
+  /// No description provided for @resetEmailSentAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset email sent again.'**
+  String get resetEmailSentAgain;
+
+  /// No description provided for @resetEmailCheckTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your email'**
+  String get resetEmailCheckTitle;
+
+  /// No description provided for @resetEmailSentDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'We have sent a password reset link to:'**
+  String get resetEmailSentDescription;
+
+  /// No description provided for @resetEmailInstructions.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the link in your email to continue resetting your password. If you cannot find it, check your spam or junk folder.'**
+  String get resetEmailInstructions;
+
+  /// No description provided for @resetEmailBackToLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Log In'**
+  String get resetEmailBackToLogin;
+
+  /// No description provided for @resetEmailSending.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending...'**
+  String get resetEmailSending;
+
+  /// No description provided for @resetEmailResend.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend email'**
+  String get resetEmailResend;
+
+  /// No description provided for @newPasswordRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Password is required'**
+  String get newPasswordRequired;
+
+  /// No description provided for @newPasswordMinLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Must be at least 8 characters'**
+  String get newPasswordMinLength;
+
+  /// No description provided for @newPasswordUppercase.
+  ///
+  /// In en, this message translates to:
+  /// **'Must contain an uppercase letter'**
+  String get newPasswordUppercase;
+
+  /// No description provided for @newPasswordLowercase.
+  ///
+  /// In en, this message translates to:
+  /// **'Must contain a lowercase letter'**
+  String get newPasswordLowercase;
+
+  /// No description provided for @newPasswordNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Must contain a number'**
+  String get newPasswordNumber;
+
+  /// No description provided for @newPasswordSpecial.
+  ///
+  /// In en, this message translates to:
+  /// **'Must contain a special character'**
+  String get newPasswordSpecial;
+
+  /// No description provided for @newPasswordConfirmRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please confirm your password'**
+  String get newPasswordConfirmRequired;
+
+  /// No description provided for @newPasswordMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords do not match'**
+  String get newPasswordMismatch;
+
+  /// No description provided for @newPasswordUpdatedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your password has been updated. Please log in.'**
+  String get newPasswordUpdatedMessage;
+
+  /// No description provided for @newPasswordTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a new password'**
+  String get newPasswordTitle;
+
+  /// No description provided for @newPasswordDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a new password for your account. Make sure it is secure and easy for you to remember.'**
+  String get newPasswordDescription;
+
+  /// No description provided for @newPasswordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'New Password'**
+  String get newPasswordLabel;
+
+  /// No description provided for @newPasswordRuleMinLength.
+  ///
+  /// In en, this message translates to:
+  /// **'At least 8 characters'**
+  String get newPasswordRuleMinLength;
+
+  /// No description provided for @newPasswordRuleUppercase.
+  ///
+  /// In en, this message translates to:
+  /// **'At least one uppercase letter'**
+  String get newPasswordRuleUppercase;
+
+  /// No description provided for @newPasswordRuleLowercase.
+  ///
+  /// In en, this message translates to:
+  /// **'At least one lowercase letter'**
+  String get newPasswordRuleLowercase;
+
+  /// No description provided for @newPasswordRuleNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'At least one number'**
+  String get newPasswordRuleNumber;
+
+  /// No description provided for @newPasswordRuleSpecial.
+  ///
+  /// In en, this message translates to:
+  /// **'At least one special character (!@#^&*?)'**
+  String get newPasswordRuleSpecial;
+
+  /// No description provided for @newPasswordConfirmLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm Password'**
+  String get newPasswordConfirmLabel;
+
+  /// No description provided for @newPasswordUpdateButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Update Password'**
+  String get newPasswordUpdateButton;
+
+  /// No description provided for @onboardingPersonalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Let\'s get to know you'**
+  String get onboardingPersonalTitle;
+
+  /// No description provided for @onboardingPersonalSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'First we\'d love to know a little about you. This helps make your Bloom experience feel more personal.'**
+  String get onboardingPersonalSubtitle;
+
+  /// No description provided for @onboardingFirstName.
+  ///
+  /// In en, this message translates to:
+  /// **'First Name'**
+  String get onboardingFirstName;
+
+  /// No description provided for @onboardingFirstNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your first name'**
+  String get onboardingFirstNameHint;
+
+  /// No description provided for @onboardingLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get onboardingLocation;
+
+  /// No description provided for @onboardingBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get onboardingBack;
+
+  /// No description provided for @onboardingStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {currentStep} of {totalSteps}'**
+  String onboardingStep(int currentStep, int totalSteps);
+
+  /// No description provided for @onboardingContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get onboardingContinue;
+
+  /// No description provided for @onboardingFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish'**
+  String get onboardingFinish;
+
+  /// No description provided for @onboardingSkipForNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip for now'**
+  String get onboardingSkipForNow;
+
+  /// No description provided for @onboardingLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not load your onboarding progress.'**
+  String get onboardingLoadError;
+
+  /// No description provided for @onboardingTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get onboardingTryAgain;
+
+  /// No description provided for @onboardingSaveProgressError.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not save your progress.'**
+  String get onboardingSaveProgressError;
+
+  /// No description provided for @onboardingSaveTryAgainError.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not save your progress. Please try again.'**
+  String get onboardingSaveTryAgainError;
+
+  /// No description provided for @onboardingErrorName.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your name.'**
+  String get onboardingErrorName;
+
+  /// No description provided for @onboardingErrorCountry.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select your country.'**
+  String get onboardingErrorCountry;
+
+  /// No description provided for @onboardingErrorState.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select your state.'**
+  String get onboardingErrorState;
+
+  /// No description provided for @onboardingErrorCity.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select your city.'**
+  String get onboardingErrorCity;
+
+  /// No description provided for @onboardingErrorDatingMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select how your pregnancy is dated.'**
+  String get onboardingErrorDatingMethod;
+
+  /// No description provided for @onboardingErrorLastPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter the first day of your last menstrual period.'**
+  String get onboardingErrorLastPeriod;
+
+  /// No description provided for @onboardingErrorCycleRegularity.
+  ///
+  /// In en, this message translates to:
+  /// **'Please tell us whether your menstrual cycles are regular.'**
+  String get onboardingErrorCycleRegularity;
+
+  /// No description provided for @onboardingErrorCycleLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a cycle length between 21 and 35 days.'**
+  String get onboardingErrorCycleLength;
+
+  /// No description provided for @onboardingErrorConceptionDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your conception date.'**
+  String get onboardingErrorConceptionDate;
+
+  /// No description provided for @onboardingErrorTransferDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your embryo transfer date.'**
+  String get onboardingErrorTransferDate;
+
+  /// No description provided for @onboardingErrorEmbryoAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Embryo age must be 3, 5 or 6 days.'**
+  String get onboardingErrorEmbryoAge;
+
+  /// No description provided for @onboardingErrorUltrasoundDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your ultrasound date.'**
+  String get onboardingErrorUltrasoundDate;
+
+  /// No description provided for @onboardingErrorGestationalWeeks.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter the gestational weeks from your scan.'**
+  String get onboardingErrorGestationalWeeks;
+
+  /// No description provided for @onboardingErrorGestationalDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Gestational days must be between 0 and 6.'**
+  String get onboardingErrorGestationalDays;
+
+  /// No description provided for @onboardingErrorEstimatedDueDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your estimated due date.'**
+  String get onboardingErrorEstimatedDueDate;
+
+  /// No description provided for @onboardingErrorConfirmedDueDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter the due date confirmed by your healthcare professional.'**
+  String get onboardingErrorConfirmedDueDate;
+
+  /// No description provided for @onboardingErrorCalculateDueDate.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not calculate your estimated due date. Please check your information.'**
+  String get onboardingErrorCalculateDueDate;
+
+  /// No description provided for @onboardingErrorCheckDating.
+  ///
+  /// In en, this message translates to:
+  /// **'Please check your pregnancy dating information.'**
+  String get onboardingErrorCheckDating;
+
+  /// No description provided for @onboardingPregnancyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Let\'s get to know your pregnancy'**
+  String get onboardingPregnancyTitle;
+
+  /// No description provided for @onboardingPregnancySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This helps Bloom personalize your updates. Dates are estimates, and you can change them anytime.'**
+  String get onboardingPregnancySubtitle;
+
+  /// No description provided for @onboardingDatingQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'How would you like to calculate your due date?'**
+  String get onboardingDatingQuestion;
+
+  /// No description provided for @onboardingDatingLmp.
+  ///
+  /// In en, this message translates to:
+  /// **'Last menstrual period'**
+  String get onboardingDatingLmp;
+
+  /// No description provided for @onboardingDatingConception.
+  ///
+  /// In en, this message translates to:
+  /// **'Conception date'**
+  String get onboardingDatingConception;
+
+  /// No description provided for @onboardingDatingIvf.
+  ///
+  /// In en, this message translates to:
+  /// **'IVF transfer'**
+  String get onboardingDatingIvf;
+
+  /// No description provided for @onboardingDatingUltrasound.
+  ///
+  /// In en, this message translates to:
+  /// **'Ultrasound'**
+  String get onboardingDatingUltrasound;
+
+  /// No description provided for @onboardingDatingKnownDueDate.
+  ///
+  /// In en, this message translates to:
+  /// **'I know my due date'**
+  String get onboardingDatingKnownDueDate;
+
+  /// No description provided for @onboardingDatingUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'I don\'t know'**
+  String get onboardingDatingUnknown;
+
+  /// No description provided for @onboardingDatingProviderConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed by my healthcare provider'**
+  String get onboardingDatingProviderConfirmed;
+
+  /// No description provided for @onboardingFirstDayLastPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'First day of last menstrual period'**
+  String get onboardingFirstDayLastPeriod;
+
+  /// No description provided for @onboardingConceptionDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Conception date'**
+  String get onboardingConceptionDate;
+
+  /// No description provided for @onboardingTransferDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer date'**
+  String get onboardingTransferDate;
+
+  /// No description provided for @onboardingScanDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan date'**
+  String get onboardingScanDate;
+
+  /// No description provided for @onboardingEstimatedDueDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated due date'**
+  String get onboardingEstimatedDueDate;
+
+  /// No description provided for @onboardingProviderConfirmedDueDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Provider-confirmed due date'**
+  String get onboardingProviderConfirmedDueDate;
+
+  /// No description provided for @onboardingSelectDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a date'**
+  String get onboardingSelectDate;
+
+  /// No description provided for @onboardingCyclesRegularQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Are your menstrual cycles generally regular?'**
+  String get onboardingCyclesRegularQuestion;
+
+  /// No description provided for @onboardingCyclesRegularYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, they are regular'**
+  String get onboardingCyclesRegularYes;
+
+  /// No description provided for @onboardingCyclesRegularNo.
+  ///
+  /// In en, this message translates to:
+  /// **'No, they are irregular'**
+  String get onboardingCyclesRegularNo;
+
+  /// No description provided for @onboardingCycleLengthQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'What is your usual cycle length?'**
+  String get onboardingCycleLengthQuestion;
+
+  /// No description provided for @onboardingDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} days'**
+  String onboardingDays(int days);
+
+  /// No description provided for @onboardingWeeks.
+  ///
+  /// In en, this message translates to:
+  /// **'Weeks'**
+  String get onboardingWeeks;
+
+  /// No description provided for @onboardingWeeksShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{weeks} wks'**
+  String onboardingWeeksShort(int weeks);
+
+  /// No description provided for @onboardingDaysLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Days'**
+  String get onboardingDaysLabel;
+
+  /// No description provided for @onboardingEmbryoAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Embryo age'**
+  String get onboardingEmbryoAge;
+
+  /// No description provided for @onboardingEmbryoDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {day} embryo'**
+  String onboardingEmbryoDay(int day);
+
+  /// No description provided for @onboardingUnknownDatingGuidance.
+  ///
+  /// In en, this message translates to:
+  /// **'No worries. You can continue without an estimated due date and add or confirm one with your healthcare provider later.'**
+  String get onboardingUnknownDatingGuidance;
+
+  /// No description provided for @onboardingIrregularCycleGuidance.
+  ///
+  /// In en, this message translates to:
+  /// **'Because your cycles are irregular, an LMP-based due date may be less reliable. An early ultrasound or dating confirmed by your healthcare provider is recommended.'**
+  String get onboardingIrregularCycleGuidance;
+
+  /// No description provided for @onboardingUnusualCycleGuidance.
+  ///
+  /// In en, this message translates to:
+  /// **'Your cycle length is outside the typical 21–35-day range. Bloom can use the length you provided, but please confirm your pregnancy dating with your healthcare provider.'**
+  String get onboardingUnusualCycleGuidance;
+
+  /// No description provided for @onboardingDateCannotBeFuture.
+  ///
+  /// In en, this message translates to:
+  /// **'This date cannot be in the future.'**
+  String get onboardingDateCannotBeFuture;
+
+  /// No description provided for @onboardingDateTooOld.
+  ///
+  /// In en, this message translates to:
+  /// **'That date is too long ago for a current pregnancy.'**
+  String get onboardingDateTooOld;
+
+  /// No description provided for @onboardingInvalidGestationalWeeks.
+  ///
+  /// In en, this message translates to:
+  /// **'Gestational weeks must be between 0 and 40.'**
+  String get onboardingInvalidGestationalWeeks;
+
+  /// No description provided for @onboardingGestationalAgeTooHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'Gestational age cannot exceed 40 weeks.'**
+  String get onboardingGestationalAgeTooHigh;
+
+  /// No description provided for @onboardingUserProvidedDueDateNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Based on the due date you provided; not independently confirmed.'**
+  String get onboardingUserProvidedDueDateNote;
+
+  /// No description provided for @onboardingIrregularDatingNote.
+  ///
+  /// In en, this message translates to:
+  /// **'When cycles vary, a last-period date can be unreliable. A dating scan gives a more accurate date, and your midwife or doctor can confirm it.'**
+  String get onboardingIrregularDatingNote;
+
+  /// No description provided for @onboardingConfidenceConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Provider confirmed'**
+  String get onboardingConfidenceConfirmed;
+
+  /// No description provided for @onboardingConfidenceNeedsConfirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs confirmation'**
+  String get onboardingConfidenceNeedsConfirmation;
+
+  /// No description provided for @onboardingConfidenceEstimated.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated'**
+  String get onboardingConfidenceEstimated;
+
+  /// No description provided for @onboardingGestationalAge.
+  ///
+  /// In en, this message translates to:
+  /// **'{weeks}w {days}d • Trimester {trimester}'**
+  String onboardingGestationalAge(int weeks, int days, int trimester);
 }
 
 class _AppLocalizationsDelegate

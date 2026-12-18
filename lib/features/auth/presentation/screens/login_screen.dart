@@ -6,7 +6,9 @@ import 'package:bloom/features/auth/data/models/auth_state.dart';
 import 'package:bloom/features/auth/presentation/providers/auth_controller.dart';
 import 'package:bloom/features/auth/presentation/widgets/auth_textfield.dart';
 import 'package:bloom/features/auth/presentation/widgets/logo_and_tagline.dart';
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
@@ -43,21 +45,21 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     });
   }
 
-  String? _validateEmail(String? value) {
+  String? _validateEmail(String? value, AppLocalizations l10n) {
     if (value == null || value.trim().isEmpty) {
-      return 'Email is required';
+      return l10n.loginEmailRequired;
     }
 
     if (!RegExp(r'^[\w.-]+@[\w.-]+\.[A-Za-z]{2,}$').hasMatch(value.trim())) {
-      return 'Enter a valid email';
+      return l10n.loginEmailInvalid;
     }
 
     return null;
   }
 
-  String? _validatePassword(String? value) {
+  String? _validatePassword(String? value, AppLocalizations l10n) {
     if (value == null || value.isEmpty) {
-      return 'Password is required';
+      return l10n.loginPasswordRequired;
     }
 
     return null;
@@ -113,11 +115,16 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
+    final l10n = AppLocalizations.of(context)!;
 
     ref.listen<AuthState>(authControllerProvider, (previous, next) {
       next.maybeWhen(
         authenticated: (user) {
           if (!mounted) return;
+
+          // Save credentials only after successful authentication.
+          TextInput.finishAutofillContext(shouldSave: true);
+
           context.go(Routes.splash);
         },
         emailVerificationPending: (message) {
@@ -153,76 +160,83 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const LogoAndTagline(
+                LogoAndTagline(
                   logoUrl: 'assets/images/bloom_logo.svg',
-                  tagline:
-                      'Welcome back, let us take it one gentle step at a time',
+                  tagline: l10n.loginWelcomeTagline,
                 ),
                 const SizedBox(height: AppSpacing.breathing),
-                Form(
-                  key: _formKey,
-                  child: Column(
-                    children: [
-                      AuthTextfield(
-                        controller: _emailController,
-                        validator: _validateEmail,
-                        onChanged: _onEmailChanged,
-                        keyboardType: TextInputType.emailAddress,
-                        textInputAction: TextInputAction.next,
-                        obscureText: false,
-                        inputDecoration: InputDecoration(
-                          labelText: 'E-mail',
-                          hintText: 'Email',
-                          prefixIcon: PhosphorIcon(
-                            PhosphorIcons.envelope,
-                            color: colors.primary,
-                          ),
-                          filled: true,
-                          fillColor: colors.surface,
-                          enabledBorder: _border(_emailBorderColor(colors)),
-                          focusedBorder: _border(
-                            _emailBorderColor(colors, focused: true),
-                          ),
-                          errorBorder: _border(colors.error),
-                          focusedErrorBorder: _border(colors.error),
-                        ),
-                      ),
-                      Gap.vMin,
-                      AuthTextfield(
-                        controller: _passwordController,
-                        validator: _validatePassword,
-                        obscureText: !_isPasswordVisible,
-                        textInputAction: TextInputAction.done,
-                        inputDecoration: InputDecoration(
-                          labelText: 'Password',
-                          hintText: 'Password',
-                          prefixIcon: PhosphorIcon(
-                            PhosphorIcons.lock,
-                            color: colors.primary,
-                          ),
-                          filled: true,
-                          fillColor: colors.surface,
-                          suffixIcon: GestureDetector(
-                            onTap: () {
-                              setState(() {
-                                _isPasswordVisible = !_isPasswordVisible;
-                              });
-                            },
-                            child: PhosphorIcon(
-                              _isPasswordVisible
-                                  ? PhosphorIcons.eyeSlash
-                                  : PhosphorIcons.eye,
+                AutofillGroup(
+                  child: Form(
+                    key: _formKey,
+                    child: Column(
+                      children: [
+                        AuthTextfield(
+                          controller: _emailController,
+                          validator: (value) => _validateEmail(value, l10n),
+                          onChanged: _onEmailChanged,
+                          keyboardType: TextInputType.emailAddress,
+                          textInputAction: TextInputAction.next,
+                          autofillHints: const [
+                            AutofillHints.username,
+                            AutofillHints.email,
+                          ],
+                          inputDecoration: InputDecoration(
+                            labelText: l10n.loginEmailLabel,
+                            hintText: l10n.loginEmailHint,
+                            prefixIcon: PhosphorIcon(
+                              PhosphorIcons.envelope,
+                              color: colors.primary,
                             ),
+                            filled: true,
+                            fillColor: colors.surface,
+                            enabledBorder: _border(_emailBorderColor(colors)),
+                            focusedBorder: _border(
+                              _emailBorderColor(colors, focused: true),
+                            ),
+                            errorBorder: _border(colors.error),
+                            focusedErrorBorder: _border(colors.error),
                           ),
-                          enabledBorder: _border(_passwordBorderColor(colors)),
-                          focusedBorder: _border(
-                            _passwordBorderColor(colors, focused: true),
-                          ),
-                          errorBorder: _border(colors.error),
-                          focusedErrorBorder: _border(colors.error),
                         ),
-                      ),
-                    ],
+                        Gap.vMin,
+                        AuthTextfield(
+                          controller: _passwordController,
+                          validator: (value) => _validatePassword(value, l10n),
+                          obscureText: !_isPasswordVisible,
+                          textInputAction: TextInputAction.done,
+                          autofillHints: const [AutofillHints.password],
+                          inputDecoration: InputDecoration(
+                            labelText: l10n.loginPasswordLabel,
+                            hintText: l10n.loginPasswordHint,
+                            prefixIcon: PhosphorIcon(
+                              PhosphorIcons.lock,
+                              color: colors.primary,
+                            ),
+                            filled: true,
+                            fillColor: colors.surface,
+                            suffixIcon: GestureDetector(
+                              onTap: () {
+                                setState(() {
+                                  _isPasswordVisible = !_isPasswordVisible;
+                                });
+                              },
+                              child: PhosphorIcon(
+                                _isPasswordVisible
+                                    ? PhosphorIcons.eyeSlash
+                                    : PhosphorIcons.eye,
+                              ),
+                            ),
+                            enabledBorder: _border(
+                              _passwordBorderColor(colors),
+                            ),
+                            focusedBorder: _border(
+                              _passwordBorderColor(colors, focused: true),
+                            ),
+                            errorBorder: _border(colors.error),
+                            focusedErrorBorder: _border(colors.error),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
                 Align(
@@ -230,7 +244,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   child: TextButton(
                     onPressed: isLoading ? null : _onForgotPasswordPressed,
                     child: Text(
-                      'Forgot password?',
+                      l10n.loginForgotPassword,
                       style: textTheme.bodyMedium?.copyWith(
                         color: colors.primary,
                         fontWeight: FontWeight.w600,
@@ -240,7 +254,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 ),
                 Gap.vMin,
                 AppButton(
-                  label: 'Log In',
+                  label: l10n.loginButton,
                   isLoading: isLoading,
                   isEnabled: !isLoading,
                   onPressed: _onLoginPressed,
@@ -261,14 +275,11 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Text(
-                      "Don't have an account? ",
-                      style: textTheme.bodyMedium,
-                    ),
+                    Text(l10n.loginNoAccount, style: textTheme.bodyMedium),
                     GestureDetector(
                       onTap: isLoading ? null : _onSignUpNavigationPressed,
                       child: Text(
-                        'Sign Up',
+                        l10n.loginSignUp,
                         style: textTheme.bodyMedium?.copyWith(
                           color: colors.primary,
                           fontWeight: FontWeight.bold,

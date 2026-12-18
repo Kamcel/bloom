@@ -7,19 +7,20 @@ import 'package:bloom/core/utils/edd_calculator.dart';
 import 'package:bloom/features/onboarding/data/models/onboarding_data.dart';
 import 'package:bloom/features/onboarding/data/models/onboarding_questions_page.dart';
 import 'package:bloom/features/onboarding/presentation/providers/onboarding_controller.dart';
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:dropdown_flutter/custom_dropdown.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 extension DatingMethodLabel on DatingMethod {
-  String get label => switch (this) {
-    DatingMethod.lastMenstrualPeriod => 'Last menstrual period',
-    DatingMethod.conceptionDate => 'Conception date',
-    DatingMethod.ivfTransfer => 'IVF transfer',
-    DatingMethod.ultrasound => 'Ultrasound',
-    DatingMethod.knownDueDate => 'I know my due date',
-    DatingMethod.unknown => "I don't know",
-    DatingMethod.providerConfirmed => 'Confirmed by my healthcare provider',
+  String localizedLabel(AppLocalizations l10n) => switch (this) {
+    DatingMethod.lastMenstrualPeriod => l10n.onboardingDatingLmp,
+    DatingMethod.conceptionDate => l10n.onboardingDatingConception,
+    DatingMethod.ivfTransfer => l10n.onboardingDatingIvf,
+    DatingMethod.ultrasound => l10n.onboardingDatingUltrasound,
+    DatingMethod.knownDueDate => l10n.onboardingDatingKnownDueDate,
+    DatingMethod.unknown => l10n.onboardingDatingUnknown,
+    DatingMethod.providerConfirmed => l10n.onboardingDatingProviderConfirmed,
   };
 }
 
@@ -62,7 +63,6 @@ class _OnboardingPregnancyState extends ConsumerState<OnboardingPregnancy>
   final TextEditingController _dateController = TextEditingController();
 
   DatingMethod _selectedMethod = DatingMethod.lastMenstrualPeriod;
-
   DateTime? _selectedDate;
 
   bool _cyclesRegular = true;
@@ -70,11 +70,8 @@ class _OnboardingPregnancyState extends ConsumerState<OnboardingPregnancy>
 
   int _gestationalWeeks = 8;
   int _gestationalDays = 0;
-
   int _embryoAgeDays = 5;
 
-  // Keeps the page alive when the user moves to another step and back, so the
-  // dropdowns are not rebuilt from scratch every time.
   @override
   bool get wantKeepAlive => true;
 
@@ -82,9 +79,6 @@ class _OnboardingPregnancyState extends ConsumerState<OnboardingPregnancy>
   void initState() {
     super.initState();
 
-    // Pages are only built after the controller has loaded, so the saved
-    // answers are available here. Reading once means this page does not
-    // rebuild every time any answer on any page changes.
     final data = ref.read(onboardingControllerProvider).value?.data;
     if (data == null) return;
 
@@ -100,10 +94,6 @@ class _OnboardingPregnancyState extends ConsumerState<OnboardingPregnancy>
     _dateController.dispose();
     super.dispose();
   }
-
-  // ---------------------------------------------------------------------------
-  // Restore saved onboarding information
-  // ---------------------------------------------------------------------------
 
   void _restoreFromData(OnboardingData data) {
     _selectedMethod = data.datingMethod ?? DatingMethod.lastMenstrualPeriod;
@@ -129,9 +119,6 @@ class _OnboardingPregnancyState extends ConsumerState<OnboardingPregnancy>
     _dateController.text = _selectedDate?.dateFormat() ?? '';
   }
 
-  /// Writes the defaults shown on screen into the controller in ONE update
-  /// (it used to be up to six, each one rebuilding listeners and restarting
-  /// the autosave timer).
   void _initializeController() {
     final controller = ref.read(onboardingControllerProvider.notifier);
     final data = ref.read(onboardingControllerProvider).value?.data;
@@ -155,23 +142,19 @@ class _OnboardingPregnancyState extends ConsumerState<OnboardingPregnancy>
     if (updated != data) controller.updateData(updated);
   }
 
-  // ---------------------------------------------------------------------------
-  // Date field configuration
-  // ---------------------------------------------------------------------------
-
   bool get _requiresDate => _selectedMethod != DatingMethod.unknown;
 
   bool get _isDueDateMethod =>
       _selectedMethod == DatingMethod.knownDueDate ||
       _selectedMethod == DatingMethod.providerConfirmed;
 
-  String get _dateFieldLabel => switch (_selectedMethod) {
-    DatingMethod.lastMenstrualPeriod => 'First day of last menstrual period',
-    DatingMethod.conceptionDate => 'Conception date',
-    DatingMethod.ivfTransfer => 'Transfer date',
-    DatingMethod.ultrasound => 'Scan date',
-    DatingMethod.knownDueDate => 'Estimated due date',
-    DatingMethod.providerConfirmed => 'Provider-confirmed due date',
+  String _dateFieldLabel(AppLocalizations l10n) => switch (_selectedMethod) {
+    DatingMethod.lastMenstrualPeriod => l10n.onboardingFirstDayLastPeriod,
+    DatingMethod.conceptionDate => l10n.onboardingConceptionDate,
+    DatingMethod.ivfTransfer => l10n.onboardingTransferDate,
+    DatingMethod.ultrasound => l10n.onboardingScanDate,
+    DatingMethod.knownDueDate => l10n.onboardingEstimatedDueDate,
+    DatingMethod.providerConfirmed => l10n.onboardingProviderConfirmedDueDate,
     DatingMethod.unknown => '',
   };
 
@@ -183,30 +166,47 @@ class _OnboardingPregnancyState extends ConsumerState<OnboardingPregnancy>
       ? DateUtils.dateOnly(DateTime.now().add(const Duration(days: 300)))
       : DateUtils.dateOnly(DateTime.now());
 
-  // ---------------------------------------------------------------------------
-  // Menstrual cycle guidance
-  // ---------------------------------------------------------------------------
-
   bool get _cycleLengthOutsideTypicalRange =>
       _cycleLengthDays < 21 || _cycleLengthDays > 35;
 
-  String? get _cycleGuidance {
+  String? _cycleGuidance(AppLocalizations l10n) {
     if (!_cyclesRegular) {
-      return 'Because your cycles are irregular, an LMP-based due date may be less reliable. An early ultrasound or dating confirmed by your healthcare provider is recommended.';
+      return l10n.onboardingIrregularCycleGuidance;
     }
 
     if (_cycleLengthOutsideTypicalRange) {
-      return 'Your cycle length is outside the typical 21–35-day range. Bloom can use the length you provided, but please confirm your pregnancy dating with your healthcare provider.';
+      return l10n.onboardingUnusualCycleGuidance;
     }
 
     return null;
   }
 
-  // ---------------------------------------------------------------------------
-  // Dating calculation
-  // ---------------------------------------------------------------------------
+  String _localizedDatingError(String message, AppLocalizations l10n) {
+    return switch (message) {
+      'The last period date cannot be in the future.' =>
+        l10n.onboardingDateCannotBeFuture,
+      'That date is too long ago for a current pregnancy.' =>
+        l10n.onboardingDateTooOld,
+      'Gestational weeks must be between 0 and 40.' =>
+        l10n.onboardingInvalidGestationalWeeks,
+      'Gestational days must be between 0 and 6.' =>
+        l10n.onboardingErrorGestationalDays,
+      'Gestational age cannot exceed 40 weeks.' =>
+        l10n.onboardingGestationalAgeTooHigh,
+      'The scan date cannot be in the future.' =>
+        l10n.onboardingDateCannotBeFuture,
+      'The conception date cannot be in the future.' =>
+        l10n.onboardingDateCannotBeFuture,
+      'The transfer date cannot be in the future.' =>
+        l10n.onboardingDateCannotBeFuture,
+      'Embryo age must be 3, 5 or 6 days.' => l10n.onboardingErrorEmbryoAge,
+      _ => message,
+    };
+  }
 
-  ({DatingResult? result, String? error}) _computeDating() {
+  ({DatingResult? result, String? error}) _computeDating(
+    AppLocalizations l10n,
+  ) {
     if (!_requiresDate) {
       return (result: null, error: null);
     }
@@ -238,7 +238,7 @@ class _OnboardingPregnancyState extends ConsumerState<OnboardingPregnancy>
           edd: dateOnly(date),
           method: DatingMethod.knownDueDate,
           confidence: DatingConfidence.good,
-          note: 'Based on the due date you provided; not independently confirmed.',
+          note: l10n.onboardingUserProvidedDueDateNote,
         ),
         DatingMethod.providerConfirmed => providerConfirmedEdd(date),
         DatingMethod.unknown => null,
@@ -246,13 +246,26 @@ class _OnboardingPregnancyState extends ConsumerState<OnboardingPregnancy>
 
       return (result: result, error: null);
     } on ArgumentError catch (e) {
-      return (result: null, error: e.message.toString());
+      return (
+        result: null,
+        error: _localizedDatingError(e.message.toString(), l10n),
+      );
     }
   }
 
-  // ---------------------------------------------------------------------------
-  // Dating method selection
-  // ---------------------------------------------------------------------------
+  String? _localizedResultNote(String? note, AppLocalizations l10n) {
+    if (note == null) return null;
+
+    if (note.startsWith('When cycles vary')) {
+      return l10n.onboardingIrregularDatingNote;
+    }
+
+    if (note.startsWith('Based on the due date you provided')) {
+      return l10n.onboardingUserProvidedDueDateNote;
+    }
+
+    return note;
+  }
 
   void _selectMethod(DatingMethod? value) {
     if (value == null) return;
@@ -262,7 +275,6 @@ class _OnboardingPregnancyState extends ConsumerState<OnboardingPregnancy>
     setState(() {
       _selectedMethod = value;
 
-      // Restore the saved date for the selected method.
       _selectedDate = switch (value) {
         DatingMethod.lastMenstrualPeriod => data?.lastMenstrualPeriod,
         DatingMethod.conceptionDate => data?.conceptionDate,
@@ -280,19 +292,16 @@ class _OnboardingPregnancyState extends ConsumerState<OnboardingPregnancy>
 
       _gestationalWeeks = data?.ultrasoundGestationalWeeks ?? 8;
       _gestationalDays = data?.ultrasoundGestationalDays ?? 0;
-
       _embryoAgeDays = data?.ivfEmbryoAgeDays ?? 5;
     });
 
     if (data == null) return;
 
-    // One update for everything that changes with the method.
     ref
         .read(onboardingControllerProvider.notifier)
         .updateData(
           data.copyWith(
             datingMethod: value,
-            // Keep the user's menstrual-cycle answers when changing methods.
             cyclesRegular: value == DatingMethod.lastMenstrualPeriod
                 ? _cyclesRegular
                 : data.cyclesRegular,
@@ -311,10 +320,6 @@ class _OnboardingPregnancyState extends ConsumerState<OnboardingPregnancy>
           ),
         );
   }
-
-  // ---------------------------------------------------------------------------
-  // Date picker
-  // ---------------------------------------------------------------------------
 
   Future<void> _pickDate() async {
     final fallback = _isDueDateMethod ? _firstDate : _lastDate;
@@ -366,10 +371,6 @@ class _OnboardingPregnancyState extends ConsumerState<OnboardingPregnancy>
     }
   }
 
-  // ---------------------------------------------------------------------------
-  // Cycle controls
-  // ---------------------------------------------------------------------------
-
   void _updateCycleRegularity(bool value) {
     setState(() {
       _cyclesRegular = value;
@@ -378,8 +379,6 @@ class _OnboardingPregnancyState extends ConsumerState<OnboardingPregnancy>
     ref
         .read(onboardingControllerProvider.notifier)
         .updateCycleRegularity(value);
-
-    // Do not reset cycle length when regularity changes.
   }
 
   void _updateCycleLength(int? value) {
@@ -392,60 +391,50 @@ class _OnboardingPregnancyState extends ConsumerState<OnboardingPregnancy>
     ref.read(onboardingControllerProvider.notifier).updateCycleLength(value);
   }
 
-  // ---------------------------------------------------------------------------
-  // Build
-  // ---------------------------------------------------------------------------
-
   @override
   Widget build(BuildContext context) {
-    super.build(context); // required by AutomaticKeepAliveClientMixin
+    super.build(context);
 
     final colors = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
+    final l10n = AppLocalizations.of(context)!;
 
-    final datingState = _computeDating();
+    final datingState = _computeDating(l10n);
+    final cycleGuidance = _cycleGuidance(l10n);
 
     return SingleChildScrollView(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          if (widget.questionsPage.title.isNotEmpty) ...[
-            Text(
-              widget.questionsPage.title,
-              style: textTheme.headlineLarge?.copyWith(
-                color: colors.onSurface,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-            Gap.vMin,
-          ],
-
-          if (widget.questionsPage.subTitle.isNotEmpty) ...[
-            Text(
-              widget.questionsPage.subTitle,
-              style: textTheme.bodyLarge?.copyWith(
-                color: colors.onSurfaceVariant,
-                fontWeight: FontWeight.w400,
-              ),
-            ),
-            Gap.vGroup,
-          ],
-
           Text(
-            'How would you like to calculate?',
+            l10n.onboardingPregnancyTitle,
+            style: textTheme.headlineLarge?.copyWith(
+              color: colors.onSurface,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+          Gap.vMin,
+          Text(
+            l10n.onboardingPregnancySubtitle,
+            style: textTheme.bodyLarge?.copyWith(
+              color: colors.onSurfaceVariant,
+              fontWeight: FontWeight.w400,
+            ),
+          ),
+          Gap.vGroup,
+          Text(
+            l10n.onboardingDatingQuestion,
             style: textTheme.bodyLarge?.copyWith(
               color: colors.onSurfaceVariant,
             ),
           ),
-
           Gap.vMin,
-
           DropdownFlutter<DatingMethod>(
             items: DatingMethod.values,
             initialItem: _selectedMethod,
             headerBuilder: (context, selectedItem, enabled) {
               return Text(
-                selectedItem.label,
+                selectedItem.localizedLabel(l10n),
                 style: textTheme.bodyLarge?.copyWith(color: colors.onSurface),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
@@ -453,7 +442,7 @@ class _OnboardingPregnancyState extends ConsumerState<OnboardingPregnancy>
             },
             listItemBuilder: (context, item, isSelected, onItemSelect) {
               return Text(
-                item.label,
+                item.localizedLabel(l10n),
                 style: textTheme.bodyLarge?.copyWith(
                   color: colors.onSurface,
                   fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
@@ -462,26 +451,22 @@ class _OnboardingPregnancyState extends ConsumerState<OnboardingPregnancy>
             },
             onChanged: _selectMethod,
           ),
-
           if (_requiresDate) ...[
             Gap.vStandard,
-
             Text(
-              _dateFieldLabel,
+              _dateFieldLabel(l10n),
               style: textTheme.bodyLarge?.copyWith(
                 color: colors.onSurfaceVariant,
               ),
             ),
-
             Gap.vMin,
-
             TextFormField(
               controller: _dateController,
               readOnly: true,
               style: TextStyle(color: colors.onSurface),
               onTap: _pickDate,
               decoration: InputDecoration(
-                hintText: 'Select a date',
+                hintText: l10n.onboardingSelectDate,
                 suffixIcon: const Icon(Icons.calendar_today_outlined),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(8.0),
@@ -489,54 +474,45 @@ class _OnboardingPregnancyState extends ConsumerState<OnboardingPregnancy>
               ),
             ),
           ],
-
-          // Menstrual-cycle information is collected for BOTH regular
-          // and irregular cycles.
           if (_selectedMethod == DatingMethod.lastMenstrualPeriod) ...[
             Gap.vStandard,
-
             Text(
-              'Are your menstrual cycles generally regular?',
+              l10n.onboardingCyclesRegularQuestion,
               style: textTheme.bodyLarge?.copyWith(
                 color: colors.onSurfaceVariant,
               ),
             ),
-
             SwitchListTile.adaptive(
               contentPadding: EdgeInsets.zero,
               title: Text(
                 _cyclesRegular
-                    ? 'Yes, they are regular'
-                    : 'No, they are irregular',
+                    ? l10n.onboardingCyclesRegularYes
+                    : l10n.onboardingCyclesRegularNo,
                 style: textTheme.bodyMedium?.copyWith(color: colors.onSurface),
               ),
               value: _cyclesRegular,
               onChanged: _updateCycleRegularity,
             ),
-
             Gap.vMin,
-
             Text(
-              'What is your usual cycle length?',
+              l10n.onboardingCycleLengthQuestion,
               style: textTheme.bodyLarge?.copyWith(
                 color: colors.onSurfaceVariant,
               ),
             ),
-
             Gap.vMin,
-
             DropdownFlutter<int>(
               items: _cycleLengths,
               initialItem: _cycleLengthDays,
               headerBuilder: (context, selectedDays, enabled) {
                 return Text(
-                  '$selectedDays days',
+                  l10n.onboardingDays(selectedDays),
                   style: textTheme.bodyLarge?.copyWith(color: colors.onSurface),
                 );
               },
               listItemBuilder: (context, days, isSelected, onItemSelect) {
                 return Text(
-                  '$days days',
+                  l10n.onboardingDays(days),
                   style: textTheme.bodyLarge?.copyWith(
                     color: colors.onSurface,
                     fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
@@ -545,34 +521,33 @@ class _OnboardingPregnancyState extends ConsumerState<OnboardingPregnancy>
               },
               onChanged: _updateCycleLength,
             ),
-
-            if (_cycleGuidance != null) ...[
+            if (cycleGuidance != null) ...[
               Gap.vMin,
-
               Text(
-                _cycleGuidance!,
+                cycleGuidance,
                 style: textTheme.bodySmall?.copyWith(
                   color: colors.onSurfaceVariant,
                 ),
               ),
             ],
           ],
-
           if (_selectedMethod == DatingMethod.ultrasound) ...[
             Gap.vStandard,
-
             Row(
               children: [
                 Expanded(
                   child: DropdownButtonFormField<int>(
                     initialValue: _gestationalWeeks,
-                    decoration: const InputDecoration(
-                      labelText: 'Weeks',
-                      border: OutlineInputBorder(),
+                    decoration: InputDecoration(
+                      labelText: l10n.onboardingWeeks,
+                      border: const OutlineInputBorder(),
                     ),
                     items: List.generate(
                       41,
-                      (w) => DropdownMenuItem(value: w, child: Text('$w wks')),
+                      (w) => DropdownMenuItem(
+                        value: w,
+                        child: Text(l10n.onboardingWeeksShort(w)),
+                      ),
                     ),
                     onChanged: (v) {
                       if (v == null) return;
@@ -587,19 +562,20 @@ class _OnboardingPregnancyState extends ConsumerState<OnboardingPregnancy>
                     },
                   ),
                 ),
-
                 Gap.hStandard,
-
                 Expanded(
                   child: DropdownButtonFormField<int>(
                     initialValue: _gestationalDays,
-                    decoration: const InputDecoration(
-                      labelText: 'Days',
-                      border: OutlineInputBorder(),
+                    decoration: InputDecoration(
+                      labelText: l10n.onboardingDaysLabel,
+                      border: const OutlineInputBorder(),
                     ),
                     items: List.generate(
                       7,
-                      (d) => DropdownMenuItem(value: d, child: Text('$d days')),
+                      (d) => DropdownMenuItem(
+                        value: d,
+                        child: Text(l10n.onboardingDays(d)),
+                      ),
                     ),
                     onChanged: (v) {
                       if (v == null) return;
@@ -617,21 +593,19 @@ class _OnboardingPregnancyState extends ConsumerState<OnboardingPregnancy>
               ],
             ),
           ],
-
           if (_selectedMethod == DatingMethod.ivfTransfer) ...[
             Gap.vStandard,
-
             DropdownButtonFormField<int>(
               initialValue: _embryoAgeDays,
-              decoration: const InputDecoration(
-                labelText: 'Embryo age',
-                border: OutlineInputBorder(),
+              decoration: InputDecoration(
+                labelText: l10n.onboardingEmbryoAge,
+                border: const OutlineInputBorder(),
               ),
               items: const [3, 5, 6]
                   .map(
                     (age) => DropdownMenuItem(
                       value: age,
-                      child: Text('Day $age embryo'),
+                      child: Text(l10n.onboardingEmbryoDay(age)),
                     ),
                   )
                   .toList(),
@@ -648,28 +622,23 @@ class _OnboardingPregnancyState extends ConsumerState<OnboardingPregnancy>
               },
             ),
           ],
-
           if (_selectedMethod == DatingMethod.unknown) ...[
             Gap.vStandard,
-
             Text(
-              'No worries. You can continue without an estimated due date and add or confirm one with your healthcare provider later.',
+              l10n.onboardingUnknownDatingGuidance,
               style: textTheme.bodyMedium?.copyWith(
                 color: colors.onSurfaceVariant,
               ),
             ),
           ],
-
           if (datingState.error != null) ...[
             Gap.vMin,
-
             Text(
               datingState.error!,
               style: textTheme.bodySmall?.copyWith(color: colors.error),
             ),
           ] else if (datingState.result != null) ...[
             Gap.vStandard,
-
             Builder(
               builder: (context) {
                 final result = datingState.result!;
@@ -678,10 +647,12 @@ class _OnboardingPregnancyState extends ConsumerState<OnboardingPregnancy>
 
                 final confidenceLabel =
                     result.confidence == DatingConfidence.confirmed
-                    ? 'Provider confirmed'
+                    ? l10n.onboardingConfidenceConfirmed
                     : result.confidence == DatingConfidence.low
-                    ? 'Needs confirmation'
-                    : 'Estimated';
+                    ? l10n.onboardingConfidenceNeedsConfirmation
+                    : l10n.onboardingConfidenceEstimated;
+
+                final resultNote = _localizedResultNote(result.note, l10n);
 
                 return Container(
                   width: double.infinity,
@@ -709,18 +680,14 @@ class _OnboardingPregnancyState extends ConsumerState<OnboardingPregnancy>
                           ),
                         ),
                       ),
-
                       Gap.vMin,
-
                       Text(
-                        'Estimated due date',
+                        l10n.onboardingEstimatedDueDate,
                         style: textTheme.bodyMedium?.copyWith(
                           color: colors.onPrimaryContainer,
                         ),
                       ),
-
                       Gap.vMin,
-
                       Text(
                         result.edd.dateFormat(),
                         style: textTheme.headlineMedium?.copyWith(
@@ -728,21 +695,21 @@ class _OnboardingPregnancyState extends ConsumerState<OnboardingPregnancy>
                           fontWeight: FontWeight.w600,
                         ),
                       ),
-
                       Gap.vMin,
-
                       Text(
-                        '${age.weeks}w ${age.days}d • Trimester $currentTrimester',
+                        l10n.onboardingGestationalAge(
+                          age.weeks,
+                          age.days,
+                          currentTrimester,
+                        ),
                         style: textTheme.bodyLarge?.copyWith(
                           color: colors.onPrimaryContainer,
                         ),
                       ),
-
-                      if (result.note != null) ...[
+                      if (resultNote != null) ...[
                         Gap.vMin,
-
                         Text(
-                          result.note!,
+                          resultNote,
                           style: textTheme.bodySmall?.copyWith(
                             color: colors.onPrimaryContainer,
                           ),

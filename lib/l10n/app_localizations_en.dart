@@ -3360,4 +3360,499 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get profileDatingNotSpecified => 'Not specified';
+
+  @override
+  String get loginWelcomeTagline =>
+      'Welcome back, let us take it one gentle step at a time';
+
+  @override
+  String get loginEmailLabel => 'E-mail';
+
+  @override
+  String get loginEmailHint => 'Email';
+
+  @override
+  String get loginPasswordLabel => 'Password';
+
+  @override
+  String get loginPasswordHint => 'Password';
+
+  @override
+  String get loginEmailRequired => 'Email is required';
+
+  @override
+  String get loginEmailInvalid => 'Enter a valid email';
+
+  @override
+  String get loginPasswordRequired => 'Password is required';
+
+  @override
+  String get loginForgotPassword => 'Forgot password?';
+
+  @override
+  String get loginButton => 'Log In';
+
+  @override
+  String get loginNoAccount => 'Don\'t have an account? ';
+
+  @override
+  String get loginSignUp => 'Sign Up';
+
+  @override
+  String get authSharedTagline =>
+      'A little more supported, every step of the way';
+
+  @override
+  String get signUpTagline => 'A little more supported, every step of the way';
+
+  @override
+  String get signUpNameRequired => 'First name is required';
+
+  @override
+  String get signUpEmailRequired => 'Email is required';
+
+  @override
+  String get signUpEmailInvalid => 'Enter a valid email';
+
+  @override
+  String get signUpPasswordRequired => 'Password is required';
+
+  @override
+  String get signUpPasswordMinLength => 'Must be at least 8 characters';
+
+  @override
+  String get signUpPasswordUppercase => 'Must contain an uppercase letter';
+
+  @override
+  String get signUpPasswordLowercase => 'Must contain a lowercase letter';
+
+  @override
+  String get signUpPasswordNumber => 'Must contain a number';
+
+  @override
+  String get signUpPasswordSpecial => 'Must contain a special character';
+
+  @override
+  String get signUpConfirmPasswordRequired => 'Please confirm your password';
+
+  @override
+  String get signUpPasswordsDoNotMatch => 'Passwords do not match';
+
+  @override
+  String get signUpTermsRequired =>
+      'Please agree to the terms & conditions to continue';
+
+  @override
+  String get signUpFirstName => 'First Name';
+
+  @override
+  String get signUpFirstNameHint => 'Enter your first name';
+
+  @override
+  String get signUpEmailLabel => 'E-mail';
+
+  @override
+  String get signUpEmailHint => 'Email';
+
+  @override
+  String get signUpPasswordLabel => 'Password';
+
+  @override
+  String get signUpPasswordHint => 'Password';
+
+  @override
+  String get signUpRuleMinLength => 'At least 8 characters';
+
+  @override
+  String get signUpRuleUppercase => 'At least one uppercase letter';
+
+  @override
+  String get signUpRuleLowercase => 'At least one lowercase letter';
+
+  @override
+  String get signUpRuleNumber => 'At least one number';
+
+  @override
+  String get signUpRuleSpecial => 'At least one special character (!@#^&*?)';
+
+  @override
+  String get signUpConfirmPassword => 'Confirm Password';
+
+  @override
+  String get signUpTermsAgreement => 'I agree to terms & conditions';
+
+  @override
+  String get signUpButton => 'Sign Up';
+
+  @override
+  String get signUpAlreadyHaveAccount => 'Already have an account? ';
+
+  @override
+  String get signUpLogin => 'Log In';
+
+  @override
+  String get forgotPasswordEmailRequired => 'Email is required';
+
+  @override
+  String get forgotPasswordEmailInvalid => 'Enter a valid email';
+
+  @override
+  String get forgotPasswordTitle => 'Forgot password?';
+
+  @override
+  String get forgotPasswordDescription =>
+      'It happens. Enter the email address associated with your account and we will send you a link to reset your password.';
+
+  @override
+  String get forgotPasswordEmailLabel => 'E-mail';
+
+  @override
+  String get forgotPasswordEmailHint => 'Email';
+
+  @override
+  String get forgotPasswordSendButton => 'Send Reset Link';
+
+  @override
+  String get forgotPasswordBackToLogin => 'Back to Log In';
+
+  @override
+  String get resetEmailSentAgain => 'Reset email sent again.';
+
+  @override
+  String get resetEmailCheckTitle => 'Check your email';
+
+  @override
+  String get resetEmailSentDescription =>
+      'We have sent a password reset link to:';
+
+  @override
+  String get resetEmailInstructions =>
+      'Open the link in your email to continue resetting your password. If you cannot find it, check your spam or junk folder.';
+
+  @override
+  String get resetEmailBackToLogin => 'Back to Log In';
+
+  @override
+  String get resetEmailSending => 'Sending...';
+
+  @override
+  String get resetEmailResend => 'Resend email';
+
+  @override
+  String get newPasswordRequired => 'Password is required';
+
+  @override
+  String get newPasswordMinLength => 'Must be at least 8 characters';
+
+  @override
+  String get newPasswordUppercase => 'Must contain an uppercase letter';
+
+  @override
+  String get newPasswordLowercase => 'Must contain a lowercase letter';
+
+  @override
+  String get newPasswordNumber => 'Must contain a number';
+
+  @override
+  String get newPasswordSpecial => 'Must contain a special character';
+
+  @override
+  String get newPasswordConfirmRequired => 'Please confirm your password';
+
+  @override
+  String get newPasswordMismatch => 'Passwords do not match';
+
+  @override
+  String get newPasswordUpdatedMessage =>
+      'Your password has been updated. Please log in.';
+
+  @override
+  String get newPasswordTitle => 'Create a new password';
+
+  @override
+  String get newPasswordDescription =>
+      'Choose a new password for your account. Make sure it is secure and easy for you to remember.';
+
+  @override
+  String get newPasswordLabel => 'New Password';
+
+  @override
+  String get newPasswordRuleMinLength => 'At least 8 characters';
+
+  @override
+  String get newPasswordRuleUppercase => 'At least one uppercase letter';
+
+  @override
+  String get newPasswordRuleLowercase => 'At least one lowercase letter';
+
+  @override
+  String get newPasswordRuleNumber => 'At least one number';
+
+  @override
+  String get newPasswordRuleSpecial =>
+      'At least one special character (!@#^&*?)';
+
+  @override
+  String get newPasswordConfirmLabel => 'Confirm Password';
+
+  @override
+  String get newPasswordUpdateButton => 'Update Password';
+
+  @override
+  String get onboardingPersonalTitle => 'Let\'s get to know you';
+
+  @override
+  String get onboardingPersonalSubtitle =>
+      'First we\'d love to know a little about you. This helps make your Bloom experience feel more personal.';
+
+  @override
+  String get onboardingFirstName => 'First Name';
+
+  @override
+  String get onboardingFirstNameHint => 'Enter your first name';
+
+  @override
+  String get onboardingLocation => 'Location';
+
+  @override
+  String get onboardingBack => 'Back';
+
+  @override
+  String onboardingStep(int currentStep, int totalSteps) {
+    return 'Step $currentStep of $totalSteps';
+  }
+
+  @override
+  String get onboardingContinue => 'Continue';
+
+  @override
+  String get onboardingFinish => 'Finish';
+
+  @override
+  String get onboardingSkipForNow => 'Skip for now';
+
+  @override
+  String get onboardingLoadError =>
+      'We could not load your onboarding progress.';
+
+  @override
+  String get onboardingTryAgain => 'Try again';
+
+  @override
+  String get onboardingSaveProgressError => 'We could not save your progress.';
+
+  @override
+  String get onboardingSaveTryAgainError =>
+      'We could not save your progress. Please try again.';
+
+  @override
+  String get onboardingErrorName => 'Please enter your name.';
+
+  @override
+  String get onboardingErrorCountry => 'Please select your country.';
+
+  @override
+  String get onboardingErrorState => 'Please select your state.';
+
+  @override
+  String get onboardingErrorCity => 'Please select your city.';
+
+  @override
+  String get onboardingErrorDatingMethod =>
+      'Please select how your pregnancy is dated.';
+
+  @override
+  String get onboardingErrorLastPeriod =>
+      'Please enter the first day of your last menstrual period.';
+
+  @override
+  String get onboardingErrorCycleRegularity =>
+      'Please tell us whether your menstrual cycles are regular.';
+
+  @override
+  String get onboardingErrorCycleLength =>
+      'Please enter a cycle length between 21 and 35 days.';
+
+  @override
+  String get onboardingErrorConceptionDate =>
+      'Please enter your conception date.';
+
+  @override
+  String get onboardingErrorTransferDate =>
+      'Please enter your embryo transfer date.';
+
+  @override
+  String get onboardingErrorEmbryoAge => 'Embryo age must be 3, 5 or 6 days.';
+
+  @override
+  String get onboardingErrorUltrasoundDate =>
+      'Please enter your ultrasound date.';
+
+  @override
+  String get onboardingErrorGestationalWeeks =>
+      'Please enter the gestational weeks from your scan.';
+
+  @override
+  String get onboardingErrorGestationalDays =>
+      'Gestational days must be between 0 and 6.';
+
+  @override
+  String get onboardingErrorEstimatedDueDate =>
+      'Please enter your estimated due date.';
+
+  @override
+  String get onboardingErrorConfirmedDueDate =>
+      'Please enter the due date confirmed by your healthcare professional.';
+
+  @override
+  String get onboardingErrorCalculateDueDate =>
+      'We could not calculate your estimated due date. Please check your information.';
+
+  @override
+  String get onboardingErrorCheckDating =>
+      'Please check your pregnancy dating information.';
+
+  @override
+  String get onboardingPregnancyTitle => 'Let\'s get to know your pregnancy';
+
+  @override
+  String get onboardingPregnancySubtitle =>
+      'This helps Bloom personalize your updates. Dates are estimates, and you can change them anytime.';
+
+  @override
+  String get onboardingDatingQuestion =>
+      'How would you like to calculate your due date?';
+
+  @override
+  String get onboardingDatingLmp => 'Last menstrual period';
+
+  @override
+  String get onboardingDatingConception => 'Conception date';
+
+  @override
+  String get onboardingDatingIvf => 'IVF transfer';
+
+  @override
+  String get onboardingDatingUltrasound => 'Ultrasound';
+
+  @override
+  String get onboardingDatingKnownDueDate => 'I know my due date';
+
+  @override
+  String get onboardingDatingUnknown => 'I don\'t know';
+
+  @override
+  String get onboardingDatingProviderConfirmed =>
+      'Confirmed by my healthcare provider';
+
+  @override
+  String get onboardingFirstDayLastPeriod =>
+      'First day of last menstrual period';
+
+  @override
+  String get onboardingConceptionDate => 'Conception date';
+
+  @override
+  String get onboardingTransferDate => 'Transfer date';
+
+  @override
+  String get onboardingScanDate => 'Scan date';
+
+  @override
+  String get onboardingEstimatedDueDate => 'Estimated due date';
+
+  @override
+  String get onboardingProviderConfirmedDueDate =>
+      'Provider-confirmed due date';
+
+  @override
+  String get onboardingSelectDate => 'Select a date';
+
+  @override
+  String get onboardingCyclesRegularQuestion =>
+      'Are your menstrual cycles generally regular?';
+
+  @override
+  String get onboardingCyclesRegularYes => 'Yes, they are regular';
+
+  @override
+  String get onboardingCyclesRegularNo => 'No, they are irregular';
+
+  @override
+  String get onboardingCycleLengthQuestion =>
+      'What is your usual cycle length?';
+
+  @override
+  String onboardingDays(int days) {
+    return '$days days';
+  }
+
+  @override
+  String get onboardingWeeks => 'Weeks';
+
+  @override
+  String onboardingWeeksShort(int weeks) {
+    return '$weeks wks';
+  }
+
+  @override
+  String get onboardingDaysLabel => 'Days';
+
+  @override
+  String get onboardingEmbryoAge => 'Embryo age';
+
+  @override
+  String onboardingEmbryoDay(int day) {
+    return 'Day $day embryo';
+  }
+
+  @override
+  String get onboardingUnknownDatingGuidance =>
+      'No worries. You can continue without an estimated due date and add or confirm one with your healthcare provider later.';
+
+  @override
+  String get onboardingIrregularCycleGuidance =>
+      'Because your cycles are irregular, an LMP-based due date may be less reliable. An early ultrasound or dating confirmed by your healthcare provider is recommended.';
+
+  @override
+  String get onboardingUnusualCycleGuidance =>
+      'Your cycle length is outside the typical 21–35-day range. Bloom can use the length you provided, but please confirm your pregnancy dating with your healthcare provider.';
+
+  @override
+  String get onboardingDateCannotBeFuture =>
+      'This date cannot be in the future.';
+
+  @override
+  String get onboardingDateTooOld =>
+      'That date is too long ago for a current pregnancy.';
+
+  @override
+  String get onboardingInvalidGestationalWeeks =>
+      'Gestational weeks must be between 0 and 40.';
+
+  @override
+  String get onboardingGestationalAgeTooHigh =>
+      'Gestational age cannot exceed 40 weeks.';
+
+  @override
+  String get onboardingUserProvidedDueDateNote =>
+      'Based on the due date you provided; not independently confirmed.';
+
+  @override
+  String get onboardingIrregularDatingNote =>
+      'When cycles vary, a last-period date can be unreliable. A dating scan gives a more accurate date, and your midwife or doctor can confirm it.';
+
+  @override
+  String get onboardingConfidenceConfirmed => 'Provider confirmed';
+
+  @override
+  String get onboardingConfidenceNeedsConfirmation => 'Needs confirmation';
+
+  @override
+  String get onboardingConfidenceEstimated => 'Estimated';
+
+  @override
+  String onboardingGestationalAge(int weeks, int days, int trimester) {
+    return '${weeks}w ${days}d • Trimester $trimester';
+  }
 }

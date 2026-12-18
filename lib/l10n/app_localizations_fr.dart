@@ -3432,4 +3432,509 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get profileDatingNotSpecified => 'Non précisée';
+
+  @override
+  String get loginWelcomeTagline =>
+      'Bon retour parmi nous. Avançons doucement, une étape à la fois.';
+
+  @override
+  String get loginEmailLabel => 'Adresse e-mail';
+
+  @override
+  String get loginEmailHint => 'E-mail';
+
+  @override
+  String get loginPasswordLabel => 'Mot de passe';
+
+  @override
+  String get loginPasswordHint => 'Mot de passe';
+
+  @override
+  String get loginEmailRequired => 'L\'adresse e-mail est obligatoire';
+
+  @override
+  String get loginEmailInvalid => 'Saisissez une adresse e-mail valide';
+
+  @override
+  String get loginPasswordRequired => 'Le mot de passe est obligatoire';
+
+  @override
+  String get loginForgotPassword => 'Mot de passe oublié ?';
+
+  @override
+  String get loginButton => 'Se connecter';
+
+  @override
+  String get loginNoAccount => 'Vous n\'avez pas de compte ? ';
+
+  @override
+  String get loginSignUp => 'S\'inscrire';
+
+  @override
+  String get authSharedTagline => 'Un peu plus de soutien, à chaque étape.';
+
+  @override
+  String get signUpTagline => 'Un peu plus de soutien, à chaque étape.';
+
+  @override
+  String get signUpNameRequired => 'Le prénom est obligatoire';
+
+  @override
+  String get signUpEmailRequired => 'L\'adresse e-mail est obligatoire';
+
+  @override
+  String get signUpEmailInvalid => 'Saisissez une adresse e-mail valide';
+
+  @override
+  String get signUpPasswordRequired => 'Le mot de passe est obligatoire';
+
+  @override
+  String get signUpPasswordMinLength => 'Au moins 8 caractères sont requis';
+
+  @override
+  String get signUpPasswordUppercase => 'Ajoutez au moins une lettre majuscule';
+
+  @override
+  String get signUpPasswordLowercase => 'Ajoutez au moins une lettre minuscule';
+
+  @override
+  String get signUpPasswordNumber => 'Ajoutez au moins un chiffre';
+
+  @override
+  String get signUpPasswordSpecial => 'Ajoutez au moins un caractère spécial';
+
+  @override
+  String get signUpConfirmPasswordRequired =>
+      'Veuillez confirmer votre mot de passe';
+
+  @override
+  String get signUpPasswordsDoNotMatch =>
+      'Les mots de passe ne correspondent pas';
+
+  @override
+  String get signUpTermsRequired =>
+      'Veuillez accepter les conditions d\'utilisation pour continuer';
+
+  @override
+  String get signUpFirstName => 'Prénom';
+
+  @override
+  String get signUpFirstNameHint => 'Saisissez votre prénom';
+
+  @override
+  String get signUpEmailLabel => 'Adresse e-mail';
+
+  @override
+  String get signUpEmailHint => 'E-mail';
+
+  @override
+  String get signUpPasswordLabel => 'Mot de passe';
+
+  @override
+  String get signUpPasswordHint => 'Mot de passe';
+
+  @override
+  String get signUpRuleMinLength => 'Au moins 8 caractères';
+
+  @override
+  String get signUpRuleUppercase => 'Au moins une lettre majuscule';
+
+  @override
+  String get signUpRuleLowercase => 'Au moins une lettre minuscule';
+
+  @override
+  String get signUpRuleNumber => 'Au moins un chiffre';
+
+  @override
+  String get signUpRuleSpecial => 'Au moins un caractère spécial (!@#^&*?)';
+
+  @override
+  String get signUpConfirmPassword => 'Confirmer le mot de passe';
+
+  @override
+  String get signUpTermsAgreement => 'J\'accepte les conditions d\'utilisation';
+
+  @override
+  String get signUpButton => 'S\'inscrire';
+
+  @override
+  String get signUpAlreadyHaveAccount => 'Vous avez déjà un compte ? ';
+
+  @override
+  String get signUpLogin => 'Se connecter';
+
+  @override
+  String get forgotPasswordEmailRequired => 'L\'adresse e-mail est obligatoire';
+
+  @override
+  String get forgotPasswordEmailInvalid =>
+      'Saisissez une adresse e-mail valide';
+
+  @override
+  String get forgotPasswordTitle => 'Mot de passe oublié ?';
+
+  @override
+  String get forgotPasswordDescription =>
+      'Cela arrive. Saisissez l\'adresse e-mail associée à votre compte et nous vous enverrons un lien pour réinitialiser votre mot de passe.';
+
+  @override
+  String get forgotPasswordEmailLabel => 'Adresse e-mail';
+
+  @override
+  String get forgotPasswordEmailHint => 'E-mail';
+
+  @override
+  String get forgotPasswordSendButton => 'Envoyer le lien de réinitialisation';
+
+  @override
+  String get forgotPasswordBackToLogin => 'Retour à la connexion';
+
+  @override
+  String get resetEmailSentAgain =>
+      'L\'e-mail de réinitialisation a été renvoyé.';
+
+  @override
+  String get resetEmailCheckTitle => 'Consultez votre boîte mail';
+
+  @override
+  String get resetEmailSentDescription =>
+      'Nous avons envoyé un lien de réinitialisation à :';
+
+  @override
+  String get resetEmailInstructions =>
+      'Ouvrez le lien reçu par e-mail pour continuer la réinitialisation de votre mot de passe. Si vous ne le trouvez pas, vérifiez vos courriers indésirables.';
+
+  @override
+  String get resetEmailBackToLogin => 'Retour à la connexion';
+
+  @override
+  String get resetEmailSending => 'Envoi en cours...';
+
+  @override
+  String get resetEmailResend => 'Renvoyer l\'e-mail';
+
+  @override
+  String get newPasswordRequired => 'Le mot de passe est obligatoire';
+
+  @override
+  String get newPasswordMinLength => 'Au moins 8 caractères sont requis';
+
+  @override
+  String get newPasswordUppercase => 'Ajoutez au moins une lettre majuscule';
+
+  @override
+  String get newPasswordLowercase => 'Ajoutez au moins une lettre minuscule';
+
+  @override
+  String get newPasswordNumber => 'Ajoutez au moins un chiffre';
+
+  @override
+  String get newPasswordSpecial => 'Ajoutez au moins un caractère spécial';
+
+  @override
+  String get newPasswordConfirmRequired =>
+      'Veuillez confirmer votre mot de passe';
+
+  @override
+  String get newPasswordMismatch => 'Les mots de passe ne correspondent pas';
+
+  @override
+  String get newPasswordUpdatedMessage =>
+      'Votre mot de passe a été modifié. Veuillez vous connecter.';
+
+  @override
+  String get newPasswordTitle => 'Créer un nouveau mot de passe';
+
+  @override
+  String get newPasswordDescription =>
+      'Choisissez un nouveau mot de passe pour votre compte. Il doit être sécurisé et facile à retenir.';
+
+  @override
+  String get newPasswordLabel => 'Nouveau mot de passe';
+
+  @override
+  String get newPasswordRuleMinLength => 'Au moins 8 caractères';
+
+  @override
+  String get newPasswordRuleUppercase => 'Au moins une lettre majuscule';
+
+  @override
+  String get newPasswordRuleLowercase => 'Au moins une lettre minuscule';
+
+  @override
+  String get newPasswordRuleNumber => 'Au moins un chiffre';
+
+  @override
+  String get newPasswordRuleSpecial =>
+      'Au moins un caractère spécial (!@#^&*?)';
+
+  @override
+  String get newPasswordConfirmLabel => 'Confirmer le mot de passe';
+
+  @override
+  String get newPasswordUpdateButton => 'Modifier le mot de passe';
+
+  @override
+  String get onboardingPersonalTitle => 'Faisons connaissance';
+
+  @override
+  String get onboardingPersonalSubtitle =>
+      'Nous aimerions d\'abord en savoir un peu plus sur vous. Cela nous aidera à personnaliser votre expérience Bloom.';
+
+  @override
+  String get onboardingFirstName => 'Prénom';
+
+  @override
+  String get onboardingFirstNameHint => 'Entrez votre prénom';
+
+  @override
+  String get onboardingLocation => 'Lieu de résidence';
+
+  @override
+  String get onboardingBack => 'Retour';
+
+  @override
+  String onboardingStep(int currentStep, int totalSteps) {
+    return 'Étape $currentStep sur $totalSteps';
+  }
+
+  @override
+  String get onboardingContinue => 'Continuer';
+
+  @override
+  String get onboardingFinish => 'Terminer';
+
+  @override
+  String get onboardingSkipForNow => 'Passer pour le moment';
+
+  @override
+  String get onboardingLoadError =>
+      'Impossible de charger votre progression d\'inscription.';
+
+  @override
+  String get onboardingTryAgain => 'Réessayer';
+
+  @override
+  String get onboardingSaveProgressError =>
+      'Impossible d\'enregistrer votre progression.';
+
+  @override
+  String get onboardingSaveTryAgainError =>
+      'Impossible d\'enregistrer votre progression. Veuillez réessayer.';
+
+  @override
+  String get onboardingErrorName => 'Veuillez saisir votre prénom.';
+
+  @override
+  String get onboardingErrorCountry => 'Veuillez sélectionner votre pays.';
+
+  @override
+  String get onboardingErrorState =>
+      'Veuillez sélectionner votre région ou votre État.';
+
+  @override
+  String get onboardingErrorCity => 'Veuillez sélectionner votre ville.';
+
+  @override
+  String get onboardingErrorDatingMethod =>
+      'Veuillez sélectionner la méthode utilisée pour dater votre grossesse.';
+
+  @override
+  String get onboardingErrorLastPeriod =>
+      'Veuillez saisir le premier jour de vos dernières règles.';
+
+  @override
+  String get onboardingErrorCycleRegularity =>
+      'Veuillez indiquer si vos cycles menstruels sont réguliers.';
+
+  @override
+  String get onboardingErrorCycleLength =>
+      'Veuillez saisir une durée de cycle comprise entre 21 et 35 jours.';
+
+  @override
+  String get onboardingErrorConceptionDate =>
+      'Veuillez saisir la date de conception.';
+
+  @override
+  String get onboardingErrorTransferDate =>
+      'Veuillez saisir la date du transfert embryonnaire.';
+
+  @override
+  String get onboardingErrorEmbryoAge =>
+      'L\'âge de l\'embryon doit être de 3, 5 ou 6 jours.';
+
+  @override
+  String get onboardingErrorUltrasoundDate =>
+      'Veuillez saisir la date de votre échographie.';
+
+  @override
+  String get onboardingErrorGestationalWeeks =>
+      'Veuillez saisir le nombre de semaines de grossesse indiqué sur votre échographie.';
+
+  @override
+  String get onboardingErrorGestationalDays =>
+      'Le nombre de jours de grossesse doit être compris entre 0 et 6.';
+
+  @override
+  String get onboardingErrorEstimatedDueDate =>
+      'Veuillez saisir votre date prévue d\'accouchement.';
+
+  @override
+  String get onboardingErrorConfirmedDueDate =>
+      'Veuillez saisir la date prévue confirmée par votre professionnel de santé.';
+
+  @override
+  String get onboardingErrorCalculateDueDate =>
+      'Impossible de calculer votre date prévue d\'accouchement. Veuillez vérifier vos informations.';
+
+  @override
+  String get onboardingErrorCheckDating =>
+      'Veuillez vérifier les informations de datation de votre grossesse.';
+
+  @override
+  String get onboardingPregnancyTitle =>
+      'Faisons connaissance avec votre grossesse';
+
+  @override
+  String get onboardingPregnancySubtitle =>
+      'Ces informations aident Bloom à personnaliser vos mises à jour. Les dates sont estimatives et peuvent être modifiées à tout moment.';
+
+  @override
+  String get onboardingDatingQuestion =>
+      'Comment souhaitez-vous calculer votre date prévue d\'accouchement ?';
+
+  @override
+  String get onboardingDatingLmp => 'Dernières règles';
+
+  @override
+  String get onboardingDatingConception => 'Date de conception';
+
+  @override
+  String get onboardingDatingIvf => 'Transfert FIV';
+
+  @override
+  String get onboardingDatingUltrasound => 'Échographie';
+
+  @override
+  String get onboardingDatingKnownDueDate =>
+      'Je connais ma date prévue d\'accouchement';
+
+  @override
+  String get onboardingDatingUnknown => 'Je ne sais pas';
+
+  @override
+  String get onboardingDatingProviderConfirmed =>
+      'Confirmée par mon professionnel de santé';
+
+  @override
+  String get onboardingFirstDayLastPeriod =>
+      'Premier jour des dernières règles';
+
+  @override
+  String get onboardingConceptionDate => 'Date de conception';
+
+  @override
+  String get onboardingTransferDate => 'Date du transfert';
+
+  @override
+  String get onboardingScanDate => 'Date de l\'échographie';
+
+  @override
+  String get onboardingEstimatedDueDate => 'Date prévue d\'accouchement';
+
+  @override
+  String get onboardingProviderConfirmedDueDate =>
+      'Date prévue confirmée par un professionnel de santé';
+
+  @override
+  String get onboardingSelectDate => 'Sélectionner une date';
+
+  @override
+  String get onboardingCyclesRegularQuestion =>
+      'Vos cycles menstruels sont-ils généralement réguliers ?';
+
+  @override
+  String get onboardingCyclesRegularYes => 'Oui, ils sont réguliers';
+
+  @override
+  String get onboardingCyclesRegularNo => 'Non, ils sont irréguliers';
+
+  @override
+  String get onboardingCycleLengthQuestion =>
+      'Quelle est la durée habituelle de votre cycle ?';
+
+  @override
+  String onboardingDays(int days) {
+    return '$days jours';
+  }
+
+  @override
+  String get onboardingWeeks => 'Semaines';
+
+  @override
+  String onboardingWeeksShort(int weeks) {
+    return '$weeks sem.';
+  }
+
+  @override
+  String get onboardingDaysLabel => 'Jours';
+
+  @override
+  String get onboardingEmbryoAge => 'Âge de l\'embryon';
+
+  @override
+  String onboardingEmbryoDay(int day) {
+    return 'Embryon de $day jours';
+  }
+
+  @override
+  String get onboardingUnknownDatingGuidance =>
+      'Pas de souci. Vous pouvez continuer sans date prévue d\'accouchement et l\'ajouter ou la faire confirmer plus tard par votre professionnel de santé.';
+
+  @override
+  String get onboardingIrregularCycleGuidance =>
+      'Comme vos cycles sont irréguliers, une date calculée à partir des dernières règles peut être moins fiable. Une échographie précoce ou une datation confirmée par votre professionnel de santé est recommandée.';
+
+  @override
+  String get onboardingUnusualCycleGuidance =>
+      'La durée de votre cycle est en dehors de la plage habituelle de 21 à 35 jours. Bloom peut utiliser la durée indiquée, mais veuillez confirmer la datation de votre grossesse avec votre professionnel de santé.';
+
+  @override
+  String get onboardingDateCannotBeFuture =>
+      'Cette date ne peut pas être dans le futur.';
+
+  @override
+  String get onboardingDateTooOld =>
+      'Cette date est trop ancienne pour une grossesse en cours.';
+
+  @override
+  String get onboardingInvalidGestationalWeeks =>
+      'Le nombre de semaines de grossesse doit être compris entre 0 et 40.';
+
+  @override
+  String get onboardingGestationalAgeTooHigh =>
+      'L\'âge gestationnel ne peut pas dépasser 40 semaines.';
+
+  @override
+  String get onboardingUserProvidedDueDateNote =>
+      'Date basée sur les informations que vous avez fournies ; elle n\'a pas été confirmée indépendamment.';
+
+  @override
+  String get onboardingIrregularDatingNote =>
+      'Lorsque les cycles varient, la date des dernières règles peut être peu fiable. Une échographie de datation est plus précise et votre sage-femme ou médecin peut la confirmer.';
+
+  @override
+  String get onboardingConfidenceConfirmed =>
+      'Confirmée par un professionnel de santé';
+
+  @override
+  String get onboardingConfidenceNeedsConfirmation => 'À confirmer';
+
+  @override
+  String get onboardingConfidenceEstimated => 'Estimée';
+
+  @override
+  String onboardingGestationalAge(int weeks, int days, int trimester) {
+    return '$weeks sem. $days j • Trimestre $trimester';
+  }
 }

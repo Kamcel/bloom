@@ -1374,5 +1374,197 @@
         "type": "int"
       }
     }
+  },
+  "loginWelcomeTagline": "Qué bueno tenerte de vuelta. Avancemos con calma, paso a paso.",
+  "loginEmailLabel": "Correo electrónico",
+  "loginEmailHint": "Correo electrónico",
+  "loginPasswordLabel": "Contraseña",
+  "loginPasswordHint": "Contraseña",
+  "loginEmailRequired": "El correo electrónico es obligatorio",
+  "loginEmailInvalid": "Introduce un correo electrónico válido",
+  "loginPasswordRequired": "La contraseña es obligatoria",
+  "loginForgotPassword": "¿Olvidaste tu contraseña?",
+  "loginButton": "Iniciar sesión",
+  "loginNoAccount": "¿No tienes una cuenta? ",
+  "loginSignUp": "Registrarse",
+  "authSharedTagline": "Un poco más de apoyo en cada paso del camino.",
+  "signUpTagline": "Un poco más de apoyo en cada paso del camino.",
+  "signUpNameRequired": "El nombre es obligatorio",
+  "signUpEmailRequired": "El correo electrónico es obligatorio",
+  "signUpEmailInvalid": "Introduce un correo electrónico válido",
+  "signUpPasswordRequired": "La contraseña es obligatoria",
+  "signUpPasswordMinLength": "Debe tener al menos 8 caracteres",
+  "signUpPasswordUppercase": "Debe contener una letra mayúscula",
+  "signUpPasswordLowercase": "Debe contener una letra minúscula",
+  "signUpPasswordNumber": "Debe contener un número",
+  "signUpPasswordSpecial": "Debe contener un carácter especial",
+  "signUpConfirmPasswordRequired": "Confirma tu contraseña",
+  "signUpPasswordsDoNotMatch": "Las contraseñas no coinciden",
+  "signUpTermsRequired": "Acepta los términos y condiciones para continuar",
+  "signUpFirstName": "Nombre",
+  "signUpFirstNameHint": "Introduce tu nombre",
+  "signUpEmailLabel": "Correo electrónico",
+  "signUpEmailHint": "Correo electrónico",
+  "signUpPasswordLabel": "Contraseña",
+  "signUpPasswordHint": "Contraseña",
+  "signUpRuleMinLength": "Al menos 8 caracteres",
+  "signUpRuleUppercase": "Al menos una letra mayúscula",
+  "signUpRuleLowercase": "Al menos una letra minúscula",
+  "signUpRuleNumber": "Al menos un número",
+  "signUpRuleSpecial": "Al menos un carácter especial (!@#^&*?)",
+  "signUpConfirmPassword": "Confirmar contraseña",
+  "signUpTermsAgreement": "Acepto los términos y condiciones",
+  "signUpButton": "Registrarse",
+  "signUpAlreadyHaveAccount": "¿Ya tienes una cuenta? ",
+  "signUpLogin": "Iniciar sesión",
+  "forgotPasswordEmailRequired": "El correo electrónico es obligatorio",
+  "forgotPasswordEmailInvalid": "Introduce un correo electrónico válido",
+  "forgotPasswordTitle": "¿Olvidaste tu contraseña?",
+  "forgotPasswordDescription": "A veces pasa. Introduce el correo electrónico asociado a tu cuenta y te enviaremos un enlace para restablecer tu contraseña.",
+  "forgotPasswordEmailLabel": "Correo electrónico",
+  "forgotPasswordEmailHint": "Correo electrónico",
+  "forgotPasswordSendButton": "Enviar enlace para restablecer",
+  "forgotPasswordBackToLogin": "Volver a iniciar sesión",
+  "resetEmailSentAgain": "Se ha enviado de nuevo el correo de restablecimiento.",
+  "resetEmailCheckTitle": "Revisa tu correo electrónico",
+  "resetEmailSentDescription": "Hemos enviado un enlace para restablecer la contraseña a:",
+  "resetEmailInstructions": "Abre el enlace del correo para continuar con el restablecimiento de tu contraseña. Si no lo encuentras, revisa la carpeta de spam o correo no deseado.",
+  "resetEmailBackToLogin": "Volver a iniciar sesión",
+  "resetEmailSending": "Enviando...",
+  "resetEmailResend": "Reenviar correo",
+  "newPasswordRequired": "La contraseña es obligatoria",
+  "newPasswordMinLength": "Debe tener al menos 8 caracteres",
+  "newPasswordUppercase": "Debe contener una letra mayúscula",
+  "newPasswordLowercase": "Debe contener una letra minúscula",
+  "newPasswordNumber": "Debe contener un número",
+  "newPasswordSpecial": "Debe contener un carácter especial",
+  "newPasswordConfirmRequired": "Confirma tu contraseña",
+  "newPasswordMismatch": "Las contraseñas no coinciden",
+  "newPasswordUpdatedMessage": "Tu contraseña se ha actualizado. Inicia sesión.",
+  "newPasswordTitle": "Crea una nueva contraseña",
+  "newPasswordDescription": "Elige una nueva contraseña para tu cuenta. Asegúrate de que sea segura y fácil de recordar.",
+  "newPasswordLabel": "Nueva contraseña",
+  "newPasswordRuleMinLength": "Al menos 8 caracteres",
+  "newPasswordRuleUppercase": "Al menos una letra mayúscula",
+  "newPasswordRuleLowercase": "Al menos una letra minúscula",
+  "newPasswordRuleNumber": "Al menos un número",
+  "newPasswordRuleSpecial": "Al menos un carácter especial (!@#^&*?)",
+  "newPasswordConfirmLabel": "Confirmar contraseña",
+  "newPasswordUpdateButton": "Actualizar contraseña",
+  "onboardingPersonalTitle": "Vamos a conocerte",
+  "onboardingPersonalSubtitle": "Primero, nos gustaría saber un poco sobre ti. Esto nos ayudará a personalizar tu experiencia con Bloom.",
+  "onboardingFirstName": "Nombre",
+  "onboardingFirstNameHint": "Introduce tu nombre",
+  "onboardingLocation": "Ubicación",
+  "onboardingBack": "Atrás",
+  "onboardingStep": "Paso {currentStep} de {totalSteps}",
+  "@onboardingStep": {
+    "placeholders": {
+      "currentStep": {
+        "type": "int"
+      },
+      "totalSteps": {
+        "type": "int"
+      }
+    }
+  },
+  "onboardingContinue": "Continuar",
+  "onboardingFinish": "Finalizar",
+  "onboardingSkipForNow": "Omitir por ahora",
+  "onboardingLoadError": "No pudimos cargar tu progreso de configuración.",
+  "onboardingTryAgain": "Intentar de nuevo",
+  "onboardingSaveProgressError": "No pudimos guardar tu progreso.",
+  "onboardingSaveTryAgainError": "No pudimos guardar tu progreso. Inténtalo de nuevo.",
+  "onboardingErrorName": "Introduce tu nombre.",
+  "onboardingErrorCountry": "Selecciona tu país.",
+  "onboardingErrorState": "Selecciona tu estado o región.",
+  "onboardingErrorCity": "Selecciona tu ciudad.",
+  "onboardingErrorDatingMethod": "Selecciona cómo se calcula la edad de tu embarazo.",
+  "onboardingErrorLastPeriod": "Introduce el primer día de tu última menstruación.",
+  "onboardingErrorCycleRegularity": "Indica si tus ciclos menstruales son regulares.",
+  "onboardingErrorCycleLength": "Introduce una duración de ciclo de entre 21 y 35 días.",
+  "onboardingErrorConceptionDate": "Introduce la fecha de concepción.",
+  "onboardingErrorTransferDate": "Introduce la fecha de transferencia del embrión.",
+  "onboardingErrorEmbryoAge": "La edad del embrión debe ser de 3, 5 o 6 días.",
+  "onboardingErrorUltrasoundDate": "Introduce la fecha de tu ecografía.",
+  "onboardingErrorGestationalWeeks": "Introduce las semanas de embarazo indicadas en tu ecografía.",
+  "onboardingErrorGestationalDays": "Los días de gestación deben estar entre 0 y 6.",
+  "onboardingErrorEstimatedDueDate": "Introduce tu fecha estimada de parto.",
+  "onboardingErrorConfirmedDueDate": "Introduce la fecha de parto confirmada por tu profesional sanitario.",
+  "onboardingErrorCalculateDueDate": "No pudimos calcular tu fecha estimada de parto. Comprueba tus datos.",
+  "onboardingErrorCheckDating": "Comprueba los datos para calcular la edad de tu embarazo.",
+  "onboardingPregnancyTitle": "Conozcamos tu embarazo",
+  "onboardingPregnancySubtitle": "Esta información ayuda a Bloom a personalizar tus actualizaciones. Las fechas son estimaciones y puedes cambiarlas cuando quieras.",
+  "onboardingDatingQuestion": "¿Cómo te gustaría calcular tu fecha probable de parto?",
+  "onboardingDatingLmp": "Última menstruación",
+  "onboardingDatingConception": "Fecha de concepción",
+  "onboardingDatingIvf": "Transferencia de FIV",
+  "onboardingDatingUltrasound": "Ecografía",
+  "onboardingDatingKnownDueDate": "Conozco mi fecha probable de parto",
+  "onboardingDatingUnknown": "No lo sé",
+  "onboardingDatingProviderConfirmed": "Confirmada por mi profesional sanitario",
+  "onboardingFirstDayLastPeriod": "Primer día de la última menstruación",
+  "onboardingConceptionDate": "Fecha de concepción",
+  "onboardingTransferDate": "Fecha de transferencia",
+  "onboardingScanDate": "Fecha de la ecografía",
+  "onboardingEstimatedDueDate": "Fecha probable de parto",
+  "onboardingProviderConfirmedDueDate": "Fecha probable confirmada por un profesional sanitario",
+  "onboardingSelectDate": "Seleccionar una fecha",
+  "onboardingCyclesRegularQuestion": "¿Tus ciclos menstruales suelen ser regulares?",
+  "onboardingCyclesRegularYes": "Sí, son regulares",
+  "onboardingCyclesRegularNo": "No, son irregulares",
+  "onboardingCycleLengthQuestion": "¿Cuánto suele durar tu ciclo?",
+  "onboardingDays": "{days} días",
+  "@onboardingDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "onboardingWeeks": "Semanas",
+  "onboardingWeeksShort": "{weeks} sem.",
+  "@onboardingWeeksShort": {
+    "placeholders": {
+      "weeks": {
+        "type": "int"
+      }
+    }
+  },
+  "onboardingDaysLabel": "Días",
+  "onboardingEmbryoAge": "Edad del embrión",
+  "onboardingEmbryoDay": "Embrión de {day} días",
+  "@onboardingEmbryoDay": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "onboardingUnknownDatingGuidance": "No pasa nada. Puedes continuar sin una fecha probable de parto y añadirla o confirmarla más adelante con tu profesional sanitario.",
+  "onboardingIrregularCycleGuidance": "Como tus ciclos son irregulares, una fecha calculada a partir de la última menstruación puede ser menos fiable. Se recomienda una ecografía temprana o confirmar la fecha con tu profesional sanitario.",
+  "onboardingUnusualCycleGuidance": "La duración de tu ciclo está fuera del intervalo habitual de 21 a 35 días. Bloom puede utilizar la duración que indicaste, pero confirma la fecha de tu embarazo con tu profesional sanitario.",
+  "onboardingDateCannotBeFuture": "Esta fecha no puede estar en el futuro.",
+  "onboardingDateTooOld": "Esa fecha es demasiado antigua para un embarazo actual.",
+  "onboardingInvalidGestationalWeeks": "Las semanas de gestación deben estar entre 0 y 40.",
+  "onboardingGestationalAgeTooHigh": "La edad gestacional no puede superar las 40 semanas.",
+  "onboardingUserProvidedDueDateNote": "Basada en la fecha que proporcionaste; no ha sido confirmada de forma independiente.",
+  "onboardingIrregularDatingNote": "Cuando los ciclos varían, la fecha de la última menstruación puede no ser fiable. Una ecografía de datación ofrece una fecha más precisa y tu matrona o médico puede confirmarla.",
+  "onboardingConfidenceConfirmed": "Confirmada por un profesional",
+  "onboardingConfidenceNeedsConfirmation": "Necesita confirmación",
+  "onboardingConfidenceEstimated": "Estimación",
+  "onboardingGestationalAge": "{weeks} sem. {days} días • Trimestre {trimester}",
+  "@onboardingGestationalAge": {
+    "placeholders": {
+      "weeks": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      },
+      "trimester": {
+        "type": "int"
+      }
+    }
   }
 }

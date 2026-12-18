@@ -9,6 +9,7 @@ import 'package:bloom/features/onboarding/presentation/widgets/onbaording_person
 import 'package:bloom/features/onboarding/presentation/widgets/onboarding_appbar.dart';
 import 'package:bloom/features/onboarding/presentation/widgets/onboarding_expereince.dart';
 import 'package:bloom/features/onboarding/presentation/widgets/onboarding_pregnancy.dart';
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -36,12 +37,51 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     super.dispose();
   }
 
+  String _localizeError(AppLocalizations l10n, String message) {
+    return switch (message) {
+      'Please enter your name.' => l10n.onboardingErrorName,
+      'Please select your country.' => l10n.onboardingErrorCountry,
+      'Please select your state.' => l10n.onboardingErrorState,
+      'Please select your city.' => l10n.onboardingErrorCity,
+      'Please select how your pregnancy is dated.' =>
+        l10n.onboardingErrorDatingMethod,
+      'Please enter the first day of your last menstrual period.' =>
+        l10n.onboardingErrorLastPeriod,
+      'Please tell us whether your menstrual cycles are regular.' =>
+        l10n.onboardingErrorCycleRegularity,
+      'Please enter a cycle length between 21 and 35 days.' =>
+        l10n.onboardingErrorCycleLength,
+      'Please enter your conception date.' =>
+        l10n.onboardingErrorConceptionDate,
+      'Please enter your embryo transfer date.' =>
+        l10n.onboardingErrorTransferDate,
+      'Embryo age must be 3, 5 or 6 days.' => l10n.onboardingErrorEmbryoAge,
+      'Please enter your ultrasound date.' =>
+        l10n.onboardingErrorUltrasoundDate,
+      'Please enter the gestational weeks from your scan.' =>
+        l10n.onboardingErrorGestationalWeeks,
+      'Gestational days must be between 0 and 6.' =>
+        l10n.onboardingErrorGestationalDays,
+      'Please enter your estimated due date.' =>
+        l10n.onboardingErrorEstimatedDueDate,
+      'Please enter the due date confirmed by your healthcare professional.' =>
+        l10n.onboardingErrorConfirmedDueDate,
+      'We could not calculate your estimated due date. Please check your information.' =>
+        l10n.onboardingErrorCalculateDueDate,
+      'Please check your pregnancy dating information.' =>
+        l10n.onboardingErrorCheckDating,
+      _ => message,
+    };
+  }
+
   void _showMessage(String message) {
     if (!mounted) return;
 
+    final l10n = AppLocalizations.of(context)!;
+
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(message)));
+      ..showSnackBar(SnackBar(content: Text(_localizeError(l10n, message))));
   }
 
   void _listenToStepChanges() {
@@ -154,16 +194,28 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     }
   }
 
-  Widget _buildStepContent(int index) {
+  Widget _buildStepContent(int index, AppLocalizations l10n) {
     final page = widget.pages[index];
+    final defaultPage = onboardingQuestions[index];
+
+    final localizedPage = page.title == defaultPage.title
+        ? OnboardingQuestionsPage(
+            title: index == 0
+                ? l10n.onboardingPersonalTitle
+                : l10n.onboardingPregnancyTitle,
+            subTitle: index == 0
+                ? l10n.onboardingPersonalSubtitle
+                : l10n.onboardingPregnancySubtitle,
+          )
+        : page;
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.standard),
       child: switch (index) {
-        0 => OnbaordingPersonal(questionsPage: page),
-        1 => OnboardingPregnancy(questionsPage: page),
-        2 => OnboardingExperience(questionsPage: page),
-        _ => OnbaordingPersonal(questionsPage: page),
+        0 => OnbaordingPersonal(questionsPage: localizedPage),
+        1 => OnboardingPregnancy(questionsPage: localizedPage),
+        2 => OnboardingExperience(questionsPage: localizedPage),
+        _ => OnbaordingPersonal(questionsPage: localizedPage),
       },
     );
   }
@@ -172,6 +224,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   Widget build(BuildContext context) {
     _listenToStepChanges();
 
+    final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).colorScheme;
 
     final view = ref.watch(
@@ -194,16 +247,13 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Text(
-                  'We could not load your onboarding progress.',
-                  textAlign: TextAlign.center,
-                ),
+                Text(l10n.onboardingLoadError, textAlign: TextAlign.center),
                 Gap.vMin,
                 TextButton(
                   onPressed: () {
                     ref.invalidate(onboardingControllerProvider);
                   },
-                  child: const Text('Try again'),
+                  child: Text(l10n.commonRetry),
                 ),
               ],
             ),
@@ -241,7 +291,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                 physics: const NeverScrollableScrollPhysics(),
                 controller: pageController,
                 itemCount: totalSteps,
-                itemBuilder: (context, index) => _buildStepContent(index),
+                itemBuilder: (context, index) => _buildStepContent(index, l10n),
               ),
             ),
             Padding(
@@ -255,13 +305,15 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   AppButton(
-                    label: view.step == totalSteps - 1 ? 'Finish' : 'Continue',
+                    label: view.step == totalSteps - 1
+                        ? l10n.onboardingFinish
+                        : l10n.commonContinue,
                     onPressed: view.submitting ? null : _goNextOrFinish,
                   ),
                   Gap.vMin,
                   TextButton(
                     onPressed: view.submitting ? null : _skipStepOrFinish,
-                    child: const Text('Skip for now'),
+                    child: Text(l10n.onboardingSkipForNow),
                   ),
                 ],
               ),

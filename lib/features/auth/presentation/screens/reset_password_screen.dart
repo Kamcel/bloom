@@ -5,6 +5,7 @@ import 'package:bloom/core/widgets/app_button.dart';
 import 'package:bloom/features/auth/data/models/auth_state.dart';
 import 'package:bloom/features/auth/presentation/providers/auth_controller.dart';
 import 'package:bloom/features/auth/presentation/widgets/logo_and_tagline.dart';
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -19,6 +20,7 @@ class ResetPasswordEmailSentScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final colors = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
+    final l10n = AppLocalizations.of(context)!;
     final authState = ref.watch(authControllerProvider);
 
     ref.listen<AuthState>(authControllerProvider, (previous, next) {
@@ -28,9 +30,8 @@ class ResetPasswordEmailSentScreen extends ConsumerWidget {
               .showSnackBar(SnackBar(content: Text(message)));
         },
         passwordResetEmailSent: (_) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Reset email sent again.')),
-          );
+          ScaffoldMessenger.of(context)
+              .showSnackBar(SnackBar(content: Text(l10n.resetEmailSentAgain)));
         },
         orElse: () {},
       );
@@ -59,9 +60,9 @@ class ResetPasswordEmailSentScreen extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const LogoAndTagline(
+                LogoAndTagline(
                   logoUrl: 'assets/images/bloom_logo.svg',
-                  tagline: 'A little more supported, every step of the way',
+                  tagline: l10n.authSharedTagline,
                 ),
                 const SizedBox(height: AppSpacing.breathing),
                 Center(
@@ -81,7 +82,7 @@ class ResetPasswordEmailSentScreen extends ConsumerWidget {
                 Gap.vBreathing,
                 Center(
                   child: Text(
-                    'Check your email',
+                    l10n.resetEmailCheckTitle,
                     textAlign: TextAlign.center,
                     style: textTheme.headlineSmall?.copyWith(
                       fontWeight: FontWeight.bold,
@@ -91,7 +92,7 @@ class ResetPasswordEmailSentScreen extends ConsumerWidget {
                 Gap.vMin,
                 Center(
                   child: Text(
-                    'We have sent a password reset link to:',
+                    l10n.resetEmailSentDescription,
                     textAlign: TextAlign.center,
                     style: textTheme.bodyMedium?.copyWith(
                       color: colors.onSurfaceVariant,
@@ -112,9 +113,7 @@ class ResetPasswordEmailSentScreen extends ConsumerWidget {
                 Gap.vBreathing,
                 Center(
                   child: Text(
-                    'Open the link in your email to continue '
-                    'resetting your password. If you cannot find '
-                    'it, check your spam or junk folder.',
+                    l10n.resetEmailInstructions,
                     textAlign: TextAlign.center,
                     style: textTheme.bodyMedium?.copyWith(
                       color: colors.onSurfaceVariant,
@@ -123,7 +122,7 @@ class ResetPasswordEmailSentScreen extends ConsumerWidget {
                 ),
                 Gap.vBreathing,
                 AppButton(
-                  label: 'Back to Log In',
+                  label: l10n.resetEmailBackToLogin,
                   isLoading: false,
                   isEnabled: true,
                   onPressed: () {
@@ -135,7 +134,9 @@ class ResetPasswordEmailSentScreen extends ConsumerWidget {
                   child: TextButton(
                     onPressed: isSending ? null : resendEmail,
                     child: Text(
-                      isSending ? 'Sending...' : 'Resend email',
+                      isSending
+                          ? l10n.resetEmailSending
+                          : l10n.resetEmailResend,
                       style: textTheme.bodyMedium?.copyWith(
                         color: colors.primary,
                         fontWeight: FontWeight.w600,

@@ -6,6 +6,7 @@ import 'package:bloom/features/auth/data/models/auth_state.dart';
 import 'package:bloom/features/auth/presentation/providers/auth_controller.dart';
 import 'package:bloom/features/auth/presentation/widgets/auth_textfield.dart';
 import 'package:bloom/features/auth/presentation/widgets/logo_and_tagline.dart';
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -21,7 +22,6 @@ class ForgotPasswordScreen extends ConsumerStatefulWidget {
 
 class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
   final TextEditingController _emailController = TextEditingController();
-
   final _formKey = GlobalKey<FormState>();
 
   bool _isEmailValid = false;
@@ -32,8 +32,6 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
     super.dispose();
   }
 
-  // EMAIL
-
   void _onEmailChanged(String value) {
     setState(() {
       _isEmailValid =
@@ -42,13 +40,13 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
     });
   }
 
-  String? _validateEmail(String? value) {
+  String? _validateEmail(String? value, AppLocalizations l10n) {
     if (value == null || value.trim().isEmpty) {
-      return 'Email is required';
+      return l10n.forgotPasswordEmailRequired;
     }
 
     if (!RegExp(r'^[\w.-]+@[\w.-]+\.[A-Za-z]{2,}$').hasMatch(value.trim())) {
-      return 'Enter a valid email';
+      return l10n.forgotPasswordEmailInvalid;
     }
 
     return null;
@@ -69,8 +67,6 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
     );
   }
 
-  // PASSWORD RESET
-
   Future<void> _onSendPressed() async {
     if (!(_formKey.currentState?.validate() ?? false)) return;
 
@@ -82,12 +78,9 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
 
     if (!mounted) return;
 
-    final authState = ref.read(authControllerProvider);
-
-    final emailSent = authState.maybeWhen(
-      passwordResetEmailSent: (_) => true,
-      orElse: () => false,
-    );
+    final emailSent = ref
+        .read(authControllerProvider)
+        .maybeWhen(passwordResetEmailSent: (_) => true, orElse: () => false);
 
     if (emailSent) {
       context.push(Routes.resetPasswordScreen, extra: email);
@@ -102,6 +95,7 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
+    final l10n = AppLocalizations.of(context)!;
 
     ref.listen<AuthState>(authControllerProvider, (previous, next) {
       next.maybeWhen(
@@ -115,7 +109,6 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
     });
 
     final authState = ref.watch(authControllerProvider);
-
     final isLoading = authState.maybeWhen(
       authLoading: () => true,
       orElse: () => false,
@@ -133,45 +126,40 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const LogoAndTagline(
+                LogoAndTagline(
                   logoUrl: 'assets/images/bloom_logo.svg',
-                  tagline: 'A little more supported, every step of the way',
+                  tagline: l10n.authSharedTagline,
                 ),
-
                 const SizedBox(height: AppSpacing.breathing),
-
                 Text(
-                  'Forgot password?',
+                  l10n.forgotPasswordTitle,
                   style: textTheme.headlineSmall?.copyWith(
                     fontWeight: FontWeight.bold,
                   ),
                 ),
-
                 Gap.vMin,
-
                 Text(
-                  'It happens. Enter the email address associated '
-                  'with your account and we will send you a link '
-                  'to reset your password.',
+                  l10n.forgotPasswordDescription,
                   style: textTheme.bodyMedium?.copyWith(
                     color: colors.onSurfaceVariant,
                   ),
                 ),
-
                 Gap.vBreathing,
-
                 Form(
                   key: _formKey,
                   child: AuthTextfield(
                     controller: _emailController,
-                    validator: _validateEmail,
+                    validator: (value) => _validateEmail(value, l10n),
                     onChanged: _onEmailChanged,
                     keyboardType: TextInputType.emailAddress,
                     textInputAction: TextInputAction.done,
-                    obscureText: false,
+                    autofillHints: const [
+                      AutofillHints.email,
+                      AutofillHints.username,
+                    ],
                     inputDecoration: InputDecoration(
-                      labelText: 'E-mail',
-                      hintText: 'Email',
+                      labelText: l10n.forgotPasswordEmailLabel,
+                      hintText: l10n.forgotPasswordEmailHint,
                       prefixIcon: PhosphorIcon(
                         PhosphorIcons.envelope,
                         color: colors.primary,
@@ -187,23 +175,19 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
                     ),
                   ),
                 ),
-
                 Gap.vBreathing,
-
                 AppButton(
-                  label: 'Send Reset Link',
+                  label: l10n.forgotPasswordSendButton,
                   isLoading: isLoading,
                   isEnabled: !isLoading,
                   onPressed: _onSendPressed,
                 ),
-
                 Gap.vGroup,
-
                 Center(
                   child: TextButton(
                     onPressed: isLoading ? null : _onBackToLoginPressed,
                     child: Text(
-                      'Back to Log In',
+                      l10n.forgotPasswordBackToLogin,
                       style: textTheme.bodyMedium?.copyWith(
                         color: colors.primary,
                         fontWeight: FontWeight.w600,

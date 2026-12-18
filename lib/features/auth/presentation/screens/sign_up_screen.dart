@@ -6,6 +6,7 @@ import 'package:bloom/features/auth/data/models/auth_state.dart';
 import 'package:bloom/features/auth/presentation/providers/auth_controller.dart';
 import 'package:bloom/features/auth/presentation/widgets/auth_textfield.dart';
 import 'package:bloom/features/auth/presentation/widgets/logo_and_tagline.dart';
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -52,9 +53,9 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
     super.dispose();
   }
 
-  String? _validateName(String? value) {
+  String? _validateName(String? value, AppLocalizations l10n) {
     if (value == null || value.trim().isEmpty) {
-      return 'First name is required';
+      return l10n.signUpNameRequired;
     }
     return null;
   }
@@ -62,18 +63,18 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
   void _onEmailChanged(String value) {
     setState(() {
       _isEmailValid =
-          value.isNotEmpty &&
-          RegExp(r'^[\w.-]+@[\w.-]+\.[A-Za-z]{2,}$').hasMatch(value);
+          value.trim().isNotEmpty &&
+          RegExp(r'^[\w.-]+@[\w.-]+\.[A-Za-z]{2,}$').hasMatch(value.trim());
     });
   }
 
-  String? _validateEmail(String? value) {
+  String? _validateEmail(String? value, AppLocalizations l10n) {
     if (value == null || value.trim().isEmpty) {
-      return 'Email is required';
+      return l10n.signUpEmailRequired;
     }
 
     if (!RegExp(r'^[\w.-]+@[\w.-]+\.[A-Za-z]{2,}$').hasMatch(value.trim())) {
-      return 'Enter a valid email';
+      return l10n.signUpEmailInvalid;
     }
 
     return null;
@@ -102,24 +103,24 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
     });
   }
 
-  String? _validatePassword(String? value) {
+  String? _validatePassword(String? value, AppLocalizations l10n) {
     if (value == null || value.isEmpty) {
-      return 'Password is required';
+      return l10n.signUpPasswordRequired;
     }
     if (value.length < 8) {
-      return 'Must be at least 8 characters';
+      return l10n.signUpPasswordMinLength;
     }
     if (!RegExp(r'[A-Z]').hasMatch(value)) {
-      return 'Must contain an uppercase letter';
+      return l10n.signUpPasswordUppercase;
     }
     if (!RegExp(r'[a-z]').hasMatch(value)) {
-      return 'Must contain a lowercase letter';
+      return l10n.signUpPasswordLowercase;
     }
     if (!RegExp(r'[0-9]').hasMatch(value)) {
-      return 'Must contain a number';
+      return l10n.signUpPasswordNumber;
     }
     if (!RegExp(r'[!@#`$%^&*()?]').hasMatch(value)) {
-      return 'Must contain a special character';
+      return l10n.signUpPasswordSpecial;
     }
     return null;
   }
@@ -131,12 +132,12 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
     });
   }
 
-  String? _validateConfirmPassword(String? value) {
+  String? _validateConfirmPassword(String? value, AppLocalizations l10n) {
     if (value == null || value.isEmpty) {
-      return 'Please confirm your password';
+      return l10n.signUpConfirmPasswordRequired;
     }
     if (value != _passwordController.text) {
-      return 'Passwords do not match';
+      return l10n.signUpPasswordsDoNotMatch;
     }
     return null;
   }
@@ -165,24 +166,19 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
     return _isConfirmPasswordValid ? Colors.green : colors.error;
   }
 
-  Future<void> _onSignUpPressed() async {
+  Future<void> _onSignUpPressed(AppLocalizations l10n) async {
     if (!(_formKey.currentState?.validate() ?? false)) return;
 
     if (!_isChecked) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Please agree to the terms & conditions to continue'),
-        ),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(l10n.signUpTermsRequired)));
       return;
     }
-
-    final name = _nameController.text.trim();
 
     await ref
         .read(authControllerProvider.notifier)
         .signUp(
-          name: name,
+          name: _nameController.text.trim(),
           email: _emailController.text.trim(),
           password: _passwordController.text,
         );
@@ -206,6 +202,8 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
+    final l10n = AppLocalizations.of(context)!;
 
     ref.listen<AuthState>(authControllerProvider, (previous, next) {
       next.maybeWhen(
@@ -227,7 +225,6 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
     });
 
     final authState = ref.watch(authControllerProvider);
-
     final isLoading = authState.maybeWhen(
       authLoading: () => true,
       orElse: () => false,
@@ -245,157 +242,171 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const LogoAndTagline(
+                LogoAndTagline(
                   logoUrl: 'assets/images/bloom_logo.svg',
-                  tagline: 'A little more supported, every step of the way',
+                  tagline: l10n.signUpTagline,
                 ),
                 const SizedBox(height: AppSpacing.breathing),
-                Form(
-                  key: _formKey,
-                  child: Column(
-                    children: [
-                      AuthTextfield(
-                        controller: _nameController,
-                        validator: _validateName,
-                        keyboardType: TextInputType.name,
-                        textInputAction: TextInputAction.next,
-                        inputDecoration: InputDecoration(
-                          labelText: 'First Name',
-                          hintText: 'Enter your first name',
-                          prefixIcon: PhosphorIcon(
-                            PhosphorIcons.user,
-                            color: colors.primary,
-                          ),
-                          filled: true,
-                          fillColor: colors.surface,
-                          enabledBorder: _border(colors.outlineVariant),
-                          focusedBorder: _border(colors.primary),
-                          errorBorder: _border(colors.error),
-                          focusedErrorBorder: _border(colors.error),
-                        ),
-                      ),
-                      Gap.vMin,
-                      AuthTextfield(
-                        controller: _emailController,
-                        validator: _validateEmail,
-                        onChanged: _onEmailChanged,
-                        keyboardType: TextInputType.emailAddress,
-                        textInputAction: TextInputAction.next,
-                        obscureText: false,
-                        inputDecoration: InputDecoration(
-                          labelText: 'E-mail',
-                          hintText: 'Email',
-                          prefixIcon: PhosphorIcon(
-                            PhosphorIcons.envelope,
-                            color: colors.primary,
-                          ),
-                          filled: true,
-                          fillColor: colors.surface,
-                          enabledBorder: _border(_emailBorderColor(colors)),
-                          focusedBorder: _border(
-                            _emailBorderColor(colors, focused: true),
-                          ),
-                          errorBorder: _border(colors.error),
-                          focusedErrorBorder: _border(colors.error),
-                        ),
-                      ),
-                      Gap.vMin,
-                      AuthTextfield(
-                        controller: _passwordController,
-                        validator: _validatePassword,
-                        onChanged: _onPasswordChanged,
-                        obscureText: !_isPasswordVisible,
-                        textInputAction: TextInputAction.next,
-                        inputDecoration: InputDecoration(
-                          labelText: 'Password',
-                          hintText: 'Password',
-                          prefixIcon: PhosphorIcon(
-                            PhosphorIcons.lock,
-                            color: colors.primary,
-                          ),
-                          filled: true,
-                          fillColor: colors.surface,
-                          suffixIcon: GestureDetector(
-                            onTap: () => setState(() {
-                              _isPasswordVisible = !_isPasswordVisible;
-                            }),
-                            child: PhosphorIcon(
-                              _isPasswordVisible
-                                  ? PhosphorIcons.eyeSlash
-                                  : PhosphorIcons.eye,
+                AutofillGroup(
+                  child: Form(
+                    key: _formKey,
+                    child: Column(
+                      children: [
+                        AuthTextfield(
+                          controller: _nameController,
+                          validator: (value) => _validateName(value, l10n),
+                          keyboardType: TextInputType.name,
+                          textInputAction: TextInputAction.next,
+                          autofillHints: const [AutofillHints.name],
+                          inputDecoration: InputDecoration(
+                            labelText: l10n.signUpFirstName,
+                            hintText: l10n.signUpFirstNameHint,
+                            prefixIcon: PhosphorIcon(
+                              PhosphorIcons.user,
+                              color: colors.primary,
                             ),
+                            filled: true,
+                            fillColor: colors.surface,
+                            enabledBorder: _border(colors.outlineVariant),
+                            focusedBorder: _border(colors.primary),
+                            errorBorder: _border(colors.error),
+                            focusedErrorBorder: _border(colors.error),
                           ),
-                          enabledBorder: _border(_passwordBorderColor(colors)),
-                          focusedBorder: _border(
-                            _passwordBorderColor(colors, focused: true),
+                        ),
+                        Gap.vMin,
+                        AuthTextfield(
+                          controller: _emailController,
+                          validator: (value) => _validateEmail(value, l10n),
+                          onChanged: _onEmailChanged,
+                          keyboardType: TextInputType.emailAddress,
+                          textInputAction: TextInputAction.next,
+                          autofillHints: const [
+                            AutofillHints.email,
+                            AutofillHints.username,
+                          ],
+                          inputDecoration: InputDecoration(
+                            labelText: l10n.signUpEmailLabel,
+                            hintText: l10n.signUpEmailHint,
+                            prefixIcon: PhosphorIcon(
+                              PhosphorIcons.envelope,
+                              color: colors.primary,
+                            ),
+                            filled: true,
+                            fillColor: colors.surface,
+                            enabledBorder: _border(_emailBorderColor(colors)),
+                            focusedBorder: _border(
+                              _emailBorderColor(colors, focused: true),
+                            ),
+                            errorBorder: _border(colors.error),
+                            focusedErrorBorder: _border(colors.error),
                           ),
-                          errorBorder: _border(colors.error),
-                          focusedErrorBorder: _border(colors.error),
                         ),
-                      ),
-                      if (_showPasswordRules) ...[
-                        const SizedBox(height: AppSpacing.standard),
-                        _buildPasswordRule(
-                          'At least 8 characters',
-                          _hasMinLength,
+                        Gap.vMin,
+                        AuthTextfield(
+                          controller: _passwordController,
+                          validator: (value) => _validatePassword(value, l10n),
+                          onChanged: _onPasswordChanged,
+                          obscureText: !_isPasswordVisible,
+                          textInputAction: TextInputAction.next,
+                          autofillHints: const [AutofillHints.newPassword],
+                          inputDecoration: InputDecoration(
+                            labelText: l10n.signUpPasswordLabel,
+                            hintText: l10n.signUpPasswordHint,
+                            prefixIcon: PhosphorIcon(
+                              PhosphorIcons.lock,
+                              color: colors.primary,
+                            ),
+                            filled: true,
+                            fillColor: colors.surface,
+                            suffixIcon: GestureDetector(
+                              onTap: () => setState(() {
+                                _isPasswordVisible = !_isPasswordVisible;
+                              }),
+                              child: PhosphorIcon(
+                                _isPasswordVisible
+                                    ? PhosphorIcons.eyeSlash
+                                    : PhosphorIcons.eye,
+                              ),
+                            ),
+                            enabledBorder: _border(
+                              _passwordBorderColor(colors),
+                            ),
+                            focusedBorder: _border(
+                              _passwordBorderColor(colors, focused: true),
+                            ),
+                            errorBorder: _border(colors.error),
+                            focusedErrorBorder: _border(colors.error),
+                          ),
                         ),
-                        _buildPasswordRule(
-                          'At least one uppercase letter',
-                          _hasUpperCase,
-                        ),
-                        _buildPasswordRule(
-                          'At least one lowercase letter',
-                          _hasLowerCase,
-                        ),
-                        _buildPasswordRule('At least one number', _hasNumber),
-                        _buildPasswordRule(
-                          'At least one special character (!@#^&*?)',
-                          _hasSpecialChar,
+                        if (_showPasswordRules) ...[
+                          const SizedBox(height: AppSpacing.standard),
+                          _buildPasswordRule(
+                            l10n.signUpRuleMinLength,
+                            _hasMinLength,
+                          ),
+                          _buildPasswordRule(
+                            l10n.signUpRuleUppercase,
+                            _hasUpperCase,
+                          ),
+                          _buildPasswordRule(
+                            l10n.signUpRuleLowercase,
+                            _hasLowerCase,
+                          ),
+                          _buildPasswordRule(l10n.signUpRuleNumber, _hasNumber),
+                          _buildPasswordRule(
+                            l10n.signUpRuleSpecial,
+                            _hasSpecialChar,
+                          ),
+                        ],
+                        Gap.vMin,
+                        AuthTextfield(
+                          controller: _confirmPasswordController,
+                          validator: (value) =>
+                              _validateConfirmPassword(value, l10n),
+                          onChanged: _onConfirmPasswordChanged,
+                          obscureText: !_isConfirmPasswordVisible,
+                          textInputAction: TextInputAction.done,
+                          autofillHints: const [AutofillHints.newPassword],
+                          inputDecoration: InputDecoration(
+                            labelText: l10n.signUpConfirmPassword,
+                            hintText: l10n.signUpConfirmPassword,
+                            prefixIcon: PhosphorIcon(
+                              PhosphorIcons.lock,
+                              color: colors.primary,
+                            ),
+                            filled: true,
+                            fillColor: colors.surface,
+                            suffixIcon: GestureDetector(
+                              onTap: () => setState(() {
+                                _isConfirmPasswordVisible =
+                                    !_isConfirmPasswordVisible;
+                              }),
+                              child: PhosphorIcon(
+                                _isConfirmPasswordVisible
+                                    ? PhosphorIcons.eyeSlash
+                                    : PhosphorIcons.eye,
+                              ),
+                            ),
+                            enabledBorder: _border(
+                              _confirmPasswordBorderColor(colors),
+                            ),
+                            focusedBorder: _border(
+                              _confirmPasswordBorderColor(
+                                colors,
+                                focused: true,
+                              ),
+                            ),
+                            errorBorder: _border(colors.error),
+                            focusedErrorBorder: _border(colors.error),
+                          ),
                         ),
                       ],
-                      Gap.vMin,
-                      AuthTextfield(
-                        controller: _confirmPasswordController,
-                        validator: _validateConfirmPassword,
-                        onChanged: _onConfirmPasswordChanged,
-                        obscureText: !_isConfirmPasswordVisible,
-                        textInputAction: TextInputAction.done,
-                        inputDecoration: InputDecoration(
-                          labelText: 'Confirm Password',
-                          hintText: 'Confirm Password',
-                          prefixIcon: PhosphorIcon(
-                            PhosphorIcons.lock,
-                            color: colors.primary,
-                          ),
-                          filled: true,
-                          fillColor: colors.surface,
-                          suffixIcon: GestureDetector(
-                            onTap: () => setState(() {
-                              _isConfirmPasswordVisible =
-                                  !_isConfirmPasswordVisible;
-                            }),
-                            child: PhosphorIcon(
-                              _isConfirmPasswordVisible
-                                  ? PhosphorIcons.eyeSlash
-                                  : PhosphorIcons.eye,
-                            ),
-                          ),
-                          enabledBorder: _border(
-                            _confirmPasswordBorderColor(colors),
-                          ),
-                          focusedBorder: _border(
-                            _confirmPasswordBorderColor(colors, focused: true),
-                          ),
-                          errorBorder: _border(colors.error),
-                          focusedErrorBorder: _border(colors.error),
-                        ),
-                      ),
-                    ],
+                    ),
                   ),
                 ),
                 CheckboxListTile(
                   controlAffinity: ListTileControlAffinity.leading,
-                  title: const Text('I agree to terms & conditions'),
+                  title: Text(l10n.signUpTermsAgreement),
                   value: _isChecked,
                   onChanged: (value) {
                     setState(() {
@@ -405,10 +416,10 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                 ),
                 Gap.vBreathing,
                 AppButton(
-                  label: 'Sign Up',
+                  label: l10n.signUpButton,
                   isLoading: isLoading,
                   isEnabled: !isLoading,
-                  onPressed: _onSignUpPressed,
+                  onPressed: () => _onSignUpPressed(l10n),
                 ),
                 Gap.vMin,
                 SizedBox(
@@ -427,14 +438,14 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Text(
-                      'Already have an account? ',
-                      style: Theme.of(context).textTheme.bodyMedium,
+                      l10n.signUpAlreadyHaveAccount,
+                      style: textTheme.bodyMedium,
                     ),
                     GestureDetector(
                       onTap: isLoading ? null : _onLoginNavigationPressed,
                       child: Text(
-                        'Log In',
-                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        l10n.signUpLogin,
+                        style: textTheme.bodyMedium?.copyWith(
                           color: colors.primary,
                           fontWeight: FontWeight.bold,
                         ),

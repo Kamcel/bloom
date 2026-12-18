@@ -1,6 +1,7 @@
 import 'package:bloom/core/theme/app_utils.dart';
 import 'package:bloom/features/onboarding/data/models/onboarding_questions_page.dart';
 import 'package:bloom/features/onboarding/presentation/providers/onboarding_controller.dart';
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:csc_picker_plus/csc_picker_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -51,7 +52,9 @@ class _OnbaordingPersonalState extends ConsumerState<OnbaordingPersonal>
       onboardingControllerProvider.select((a) => a.value?.data.name),
       (previous, next) {
         if (next == null || next.isEmpty) return;
-        if (_firstNameController.text.isEmpty && _firstNameController.text != next) {
+
+        if (_firstNameController.text.isEmpty &&
+            _firstNameController.text != next) {
           _firstNameController.text = next;
         }
       },
@@ -59,6 +62,7 @@ class _OnbaordingPersonalState extends ConsumerState<OnbaordingPersonal>
 
     final colors = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
+    final l10n = AppLocalizations.of(context)!;
 
     final fieldDecoration = BoxDecoration(
       color: colors.surfaceContainerHighest,
@@ -80,7 +84,6 @@ class _OnbaordingPersonalState extends ConsumerState<OnbaordingPersonal>
             ),
             Gap.vMin,
           ],
-
           if (widget.questionsPage.subTitle.isNotEmpty) ...[
             Text(
               widget.questionsPage.subTitle,
@@ -91,16 +94,14 @@ class _OnbaordingPersonalState extends ConsumerState<OnbaordingPersonal>
             ),
             Gap.vGroup,
           ],
-
           Text(
-            'First Name',
+            l10n.onboardingFirstName,
             style: textTheme.bodyLarge?.copyWith(
               color: colors.onSurfaceVariant,
               fontWeight: FontWeight.w400,
             ),
           ),
           Gap.vMin,
-
           TextFormField(
             controller: _firstNameController,
             style: TextStyle(color: colors.onSurface),
@@ -109,24 +110,21 @@ class _OnbaordingPersonalState extends ConsumerState<OnbaordingPersonal>
               ref.read(onboardingControllerProvider.notifier).updateName(value);
             },
             decoration: InputDecoration(
-              hintText: 'Enter your first name',
+              hintText: l10n.onboardingFirstNameHint,
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(8.0),
               ),
             ),
           ),
-
           Gap.vGroup,
-
           Text(
-            'Location',
+            l10n.onboardingLocation,
             style: textTheme.bodyLarge?.copyWith(
               color: colors.onSurfaceVariant,
               fontWeight: FontWeight.w400,
             ),
           ),
           Gap.vMin,
-
           CSCPickerPlus(
             layout: Layout.vertical,
             showStates: true,

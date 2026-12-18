@@ -10,6 +10,7 @@ class AuthTextfield extends StatelessWidget {
   final TextInputAction? textInputAction;
   final InputDecoration? inputDecoration;
   final ValueChanged<String>? onChanged;
+  final Iterable<String>? autofillHints;
 
   const AuthTextfield({
     super.key,
@@ -22,6 +23,7 @@ class AuthTextfield extends StatelessWidget {
     this.textInputAction,
     this.inputDecoration,
     this.onChanged,
+    this.autofillHints,
   });
 
   @override
@@ -40,6 +42,7 @@ class AuthTextfield extends StatelessWidget {
       validator: validator,
       textInputAction: textInputAction,
       onChanged: onChanged,
+      autofillHints: autofillHints,
       decoration: effectiveDecoration,
     );
   }

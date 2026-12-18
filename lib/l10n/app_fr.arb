@@ -1374,5 +1374,197 @@
         "type": "int"
       }
     }
+  },
+  "loginWelcomeTagline": "Bon retour parmi nous. Avançons doucement, une étape à la fois.",
+  "loginEmailLabel": "Adresse e-mail",
+  "loginEmailHint": "E-mail",
+  "loginPasswordLabel": "Mot de passe",
+  "loginPasswordHint": "Mot de passe",
+  "loginEmailRequired": "L'adresse e-mail est obligatoire",
+  "loginEmailInvalid": "Saisissez une adresse e-mail valide",
+  "loginPasswordRequired": "Le mot de passe est obligatoire",
+  "loginForgotPassword": "Mot de passe oublié ?",
+  "loginButton": "Se connecter",
+  "loginNoAccount": "Vous n'avez pas de compte ? ",
+  "loginSignUp": "S'inscrire",
+  "authSharedTagline": "Un peu plus de soutien, à chaque étape.",
+  "signUpTagline": "Un peu plus de soutien, à chaque étape.",
+  "signUpNameRequired": "Le prénom est obligatoire",
+  "signUpEmailRequired": "L'adresse e-mail est obligatoire",
+  "signUpEmailInvalid": "Saisissez une adresse e-mail valide",
+  "signUpPasswordRequired": "Le mot de passe est obligatoire",
+  "signUpPasswordMinLength": "Au moins 8 caractères sont requis",
+  "signUpPasswordUppercase": "Ajoutez au moins une lettre majuscule",
+  "signUpPasswordLowercase": "Ajoutez au moins une lettre minuscule",
+  "signUpPasswordNumber": "Ajoutez au moins un chiffre",
+  "signUpPasswordSpecial": "Ajoutez au moins un caractère spécial",
+  "signUpConfirmPasswordRequired": "Veuillez confirmer votre mot de passe",
+  "signUpPasswordsDoNotMatch": "Les mots de passe ne correspondent pas",
+  "signUpTermsRequired": "Veuillez accepter les conditions d'utilisation pour continuer",
+  "signUpFirstName": "Prénom",
+  "signUpFirstNameHint": "Saisissez votre prénom",
+  "signUpEmailLabel": "Adresse e-mail",
+  "signUpEmailHint": "E-mail",
+  "signUpPasswordLabel": "Mot de passe",
+  "signUpPasswordHint": "Mot de passe",
+  "signUpRuleMinLength": "Au moins 8 caractères",
+  "signUpRuleUppercase": "Au moins une lettre majuscule",
+  "signUpRuleLowercase": "Au moins une lettre minuscule",
+  "signUpRuleNumber": "Au moins un chiffre",
+  "signUpRuleSpecial": "Au moins un caractère spécial (!@#^&*?)",
+  "signUpConfirmPassword": "Confirmer le mot de passe",
+  "signUpTermsAgreement": "J'accepte les conditions d'utilisation",
+  "signUpButton": "S'inscrire",
+  "signUpAlreadyHaveAccount": "Vous avez déjà un compte ? ",
+  "signUpLogin": "Se connecter",
+  "forgotPasswordEmailRequired": "L'adresse e-mail est obligatoire",
+  "forgotPasswordEmailInvalid": "Saisissez une adresse e-mail valide",
+  "forgotPasswordTitle": "Mot de passe oublié ?",
+  "forgotPasswordDescription": "Cela arrive. Saisissez l'adresse e-mail associée à votre compte et nous vous enverrons un lien pour réinitialiser votre mot de passe.",
+  "forgotPasswordEmailLabel": "Adresse e-mail",
+  "forgotPasswordEmailHint": "E-mail",
+  "forgotPasswordSendButton": "Envoyer le lien de réinitialisation",
+  "forgotPasswordBackToLogin": "Retour à la connexion",
+  "resetEmailSentAgain": "L'e-mail de réinitialisation a été renvoyé.",
+  "resetEmailCheckTitle": "Consultez votre boîte mail",
+  "resetEmailSentDescription": "Nous avons envoyé un lien de réinitialisation à :",
+  "resetEmailInstructions": "Ouvrez le lien reçu par e-mail pour continuer la réinitialisation de votre mot de passe. Si vous ne le trouvez pas, vérifiez vos courriers indésirables.",
+  "resetEmailBackToLogin": "Retour à la connexion",
+  "resetEmailSending": "Envoi en cours...",
+  "resetEmailResend": "Renvoyer l'e-mail",
+  "newPasswordRequired": "Le mot de passe est obligatoire",
+  "newPasswordMinLength": "Au moins 8 caractères sont requis",
+  "newPasswordUppercase": "Ajoutez au moins une lettre majuscule",
+  "newPasswordLowercase": "Ajoutez au moins une lettre minuscule",
+  "newPasswordNumber": "Ajoutez au moins un chiffre",
+  "newPasswordSpecial": "Ajoutez au moins un caractère spécial",
+  "newPasswordConfirmRequired": "Veuillez confirmer votre mot de passe",
+  "newPasswordMismatch": "Les mots de passe ne correspondent pas",
+  "newPasswordUpdatedMessage": "Votre mot de passe a été modifié. Veuillez vous connecter.",
+  "newPasswordTitle": "Créer un nouveau mot de passe",
+  "newPasswordDescription": "Choisissez un nouveau mot de passe pour votre compte. Il doit être sécurisé et facile à retenir.",
+  "newPasswordLabel": "Nouveau mot de passe",
+  "newPasswordRuleMinLength": "Au moins 8 caractères",
+  "newPasswordRuleUppercase": "Au moins une lettre majuscule",
+  "newPasswordRuleLowercase": "Au moins une lettre minuscule",
+  "newPasswordRuleNumber": "Au moins un chiffre",
+  "newPasswordRuleSpecial": "Au moins un caractère spécial (!@#^&*?)",
+  "newPasswordConfirmLabel": "Confirmer le mot de passe",
+  "newPasswordUpdateButton": "Modifier le mot de passe",
+  "onboardingPersonalTitle": "Faisons connaissance",
+  "onboardingPersonalSubtitle": "Nous aimerions d'abord en savoir un peu plus sur vous. Cela nous aidera à personnaliser votre expérience Bloom.",
+  "onboardingFirstName": "Prénom",
+  "onboardingFirstNameHint": "Entrez votre prénom",
+  "onboardingLocation": "Lieu de résidence",
+  "onboardingBack": "Retour",
+  "onboardingStep": "Étape {currentStep} sur {totalSteps}",
+  "@onboardingStep": {
+    "placeholders": {
+      "currentStep": {
+        "type": "int"
+      },
+      "totalSteps": {
+        "type": "int"
+      }
+    }
+  },
+  "onboardingContinue": "Continuer",
+  "onboardingFinish": "Terminer",
+  "onboardingSkipForNow": "Passer pour le moment",
+  "onboardingLoadError": "Impossible de charger votre progression d'inscription.",
+  "onboardingTryAgain": "Réessayer",
+  "onboardingSaveProgressError": "Impossible d'enregistrer votre progression.",
+  "onboardingSaveTryAgainError": "Impossible d'enregistrer votre progression. Veuillez réessayer.",
+  "onboardingErrorName": "Veuillez saisir votre prénom.",
+  "onboardingErrorCountry": "Veuillez sélectionner votre pays.",
+  "onboardingErrorState": "Veuillez sélectionner votre région ou votre État.",
+  "onboardingErrorCity": "Veuillez sélectionner votre ville.",
+  "onboardingErrorDatingMethod": "Veuillez sélectionner la méthode utilisée pour dater votre grossesse.",
+  "onboardingErrorLastPeriod": "Veuillez saisir le premier jour de vos dernières règles.",
+  "onboardingErrorCycleRegularity": "Veuillez indiquer si vos cycles menstruels sont réguliers.",
+  "onboardingErrorCycleLength": "Veuillez saisir une durée de cycle comprise entre 21 et 35 jours.",
+  "onboardingErrorConceptionDate": "Veuillez saisir la date de conception.",
+  "onboardingErrorTransferDate": "Veuillez saisir la date du transfert embryonnaire.",
+  "onboardingErrorEmbryoAge": "L'âge de l'embryon doit être de 3, 5 ou 6 jours.",
+  "onboardingErrorUltrasoundDate": "Veuillez saisir la date de votre échographie.",
+  "onboardingErrorGestationalWeeks": "Veuillez saisir le nombre de semaines de grossesse indiqué sur votre échographie.",
+  "onboardingErrorGestationalDays": "Le nombre de jours de grossesse doit être compris entre 0 et 6.",
+  "onboardingErrorEstimatedDueDate": "Veuillez saisir votre date prévue d'accouchement.",
+  "onboardingErrorConfirmedDueDate": "Veuillez saisir la date prévue confirmée par votre professionnel de santé.",
+  "onboardingErrorCalculateDueDate": "Impossible de calculer votre date prévue d'accouchement. Veuillez vérifier vos informations.",
+  "onboardingErrorCheckDating": "Veuillez vérifier les informations de datation de votre grossesse.",
+  "onboardingPregnancyTitle": "Faisons connaissance avec votre grossesse",
+  "onboardingPregnancySubtitle": "Ces informations aident Bloom à personnaliser vos mises à jour. Les dates sont estimatives et peuvent être modifiées à tout moment.",
+  "onboardingDatingQuestion": "Comment souhaitez-vous calculer votre date prévue d'accouchement ?",
+  "onboardingDatingLmp": "Dernières règles",
+  "onboardingDatingConception": "Date de conception",
+  "onboardingDatingIvf": "Transfert FIV",
+  "onboardingDatingUltrasound": "Échographie",
+  "onboardingDatingKnownDueDate": "Je connais ma date prévue d'accouchement",
+  "onboardingDatingUnknown": "Je ne sais pas",
+  "onboardingDatingProviderConfirmed": "Confirmée par mon professionnel de santé",
+  "onboardingFirstDayLastPeriod": "Premier jour des dernières règles",
+  "onboardingConceptionDate": "Date de conception",
+  "onboardingTransferDate": "Date du transfert",
+  "onboardingScanDate": "Date de l'échographie",
+  "onboardingEstimatedDueDate": "Date prévue d'accouchement",
+  "onboardingProviderConfirmedDueDate": "Date prévue confirmée par un professionnel de santé",
+  "onboardingSelectDate": "Sélectionner une date",
+  "onboardingCyclesRegularQuestion": "Vos cycles menstruels sont-ils généralement réguliers ?",
+  "onboardingCyclesRegularYes": "Oui, ils sont réguliers",
+  "onboardingCyclesRegularNo": "Non, ils sont irréguliers",
+  "onboardingCycleLengthQuestion": "Quelle est la durée habituelle de votre cycle ?",
+  "onboardingDays": "{days} jours",
+  "@onboardingDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "onboardingWeeks": "Semaines",
+  "onboardingWeeksShort": "{weeks} sem.",
+  "@onboardingWeeksShort": {
+    "placeholders": {
+      "weeks": {
+        "type": "int"
+      }
+    }
+  },
+  "onboardingDaysLabel": "Jours",
+  "onboardingEmbryoAge": "Âge de l'embryon",
+  "onboardingEmbryoDay": "Embryon de {day} jours",
+  "@onboardingEmbryoDay": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "onboardingUnknownDatingGuidance": "Pas de souci. Vous pouvez continuer sans date prévue d'accouchement et l'ajouter ou la faire confirmer plus tard par votre professionnel de santé.",
+  "onboardingIrregularCycleGuidance": "Comme vos cycles sont irréguliers, une date calculée à partir des dernières règles peut être moins fiable. Une échographie précoce ou une datation confirmée par votre professionnel de santé est recommandée.",
+  "onboardingUnusualCycleGuidance": "La durée de votre cycle est en dehors de la plage habituelle de 21 à 35 jours. Bloom peut utiliser la durée indiquée, mais veuillez confirmer la datation de votre grossesse avec votre professionnel de santé.",
+  "onboardingDateCannotBeFuture": "Cette date ne peut pas être dans le futur.",
+  "onboardingDateTooOld": "Cette date est trop ancienne pour une grossesse en cours.",
+  "onboardingInvalidGestationalWeeks": "Le nombre de semaines de grossesse doit être compris entre 0 et 40.",
+  "onboardingGestationalAgeTooHigh": "L'âge gestationnel ne peut pas dépasser 40 semaines.",
+  "onboardingUserProvidedDueDateNote": "Date basée sur les informations que vous avez fournies ; elle n'a pas été confirmée indépendamment.",
+  "onboardingIrregularDatingNote": "Lorsque les cycles varient, la date des dernières règles peut être peu fiable. Une échographie de datation est plus précise et votre sage-femme ou médecin peut la confirmer.",
+  "onboardingConfidenceConfirmed": "Confirmée par un professionnel de santé",
+  "onboardingConfidenceNeedsConfirmation": "À confirmer",
+  "onboardingConfidenceEstimated": "Estimée",
+  "onboardingGestationalAge": "{weeks} sem. {days} j • Trimestre {trimester}",
+  "@onboardingGestationalAge": {
+    "placeholders": {
+      "weeks": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      },
+      "trimester": {
+        "type": "int"
+      }
+    }
   }
 }
