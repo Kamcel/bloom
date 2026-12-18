@@ -2,6 +2,7 @@ import 'package:bloom/core/widgets/custom_app_bar.dart';
 import 'package:bloom/features/tools/contraction_tracker/data/models/contraction_session.dart';
 import 'package:bloom/features/tools/contraction_tracker/presentation/controllers/contraction_controller.dart';
 import 'package:bloom/features/tools/contraction_tracker/presentation/provider/contraction_provider.dart';
+import 'package:bloom/features/tools/contraction_tracker/presentation/utils/contraction_l10n.dart';
 import 'package:bloom/features/tools/contraction_tracker/screens/active_contraction_screen.dart';
 import 'package:bloom/features/tools/contraction_tracker/screens/contraction_history_screen.dart';
 import 'package:bloom/features/tools/contraction_tracker/screens/contraction_session_screen.dart';
@@ -68,6 +69,7 @@ class _ContractionTrackerScreenState
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.contractionL10n;
     final activeAsync = ref.watch(activeContractionSessionProvider);
     final historyAsync = ref.watch(contractionSessionHistoryProvider);
 
@@ -102,16 +104,15 @@ class _ContractionTrackerScreenState
       appBar: CustomAppBar(
         showBack: true,
         showSkip: false,
-        title: 'Contraction tracker',
+        title: l10n.contractionTrackerTitle,
         actions: [
           IconButton(
-            tooltip: 'All sessions',
+            tooltip: l10n.contractionAllSessions,
             onPressed: () => _push(const ContractionHistoryScreen()),
             icon: const Icon(Icons.history_rounded),
           ),
         ],
       ),
-
       body: SafeArea(child: body),
     );
   }

@@ -3,11 +3,13 @@ import 'package:bloom/features/tools/contraction_tracker/data/models/contraction
 import 'package:bloom/features/tools/contraction_tracker/data/repository/contraction_repository_impl.dart';
 import 'package:bloom/features/tools/contraction_tracker/presentation/controllers/contraction_controller.dart';
 import 'package:bloom/features/tools/contraction_tracker/presentation/provider/contraction_provider.dart';
+import 'package:bloom/features/tools/contraction_tracker/presentation/utils/contraction_l10n.dart';
 import 'package:bloom/features/tools/contraction_tracker/widgets/contraction_active_loading_view.dart';
 import 'package:bloom/features/tools/contraction_tracker/widgets/contraction_builder.dart';
 import 'package:bloom/features/tools/contraction_tracker/widgets/contraction_details_sheet.dart';
 import 'package:bloom/features/tools/contraction_tracker/widgets/contraction_dialogs.dart';
 import 'package:bloom/features/tools/contraction_tracker/widgets/contraction_error_view.dart';
+
 import 'package:bloom/features/tools/contraction_tracker/widgets/contraction_no_session_view.dart';
 import 'package:bloom/features/tools/contraction_tracker/widgets/contraction_session_content.dart';
 import 'package:flutter/material.dart';
@@ -39,7 +41,7 @@ class _ContractionSessionScreenState
     return showContractionDetailsSheet(
       context,
       contraction: contraction,
-      title: 'Contraction $number',
+      title: context.contractionL10n.contractionNumber(number),
       allowTimeEdit: true,
       onSave: _notifier.updateContraction,
       onDelete: () async {
@@ -48,8 +50,8 @@ class _ContractionSessionScreenState
           contractionId: contraction.id,
         );
         if (!deleted) {
-          throw const ContractionTrackerException(
-            'That contraction couldn’t be deleted.',
+          throw ContractionTrackerException(
+            context.contractionL10n.contractionDeleteError,
           );
         }
       },
@@ -69,6 +71,7 @@ class _ContractionSessionScreenState
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.contractionL10n;
     final sessionAsync = ref.watch(
       contractionSessionByIdProvider(widget.sessionId),
     );
@@ -78,15 +81,15 @@ class _ContractionSessionScreenState
 
     return Scaffold(
       appBar: CustomAppBar(
-        title: 'Session summary',
+        title: l10n.contractionSessionSummary,
         actions: [
           PopupMenuButton<_MenuAction>(
-            tooltip: 'More',
+            tooltip: l10n.contractionMore,
             onSelected: (_) => _deleteSession(),
-            itemBuilder: (_) => const [
+            itemBuilder: (_) => [
               PopupMenuItem(
                 value: _MenuAction.delete,
-                child: Text('Delete session'),
+                child: Text(l10n.contractionDeleteSessionTitle),
               ),
             ],
           ),
@@ -98,7 +101,7 @@ class _ContractionSessionScreenState
         child: sessionAsync.when(
           loading: () => const ContractionActiveLoadingView(),
           error: (error, stackTrace) => ContractionErrorView(
-            message: 'We couldn’t load this session.',
+            message: l10n.contractionLoadThisSessionError,
             onRetry: () => ref.invalidate(
               contractionSessionByIdProvider(widget.sessionId),
             ),
@@ -106,7 +109,7 @@ class _ContractionSessionScreenState
           data: (session) {
             if (session == null) {
               return ContractionNoSessionView(
-                message: 'This session is no longer available.',
+                message: l10n.contractionSessionUnavailable,
                 onBack: () => Navigator.of(context).pop(),
               );
             }

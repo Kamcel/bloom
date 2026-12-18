@@ -1,3 +1,6 @@
+import 'package:bloom/features/tools/contraction_tracker/presentation/utils/contraction_l10n.dart';
+
+import 'package:flutter/widgets.dart';
 import 'package:intl/intl.dart';
 
 /// 0:52 style clock, or 1:05:09 once past an hour. Never negative.
@@ -21,14 +24,27 @@ String formatTimeOfDay(DateTime time) => DateFormat('h:mm a').format(time);
 String formatSessionStart(DateTime time) =>
     DateFormat('EEE, MMM d · h:mm a').format(time);
 
-/// "1h 12m", "7 min" or "Under a minute".
-String formatTrackedLength(Duration duration) {
-  if (duration.inSeconds < 60) return 'Under a minute';
-  if (duration.inHours >= 1) {
-    return '${duration.inHours}h ${duration.inMinutes % 60}m';
+String formatTrackedLength(BuildContext context, Duration duration) {
+  final l10n = context.contractionL10n;
+
+  if (duration.inSeconds < 60) {
+    return l10n.contractionTrackedLengthUnderMinute;
   }
-  return '${duration.inMinutes} min';
+
+  if (duration.inHours >= 1) {
+    return l10n.contractionTrackedLengthHours(
+      duration.inHours,
+      duration.inMinutes % 60,
+    );
+  }
+
+  return l10n.contractionTrackedLengthMinutes(duration.inMinutes);
 }
 
-String contractionCountLabel(int count) =>
-    count == 1 ? '1 contraction' : '$count contractions';
+String contractionCountLabel(BuildContext context, int count) {
+  final l10n = context.contractionL10n;
+
+  return count == 1
+      ? l10n.contractionCountOne
+      : l10n.contractionCountOther(count);
+}

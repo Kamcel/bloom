@@ -2,16 +2,13 @@ import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
 import 'package:bloom/features/tools/contraction_tracker/data/models/contraction.dart';
 import 'package:bloom/features/tools/contraction_tracker/data/models/contraction_intensity.dart';
+import 'package:bloom/features/tools/contraction_tracker/presentation/utils/contraction_l10n.dart';
 import 'package:bloom/features/tools/contraction_tracker/widgets/contraction_builder.dart';
 import 'package:bloom/features/tools/contraction_tracker/widgets/contraction_formatters.dart';
 import 'package:bloom/features/tools/contraction_tracker/widgets/contraction_intensity_selector.dart';
+
 import 'package:flutter/material.dart';
 
-/// Opens the details sheet: intensity, an optional note, and (when
-/// [allowTimeEdit] is set) corrections to the start and end times.
-///
-/// [onKeepTiming] adds a "Stopped by mistake? Keep timing" option, shown right
-/// after a stop. [onDelete] adds a delete option.
 Future<void> showContractionDetailsSheet(
   BuildContext context, {
   required Contraction contraction,
@@ -101,7 +98,6 @@ class _DetailsSheetState extends State<_DetailsSheet> {
     });
   }
 
-  /// Runs an action, then closes the sheet. A failure stays on the sheet.
   Future<void> _run(Future<void> Function() action) async {
     setState(() {
       _busy = true;
@@ -123,7 +119,7 @@ class _DetailsSheetState extends State<_DetailsSheet> {
   void _save() {
     final end = _end;
     if (end != null && end.isBefore(_start)) {
-      setState(() => _error = 'The end time can’t be before the start time.');
+      setState(() => _error = context.contractionL10n.contractionInvalidTime);
       return;
     }
 
@@ -144,6 +140,7 @@ class _DetailsSheetState extends State<_DetailsSheet> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.contractionL10n;
     final duration = _end?.difference(_start);
 
     return Padding(
@@ -164,7 +161,7 @@ class _DetailsSheetState extends State<_DetailsSheet> {
             if (duration != null) ...[
               const SizedBox(height: 2),
               Text(
-                'Lasted ${formatClock(duration)}',
+                l10n.contractionLasted(formatClock(duration)),
                 style: context.text.bodyMedium?.copyWith(
                   color: context.colors.textSecondary,
                 ),
@@ -173,20 +170,20 @@ class _DetailsSheetState extends State<_DetailsSheet> {
             if (widget.allowTimeEdit) ...[
               const SizedBox(height: AppSpacing.standard),
               _TimeRow(
-                label: 'Started',
+                label: l10n.contractionStarted,
                 value: formatTimeOfDay(_start),
                 onTap: _busy ? null : () => _pickTime(isStart: true),
               ),
               if (_end != null)
                 _TimeRow(
-                  label: 'Ended',
+                  label: l10n.contractionEnded,
                   value: formatTimeOfDay(_end!),
                   onTap: _busy ? null : () => _pickTime(isStart: false),
                 ),
             ],
             const SizedBox(height: AppSpacing.standard),
             Text(
-              'How strong was it? (optional)',
+              l10n.contractionIntensityQuestion,
               style: context.text.titleSmall,
             ),
             const SizedBox(height: AppSpacing.tight),
@@ -201,8 +198,8 @@ class _DetailsSheetState extends State<_DetailsSheet> {
               maxLines: 4,
               maxLength: 200,
               textCapitalization: TextCapitalization.sentences,
-              decoration: const InputDecoration(
-                hintText: 'Add a note (optional)',
+              decoration: InputDecoration(
+                hintText: l10n.contractionAddNoteHint,
               ),
             ),
             if (_error != null) ...[
@@ -222,19 +219,19 @@ class _DetailsSheetState extends State<_DetailsSheet> {
                       width: 20,
                       child: CircularProgressIndicator(strokeWidth: 2),
                     )
-                  : const Text('Save'),
+                  : Text(l10n.contractionSave),
             ),
             if (widget.onKeepTiming != null)
               TextButton.icon(
                 onPressed: _busy ? null : () => _run(widget.onKeepTiming!),
                 icon: const Icon(Icons.undo_rounded),
-                label: const Text('Stopped by mistake? Keep timing'),
+                label: Text(l10n.contractionKeepTiming),
               ),
             if (widget.onDelete != null)
               TextButton.icon(
                 onPressed: _busy ? null : () => _run(widget.onDelete!),
                 icon: const Icon(Icons.delete_outline_rounded),
-                label: const Text('Delete this contraction'),
+                label: Text(l10n.contractionDeleteThis),
               ),
           ],
         ),

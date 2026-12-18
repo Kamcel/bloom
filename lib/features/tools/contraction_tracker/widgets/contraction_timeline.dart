@@ -1,13 +1,12 @@
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
 import 'package:bloom/features/tools/contraction_tracker/data/models/contraction.dart';
+import 'package:bloom/features/tools/contraction_tracker/presentation/utils/contraction_l10n.dart';
 import 'package:bloom/features/tools/contraction_tracker/widgets/contraction_formatters.dart';
-import 'package:bloom/features/tools/contraction_tracker/widgets/intensity_bolts.dart';
 
+import 'package:bloom/features/tools/contraction_tracker/widgets/intensity_bolts.dart';
 import 'package:flutter/material.dart';
 
-/// A vertical timeline, newest on top: time and length on the left, the
-/// numbered dot in the middle, interval and intensity on the right.
 class ContractionTimeline extends StatelessWidget {
   const ContractionTimeline({
     super.key,
@@ -15,7 +14,6 @@ class ContractionTimeline extends StatelessWidget {
     required this.onTap,
   });
 
-  /// Completed contractions, oldest first.
   final List<Contraction> contractions;
   final void Function(Contraction contraction, int number) onTap;
 
@@ -60,6 +58,7 @@ class _TimelineRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.contractionL10n;
     final line = context.colors.primarySoft.withValues(alpha: 0.5);
     final duration = contraction.duration;
 
@@ -127,7 +126,9 @@ class _TimelineRow extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Text(
-                      interval == null ? 'First' : formatClock(interval!),
+                      interval == null
+                          ? l10n.contractionTimeFirst
+                          : formatClock(interval!),
                       style: context.text.titleMedium,
                     ),
                     IntensityBolts(intensity: contraction.intensity),

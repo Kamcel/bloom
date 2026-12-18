@@ -1,7 +1,8 @@
 import 'package:bloom/core/theme/app_utils.dart';
+import 'package:bloom/features/tools/contraction_tracker/presentation/utils/contraction_l10n.dart';
+
 import 'package:flutter/material.dart';
 
-/// The one big control. Start when a contraction begins, stop when it ends.
 class ContractionActionButton extends StatelessWidget {
   const ContractionActionButton({
     super.key,
@@ -16,7 +17,11 @@ class ContractionActionButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final label = isContractionActive ? 'Stop contraction' : 'Contraction started';
+    final l10n = context.contractionL10n;
+    final label = isContractionActive
+        ? l10n.contractionStopContraction
+        : l10n.contractionStartContraction;
+
     final background = isContractionActive
         ? context.colors.primarySoft.withValues(alpha: 0.6)
         : context.colors.primary;
@@ -26,7 +31,9 @@ class ContractionActionButton extends StatelessWidget {
 
     return Semantics(
       button: true,
-      label: isContractionActive ? 'Stop contraction' : 'Start contraction',
+      label: isContractionActive
+          ? l10n.contractionStopContraction
+          : l10n.contractionStartContraction,
       excludeSemantics: true,
       child: Material(
         color: background,
@@ -45,11 +52,16 @@ class ContractionActionButton extends StatelessWidget {
                   SizedBox(
                     width: 28,
                     height: 28,
-                    child: CircularProgressIndicator(strokeWidth: 3, color: foreground),
+                    child: CircularProgressIndicator(
+                      strokeWidth: 3,
+                      color: foreground,
+                    ),
                   )
                 else
                   Icon(
-                    isContractionActive ? Icons.stop_rounded : Icons.bolt_rounded,
+                    isContractionActive
+                        ? Icons.stop_rounded
+                        : Icons.bolt_rounded,
                     size: 48,
                     color: foreground,
                   ),

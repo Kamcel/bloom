@@ -1,10 +1,10 @@
-
 import 'package:bloom/core/router/routes.dart';
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
 import 'package:bloom/features/profile/data/models/user_profile.dart';
 import 'package:bloom/features/profile/presentation/providers/user_profile_providers.dart';
 import 'package:bloom/features/profile/presentation/screens/profile_screen.dart';
+import 'package:bloom/features/profile/presentation/utils/profile_l10n.dart';
 import 'package:bloom/features/profile/presentation/widgets/date_field.dart';
 import 'package:bloom/features/profile/presentation/widgets/pregnancy_overview_card.dart';
 import 'package:bloom/features/profile/presentation/widgets/profile_field_card.dart';
@@ -49,8 +49,7 @@ class ProfileFormState extends ConsumerState<ProfileForm> {
   bool _changed = false;
   bool _saving = false;
 
-  String get _email =>
-      Supabase.instance.client.auth.currentUser?.email ?? '';
+  String get _email => Supabase.instance.client.auth.currentUser?.email ?? '';
 
   @override
   void initState() {
@@ -88,11 +87,7 @@ class ProfileFormState extends ConsumerState<ProfileForm> {
 
     final current = _dateOfBirth == null
         ? DateTime(today.year - 25, today.month, today.day)
-        : DateTime(
-            _dateOfBirth!.year,
-            _dateOfBirth!.month,
-            _dateOfBirth!.day,
-          );
+        : DateTime(_dateOfBirth!.year, _dateOfBirth!.month, _dateOfBirth!.day);
 
     final picked = await showDatePicker(
       context: context,
@@ -104,18 +99,13 @@ class ProfileFormState extends ConsumerState<ProfileForm> {
     if (picked == null) return;
 
     setState(() {
-      _dateOfBirth = DateTime.utc(
-        picked.year,
-        picked.month,
-        picked.day,
-      );
+      _dateOfBirth = DateTime.utc(picked.year, picked.month, picked.day);
       _changed = true;
     });
   }
 
   Future<void> _changeAvatar() async {
     final pick = widget.onChangeAvatar;
-
     if (pick == null) return;
 
     try {
@@ -129,16 +119,11 @@ class ProfileFormState extends ConsumerState<ProfileForm> {
       }
     } catch (error, stackTrace) {
       if (kDebugMode) {
-        debugPrint(
-          '[Profile] avatar change failed: $error\n$stackTrace',
-        );
+        debugPrint('[Profile] avatar change failed: $error\n$stackTrace');
       }
 
       if (mounted) {
-        showPhrSnack(
-          context,
-          'Couldn’t update your photo. Please try again.',
-        );
+        showPhrSnack(context, context.profileL10n.profileAvatarError);
       }
     }
   }
@@ -162,9 +147,7 @@ class ProfileFormState extends ConsumerState<ProfileForm> {
     final navigator = Navigator.of(context);
 
     try {
-      await ref
-          .read(userProfileRepositoryProvider)
-          .saveProfile(profile);
+      await ref.read(userProfileRepositoryProvider).saveProfile(profile);
 
       if (!mounted) return;
 
@@ -179,47 +162,38 @@ class ProfileFormState extends ConsumerState<ProfileForm> {
         messenger
           ..hideCurrentSnackBar()
           ..showSnackBar(
-            const SnackBar(
-              content: Text('Profile saved'),
-            ),
+            SnackBar(content: Text(context.profileL10n.profileSaved)),
           );
       }
     } catch (error, stackTrace) {
       if (kDebugMode) {
-        debugPrint(
-          '[Profile] save failed: $error\n$stackTrace',
-        );
+        debugPrint('[Profile] save failed: $error\n$stackTrace');
       }
 
       if (!mounted) return;
 
       setState(() => _saving = false);
 
-      showPhrSnack(
-        context,
-        'Couldn’t save your profile. Please try again.',
-      );
+      showPhrSnack(context, context.profileL10n.profileSaveError);
     }
   }
 
   Future<void> _confirmDiscard() async {
+    final l10n = context.profileL10n;
+
     final discard = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('Leave without saving?'),
-        content: const Text(
-          'Your changes haven’t been saved yet.',
-        ),
+        title: Text(l10n.profileDiscardTitle),
+        content: Text(l10n.profileDiscardMessage),
         actions: [
           TextButton(
-            onPressed: () =>
-                Navigator.of(dialogContext).pop(false),
-            child: const Text('Keep editing'),
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: Text(l10n.profileKeepEditing),
           ),
           TextButton(
-            onPressed: () =>
-                Navigator.of(dialogContext).pop(true),
-            child: const Text('Leave'),
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: Text(l10n.profileLeave),
           ),
         ],
       ),
@@ -232,6 +206,7 @@ class ProfileFormState extends ConsumerState<ProfileForm> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.profileL10n;
     final isNew = widget.saved == null;
 
     return PopScope(
@@ -247,79 +222,66 @@ class ProfileFormState extends ConsumerState<ProfileForm> {
           children: [
             Expanded(
               child: ListView(
-                padding: phrScreenInsets +
-                    EdgeInsets.only(
-                      bottom: AppSpacing.section,
-                    ),
+                padding:
+                    phrScreenInsets +
+                    EdgeInsets.only(bottom: AppSpacing.section),
                 children: [
                   Header(
                     nameListenable: _name,
                     avatarUrl: _avatarUrl,
-                    onChangeAvatar:
-                        widget.onChangeAvatar == null
-                            ? null
-                            : _changeAvatar,
+                    onChangeAvatar: widget.onChangeAvatar == null
+                        ? null
+                        : _changeAvatar,
                   ),
 
                   SizedBox(height: AppSpacing.group),
 
-                  // Keep this card on the Profile screen.
                   const PregnancyOverviewCard(),
 
                   SizedBox(height: AppSpacing.group),
 
                   if (isNew) ...[
-                    Note(
-                      text:
-                          'Add your details so Bloom can feel a little '
-                          'more like yours. Only your name is needed.',
-                    ),
+                    Note(text: l10n.profileIntroNote),
                     SizedBox(height: AppSpacing.standard),
                   ],
 
                   FieldCard(
                     children: [
-                      const Label('Name'),
+                      Label(l10n.profileNameLabel),
                       SizedBox(height: AppSpacing.tight),
                       TextFormField(
                         controller: _name,
-                        textCapitalization:
-                            TextCapitalization.words,
+                        textCapitalization: TextCapitalization.words,
                         textInputAction: TextInputAction.next,
                         onChanged: _markChanged,
                         validator: (value) =>
-                            value == null ||
-                                value.trim().isEmpty
-                            ? 'Please add your name'
+                            value == null || value.trim().isEmpty
+                            ? l10n.profileNameRequired
                             : null,
                       ),
 
                       SizedBox(height: AppSpacing.group),
 
-                      const Label('Email address'),
+                      Label(l10n.profileEmailLabel),
                       SizedBox(height: AppSpacing.tight),
                       TextFormField(
                         key: ValueKey(_email),
                         initialValue: _email,
                         readOnly: true,
                         enabled: false,
-                        decoration: const InputDecoration(
-                          prefixIcon: Icon(
+                        decoration: InputDecoration(
+                          prefixIcon: const Icon(
                             PhosphorIconsRegular.envelopeSimple,
                           ),
-                          helperText:
-                              'Your sign-in email cannot be edited here.',
+                          helperText: l10n.profileEmailHelper,
                         ),
                       ),
 
                       SizedBox(height: AppSpacing.group),
 
-                      const Label('Date of birth (optional)'),
+                      Label(l10n.profileDateOfBirthLabel),
                       SizedBox(height: AppSpacing.tight),
-                      DateField(
-                        value: _dateOfBirth,
-                        onTap: _pickDateOfBirth,
-                      ),
+                      DateField(value: _dateOfBirth, onTap: _pickDateOfBirth),
                     ],
                   ),
 
@@ -327,36 +289,33 @@ class ProfileFormState extends ConsumerState<ProfileForm> {
 
                   FieldCard(
                     children: [
-                      const Label('Country (optional)'),
+                      Label(l10n.profileCountryLabel),
                       SizedBox(height: AppSpacing.tight),
                       TextFormField(
                         controller: _country,
-                        textCapitalization:
-                            TextCapitalization.words,
+                        textCapitalization: TextCapitalization.words,
                         textInputAction: TextInputAction.next,
                         onChanged: _markChanged,
                       ),
 
                       SizedBox(height: AppSpacing.group),
 
-                      const Label('State or region (optional)'),
+                      Label(l10n.profileStateLabel),
                       SizedBox(height: AppSpacing.tight),
                       TextFormField(
                         controller: _state,
-                        textCapitalization:
-                            TextCapitalization.words,
+                        textCapitalization: TextCapitalization.words,
                         textInputAction: TextInputAction.next,
                         onChanged: _markChanged,
                       ),
 
                       SizedBox(height: AppSpacing.group),
 
-                      const Label('Town or city (optional)'),
+                      Label(l10n.profileCityLabel),
                       SizedBox(height: AppSpacing.tight),
                       TextFormField(
                         controller: _city,
-                        textCapitalization:
-                            TextCapitalization.words,
+                        textCapitalization: TextCapitalization.words,
                         textInputAction: TextInputAction.done,
                         onChanged: _markChanged,
                       ),
@@ -366,7 +325,7 @@ class ProfileFormState extends ConsumerState<ProfileForm> {
                   SizedBox(height: AppSpacing.group),
 
                   Text(
-                    'Your details are kept on this phone.',
+                    l10n.profileLocalStorageNote,
                     textAlign: TextAlign.center,
                     style: context.text.bodySmall?.copyWith(
                       color: context.colors.textSecondary,
@@ -376,7 +335,7 @@ class ProfileFormState extends ConsumerState<ProfileForm> {
                   SizedBox(height: AppSpacing.section),
 
                   Text(
-                    'MY PREGNANCY',
+                    l10n.profilePregnancySectionTitle,
                     style: context.text.labelMedium?.copyWith(
                       color: context.colors.textSecondary,
                       letterSpacing: 1.1,
@@ -387,20 +346,18 @@ class ProfileFormState extends ConsumerState<ProfileForm> {
 
                   _ProfileNavigationTile(
                     icon: PhosphorIconsRegular.baby,
-                    title: 'My Pregnancy',
-                    subtitle: 'Your journey, week by week',
-                    onTap: () =>
-                        context.push(Routes.myPregnancyScreen),
+                    title: l10n.profileMyPregnancy,
+                    subtitle: l10n.profilePregnancySubtitle,
+                    onTap: () => context.push(Routes.myPregnancyScreen),
                   ),
 
                   SizedBox(height: AppSpacing.tight),
 
                   _ProfileNavigationTile(
                     icon: PhosphorIconsRegular.calendarCheck,
-                    title: 'Due Date Calculator',
-                    subtitle: 'Review or update your pregnancy dates',
-                    onTap: () =>
-                        context.push(Routes.dueDateCalculatorScreen),
+                    title: l10n.profileDueDateCalculator,
+                    subtitle: l10n.profileDueDateCalculatorSubtitle,
+                    onTap: () => context.push(Routes.dueDateCalculatorScreen),
                   ),
                 ],
               ),
@@ -409,27 +366,23 @@ class ProfileFormState extends ConsumerState<ProfileForm> {
             SafeArea(
               top: false,
               child: Padding(
-                padding: phrScreenInsets +
-                    EdgeInsets.symmetric(
-                      vertical: AppSpacing.standard,
-                    ),
+                padding:
+                    phrScreenInsets +
+                    EdgeInsets.symmetric(vertical: AppSpacing.standard),
                 child: SizedBox(
                   width: double.infinity,
                   height: kPhrButtonHeight,
                   child: FilledButton(
-                    onPressed:
-                        (_changed && !_saving) ? _save : null,
+                    onPressed: (_changed && !_saving) ? _save : null,
                     child: _saving
                         ? const SizedBox.square(
                             dimension: 22,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 2.5,
-                            ),
+                            child: CircularProgressIndicator(strokeWidth: 2.5),
                           )
                         : Text(
                             isNew
-                                ? 'Save profile'
-                                : 'Save changes',
+                                ? l10n.profileSaveNew
+                                : l10n.profileSaveChanges,
                           ),
                   ),
                 ),
@@ -467,20 +420,13 @@ class _ProfileNavigationTile extends StatelessWidget {
           padding: EdgeInsets.all(AppSpacing.standard),
           child: Row(
             children: [
-              Icon(
-                icon,
-                color: context.colors.primary,
-                size: 24,
-              ),
+              Icon(icon, color: context.colors.primary, size: 24),
               SizedBox(width: AppSpacing.standard),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      title,
-                      style: context.text.titleSmall,
-                    ),
+                    Text(title, style: context.text.titleSmall),
                     Text(
                       subtitle,
                       style: context.text.bodySmall?.copyWith(
@@ -490,10 +436,7 @@ class _ProfileNavigationTile extends StatelessWidget {
                   ],
                 ),
               ),
-              Icon(
-                PhosphorIconsRegular.caretRight,
-                color: context.colors.icon,
-              ),
+              Icon(PhosphorIconsRegular.caretRight, color: context.colors.icon),
             ],
           ),
         ),

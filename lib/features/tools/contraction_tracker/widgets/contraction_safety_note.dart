@@ -1,19 +1,9 @@
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
+import 'package:bloom/features/tools/contraction_tracker/presentation/utils/contraction_l10n.dart';
+
 import 'package:flutter/material.dart';
 
-// SAFETY WORDING: have a qualified midwife review before release.
-const String _headline = 'A timing tool, not a diagnosis';
-const String _pattern =
-    'Contraction patterns alone can’t tell you whether labour has started. '
-    'Follow your maternity team’s advice about when to contact them.';
-const String _urgent =
-    'Please don’t wait for a particular pattern if you have vaginal bleeding, '
-    'your baby is moving less than usual, you have severe or constant pain, '
-    'or anything else is worrying you. Contact your maternity team straight away.';
-
-/// The safety message. Full on the home and summary screens. Compact on the
-/// timer, where tapping it opens the full text.
 class ContractionSafetyNote extends StatelessWidget {
   const ContractionSafetyNote({super.key, this.compact = false});
 
@@ -21,6 +11,8 @@ class ContractionSafetyNote extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.contractionL10n;
+
     final decoration = BoxDecoration(
       color: context.colors.primarySoft.withValues(alpha: 0.3),
       borderRadius: AppRadius.cardAll,
@@ -38,11 +30,15 @@ class ContractionSafetyNote extends StatelessWidget {
             decoration: decoration,
             child: Row(
               children: [
-                Icon(Icons.info_outline_rounded, size: 20, color: context.colors.primary),
+                Icon(
+                  Icons.info_outline_rounded,
+                  size: 20,
+                  color: context.colors.primary,
+                ),
                 const SizedBox(width: AppSpacing.tight),
                 Expanded(
                   child: Text(
-                    'This is a timing tool, not a diagnosis. Contact your maternity team straight away if you’re worried. Tap to read more.',
+                    l10n.contractionSafetyCompact,
                     style: context.text.bodySmall?.copyWith(height: 1.4),
                   ),
                 ),
@@ -61,30 +57,50 @@ class ContractionSafetyNote extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(Icons.info_outline_rounded, size: 20, color: context.colors.primary),
+              Icon(
+                Icons.info_outline_rounded,
+                size: 20,
+                color: context.colors.primary,
+              ),
               const SizedBox(width: AppSpacing.tight),
-              Text(_headline, style: context.text.titleMedium),
+              Expanded(
+                child: Text(
+                  l10n.contractionSafetyHeadline,
+                  style: context.text.titleMedium,
+                ),
+              ),
             ],
           ),
           const SizedBox(height: AppSpacing.tight),
-          Text(_pattern, style: context.text.bodySmall?.copyWith(height: 1.5)),
+          Text(
+            l10n.contractionSafetyPattern,
+            style: context.text.bodySmall?.copyWith(height: 1.5),
+          ),
           const SizedBox(height: AppSpacing.tight),
-          Text(_urgent, style: context.text.bodySmall?.copyWith(height: 1.5)),
+          Text(
+            l10n.contractionSafetyUrgent,
+            style: context.text.bodySmall?.copyWith(height: 1.5),
+          ),
         ],
       ),
     );
   }
 
   void _showFull(BuildContext context) {
+    final l10n = context.contractionL10n;
+
     showDialog<void>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text(_headline),
-        content: const Text('$_pattern\n\n$_urgent'),
+        title: Text(l10n.contractionSafetyHeadline),
+        content: Text(
+          '${l10n.contractionSafetyPattern}\n\n'
+          '${l10n.contractionSafetyUrgent}',
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: const Text('Got it'),
+            child: Text(l10n.contractionGotIt),
           ),
         ],
       ),

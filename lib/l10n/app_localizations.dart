@@ -5265,6 +5265,738 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add another file'**
   String get phrAddAnotherFile;
+
+  /// No description provided for @contractionTrackerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Contraction tracker'**
+  String get contractionTrackerTitle;
+
+  /// No description provided for @contractionTimerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Contraction timer'**
+  String get contractionTimerTitle;
+
+  /// No description provided for @contractionSessionSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Session summary'**
+  String get contractionSessionSummary;
+
+  /// No description provided for @contractionMySessions.
+  ///
+  /// In en, this message translates to:
+  /// **'My sessions'**
+  String get contractionMySessions;
+
+  /// No description provided for @contractionAllSessions.
+  ///
+  /// In en, this message translates to:
+  /// **'All sessions'**
+  String get contractionAllSessions;
+
+  /// No description provided for @contractionRecentSessions.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent sessions'**
+  String get contractionRecentSessions;
+
+  /// No description provided for @contractionViewAll.
+  ///
+  /// In en, this message translates to:
+  /// **'View all'**
+  String get contractionViewAll;
+
+  /// No description provided for @contractionEmptyHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Your finished sessions will appear here, privately on this device.'**
+  String get contractionEmptyHistory;
+
+  /// No description provided for @contractionReadyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready when you are'**
+  String get contractionReadyTitle;
+
+  /// No description provided for @contractionReadyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Start tracking, then tap each time a contraction begins and ends. Everything is saved on this device, even offline.'**
+  String get contractionReadyMessage;
+
+  /// No description provided for @contractionStartTracking.
+  ///
+  /// In en, this message translates to:
+  /// **'Start tracking'**
+  String get contractionStartTracking;
+
+  /// No description provided for @contractionSessionInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'A session is in progress'**
+  String get contractionSessionInProgress;
+
+  /// No description provided for @contractionContinueTracking.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue tracking'**
+  String get contractionContinueTracking;
+
+  /// No description provided for @contractionContractionInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Contraction in progress'**
+  String get contractionContractionInProgress;
+
+  /// No description provided for @contractionSinceLastStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'since the last contraction started'**
+  String get contractionSinceLastStarted;
+
+  /// No description provided for @contractionTapWhenStarts.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap when a contraction begins'**
+  String get contractionTapWhenStarts;
+
+  /// No description provided for @contractionStartContraction.
+  ///
+  /// In en, this message translates to:
+  /// **'Contraction started'**
+  String get contractionStartContraction;
+
+  /// No description provided for @contractionStopContraction.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop contraction'**
+  String get contractionStopContraction;
+
+  /// No description provided for @contractionDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Duration'**
+  String get contractionDuration;
+
+  /// No description provided for @contractionInterval.
+  ///
+  /// In en, this message translates to:
+  /// **'Interval'**
+  String get contractionInterval;
+
+  /// No description provided for @contractionContractions.
+  ///
+  /// In en, this message translates to:
+  /// **'Contractions'**
+  String get contractionContractions;
+
+  /// No description provided for @contractionAverageDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Avg duration'**
+  String get contractionAverageDuration;
+
+  /// No description provided for @contractionAverageInterval.
+  ///
+  /// In en, this message translates to:
+  /// **'Avg interval'**
+  String get contractionAverageInterval;
+
+  /// No description provided for @contractionRecentContractions.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent contractions'**
+  String get contractionRecentContractions;
+
+  /// No description provided for @contractionInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get contractionInProgress;
+
+  /// No description provided for @contractionEndSession.
+  ///
+  /// In en, this message translates to:
+  /// **'End session'**
+  String get contractionEndSession;
+
+  /// No description provided for @contractionStopBeforeEnding.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop the current contraction before ending the session.'**
+  String get contractionStopBeforeEnding;
+
+  /// No description provided for @contractionSessionRemainsOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Leaving this screen keeps your session open. You can come back any time.'**
+  String get contractionSessionRemainsOpen;
+
+  /// No description provided for @contractionTrackedFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Tracked for {duration}'**
+  String contractionTrackedFor(Object duration);
+
+  /// No description provided for @contractionNoRecordedItems.
+  ///
+  /// In en, this message translates to:
+  /// **'No contractions were recorded in this session.'**
+  String get contractionNoRecordedItems;
+
+  /// No description provided for @contractionTapToEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a contraction to add details or correct a time.'**
+  String get contractionTapToEdit;
+
+  /// No description provided for @contractionFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'First'**
+  String get contractionFirst;
+
+  /// No description provided for @contractionLasted.
+  ///
+  /// In en, this message translates to:
+  /// **'Lasted {duration}'**
+  String contractionLasted(Object duration);
+
+  /// No description provided for @contractionStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Started'**
+  String get contractionStarted;
+
+  /// No description provided for @contractionEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'Ended'**
+  String get contractionEnded;
+
+  /// No description provided for @contractionIntensityQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'How strong was it? (optional)'**
+  String get contractionIntensityQuestion;
+
+  /// No description provided for @contractionIntensityMild.
+  ///
+  /// In en, this message translates to:
+  /// **'Mild'**
+  String get contractionIntensityMild;
+
+  /// No description provided for @contractionIntensityModerate.
+  ///
+  /// In en, this message translates to:
+  /// **'Moderate'**
+  String get contractionIntensityModerate;
+
+  /// No description provided for @contractionIntensityStrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Strong'**
+  String get contractionIntensityStrong;
+
+  /// No description provided for @contractionIntensityNotRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Intensity not recorded'**
+  String get contractionIntensityNotRecorded;
+
+  /// No description provided for @contractionIntensityDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'{intensity} intensity'**
+  String contractionIntensityDescription(Object intensity);
+
+  /// No description provided for @contractionAddNoteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a note (optional)'**
+  String get contractionAddNoteHint;
+
+  /// No description provided for @contractionSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get contractionSave;
+
+  /// No description provided for @contractionKeepTiming.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped by mistake? Keep timing'**
+  String get contractionKeepTiming;
+
+  /// No description provided for @contractionDeleteThis.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this contraction'**
+  String get contractionDeleteThis;
+
+  /// No description provided for @contractionRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Contraction recorded'**
+  String get contractionRecorded;
+
+  /// No description provided for @contractionNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Contraction {number}'**
+  String contractionNumber(Object number);
+
+  /// No description provided for @contractionDeleteSessionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this session?'**
+  String get contractionDeleteSessionTitle;
+
+  /// No description provided for @contractionDeleteSessionMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'It will be removed from this device and can’t be restored.'**
+  String get contractionDeleteSessionMessage;
+
+  /// No description provided for @contractionEndSessionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'End this session?'**
+  String get contractionEndSessionTitle;
+
+  /// No description provided for @contractionEndSessionMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your contractions are saved. You can still look back at them any time.'**
+  String get contractionEndSessionMessage;
+
+  /// No description provided for @contractionCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get contractionCancel;
+
+  /// No description provided for @contractionDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get contractionDelete;
+
+  /// No description provided for @contractionMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get contractionMore;
+
+  /// No description provided for @contractionNoSessionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No sessions found'**
+  String get contractionNoSessionsTitle;
+
+  /// No description provided for @contractionNoSessionsMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your contraction sessions will appear here once you start tracking.'**
+  String get contractionNoSessionsMessage;
+
+  /// No description provided for @contractionNoSessionInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'There’s no session in progress.'**
+  String get contractionNoSessionInProgress;
+
+  /// No description provided for @contractionSessionUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This session is no longer available.'**
+  String get contractionSessionUnavailable;
+
+  /// No description provided for @contractionLoadSessionError.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn’t load your session.'**
+  String get contractionLoadSessionError;
+
+  /// No description provided for @contractionLoadThisSessionError.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn’t load this session.'**
+  String get contractionLoadThisSessionError;
+
+  /// No description provided for @contractionLoadSessionsError.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn’t load your contraction sessions.'**
+  String get contractionLoadSessionsError;
+
+  /// No description provided for @contractionTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get contractionTryAgain;
+
+  /// No description provided for @contractionBackToTracker.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the tracker'**
+  String get contractionBackToTracker;
+
+  /// No description provided for @contractionGenericError.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get contractionGenericError;
+
+  /// No description provided for @contractionDeleteError.
+  ///
+  /// In en, this message translates to:
+  /// **'That contraction couldn’t be deleted.'**
+  String get contractionDeleteError;
+
+  /// No description provided for @contractionSafetyHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'A timing tool, not a diagnosis'**
+  String get contractionSafetyHeadline;
+
+  /// No description provided for @contractionSafetyPattern.
+  ///
+  /// In en, this message translates to:
+  /// **'Contraction patterns alone can’t tell you whether labour has started. Follow your maternity team’s advice about when to contact them.'**
+  String get contractionSafetyPattern;
+
+  /// No description provided for @contractionSafetyUrgent.
+  ///
+  /// In en, this message translates to:
+  /// **'Please don’t wait for a particular pattern if you have vaginal bleeding, your baby is moving less than usual, you have severe or constant pain, or anything else is worrying you. Contact your maternity team straight away.'**
+  String get contractionSafetyUrgent;
+
+  /// No description provided for @contractionSafetyCompact.
+  ///
+  /// In en, this message translates to:
+  /// **'This is a timing tool, not a diagnosis. Contact your maternity team straight away if you’re worried. Tap to read more.'**
+  String get contractionSafetyCompact;
+
+  /// No description provided for @contractionGotIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get contractionGotIt;
+
+  /// No description provided for @contractionSessionDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Session {duration}'**
+  String contractionSessionDuration(Object duration);
+
+  /// No description provided for @contractionTrackedLengthHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours}h {minutes}m'**
+  String contractionTrackedLengthHours(Object hours, Object minutes);
+
+  /// No description provided for @contractionTrackedLengthMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String contractionTrackedLengthMinutes(Object minutes);
+
+  /// No description provided for @contractionTrackedLengthUnderMinute.
+  ///
+  /// In en, this message translates to:
+  /// **'Under a minute'**
+  String get contractionTrackedLengthUnderMinute;
+
+  /// No description provided for @contractionCountOne.
+  ///
+  /// In en, this message translates to:
+  /// **'1 contraction'**
+  String get contractionCountOne;
+
+  /// No description provided for @contractionCountOther.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} contractions'**
+  String contractionCountOther(Object count);
+
+  /// No description provided for @contractionTimeFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'First'**
+  String get contractionTimeFirst;
+
+  /// No description provided for @contractionTooltipIntensity.
+  ///
+  /// In en, this message translates to:
+  /// **'{intensity} intensity'**
+  String contractionTooltipIntensity(Object intensity);
+
+  /// No description provided for @contractionInvalidTime.
+  ///
+  /// In en, this message translates to:
+  /// **'The end time can\'t be before the start time.'**
+  String get contractionInvalidTime;
+
+  /// No description provided for @contractionSessionAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Avg {duration} long · every {interval}'**
+  String contractionSessionAverage(String duration, String interval);
+
+  /// No description provided for @profileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My profile'**
+  String get profileTitle;
+
+  /// No description provided for @profileChangePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Change photo'**
+  String get profileChangePhoto;
+
+  /// No description provided for @profileYourName.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name'**
+  String get profileYourName;
+
+  /// No description provided for @profileIntroNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your details so Bloom can feel a little more like yours. Only your name is needed.'**
+  String get profileIntroNote;
+
+  /// No description provided for @profileNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get profileNameLabel;
+
+  /// No description provided for @profileNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please add your name'**
+  String get profileNameRequired;
+
+  /// No description provided for @profileEmailLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Email address'**
+  String get profileEmailLabel;
+
+  /// No description provided for @profileEmailHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Your sign-in email cannot be edited here.'**
+  String get profileEmailHelper;
+
+  /// No description provided for @profileDateOfBirthLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Date of birth (optional)'**
+  String get profileDateOfBirthLabel;
+
+  /// No description provided for @profileCountryLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Country (optional)'**
+  String get profileCountryLabel;
+
+  /// No description provided for @profileStateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'State or region (optional)'**
+  String get profileStateLabel;
+
+  /// No description provided for @profileCityLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Town or city (optional)'**
+  String get profileCityLabel;
+
+  /// No description provided for @profileLocalStorageNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Your details are kept on this phone.'**
+  String get profileLocalStorageNote;
+
+  /// No description provided for @profilePregnancySectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'MY PREGNANCY'**
+  String get profilePregnancySectionTitle;
+
+  /// No description provided for @profileMyPregnancy.
+  ///
+  /// In en, this message translates to:
+  /// **'My pregnancy'**
+  String get profileMyPregnancy;
+
+  /// No description provided for @profilePregnancySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your journey, week by week'**
+  String get profilePregnancySubtitle;
+
+  /// No description provided for @profileDueDateCalculator.
+  ///
+  /// In en, this message translates to:
+  /// **'Due Date Calculator'**
+  String get profileDueDateCalculator;
+
+  /// No description provided for @profileDueDateCalculatorSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Review or update your pregnancy dates'**
+  String get profileDueDateCalculatorSubtitle;
+
+  /// No description provided for @profileSaveNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Save profile'**
+  String get profileSaveNew;
+
+  /// No description provided for @profileSaveChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Save changes'**
+  String get profileSaveChanges;
+
+  /// No description provided for @profileSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile saved'**
+  String get profileSaved;
+
+  /// No description provided for @profileSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t save your profile. Please try again.'**
+  String get profileSaveError;
+
+  /// No description provided for @profileAvatarError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t update your photo. Please try again.'**
+  String get profileAvatarError;
+
+  /// No description provided for @profileDiscardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave without saving?'**
+  String get profileDiscardTitle;
+
+  /// No description provided for @profileDiscardMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your changes haven’t been saved yet.'**
+  String get profileDiscardMessage;
+
+  /// No description provided for @profileKeepEditing.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep editing'**
+  String get profileKeepEditing;
+
+  /// No description provided for @profileLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get profileLeave;
+
+  /// No description provided for @profileSelectDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a date'**
+  String get profileSelectDate;
+
+  /// No description provided for @profilePregnancyUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Pregnancy information is currently unavailable.'**
+  String get profilePregnancyUnavailable;
+
+  /// No description provided for @profilePregnancyNotAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Your pregnancy information hasn’t been added yet.'**
+  String get profilePregnancyNotAdded;
+
+  /// No description provided for @profilePregnancyProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{weeks, plural, one{{weeks} week} other{{weeks} weeks}}, {days, plural, one{{days} day} other{{days} days}}'**
+  String profilePregnancyProgress(int weeks, int days);
+
+  /// No description provided for @profileDueDatePassed.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated due date has passed'**
+  String get profileDueDatePassed;
+
+  /// No description provided for @profileEstimatedDueDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated due date'**
+  String get profileEstimatedDueDate;
+
+  /// No description provided for @profileDatingSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Dating source'**
+  String get profileDatingSource;
+
+  /// No description provided for @profileDueDateDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Your due date is an estimate. Your healthcare provider can confirm or update it.'**
+  String get profileDueDateDisclaimer;
+
+  /// No description provided for @profileDatingProviderConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Provider-confirmed'**
+  String get profileDatingProviderConfirmed;
+
+  /// No description provided for @profileDatingLastPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Last menstrual period'**
+  String get profileDatingLastPeriod;
+
+  /// No description provided for @profileDatingConception.
+  ///
+  /// In en, this message translates to:
+  /// **'Conception date'**
+  String get profileDatingConception;
+
+  /// No description provided for @profileDatingIvf.
+  ///
+  /// In en, this message translates to:
+  /// **'IVF transfer'**
+  String get profileDatingIvf;
+
+  /// No description provided for @profileDatingUltrasound.
+  ///
+  /// In en, this message translates to:
+  /// **'Ultrasound'**
+  String get profileDatingUltrasound;
+
+  /// No description provided for @profileDatingUserProvided.
+  ///
+  /// In en, this message translates to:
+  /// **'User-provided due date'**
+  String get profileDatingUserProvided;
+
+  /// No description provided for @profileDatingNotSpecified.
+  ///
+  /// In en, this message translates to:
+  /// **'Not specified'**
+  String get profileDatingNotSpecified;
 }
 
 class _AppLocalizationsDelegate

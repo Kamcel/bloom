@@ -6,6 +6,7 @@ import 'package:bloom/features/tools/contraction_tracker/data/models/contraction
 import 'package:bloom/features/tools/contraction_tracker/data/repository/contraction_repository_impl.dart';
 import 'package:bloom/features/tools/contraction_tracker/presentation/controllers/contraction_controller.dart';
 import 'package:bloom/features/tools/contraction_tracker/presentation/provider/contraction_provider.dart';
+import 'package:bloom/features/tools/contraction_tracker/presentation/utils/contraction_l10n.dart';
 import 'package:bloom/features/tools/contraction_tracker/screens/contraction_session_screen.dart';
 import 'package:bloom/features/tools/contraction_tracker/widgets/contraction_active_content.dart';
 import 'package:bloom/features/tools/contraction_tracker/widgets/contraction_active_loading_view.dart';
@@ -13,6 +14,7 @@ import 'package:bloom/features/tools/contraction_tracker/widgets/contraction_bui
 import 'package:bloom/features/tools/contraction_tracker/widgets/contraction_details_sheet.dart';
 import 'package:bloom/features/tools/contraction_tracker/widgets/contraction_dialogs.dart';
 import 'package:bloom/features/tools/contraction_tracker/widgets/contraction_error_view.dart';
+
 import 'package:bloom/features/tools/contraction_tracker/widgets/contraction_no_session_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -94,7 +96,7 @@ class _ActiveContractionScreenState
     return showContractionDetailsSheet(
       context,
       contraction: recorded,
-      title: 'Contraction recorded',
+      title: context.contractionL10n.contractionRecorded,
       onSave: _notifier.updateContraction,
       onKeepTiming: () => _notifier.updateContraction(
         recorded.copyWith(endedAt: null, updatedAt: DateTime.now()),
@@ -106,7 +108,7 @@ class _ActiveContractionScreenState
     return showContractionDetailsSheet(
       context,
       contraction: contraction,
-      title: 'Contraction $number',
+      title: context.contractionL10n.contractionNumber(number),
       allowTimeEdit: true,
       onSave: _notifier.updateContraction,
       onDelete: () async {
@@ -115,8 +117,8 @@ class _ActiveContractionScreenState
           contractionId: contraction.id,
         );
         if (!deleted) {
-          throw const ContractionTrackerException(
-            'That contraction couldn’t be deleted.',
+          throw ContractionTrackerException(
+            context.contractionL10n.contractionDeleteError,
           );
         }
       },
@@ -148,6 +150,7 @@ class _ActiveContractionScreenState
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.contractionL10n;
     final sessionAsync = ref.watch(activeContractionSessionProvider);
 
     // Keeps the auto-dispose controller alive across every await above.
@@ -155,7 +158,7 @@ class _ActiveContractionScreenState
 
     return Scaffold(
       appBar: CustomAppBar(
-        title: 'Contraction timer',
+        title: l10n.contractionTimerTitle,
         showBack: true,
         showSkip: false,
       ),
@@ -163,13 +166,13 @@ class _ActiveContractionScreenState
         child: sessionAsync.when(
           loading: () => const ContractionActiveLoadingView(),
           error: (error, stackTrace) => ContractionErrorView(
-            message: 'We couldn’t load your session.',
+            message: l10n.contractionLoadSessionError,
             onRetry: () => ref.invalidate(activeContractionSessionProvider),
           ),
           data: (session) {
             if (session == null) {
               return ContractionNoSessionView(
-                message: 'There’s no session in progress.',
+                message: l10n.contractionNoSessionInProgress,
                 onBack: () => Navigator.of(context).pop(),
               );
             }

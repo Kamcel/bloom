@@ -1,10 +1,10 @@
 import 'package:bloom/core/theme/app_utils.dart';
-
 import 'package:bloom/features/tools/contraction_tracker/data/models/contraction_intensity.dart';
+import 'package:bloom/features/tools/contraction_tracker/presentation/utils/contraction_l10n.dart';
+
 import 'package:bloom/features/tools/contraction_tracker/widgets/contraction_presentation.dart';
 import 'package:flutter/material.dart';
 
-/// Three bolts: 1 filled for mild, 2 moderate, 3 strong, none if not recorded.
 class IntensityBolts extends StatelessWidget {
   const IntensityBolts({super.key, required this.intensity});
 
@@ -12,12 +12,15 @@ class IntensityBolts extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.contractionL10n;
     final filled = intensity?.bolts ?? 0;
 
     return Semantics(
       label: intensity == null
-          ? 'Intensity not recorded'
-          : '${intensity!.label} intensity',
+          ? l10n.contractionIntensityNotRecorded
+          : l10n.contractionIntensityDescription(
+              intensity!.localizedLabel(context),
+            ),
       excludeSemantics: true,
       child: Row(
         mainAxisSize: MainAxisSize.min,

@@ -1,6 +1,7 @@
 import 'package:bloom/core/theme/app_colors.dart';
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
+import 'package:bloom/features/profile/presentation/utils/profile_l10n.dart';
 import 'package:bloom/features/profile/presentation/widgets/profile_bubble.dart';
 import 'package:bloom/features/profile/presentation/widgets/profile_avatar.dart';
 import 'package:flutter/material.dart';
@@ -24,6 +25,7 @@ class Header extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final onPrimary = context.colors.onPrimary;
+    final l10n = context.profileL10n;
 
     return Column(
       children: [
@@ -85,7 +87,7 @@ class Header extends StatelessWidget {
                         bottom: 4,
                         child: Semantics(
                           button: true,
-                          label: 'Change photo',
+                          label: l10n.profileChangePhoto,
                           child: Material(
                             color: context.colors.primary,
                             shape: CircleBorder(
@@ -122,8 +124,9 @@ class Header extends StatelessWidget {
           valueListenable: nameListenable,
           builder: (context, value, _) {
             final name = value.text.trim();
+
             return Text(
-              name.isEmpty ? 'Your name' : name,
+              name.isEmpty ? l10n.profileYourName : name,
               textAlign: TextAlign.center,
               style: context.text.headlineSmall?.copyWith(
                 color: name.isEmpty ? context.colors.textSecondary : null,

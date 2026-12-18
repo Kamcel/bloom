@@ -1,15 +1,14 @@
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
 import 'package:bloom/features/tools/contraction_tracker/data/models/contraction_session.dart';
+import 'package:bloom/features/tools/contraction_tracker/presentation/utils/contraction_l10n.dart';
+
 import 'package:bloom/features/tools/contraction_tracker/widgets/contraction_resume_card.dart';
 import 'package:bloom/features/tools/contraction_tracker/widgets/contraction_safety_note.dart';
 import 'package:bloom/features/tools/contraction_tracker/widgets/contraction_session_card.dart';
-import 'package:bloom/features/tools/contraction_tracker/widgets/contraction_start_card.dart';
-
+import 'package:bloom/features/tools/contraction_tracker/widgets/contraction_stat_card.dart';
 import 'package:flutter/material.dart';
 
-/// The home view. Always offers a way in (start, or continue an open session),
-/// so having no history yet is never a dead end.
 class ContractionHomeContent extends StatelessWidget {
   const ContractionHomeContent({
     super.key,
@@ -36,6 +35,7 @@ class ContractionHomeContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.contractionL10n;
     final active = activeSession;
 
     return ListView(
@@ -56,19 +56,22 @@ class ContractionHomeContent extends StatelessWidget {
         Row(
           children: [
             Expanded(
-              child: Text('Recent sessions', style: context.text.titleLarge),
+              child: Text(
+                l10n.contractionRecentSessions,
+                style: context.text.titleLarge,
+              ),
             ),
             if (history.length > _recentShown)
               TextButton(
                 onPressed: onOpenHistory,
-                child: const Text('View all'),
+                child: Text(l10n.contractionViewAll),
               ),
           ],
         ),
         const SizedBox(height: AppSpacing.standard),
         if (history.isEmpty)
           Text(
-            'Your finished sessions will appear here, privately on this device.',
+            l10n.contractionNoSessionsMessage,
             style: context.text.bodySmall?.copyWith(
               color: context.colors.textSecondary,
             ),

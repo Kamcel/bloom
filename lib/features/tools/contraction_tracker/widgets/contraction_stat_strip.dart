@@ -1,9 +1,10 @@
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
+import 'package:bloom/features/tools/contraction_tracker/presentation/utils/contraction_l10n.dart';
 import 'package:bloom/features/tools/contraction_tracker/widgets/contraction_formatters.dart';
+
 import 'package:flutter/material.dart';
 
-/// Three plain facts in one soft pill: how many, how long, how far apart.
 class ContractionStatStrip extends StatelessWidget {
   const ContractionStatStrip({
     super.key,
@@ -18,6 +19,8 @@ class ContractionStatStrip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.contractionL10n;
+
     return Container(
       padding: const EdgeInsets.symmetric(
         horizontal: AppSpacing.standard,
@@ -29,9 +32,15 @@ class ContractionStatStrip extends StatelessWidget {
       ),
       child: Row(
         children: [
-          _Stat(value: '$count', label: 'Contractions'),
-          _Stat(value: formatStat(averageDuration), label: 'Avg duration'),
-          _Stat(value: formatStat(averageInterval), label: 'Avg interval'),
+          _Stat(value: '$count', label: l10n.contractionContractions),
+          _Stat(
+            value: formatStat(averageDuration),
+            label: l10n.contractionAverageDuration,
+          ),
+          _Stat(
+            value: formatStat(averageInterval),
+            label: l10n.contractionAverageInterval,
+          ),
         ],
       ),
     );

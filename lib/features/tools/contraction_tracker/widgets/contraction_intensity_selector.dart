@@ -1,10 +1,10 @@
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
 import 'package:bloom/features/tools/contraction_tracker/data/models/contraction_intensity.dart';
-import 'package:bloom/features/tools/contraction_tracker/widgets/contraction_presentation.dart';
+import 'package:bloom/features/tools/contraction_tracker/presentation/utils/contraction_l10n.dart';
+
 import 'package:flutter/material.dart';
 
-/// Mild, moderate or strong. Optional: tap the chosen one again to clear it.
 class ContractionIntensitySelector extends StatelessWidget {
   const ContractionIntensitySelector({
     super.key,
@@ -22,7 +22,7 @@ class ContractionIntensitySelector extends StatelessWidget {
       children: [
         for (final intensity in ContractionIntensity.values)
           ChoiceChip(
-            label: Text(intensity.label),
+            label: Text(intensity.localizedLabel(context)),
             selected: selected == intensity,
             showCheckmark: false,
             onSelected: (isSelected) =>

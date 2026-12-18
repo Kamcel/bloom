@@ -1,8 +1,9 @@
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
+import 'package:bloom/features/tools/contraction_tracker/presentation/utils/contraction_l10n.dart';
+
 import 'package:flutter/material.dart';
 
-/// For "there's no session to show" (none in progress, or one that was deleted).
 class ContractionNoSessionView extends StatelessWidget {
   const ContractionNoSessionView({
     super.key,
@@ -23,9 +24,16 @@ class ContractionNoSessionView extends StatelessWidget {
           children: [
             Icon(Icons.bolt_rounded, size: 48, color: context.colors.secondary),
             const SizedBox(height: AppSpacing.standard),
-            Text(message, textAlign: TextAlign.center, style: context.text.titleMedium),
+            Text(
+              message,
+              textAlign: TextAlign.center,
+              style: context.text.titleMedium,
+            ),
             const SizedBox(height: AppSpacing.standard),
-            FilledButton(onPressed: onBack, child: const Text('Back to the tracker')),
+            FilledButton(
+              onPressed: onBack,
+              child: Text(context.contractionL10n.contractionBackToTracker),
+            ),
           ],
         ),
       ),

@@ -2,15 +2,14 @@ import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
 import 'package:bloom/features/tools/contraction_tracker/data/models/contraction.dart';
 import 'package:bloom/features/tools/contraction_tracker/data/models/contraction_session.dart';
+import 'package:bloom/features/tools/contraction_tracker/presentation/utils/contraction_l10n.dart';
 import 'package:bloom/features/tools/contraction_tracker/widgets/contraction_formatters.dart';
+
 import 'package:bloom/features/tools/contraction_tracker/widgets/contraction_safety_note.dart';
 import 'package:bloom/features/tools/contraction_tracker/widgets/contraction_stat_strip.dart';
 import 'package:bloom/features/tools/contraction_tracker/widgets/contraction_timeline.dart';
-
 import 'package:flutter/material.dart';
 
-/// The summary of one finished session. Serves as both "session summary"
-/// (right after ending) and "session details" (from history).
 class ContractionSessionContent extends StatelessWidget {
   const ContractionSessionContent({
     super.key,
@@ -23,6 +22,7 @@ class ContractionSessionContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.contractionL10n;
     final end = session.endedAt;
     final completed = session.completedContractions;
 
@@ -41,7 +41,9 @@ class ContractionSessionContent extends StatelessWidget {
         if (end != null) ...[
           const SizedBox(height: 2),
           Text(
-            'Tracked for ${formatTrackedLength(end.difference(session.startedAt))}',
+            l10n.contractionTrackedFor(
+              formatTrackedLength(context, end.difference(session.startedAt)),
+            ),
             style: context.text.bodyMedium?.copyWith(
               color: context.colors.textSecondary,
             ),
@@ -62,7 +64,7 @@ class ContractionSessionContent extends StatelessWidget {
               borderRadius: AppRadius.cardAll,
             ),
             child: Text(
-              'No contractions were recorded in this session.',
+              l10n.contractionNoRecordedItems,
               textAlign: TextAlign.center,
               style: context.text.bodyMedium?.copyWith(
                 color: context.colors.textSecondary,
@@ -74,13 +76,18 @@ class ContractionSessionContent extends StatelessWidget {
             children: [
               Expanded(
                 child: Text(
-                  'Duration',
+                  l10n.contractionDuration,
                   textAlign: TextAlign.right,
                   style: context.text.labelSmall,
                 ),
               ),
               const SizedBox(width: 64),
-              Expanded(child: Text('Interval', style: context.text.labelSmall)),
+              Expanded(
+                child: Text(
+                  l10n.contractionInterval,
+                  style: context.text.labelSmall,
+                ),
+              ),
             ],
           ),
           const SizedBox(height: AppSpacing.tight),
@@ -90,7 +97,7 @@ class ContractionSessionContent extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.tight),
           Text(
-            'Tap a contraction to add details or correct a time.',
+            l10n.contractionTapToEdit,
             textAlign: TextAlign.center,
             style: context.text.bodySmall?.copyWith(
               color: context.colors.textSecondary,

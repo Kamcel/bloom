@@ -4,6 +4,7 @@ import 'package:bloom/core/theme/app_utils.dart';
 import 'package:bloom/core/utils/date_util.dart';
 import 'package:bloom/features/my_pregnancy/data/models/pregnancy_record.dart';
 import 'package:bloom/features/profile/presentation/providers/profile_pregnancy_provider.dart';
+import 'package:bloom/features/profile/presentation/utils/profile_l10n.dart';
 import 'package:bloom/features/profile/presentation/widgets/pregnancy_info_row.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -14,6 +15,7 @@ class PregnancyOverviewCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final pregnancy = ref.watch(profilePregnancyProvider);
+    final l10n = context.profileL10n;
 
     return Container(
       padding: EdgeInsets.all(AppSpacing.standard),
@@ -27,7 +29,7 @@ class PregnancyOverviewCard extends ConsumerWidget {
       child: pregnancy.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (_, _) => Text(
-          'Pregnancy information is currently unavailable.',
+          l10n.profilePregnancyUnavailable,
           style: context.text.bodyMedium,
         ),
         data: (record) {
@@ -35,10 +37,10 @@ class PregnancyOverviewCard extends ConsumerWidget {
             return Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('My pregnancy', style: context.text.titleMedium),
+                Text(l10n.profileMyPregnancy, style: context.text.titleMedium),
                 SizedBox(height: AppSpacing.tight),
                 Text(
-                  'Your pregnancy information hasn’t been added yet.',
+                  l10n.profilePregnancyNotAdded,
                   style: context.text.bodyMedium?.copyWith(
                     color: context.colors.textSecondary,
                   ),
@@ -56,7 +58,7 @@ class PregnancyOverviewCard extends ConsumerWidget {
           final weeks = daysPregnant ~/ 7;
           final days = daysPregnant % 7;
 
-          final datingSource = _datingSource(record);
+          final datingSource = _datingSource(record, context);
 
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -65,7 +67,7 @@ class PregnancyOverviewCard extends ConsumerWidget {
                 children: [
                   Expanded(
                     child: Text(
-                      'My pregnancy',
+                      l10n.profileMyPregnancy,
                       style: context.text.titleMedium,
                     ),
                   ),
@@ -76,30 +78,32 @@ class PregnancyOverviewCard extends ConsumerWidget {
 
               if (daysPregnant >= 0)
                 Text(
-                  '$weeks weeks, $days days',
+                  l10n.profilePregnancyProgress(weeks, days),
                   style: context.text.headlineSmall?.copyWith(
                     color: context.colors.primary,
                   ),
                 )
               else
                 Text(
-                  'Estimated due date has passed',
+                  l10n.profileDueDatePassed,
                   style: context.text.titleMedium,
                 ),
 
               SizedBox(height: AppSpacing.standard),
 
               PregnancyInfoRow(
-                label: 'Estimated due date',
+                label: l10n.profileEstimatedDueDate,
                 value: dueDate.dateFormat(),
               ),
               SizedBox(height: AppSpacing.tight),
-              PregnancyInfoRow(label: 'Dating source', value: datingSource),
+              PregnancyInfoRow(
+                label: l10n.profileDatingSource,
+                value: datingSource,
+              ),
               SizedBox(height: AppSpacing.standard),
 
               Text(
-                'Your due date is an estimate. Your healthcare '
-                'provider can confirm or update it.',
+                l10n.profileDueDateDisclaimer,
                 style: context.text.bodySmall?.copyWith(
                   color: context.colors.textSecondary,
                 ),
@@ -111,19 +115,21 @@ class PregnancyOverviewCard extends ConsumerWidget {
     );
   }
 
-  String _datingSource(PregnancyRecord record) {
+  String _datingSource(PregnancyRecord record, BuildContext context) {
+    final l10n = context.profileL10n;
+
     if (record.providerConfirmedDueDate != null) {
-      return 'Provider-confirmed';
+      return l10n.profileDatingProviderConfirmed;
     }
 
     return switch (record.datingMethod) {
-      DatingMethod.lastMenstrualPeriod => 'Last menstrual period',
-      DatingMethod.conceptionDate => 'Conception date',
-      DatingMethod.ivfTransfer => 'IVF transfer',
-      DatingMethod.ultrasound => 'Ultrasound',
-      DatingMethod.knownDueDate => 'User-provided due date',
-      DatingMethod.providerConfirmed => 'Provider-confirmed',
-      DatingMethod.unknown || null => 'Not specified',
+      DatingMethod.lastMenstrualPeriod => l10n.profileDatingLastPeriod,
+      DatingMethod.conceptionDate => l10n.profileDatingConception,
+      DatingMethod.ivfTransfer => l10n.profileDatingIvf,
+      DatingMethod.ultrasound => l10n.profileDatingUltrasound,
+      DatingMethod.knownDueDate => l10n.profileDatingUserProvided,
+      DatingMethod.providerConfirmed => l10n.profileDatingProviderConfirmed,
+      DatingMethod.unknown || null => l10n.profileDatingNotSpecified,
     };
   }
 }

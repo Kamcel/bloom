@@ -1,12 +1,12 @@
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
 import 'package:bloom/features/tools/contraction_tracker/data/models/contraction.dart';
+import 'package:bloom/features/tools/contraction_tracker/presentation/utils/contraction_l10n.dart';
 import 'package:bloom/features/tools/contraction_tracker/widgets/contraction_formatters.dart';
-import 'package:bloom/features/tools/contraction_tracker/widgets/intensity_bolts.dart';
 
+import 'package:bloom/features/tools/contraction_tracker/widgets/intensity_bolts.dart';
 import 'package:flutter/material.dart';
 
-/// One recent contraction on the timer screen: number, length, interval, time.
 class ContractionListRow extends StatelessWidget {
   const ContractionListRow({
     super.key,
@@ -23,6 +23,7 @@ class ContractionListRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.contractionL10n;
     final duration = contraction.duration;
 
     return Material(
@@ -49,12 +50,14 @@ class ContractionListRow extends StatelessWidget {
                   children: [
                     Text(
                       duration == null
-                          ? 'In progress'
-                          : 'Duration: ${formatClock(duration)}',
+                          ? l10n.contractionInProgress
+                          : '${l10n.contractionDuration}: '
+                                '${formatClock(duration)}',
                       style: context.text.titleSmall,
                     ),
                     Text(
-                      'Interval: ${formatStat(interval)}',
+                      '${l10n.contractionInterval}: '
+                      '${formatStat(interval)}',
                       style: context.text.bodySmall?.copyWith(
                         color: context.colors.textSecondary,
                       ),

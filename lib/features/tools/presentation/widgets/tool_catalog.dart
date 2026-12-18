@@ -1,6 +1,5 @@
 import 'package:bloom/features/tools/learn/presentation/widgets/learn_style.dart';
 import 'package:bloom/l10n/app_localizations.dart';
-import 'package:flutter/widgets.dart';
 
 class ToolEntry {
   const ToolEntry({

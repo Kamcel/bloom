@@ -4,13 +4,13 @@ import 'package:bloom/core/widgets/states/app_empty_view.dart';
 import 'package:bloom/features/tools/contraction_tracker/data/models/contraction_session.dart';
 import 'package:bloom/features/tools/contraction_tracker/presentation/controllers/contraction_controller.dart';
 import 'package:bloom/features/tools/contraction_tracker/presentation/provider/contraction_provider.dart';
+import 'package:bloom/features/tools/contraction_tracker/presentation/utils/contraction_l10n.dart';
 import 'package:bloom/features/tools/contraction_tracker/screens/contraction_session_screen.dart';
 import 'package:bloom/features/tools/contraction_tracker/widgets/contraction_builder.dart';
 import 'package:bloom/features/tools/contraction_tracker/widgets/contraction_dialogs.dart';
 import 'package:bloom/features/tools/contraction_tracker/widgets/contraction_error_view.dart';
 import 'package:bloom/features/tools/contraction_tracker/widgets/contraction_history_loading_view.dart';
 import 'package:bloom/features/tools/contraction_tracker/widgets/contraction_session_card.dart';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -42,6 +42,7 @@ class _ContractionHistoryScreenState
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.contractionL10n;
     final historyAsync = ref.watch(contractionSessionHistoryProvider);
 
     // Keeps the auto-dispose controller alive while a delete is running.
@@ -49,7 +50,7 @@ class _ContractionHistoryScreenState
 
     return Scaffold(
       appBar: CustomAppBar(
-        title: 'My sessions',
+        title: l10n.contractionMySessions,
         showBack: true,
         showSkip: false,
       ),
@@ -65,9 +66,9 @@ class _ContractionHistoryScreenState
             ),
             data: (sessions) {
               if (sessions.isEmpty) {
-                return const AppEmptyView(
-                  title: 'No Sessions Found',
-                  message: 'Your contraction sessions will appear here once you start tracking.',
+                return AppEmptyView(
+                  title: l10n.contractionNoSessionsTitle,
+                  message: l10n.contractionNoSessionsMessage,
                 );
               }
 

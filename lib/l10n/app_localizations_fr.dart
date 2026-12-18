@@ -2996,4 +2996,440 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get phrAddAnotherFile => 'Ajouter un autre fichier';
+
+  @override
+  String get contractionTrackerTitle => 'Suivi des contractions';
+
+  @override
+  String get contractionTimerTitle => 'Chronomètre des contractions';
+
+  @override
+  String get contractionSessionSummary => 'Résumé de la session';
+
+  @override
+  String get contractionMySessions => 'Mes sessions';
+
+  @override
+  String get contractionAllSessions => 'Toutes les sessions';
+
+  @override
+  String get contractionRecentSessions => 'Sessions récentes';
+
+  @override
+  String get contractionViewAll => 'Tout voir';
+
+  @override
+  String get contractionEmptyHistory =>
+      'Vos sessions terminées apparaîtront ici. Elles restent privées sur cet appareil.';
+
+  @override
+  String get contractionReadyTitle => 'Quand vous êtes prête';
+
+  @override
+  String get contractionReadyMessage =>
+      'Commencez le suivi, puis appuyez sur le bouton au début et à la fin de chaque contraction. Tout est enregistré sur cet appareil, même hors ligne.';
+
+  @override
+  String get contractionStartTracking => 'Commencer le suivi';
+
+  @override
+  String get contractionSessionInProgress => 'Une session est en cours';
+
+  @override
+  String get contractionContinueTracking => 'Continuer le suivi';
+
+  @override
+  String get contractionContractionInProgress => 'Contraction en cours';
+
+  @override
+  String get contractionSinceLastStarted =>
+      'depuis le début de la dernière contraction';
+
+  @override
+  String get contractionTapWhenStarts => 'Appuyez au début d’une contraction';
+
+  @override
+  String get contractionStartContraction => 'Début de la contraction';
+
+  @override
+  String get contractionStopContraction => 'Arrêter la contraction';
+
+  @override
+  String get contractionDuration => 'Durée';
+
+  @override
+  String get contractionInterval => 'Intervalle';
+
+  @override
+  String get contractionContractions => 'Contractions';
+
+  @override
+  String get contractionAverageDuration => 'Durée moyenne';
+
+  @override
+  String get contractionAverageInterval => 'Intervalle moyen';
+
+  @override
+  String get contractionRecentContractions => 'Contractions récentes';
+
+  @override
+  String get contractionInProgress => 'En cours';
+
+  @override
+  String get contractionEndSession => 'Terminer la session';
+
+  @override
+  String get contractionStopBeforeEnding =>
+      'Arrêtez la contraction en cours avant de terminer la session.';
+
+  @override
+  String get contractionSessionRemainsOpen =>
+      'Si vous quittez cet écran, votre session restera ouverte. Vous pourrez revenir à tout moment.';
+
+  @override
+  String contractionTrackedFor(Object duration) {
+    return 'Suivi pendant $duration';
+  }
+
+  @override
+  String get contractionNoRecordedItems =>
+      'Aucune contraction n’a été enregistrée pendant cette session.';
+
+  @override
+  String get contractionTapToEdit =>
+      'Appuyez sur une contraction pour ajouter des détails ou corriger une heure.';
+
+  @override
+  String get contractionFirst => 'Première';
+
+  @override
+  String contractionLasted(Object duration) {
+    return 'Durée : $duration';
+  }
+
+  @override
+  String get contractionStarted => 'Début';
+
+  @override
+  String get contractionEnded => 'Fin';
+
+  @override
+  String get contractionIntensityQuestion =>
+      'Quelle était son intensité ? (facultatif)';
+
+  @override
+  String get contractionIntensityMild => 'Légère';
+
+  @override
+  String get contractionIntensityModerate => 'Modérée';
+
+  @override
+  String get contractionIntensityStrong => 'Forte';
+
+  @override
+  String get contractionIntensityNotRecorded => 'Intensité non renseignée';
+
+  @override
+  String contractionIntensityDescription(Object intensity) {
+    return 'Intensité : $intensity';
+  }
+
+  @override
+  String get contractionAddNoteHint => 'Ajouter une note (facultatif)';
+
+  @override
+  String get contractionSave => 'Enregistrer';
+
+  @override
+  String get contractionKeepTiming =>
+      'Arrêt accidentel ? Reprendre le chronométrage';
+
+  @override
+  String get contractionDeleteThis => 'Supprimer cette contraction';
+
+  @override
+  String get contractionRecorded => 'Contraction enregistrée';
+
+  @override
+  String contractionNumber(Object number) {
+    return 'Contraction $number';
+  }
+
+  @override
+  String get contractionDeleteSessionTitle => 'Supprimer cette session ?';
+
+  @override
+  String get contractionDeleteSessionMessage =>
+      'Elle sera supprimée de cet appareil et ne pourra pas être restaurée.';
+
+  @override
+  String get contractionEndSessionTitle => 'Terminer cette session ?';
+
+  @override
+  String get contractionEndSessionMessage =>
+      'Vos contractions sont enregistrées. Vous pourrez les consulter à tout moment.';
+
+  @override
+  String get contractionCancel => 'Annuler';
+
+  @override
+  String get contractionDelete => 'Supprimer';
+
+  @override
+  String get contractionMore => 'Plus';
+
+  @override
+  String get contractionNoSessionsTitle => 'Aucune session trouvée';
+
+  @override
+  String get contractionNoSessionsMessage =>
+      'Vos sessions de contractions apparaîtront ici lorsque vous commencerez le suivi.';
+
+  @override
+  String get contractionNoSessionInProgress => 'Aucune session n’est en cours.';
+
+  @override
+  String get contractionSessionUnavailable =>
+      'Cette session n’est plus disponible.';
+
+  @override
+  String get contractionLoadSessionError =>
+      'Impossible de charger votre session.';
+
+  @override
+  String get contractionLoadThisSessionError =>
+      'Impossible de charger cette session.';
+
+  @override
+  String get contractionLoadSessionsError =>
+      'Impossible de charger vos sessions de contractions.';
+
+  @override
+  String get contractionTryAgain => 'Réessayer';
+
+  @override
+  String get contractionBackToTracker => 'Retour au suivi';
+
+  @override
+  String get contractionGenericError =>
+      'Une erreur s’est produite. Veuillez réessayer.';
+
+  @override
+  String get contractionDeleteError =>
+      'Impossible de supprimer cette contraction.';
+
+  @override
+  String get contractionSafetyHeadline =>
+      'Un outil de chronométrage, pas un diagnostic';
+
+  @override
+  String get contractionSafetyPattern =>
+      'Les schémas de contractions ne permettent pas à eux seuls de savoir si le travail a commencé. Suivez les conseils de votre équipe médicale pour savoir quand la contacter.';
+
+  @override
+  String get contractionSafetyUrgent =>
+      'N’attendez pas un schéma particulier en cas de saignement vaginal, de diminution des mouvements de votre bébé, de douleur intense ou constante, ou de toute autre inquiétude. Contactez immédiatement votre équipe médicale.';
+
+  @override
+  String get contractionSafetyCompact =>
+      'Cet outil mesure les contractions, mais ne pose pas de diagnostic. Si vous êtes inquiète, contactez immédiatement votre équipe médicale. Appuyez pour en savoir plus.';
+
+  @override
+  String get contractionGotIt => 'Compris';
+
+  @override
+  String contractionSessionDuration(Object duration) {
+    return 'Session $duration';
+  }
+
+  @override
+  String contractionTrackedLengthHours(Object hours, Object minutes) {
+    return '$hours h $minutes min';
+  }
+
+  @override
+  String contractionTrackedLengthMinutes(Object minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String get contractionTrackedLengthUnderMinute => 'Moins d’une minute';
+
+  @override
+  String get contractionCountOne => '1 contraction';
+
+  @override
+  String contractionCountOther(Object count) {
+    return '$count contractions';
+  }
+
+  @override
+  String get contractionTimeFirst => 'Première';
+
+  @override
+  String contractionTooltipIntensity(Object intensity) {
+    return 'Intensité : $intensity';
+  }
+
+  @override
+  String get contractionInvalidTime =>
+      'L’heure de fin ne peut pas être antérieure à l’heure de début.';
+
+  @override
+  String contractionSessionAverage(String duration, String interval) {
+    return 'Durée moy. : $duration · intervalle : $interval';
+  }
+
+  @override
+  String get profileTitle => 'Mon profil';
+
+  @override
+  String get profileChangePhoto => 'Changer la photo';
+
+  @override
+  String get profileYourName => 'Votre nom';
+
+  @override
+  String get profileIntroNote =>
+      'Ajoutez vos informations pour que Bloom vous ressemble davantage. Seul votre nom est nécessaire.';
+
+  @override
+  String get profileNameLabel => 'Nom';
+
+  @override
+  String get profileNameRequired => 'Veuillez saisir votre nom';
+
+  @override
+  String get profileEmailLabel => 'Adresse e-mail';
+
+  @override
+  String get profileEmailHelper =>
+      'Votre adresse e-mail de connexion ne peut pas être modifiée ici.';
+
+  @override
+  String get profileDateOfBirthLabel => 'Date de naissance (facultatif)';
+
+  @override
+  String get profileCountryLabel => 'Pays (facultatif)';
+
+  @override
+  String get profileStateLabel => 'État ou région (facultatif)';
+
+  @override
+  String get profileCityLabel => 'Ville (facultatif)';
+
+  @override
+  String get profileLocalStorageNote =>
+      'Vos informations sont conservées sur ce téléphone.';
+
+  @override
+  String get profilePregnancySectionTitle => 'MA GROSSESSE';
+
+  @override
+  String get profileMyPregnancy => 'Ma grossesse';
+
+  @override
+  String get profilePregnancySubtitle =>
+      'Votre parcours, semaine après semaine';
+
+  @override
+  String get profileDueDateCalculator => 'Calculateur de date d’accouchement';
+
+  @override
+  String get profileDueDateCalculatorSubtitle =>
+      'Consultez ou modifiez vos dates de grossesse';
+
+  @override
+  String get profileSaveNew => 'Enregistrer le profil';
+
+  @override
+  String get profileSaveChanges => 'Enregistrer les modifications';
+
+  @override
+  String get profileSaved => 'Profil enregistré';
+
+  @override
+  String get profileSaveError =>
+      'Impossible d’enregistrer votre profil. Veuillez réessayer.';
+
+  @override
+  String get profileAvatarError =>
+      'Impossible de modifier votre photo. Veuillez réessayer.';
+
+  @override
+  String get profileDiscardTitle => 'Quitter sans enregistrer ?';
+
+  @override
+  String get profileDiscardMessage =>
+      'Vos modifications n’ont pas encore été enregistrées.';
+
+  @override
+  String get profileKeepEditing => 'Continuer la modification';
+
+  @override
+  String get profileLeave => 'Quitter';
+
+  @override
+  String get profileSelectDate => 'Sélectionner une date';
+
+  @override
+  String get profilePregnancyUnavailable =>
+      'Les informations sur votre grossesse sont actuellement indisponibles.';
+
+  @override
+  String get profilePregnancyNotAdded =>
+      'Les informations sur votre grossesse n’ont pas encore été ajoutées.';
+
+  @override
+  String profilePregnancyProgress(int weeks, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      weeks,
+      locale: localeName,
+      other: '$weeks semaines',
+      one: '$weeks semaine',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days jours',
+      one: '$days jour',
+    );
+    return '$_temp0, $_temp1';
+  }
+
+  @override
+  String get profileDueDatePassed => 'La date prévue d’accouchement est passée';
+
+  @override
+  String get profileEstimatedDueDate => 'Date prévue d’accouchement';
+
+  @override
+  String get profileDatingSource => 'Source de datation';
+
+  @override
+  String get profileDueDateDisclaimer =>
+      'Votre date d’accouchement est une estimation. Votre professionnel de santé peut la confirmer ou la modifier.';
+
+  @override
+  String get profileDatingProviderConfirmed =>
+      'Confirmée par un professionnel de santé';
+
+  @override
+  String get profileDatingLastPeriod => 'Dernières règles';
+
+  @override
+  String get profileDatingConception => 'Date de conception';
+
+  @override
+  String get profileDatingIvf => 'Transfert FIV';
+
+  @override
+  String get profileDatingUltrasound => 'Échographie';
+
+  @override
+  String get profileDatingUserProvided =>
+      'Date prévue fournie par l’utilisatrice';
+
+  @override
+  String get profileDatingNotSpecified => 'Non précisée';
 }

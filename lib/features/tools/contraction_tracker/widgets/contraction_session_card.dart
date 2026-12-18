@@ -1,11 +1,11 @@
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
 import 'package:bloom/features/tools/contraction_tracker/data/models/contraction_session.dart';
+import 'package:bloom/features/tools/contraction_tracker/presentation/utils/contraction_l10n.dart';
 import 'package:bloom/features/tools/contraction_tracker/widgets/contraction_formatters.dart';
 
 import 'package:flutter/material.dart';
 
-/// One finished session in the history list.
 class ContractionSessionCard extends StatelessWidget {
   const ContractionSessionCard({
     super.key,
@@ -20,6 +20,7 @@ class ContractionSessionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.contractionL10n;
     final end = session.endedAt;
 
     return Material(
@@ -43,9 +44,13 @@ class ContractionSessionCard extends StatelessWidget {
                     const SizedBox(height: 2),
                     Text(
                       [
-                        contractionCountLabel(session.contractionCount),
+                        contractionCountLabel(
+                          context,
+                          session.contractionCount,
+                        ),
                         if (end != null)
                           formatTrackedLength(
+                            context,
                             end.difference(session.startedAt),
                           ),
                       ].join(' · '),
@@ -55,19 +60,22 @@ class ContractionSessionCard extends StatelessWidget {
                     ),
                     const SizedBox(height: AppSpacing.tight),
                     Text(
-                      'Avg ${formatStat(session.averageDuration)} long · every ${formatStat(session.averageInterval)}',
+                      l10n.contractionSessionAverage(
+                        formatStat(session.averageDuration),
+                        formatStat(session.averageInterval),
+                      ),
                       style: context.text.labelMedium,
                     ),
                   ],
                 ),
               ),
               PopupMenuButton<_CardAction>(
-                tooltip: 'More',
+                tooltip: l10n.contractionMore,
                 onSelected: (_) => onDelete(),
-                itemBuilder: (_) => const [
+                itemBuilder: (_) => [
                   PopupMenuItem(
                     value: _CardAction.delete,
-                    child: Text('Delete'),
+                    child: Text(l10n.contractionDelete),
                   ),
                 ],
               ),
