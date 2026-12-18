@@ -196,9 +196,11 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
 
   Widget _buildStepContent(int index, AppLocalizations l10n) {
     final page = widget.pages[index];
-    final defaultPage = onboardingQuestions[index];
+    final isDefaultPage =
+        index < onboardingQuestions.length &&
+        page.title == onboardingQuestions[index].title;
 
-    final localizedPage = page.title == defaultPage.title
+    final localizedPage = isDefaultPage
         ? OnboardingQuestionsPage(
             title: index == 0
                 ? l10n.onboardingPersonalTitle
