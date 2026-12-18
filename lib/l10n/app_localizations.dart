@@ -4155,6 +4155,1116 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Start new movement session'**
   String get movementStartNewSession;
+
+  /// No description provided for @careCircleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Safety Circle'**
+  String get careCircleTitle;
+
+  /// No description provided for @careCircleLoadErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load your Safety Circle'**
+  String get careCircleLoadErrorTitle;
+
+  /// No description provided for @careCircleTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Please try again'**
+  String get careCircleTryAgain;
+
+  /// No description provided for @careCircleYourCircle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your circle'**
+  String get careCircleYourCircle;
+
+  /// No description provided for @careCircleHiddenContacts.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden contacts ({count})'**
+  String careCircleHiddenContacts(int count);
+
+  /// No description provided for @careCircleHiddenSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Kept on your phone, not shown in your circle.'**
+  String get careCircleHiddenSubtitle;
+
+  /// No description provided for @careCircleHiddenNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is hidden. Find them under Hidden contacts.'**
+  String careCircleHiddenNotice(Object name);
+
+  /// No description provided for @careCircleUpdateError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t update that contact. Try again.'**
+  String get careCircleUpdateError;
+
+  /// No description provided for @careCircleRemoveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t remove that contact. Please try again.'**
+  String get careCircleRemoveError;
+
+  /// No description provided for @careCircleRemoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name}?'**
+  String careCircleRemoveTitle(Object name);
+
+  /// No description provided for @careCircleRemoveMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'They\'ll be removed from your Safety Circle on this phone. You can add someone again any time.'**
+  String get careCircleRemoveMessage;
+
+  /// No description provided for @careCircleCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get careCircleCancel;
+
+  /// No description provided for @careCircleRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get careCircleRemove;
+
+  /// No description provided for @careCircleNeedHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Need help?'**
+  String get careCircleNeedHelp;
+
+  /// No description provided for @careCircleFindNearbyHospital.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a nearby hospital or maternity clinic.'**
+  String get careCircleFindNearbyHospital;
+
+  /// No description provided for @careCircleReachSavedHospital.
+  ///
+  /// In en, this message translates to:
+  /// **'Reach the hospital you\'ve saved in your Safety Circle.'**
+  String get careCircleReachSavedHospital;
+
+  /// No description provided for @careCircleCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Call {name}'**
+  String careCircleCall(Object name);
+
+  /// No description provided for @careCircleView.
+  ///
+  /// In en, this message translates to:
+  /// **'View {name}'**
+  String careCircleView(Object name);
+
+  /// No description provided for @careCircleFindHospital.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a hospital'**
+  String get careCircleFindHospital;
+
+  /// No description provided for @careCircleIntroTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your support, close at hand'**
+  String get careCircleIntroTitle;
+
+  /// No description provided for @careCircleIntroBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the people and places you may want to reach during your pregnancy. Your details stay on this phone.'**
+  String get careCircleIntroBody;
+
+  /// No description provided for @careCircleSafetyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A little safety reminder'**
+  String get careCircleSafetyTitle;
+
+  /// No description provided for @careCircleSafetyBody1.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Safety Circle is here to help you keep important contacts close.'**
+  String get careCircleSafetyBody1;
+
+  /// No description provided for @careCircleSafetyBody2.
+  ///
+  /// In en, this message translates to:
+  /// **'It is not an emergency service and does not replace medical care.'**
+  String get careCircleSafetyBody2;
+
+  /// No description provided for @careCircleSafetyBody3.
+  ///
+  /// In en, this message translates to:
+  /// **'If you think you may be experiencing an emergency, contact your local emergency service or go to the nearest appropriate health facility.'**
+  String get careCircleSafetyBody3;
+
+  /// No description provided for @careCircleSafetyBody4.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep your care provider informed about any concerns during your pregnancy.'**
+  String get careCircleSafetyBody4;
+
+  /// No description provided for @careCirclePartner.
+  ///
+  /// In en, this message translates to:
+  /// **'Partner'**
+  String get careCirclePartner;
+
+  /// No description provided for @careCircleDoctor.
+  ///
+  /// In en, this message translates to:
+  /// **'GP / Doctor'**
+  String get careCircleDoctor;
+
+  /// No description provided for @careCircleHospital.
+  ///
+  /// In en, this message translates to:
+  /// **'Hospital / Maternity Clinic'**
+  String get careCircleHospital;
+
+  /// No description provided for @careCircleFriend.
+  ///
+  /// In en, this message translates to:
+  /// **'Friend'**
+  String get careCircleFriend;
+
+  /// No description provided for @careCircleTrustedPerson.
+  ///
+  /// In en, this message translates to:
+  /// **'Trusted person'**
+  String get careCircleTrustedPerson;
+
+  /// No description provided for @careCircleName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get careCircleName;
+
+  /// No description provided for @careCirclePartnerName.
+  ///
+  /// In en, this message translates to:
+  /// **'Partner\'s name'**
+  String get careCirclePartnerName;
+
+  /// No description provided for @careCircleDoctorName.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctor or clinic name'**
+  String get careCircleDoctorName;
+
+  /// No description provided for @careCircleHospitalName.
+  ///
+  /// In en, this message translates to:
+  /// **'Hospital or clinic name'**
+  String get careCircleHospitalName;
+
+  /// No description provided for @careCircleAddPartner.
+  ///
+  /// In en, this message translates to:
+  /// **'Add partner'**
+  String get careCircleAddPartner;
+
+  /// No description provided for @careCircleAddDoctor.
+  ///
+  /// In en, this message translates to:
+  /// **'Add GP or doctor'**
+  String get careCircleAddDoctor;
+
+  /// No description provided for @careCircleAddFriend.
+  ///
+  /// In en, this message translates to:
+  /// **'Add friend'**
+  String get careCircleAddFriend;
+
+  /// No description provided for @careCircleAddTrustedPerson.
+  ///
+  /// In en, this message translates to:
+  /// **'Add trusted person'**
+  String get careCircleAddTrustedPerson;
+
+  /// No description provided for @careCirclePartnerHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone who can support you emotionally and practically throughout your pregnancy.'**
+  String get careCirclePartnerHelp;
+
+  /// No description provided for @careCircleDoctorHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'A healthcare professional you can contact about your pregnancy and care.'**
+  String get careCircleDoctorHelp;
+
+  /// No description provided for @careCircleHospitalHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'A hospital or maternity clinic you may plan to visit for care or birth.'**
+  String get careCircleHospitalHelp;
+
+  /// No description provided for @careCircleFriendHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'A friend you feel comfortable reaching out to when you need support.'**
+  String get careCircleFriendHelp;
+
+  /// No description provided for @careCircleTrustedHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone you trust and feel safe contacting when you need help.'**
+  String get careCircleTrustedHelp;
+
+  /// No description provided for @careCircleEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get careCircleEdit;
+
+  /// No description provided for @careCircleHide.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide contact'**
+  String get careCircleHide;
+
+  /// No description provided for @careCircleUnhide.
+  ///
+  /// In en, this message translates to:
+  /// **'Show contact'**
+  String get careCircleUnhide;
+
+  /// No description provided for @careCircleMoreOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'More options'**
+  String get careCircleMoreOptions;
+
+  /// No description provided for @careCircleNoPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'No phone number added'**
+  String get careCircleNoPhone;
+
+  /// No description provided for @careCircleReported24Hours.
+  ///
+  /// In en, this message translates to:
+  /// **'Reported as open 24 hours'**
+  String get careCircleReported24Hours;
+
+  /// No description provided for @careCircleAddDetailsMyself.
+  ///
+  /// In en, this message translates to:
+  /// **'Add details myself'**
+  String get careCircleAddDetailsMyself;
+
+  /// No description provided for @careCircleEditDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit details'**
+  String get careCircleEditDetails;
+
+  /// No description provided for @careCirclePhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get careCirclePhone;
+
+  /// No description provided for @careCircleAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get careCircleAddress;
+
+  /// No description provided for @careCircleTownLga.
+  ///
+  /// In en, this message translates to:
+  /// **'Town / LGA'**
+  String get careCircleTownLga;
+
+  /// No description provided for @careCircleHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Hours'**
+  String get careCircleHours;
+
+  /// No description provided for @careCircleReported24HourServices.
+  ///
+  /// In en, this message translates to:
+  /// **'Reported as offering 24-hour services'**
+  String get careCircleReported24HourServices;
+
+  /// No description provided for @careCircleHospitalCallNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Hospital information may change. Please call to confirm before travelling.'**
+  String get careCircleHospitalCallNotice;
+
+  /// No description provided for @careCircleCallContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Call {name}'**
+  String careCircleCallContact(Object name);
+
+  /// No description provided for @careCircleCallError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open the phone app. The number is {phone}.'**
+  String careCircleCallError(Object phone);
+
+  /// No description provided for @careCircleEditSlot.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit {slot}'**
+  String careCircleEditSlot(Object slot);
+
+  /// No description provided for @careCircleAddSlot.
+  ///
+  /// In en, this message translates to:
+  /// **'Add {slot}'**
+  String careCircleAddSlot(Object slot);
+
+  /// No description provided for @careCirclePleaseAddName.
+  ///
+  /// In en, this message translates to:
+  /// **'Please add a name.'**
+  String get careCirclePleaseAddName;
+
+  /// No description provided for @careCirclePhoneNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number'**
+  String get careCirclePhoneNumber;
+
+  /// No description provided for @careCirclePhoneOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number (optional)'**
+  String get careCirclePhoneOptional;
+
+  /// No description provided for @careCirclePhoneRequiredError.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a phone number so you can call them.'**
+  String get careCirclePhoneRequiredError;
+
+  /// No description provided for @careCirclePhoneCharactersError.
+  ///
+  /// In en, this message translates to:
+  /// **'Use digits, spaces, +, brackets or hyphens only.'**
+  String get careCirclePhoneCharactersError;
+
+  /// No description provided for @careCirclePhoneInvalidError.
+  ///
+  /// In en, this message translates to:
+  /// **'That number doesn\'t look right.'**
+  String get careCirclePhoneInvalidError;
+
+  /// No description provided for @careCircleAddressOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Address (optional)'**
+  String get careCircleAddressOptional;
+
+  /// No description provided for @careCircleClinicAddressOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Clinic address (optional)'**
+  String get careCircleClinicAddressOptional;
+
+  /// No description provided for @careCircleTownOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Town (optional)'**
+  String get careCircleTownOptional;
+
+  /// No description provided for @careCircleLgaOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'LGA (optional)'**
+  String get careCircleLgaOptional;
+
+  /// No description provided for @careCircleOpen24Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Open 24 hours'**
+  String get careCircleOpen24Title;
+
+  /// No description provided for @careCircleOpen24Subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reported opening hours. Please confirm directly with the hospital.'**
+  String get careCircleOpen24Subtitle;
+
+  /// No description provided for @careCircleSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save contact'**
+  String get careCircleSave;
+
+  /// No description provided for @careCircleSaveChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Save changes'**
+  String get careCircleSaveChanges;
+
+  /// No description provided for @careCircleSavingError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save those details. Please try again.'**
+  String get careCircleSavingError;
+
+  /// No description provided for @careCircleCallShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Call'**
+  String get careCircleCallShort;
+
+  /// No description provided for @careCircleFindHospitalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a hospital'**
+  String get careCircleFindHospitalTitle;
+
+  /// No description provided for @careCircleFinderIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Find hospitals and maternity clinics near you or in another town. Search results need an internet connection. Your saved hospital remains available offline.'**
+  String get careCircleFinderIntro;
+
+  /// No description provided for @careCircleUseLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Use my location'**
+  String get careCircleUseLocation;
+
+  /// No description provided for @careCircleOrSearchTown.
+  ///
+  /// In en, this message translates to:
+  /// **'or search by town or LGA'**
+  String get careCircleOrSearchTown;
+
+  /// No description provided for @careCirclePlaceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Bauchi or Ningi'**
+  String get careCirclePlaceHint;
+
+  /// No description provided for @careCircleChooseSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose how you\'d like to search. You can save one hospital or maternity clinic to your Safety Circle.'**
+  String get careCircleChooseSearch;
+
+  /// No description provided for @careCircleOpenLocationSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open location settings'**
+  String get careCircleOpenLocationSettings;
+
+  /// No description provided for @careCircleOpenBloomSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Bloom settings'**
+  String get careCircleOpenBloomSettings;
+
+  /// No description provided for @careCircleSearchGoogleMaps.
+  ///
+  /// In en, this message translates to:
+  /// **'Search hospitals in Google Maps'**
+  String get careCircleSearchGoogleMaps;
+
+  /// No description provided for @careCircleSearchInGoogleMaps.
+  ///
+  /// In en, this message translates to:
+  /// **'Search in Google Maps'**
+  String get careCircleSearchInGoogleMaps;
+
+  /// No description provided for @careCircleExploreGoogleMaps.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore more in Google Maps'**
+  String get careCircleExploreGoogleMaps;
+
+  /// No description provided for @careCircleMapsError.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Maps could not be opened. Please try again.'**
+  String get careCircleMapsError;
+
+  /// No description provided for @careCircleLocationSettingsError.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enable location in your phone settings.'**
+  String get careCircleLocationSettingsError;
+
+  /// No description provided for @careCircleBloomSettingsError.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enable Bloom\'s location permission.'**
+  String get careCircleBloomSettingsError;
+
+  /// No description provided for @careCircleNoHospitals.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t find any hospitals {area} in OpenStreetMap. Try a nearby town or use Google Maps to search more broadly.'**
+  String careCircleNoHospitals(Object area);
+
+  /// No description provided for @careCirclePlaceCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 place} other{{count} places}} {area}'**
+  String careCirclePlaceCount(int count, Object area);
+
+  /// No description provided for @careCircleMapDataNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Details come from public map data and may be out of date. Please call to confirm before you travel.'**
+  String get careCircleMapDataNotice;
+
+  /// No description provided for @careCircleHospitalSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save that hospital. Please try again.'**
+  String get careCircleHospitalSaveError;
+
+  /// No description provided for @careCircleReplaceHospitalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace your saved hospital?'**
+  String get careCircleReplaceHospitalTitle;
+
+  /// No description provided for @careCircleReplaceHospitalMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'\"{oldName}\" will be replaced with \"{newName}\".'**
+  String careCircleReplaceHospitalMessage(Object oldName, Object newName);
+
+  /// No description provided for @careCircleReplace.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace'**
+  String get careCircleReplace;
+
+  /// No description provided for @careCircleHospitalSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} saved. It\'s on your phone now.'**
+  String careCircleHospitalSaved(Object name);
+
+  /// No description provided for @careCircleAddressNotListed.
+  ///
+  /// In en, this message translates to:
+  /// **'Address not listed'**
+  String get careCircleAddressNotListed;
+
+  /// No description provided for @careCirclePhoneNotListed.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number not listed'**
+  String get careCirclePhoneNotListed;
+
+  /// No description provided for @careCircleSourceLastChecked.
+  ///
+  /// In en, this message translates to:
+  /// **'Source: {source} · Last checked: {date}'**
+  String careCircleSourceLastChecked(Object source, Object date);
+
+  /// No description provided for @careCircleSourceDateMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Source: {source}'**
+  String careCircleSourceDateMissing(Object source);
+
+  /// No description provided for @careCircleSaveAsHospital.
+  ///
+  /// In en, this message translates to:
+  /// **'Save as my hospital'**
+  String get careCircleSaveAsHospital;
+
+  /// No description provided for @careCircleViewGoogleMaps.
+  ///
+  /// In en, this message translates to:
+  /// **'View location in Google Maps'**
+  String get careCircleViewGoogleMaps;
+
+  /// No description provided for @careCircleSearchOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t connect to the hospital search service. Check your internet connection and try again. You can also search in Google Maps.'**
+  String get careCircleSearchOffline;
+
+  /// No description provided for @careCircleSearchTimedOut.
+  ///
+  /// In en, this message translates to:
+  /// **'The hospital search is taking too long. Please try again or use Google Maps instead.'**
+  String get careCircleSearchTimedOut;
+
+  /// No description provided for @careCirclePlaceNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t find that place. Check the spelling or try a nearby town or LGA.'**
+  String get careCirclePlaceNotFound;
+
+  /// No description provided for @careCircleLocationDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Bloom doesn\'t have location permission. You can still search by town or LGA above.'**
+  String get careCircleLocationDenied;
+
+  /// No description provided for @careCircleLocationDeniedForever.
+  ///
+  /// In en, this message translates to:
+  /// **'Location permission is disabled for Bloom. You can enable it in your phone settings or search by town or LGA.'**
+  String get careCircleLocationDeniedForever;
+
+  /// No description provided for @careCircleLocationServiceOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone\'s location service is switched off. Turn it on or search by town or LGA.'**
+  String get careCircleLocationServiceOff;
+
+  /// No description provided for @careCircleLocationUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t determine your location. Try again or search by town or LGA.'**
+  String get careCircleLocationUnavailable;
+
+  /// No description provided for @careCircleSearchServiceError.
+  ///
+  /// In en, this message translates to:
+  /// **'The hospital search service is temporarily unavailable. Please try again or continue in Google Maps.'**
+  String get careCircleSearchServiceError;
+
+  /// No description provided for @phrTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My Medical Records'**
+  String get phrTitle;
+
+  /// No description provided for @phrTipBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep your pregnancy documents organised and ready for every appointment.'**
+  String get phrTipBanner;
+
+  /// No description provided for @phrGroupPrescriptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Prescriptions'**
+  String get phrGroupPrescriptions;
+
+  /// No description provided for @phrGroupPrescriptionsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctor notes and medicine plans'**
+  String get phrGroupPrescriptionsSubtitle;
+
+  /// No description provided for @phrGroupScans.
+  ///
+  /// In en, this message translates to:
+  /// **'Scans'**
+  String get phrGroupScans;
+
+  /// No description provided for @phrGroupScansSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ultrasound images and reports'**
+  String get phrGroupScansSubtitle;
+
+  /// No description provided for @phrGroupTestResults.
+  ///
+  /// In en, this message translates to:
+  /// **'Test Results'**
+  String get phrGroupTestResults;
+
+  /// No description provided for @phrGroupTestResultsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Bloodwork and laboratory reports'**
+  String get phrGroupTestResultsSubtitle;
+
+  /// No description provided for @phrGroupOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other Records'**
+  String get phrGroupOther;
+
+  /// No description provided for @phrGroupOtherSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Referral letters and additional documents'**
+  String get phrGroupOtherSubtitle;
+
+  /// No description provided for @phrUploadPhotoOrPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload a photo or PDF'**
+  String get phrUploadPhotoOrPdf;
+
+  /// No description provided for @phrViewAll.
+  ///
+  /// In en, this message translates to:
+  /// **'View all'**
+  String get phrViewAll;
+
+  /// No description provided for @phrAddRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Add record'**
+  String get phrAddRecord;
+
+  /// No description provided for @phrUploadTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload Medical Record'**
+  String get phrUploadTitle;
+
+  /// No description provided for @phrCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera'**
+  String get phrCamera;
+
+  /// No description provided for @phrImages.
+  ///
+  /// In en, this message translates to:
+  /// **'Images'**
+  String get phrImages;
+
+  /// No description provided for @phrPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF'**
+  String get phrPdf;
+
+  /// No description provided for @phrSupportedFormats.
+  ///
+  /// In en, this message translates to:
+  /// **'Supported formats: JPG, PNG and PDF'**
+  String get phrSupportedFormats;
+
+  /// No description provided for @phrOnlySupportedFormats.
+  ///
+  /// In en, this message translates to:
+  /// **'Only JPG, PNG and PDF files are supported.'**
+  String get phrOnlySupportedFormats;
+
+  /// No description provided for @phrUploadSourceError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t open that source. Check app permissions and try again.'**
+  String get phrUploadSourceError;
+
+  /// No description provided for @phrNoRecordsInGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'No {group} yet'**
+  String phrNoRecordsInGroup(String group);
+
+  /// No description provided for @phrCategoryPrescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Prescription'**
+  String get phrCategoryPrescription;
+
+  /// No description provided for @phrCategoryUltrasound.
+  ///
+  /// In en, this message translates to:
+  /// **'Ultrasound'**
+  String get phrCategoryUltrasound;
+
+  /// No description provided for @phrCategoryLabResult.
+  ///
+  /// In en, this message translates to:
+  /// **'Lab result'**
+  String get phrCategoryLabResult;
+
+  /// No description provided for @phrCategoryAntenatal.
+  ///
+  /// In en, this message translates to:
+  /// **'Antenatal record'**
+  String get phrCategoryAntenatal;
+
+  /// No description provided for @phrCategoryMedicalReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Medical report'**
+  String get phrCategoryMedicalReport;
+
+  /// No description provided for @phrCategoryVaccination.
+  ///
+  /// In en, this message translates to:
+  /// **'Vaccination'**
+  String get phrCategoryVaccination;
+
+  /// No description provided for @phrCategoryOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get phrCategoryOther;
+
+  /// No description provided for @phrDefaultUltrasoundTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ultrasound Scan'**
+  String get phrDefaultUltrasoundTitle;
+
+  /// No description provided for @phrDefaultLabTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Lab Test Report'**
+  String get phrDefaultLabTitle;
+
+  /// No description provided for @phrDefaultAntenatalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Antenatal Record'**
+  String get phrDefaultAntenatalTitle;
+
+  /// No description provided for @phrDefaultPrescriptionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Prescription'**
+  String get phrDefaultPrescriptionTitle;
+
+  /// No description provided for @phrDefaultMedicalReportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Medical Report'**
+  String get phrDefaultMedicalReportTitle;
+
+  /// No description provided for @phrDefaultVaccinationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Vaccination Record'**
+  String get phrDefaultVaccinationTitle;
+
+  /// No description provided for @phrDefaultOtherTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Medical Record'**
+  String get phrDefaultOtherTitle;
+
+  /// No description provided for @phrRecordsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{group}'**
+  String phrRecordsTitle(String group);
+
+  /// No description provided for @phrEmptyGroupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No {group} yet'**
+  String phrEmptyGroupTitle(String group);
+
+  /// No description provided for @phrEmptyGroupMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your saved records in this category will appear here.'**
+  String get phrEmptyGroupMessage;
+
+  /// No description provided for @phrRecordDetailsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Record details'**
+  String get phrRecordDetailsTitle;
+
+  /// No description provided for @phrRecordNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Record not found'**
+  String get phrRecordNotFound;
+
+  /// No description provided for @phrRecordDeletedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'It may have been deleted.'**
+  String get phrRecordDeletedMessage;
+
+  /// No description provided for @phrDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get phrDetails;
+
+  /// No description provided for @phrNoExtraDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'No extra details'**
+  String get phrNoExtraDetails;
+
+  /// No description provided for @phrFilesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Files ({count})'**
+  String phrFilesCount(int count);
+
+  /// No description provided for @phrDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get phrDate;
+
+  /// No description provided for @phrPageCountOne.
+  ///
+  /// In en, this message translates to:
+  /// **'1 Page'**
+  String get phrPageCountOne;
+
+  /// No description provided for @phrPageCountOther.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} Pages'**
+  String phrPageCountOther(int count);
+
+  /// No description provided for @phrMoreOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'More options'**
+  String get phrMoreOptions;
+
+  /// No description provided for @phrEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get phrEdit;
+
+  /// No description provided for @phrDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get phrDelete;
+
+  /// No description provided for @phrDeleteRecordTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete record?'**
+  String get phrDeleteRecordTitle;
+
+  /// No description provided for @phrDeleteRecordMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This will remove “{title}” and its files from this phone. This can’t be undone.'**
+  String phrDeleteRecordMessage(String title);
+
+  /// No description provided for @phrCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get phrCancel;
+
+  /// No description provided for @phrDeleteError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t delete this record. Try again.'**
+  String get phrDeleteError;
+
+  /// No description provided for @phrOpenFileError.
+  ///
+  /// In en, this message translates to:
+  /// **'No app found to open this file.'**
+  String get phrOpenFileError;
+
+  /// No description provided for @phrEditRecordTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit record'**
+  String get phrEditRecordTitle;
+
+  /// No description provided for @phrNewRecordTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New record'**
+  String get phrNewRecordTitle;
+
+  /// No description provided for @phrFilesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Files ({count})'**
+  String phrFilesLabel(int count);
+
+  /// No description provided for @phrTitleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get phrTitleLabel;
+
+  /// No description provided for @phrTitleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Lab Test Report'**
+  String get phrTitleHint;
+
+  /// No description provided for @phrTitleRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Give this record a title'**
+  String get phrTitleRequired;
+
+  /// No description provided for @phrTypeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get phrTypeLabel;
+
+  /// No description provided for @phrDateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get phrDateLabel;
+
+  /// No description provided for @phrDetailsOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Details (optional)'**
+  String get phrDetailsOptional;
+
+  /// No description provided for @phrDetailsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add notes about this record'**
+  String get phrDetailsHint;
+
+  /// No description provided for @phrAddAtLeastOneFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Add at least one photo or PDF.'**
+  String get phrAddAtLeastOneFile;
+
+  /// No description provided for @phrSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t save this record. Try again.'**
+  String get phrSaveError;
+
+  /// No description provided for @phrSaveChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Save changes'**
+  String get phrSaveChanges;
+
+  /// No description provided for @phrSaveRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Save record'**
+  String get phrSaveRecord;
+
+  /// No description provided for @phrRemoveFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove file'**
+  String get phrRemoveFile;
+
+  /// No description provided for @phrAddAnotherFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Add another file'**
+  String get phrAddAnotherFile;
 }
 
 class _AppLocalizationsDelegate

@@ -1,6 +1,6 @@
-
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
+import 'package:bloom/features/tools/safety_circle/presentation/utils/care_circle_l10n.dart';
 import 'package:bloom/features/tools/safety_circle/presentation/widgets/hospital_search_result.dart';
 import 'package:bloom/features/tools/safety_circle/presentation/widgets/safety_circle_ui.dart';
 import 'package:flutter/material.dart';
@@ -23,6 +23,7 @@ class HospitalResultCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.careL10n;
     final success = context.colors.success;
     final phone = result.phoneNumber;
     final distance = result.distanceKm;
@@ -58,10 +59,7 @@ class HospitalResultCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Expanded(
-                child: Text(
-                  result.name,
-                  style: context.text.titleMedium,
-                ),
+                child: Text(result.name, style: context.text.titleMedium),
               ),
               if (showDistance && distance != null) ...[
                 const SizedBox(width: AppSpacing.tight),
@@ -77,16 +75,13 @@ class HospitalResultCard extends StatelessWidget {
           if (result.isOpen24Hours) ...[
             const SizedBox(height: AppSpacing.tight),
             Container(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 12,
-                vertical: 4,
-              ),
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
               decoration: ShapeDecoration(
                 shape: const StadiumBorder(),
                 color: success.withValues(alpha: 0.12),
               ),
               child: Text(
-                'Reported 24 hours',
+                l10n.careCircleReported24Hours,
                 style: context.text.labelSmall?.copyWith(color: success),
               ),
             ),
@@ -94,20 +89,24 @@ class HospitalResultCard extends StatelessWidget {
           const SizedBox(height: AppSpacing.tight),
           _Line(
             icon: PhosphorIconsRegular.mapPin,
-            text: addressText.isEmpty ? 'Address not listed' : addressText,
+            text: addressText.isEmpty
+                ? l10n.careCircleAddressNotListed
+                : addressText,
             style: secondary,
           ),
           _Line(
             icon: PhosphorIconsRegular.phone,
-            text: phone ?? 'Phone number not listed',
+            text: phone ?? l10n.careCirclePhoneNotListed,
             style: secondary,
           ),
           const SizedBox(height: AppSpacing.tight),
           Text(
             verified == null
-                ? 'Source: ${result.sourceName}. Last-checked date not listed.'
-                : 'Source: ${result.sourceName}. Last checked '
-                    '${DateFormat('d MMM yyyy').format(verified)}.',
+                ? l10n.careCircleSourceDateMissing(result.sourceName)
+                : l10n.careCircleSourceLastChecked(
+                    result.sourceName,
+                    DateFormat('d MMM yyyy').format(verified),
+                  ),
             style: context.text.labelSmall?.copyWith(
               color: context.colors.textSecondary,
             ),
@@ -121,10 +120,8 @@ class HospitalResultCard extends StatelessWidget {
                     height: kScButtonHeight - 8,
                     child: OutlinedButton.icon(
                       onPressed: () => callNumber(context, phone),
-                      icon: const PhosphorIcon(
-                        PhosphorIconsRegular.phone,
-                      ),
-                      label: const Text('Call'),
+                      icon: const PhosphorIcon(PhosphorIconsRegular.phone),
+                      label: Text(l10n.careCircleCallShort),
                     ),
                   ),
                 ),
@@ -136,7 +133,7 @@ class HospitalResultCard extends StatelessWidget {
                   height: kScButtonHeight - 8,
                   child: FilledButton(
                     onPressed: onSave,
-                    child: const Text('Save as my hospital'),
+                    child: Text(l10n.careCircleSaveAsHospital),
                   ),
                 ),
               ),
@@ -148,7 +145,7 @@ class HospitalResultCard extends StatelessWidget {
             child: OutlinedButton.icon(
               onPressed: onOpenMaps,
               icon: const Icon(Icons.directions_outlined),
-              label: const Text('View location in Google Maps'),
+              label: Text(l10n.careCircleViewGoogleMaps),
             ),
           ),
         ],
@@ -158,11 +155,7 @@ class HospitalResultCard extends StatelessWidget {
 }
 
 class _Line extends StatelessWidget {
-  const _Line({
-    required this.icon,
-    required this.text,
-    required this.style,
-  });
+  const _Line({required this.icon, required this.text, required this.style});
 
   final IconData icon;
   final String text;

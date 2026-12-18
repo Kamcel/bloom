@@ -1,14 +1,13 @@
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
 import 'package:bloom/features/tools/phr/data/models/phr_record.dart';
-
+import 'package:bloom/features/tools/phr/presentation/utils/phr_l10n.dart';
 import 'package:bloom/features/tools/phr/presentation/widgets/phr_attachment_thumb.dart';
 import 'package:bloom/features/tools/phr/presentation/widgets/phr_record_group.dart';
 import 'package:bloom/features/tools/phr/presentation/widgets/phr_ui.dart';
 import 'package:flutter/material.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
-/// Card in the records list: title, date, details, thumbnail with file count.
 class PhrRecordCard extends StatelessWidget {
   const PhrRecordCard({
     super.key,
@@ -31,6 +30,7 @@ class PhrRecordCard extends StatelessWidget {
     final accent = PhrRecordGroup.forCategory(record.category).accent(context);
     final description = record.description?.trim();
     final hasDescription = description != null && description.isNotEmpty;
+    final l10n = context.phrL10n;
 
     return Material(
       color: context.colors.card,
@@ -81,14 +81,16 @@ class PhrRecordCard extends StatelessWidget {
                           ),
                           SizedBox(height: AppSpacing.tight),
                           Text(
-                            'Details',
+                            l10n.phrDetails,
                             style: context.text.labelLarge?.copyWith(
                               color: context.colors.textSecondary,
                             ),
                           ),
                           SizedBox(height: AppSpacing.tight),
                           Text(
-                            hasDescription ? description : 'No extra details',
+                            hasDescription
+                                ? description
+                                : l10n.phrNoExtraDetails,
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                             style: context.text.bodyMedium,
@@ -140,7 +142,7 @@ class _DateRow extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Date',
+                context.phrL10n.phrDate,
                 style: context.text.labelMedium?.copyWith(
                   color: context.colors.textSecondary,
                 ),
@@ -168,6 +170,7 @@ class _Thumbnail extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final count = record.attachments.length;
+    final l10n = context.phrL10n;
 
     return SizedBox(
       width: width,
@@ -196,7 +199,9 @@ class _Thumbnail extends StatelessWidget {
                   color: context.colors.textPrimary.withValues(alpha: 0.85),
                 ),
                 child: Text(
-                  count == 1 ? '1 Page' : '$count Pages',
+                  count == 1
+                      ? l10n.phrPageCountOne
+                      : l10n.phrPageCountOther(count),
                   style: context.text.labelSmall?.copyWith(
                     color: context.colors.card,
                   ),
@@ -211,7 +216,6 @@ class _Thumbnail extends StatelessWidget {
 
 enum _RecordAction { edit, delete }
 
-/// The "..." menu: Edit / Delete.
 class PhrRecordMenuButton extends StatelessWidget {
   const PhrRecordMenuButton({
     super.key,
@@ -225,9 +229,10 @@ class PhrRecordMenuButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final errorColor = Theme.of(context).colorScheme.error;
+    final l10n = context.phrL10n;
 
     return PopupMenuButton<_RecordAction>(
-      tooltip: 'More options',
+      tooltip: l10n.phrMoreOptions,
       color: context.colors.card,
       shape: RoundedRectangleBorder(borderRadius: AppRadius.cardAll),
       icon: PhosphorIcon(
@@ -253,7 +258,7 @@ class PhrRecordMenuButton extends StatelessWidget {
                 size: 20,
               ),
               SizedBox(width: AppSpacing.tight),
-              const Text('Edit'),
+              Text(l10n.phrEdit),
             ],
           ),
         ),
@@ -267,7 +272,7 @@ class PhrRecordMenuButton extends StatelessWidget {
                 size: 20,
               ),
               SizedBox(width: AppSpacing.tight),
-              Text('Delete', style: TextStyle(color: errorColor)),
+              Text(l10n.phrDelete, style: TextStyle(color: errorColor)),
             ],
           ),
         ),

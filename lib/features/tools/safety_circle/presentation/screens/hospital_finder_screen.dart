@@ -1,4 +1,3 @@
-
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
 import 'package:bloom/core/widgets/custom_app_bar.dart';
@@ -8,6 +7,7 @@ import 'package:bloom/features/tools/safety_circle/data/services/hospital_finder
 import 'package:bloom/features/tools/safety_circle/presentation/controllers/hospital_finder_controller.dart';
 import 'package:bloom/features/tools/safety_circle/presentation/controllers/safety_circle_controller.dart';
 import 'package:bloom/features/tools/safety_circle/presentation/provider/safety_circle_provider.dart';
+import 'package:bloom/features/tools/safety_circle/presentation/utils/care_circle_l10n.dart';
 import 'package:bloom/features/tools/safety_circle/presentation/widgets/hospital_result_card.dart';
 import 'package:bloom/features/tools/safety_circle/presentation/widgets/hospital_search_result.dart';
 import 'package:bloom/features/tools/safety_circle/presentation/widgets/safety_circle_ui.dart';
@@ -38,9 +38,9 @@ class _HospitalFinderScreenState extends ConsumerState<HospitalFinderScreen> {
 
   void _searchPlace() {
     FocusScope.of(context).unfocus();
-    ref.read(hospitalFinderControllerProvider.notifier).searchPlace(
-          _placeController.text,
-        );
+    ref
+        .read(hospitalFinderControllerProvider.notifier)
+        .searchPlace(_placeController.text);
   }
 
   void _searchNearMe() {
@@ -55,41 +55,27 @@ class _HospitalFinderScreenState extends ConsumerState<HospitalFinderScreen> {
     final Uri uri;
 
     if (result != null) {
-      uri = Uri.https(
-        'www.google.com',
-        '/maps/search/',
-        {
-          'api': '1',
-          'query': '${result.latitude},${result.longitude}',
-          'query_place_id': '',
-        },
-      );
+      uri = Uri.https('www.google.com', '/maps/search/', {
+        'api': '1',
+        'query': '${result.latitude},${result.longitude}',
+        'query_place_id': '',
+      });
     } else {
       final query = area == null || area.trim().isEmpty
           ? 'hospitals near me'
           : 'hospitals near $area';
 
-      uri = Uri.https(
-        'www.google.com',
-        '/maps/search/',
-        {
-          'api': '1',
-          'query': query,
-        },
-      );
+      uri = Uri.https('www.google.com', '/maps/search/', {
+        'api': '1',
+        'query': query,
+      });
     }
 
     try {
-      final opened = await launchUrl(
-        uri,
-        mode: LaunchMode.externalApplication,
-      );
+      final opened = await launchUrl(uri, mode: LaunchMode.externalApplication);
 
       if (!opened && mounted) {
-        showScSnack(
-          context,
-          'Google Maps could not be opened. Please try again.',
-        );
+        showScSnack(context, context.careL10n.careCircleMapsError);
       }
     } catch (error, stackTrace) {
       if (kDebugMode) {
@@ -97,10 +83,7 @@ class _HospitalFinderScreenState extends ConsumerState<HospitalFinderScreen> {
       }
 
       if (mounted) {
-        showScSnack(
-          context,
-          'Google Maps could not be opened. Please try again.',
-        );
+        showScSnack(context, context.careL10n.careCircleMapsError);
       }
     }
   }
@@ -110,7 +93,7 @@ class _HospitalFinderScreenState extends ConsumerState<HospitalFinderScreen> {
       await Geolocator.openLocationSettings();
     } catch (_) {
       if (mounted) {
-        showScSnack(context, 'Please enable location in your phone settings.');
+        showScSnack(context, context.careL10n.careCircleLocationSettingsError);
       }
     }
   }
@@ -120,7 +103,7 @@ class _HospitalFinderScreenState extends ConsumerState<HospitalFinderScreen> {
       await Geolocator.openAppSettings();
     } catch (_) {
       if (mounted) {
-        showScSnack(context, 'Please enable Bloom’s location permission.');
+        showScSnack(context, context.careL10n.careCircleBloomSettingsError);
       }
     }
   }
@@ -129,22 +112,24 @@ class _HospitalFinderScreenState extends ConsumerState<HospitalFinderScreen> {
     HospitalSearchResult result,
     SafetyCircleContact? existing,
   ) async {
+    final l10n = context.careL10n;
+
     if (existing != null) {
       final replace = await showDialog<bool>(
         context: context,
         builder: (dialogContext) => AlertDialog(
-          title: const Text('Replace your saved hospital?'),
+          title: Text(l10n.careCircleReplaceHospitalTitle),
           content: Text(
-            '“${existing.name}” will be replaced with “${result.name}”.',
+            l10n.careCircleReplaceHospitalMessage(existing.name, result.name),
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.of(dialogContext).pop(false),
-              child: const Text('Cancel'),
+              child: Text(l10n.careCircleCancel),
             ),
             TextButton(
               onPressed: () => Navigator.of(dialogContext).pop(true),
-              child: const Text('Replace'),
+              child: Text(l10n.careCircleReplace),
             ),
           ],
         ),
@@ -183,12 +168,11 @@ class _HospitalFinderScreenState extends ConsumerState<HospitalFinderScreen> {
       if (!mounted) return;
 
       navigator.pop();
+
       messenger
         ..hideCurrentSnackBar()
         ..showSnackBar(
-          SnackBar(
-            content: Text('${result.name} saved. It’s on your phone now.'),
-          ),
+          SnackBar(content: Text(l10n.careCircleHospitalSaved(result.name))),
         );
     } catch (error, stackTrace) {
       if (kDebugMode) {
@@ -196,10 +180,7 @@ class _HospitalFinderScreenState extends ConsumerState<HospitalFinderScreen> {
       }
 
       if (mounted) {
-        showScSnack(
-          context,
-          'Couldn’t save that hospital. Please try again.',
-        );
+        showScSnack(context, l10n.careCircleHospitalSaveError);
       }
     }
   }
@@ -208,6 +189,7 @@ class _HospitalFinderScreenState extends ConsumerState<HospitalFinderScreen> {
   Widget build(BuildContext context) {
     ref.watch(safetyCircleControllerProvider);
 
+    final l10n = context.careL10n;
     final state = ref.watch(hospitalFinderControllerProvider);
 
     final existing = ref
@@ -222,22 +204,18 @@ class _HospitalFinderScreenState extends ConsumerState<HospitalFinderScreen> {
 
     return Scaffold(
       backgroundColor: context.colors.background,
-      appBar: const CustomAppBar(
-        title: 'Find a hospital',
+      appBar: CustomAppBar(
+        title: l10n.careCircleFindHospitalTitle,
         showBack: true,
         showSkip: false,
       ),
       body: Padding(
         padding: scScreenInsets,
         child: ListView(
-          padding: const EdgeInsets.symmetric(
-            vertical: AppSpacing.standard,
-          ),
+          padding: const EdgeInsets.symmetric(vertical: AppSpacing.standard),
           children: [
             Text(
-              'Find hospitals and maternity clinics near you or in another '
-              'town. Search results need an internet connection. Your saved '
-              'hospital remains available offline.',
+              l10n.careCircleFinderIntro,
               style: context.text.bodyMedium?.copyWith(
                 color: context.colors.textSecondary,
               ),
@@ -249,7 +227,7 @@ class _HospitalFinderScreenState extends ConsumerState<HospitalFinderScreen> {
               child: FilledButton.icon(
                 onPressed: isLoading ? null : _searchNearMe,
                 icon: const PhosphorIcon(PhosphorIconsRegular.crosshair),
-                label: const Text('Use my location'),
+                label: Text(l10n.careCircleUseLocation),
               ),
             ),
             const SizedBox(height: AppSpacing.standard),
@@ -257,9 +235,7 @@ class _HospitalFinderScreenState extends ConsumerState<HospitalFinderScreen> {
               children: [
                 Expanded(
                   child: Divider(
-                    color: context.colors.textSecondary.withValues(
-                      alpha: 0.2,
-                    ),
+                    color: context.colors.textSecondary.withValues(alpha: 0.2),
                   ),
                 ),
                 Padding(
@@ -267,7 +243,7 @@ class _HospitalFinderScreenState extends ConsumerState<HospitalFinderScreen> {
                     horizontal: AppSpacing.standard,
                   ),
                   child: Text(
-                    'or search by town or LGA',
+                    l10n.careCircleOrSearchTown,
                     style: context.text.labelMedium?.copyWith(
                       color: context.colors.textSecondary,
                     ),
@@ -275,9 +251,7 @@ class _HospitalFinderScreenState extends ConsumerState<HospitalFinderScreen> {
                 ),
                 Expanded(
                   child: Divider(
-                    color: context.colors.textSecondary.withValues(
-                      alpha: 0.2,
-                    ),
+                    color: context.colors.textSecondary.withValues(alpha: 0.2),
                   ),
                 ),
               ],
@@ -291,8 +265,8 @@ class _HospitalFinderScreenState extends ConsumerState<HospitalFinderScreen> {
                     textCapitalization: TextCapitalization.words,
                     textInputAction: TextInputAction.search,
                     onSubmitted: (_) => _searchPlace(),
-                    decoration: const InputDecoration(
-                      hintText: 'e.g. Bauchi or Ningi',
+                    decoration: InputDecoration(
+                      hintText: l10n.careCirclePlaceHint,
                     ),
                   ),
                 ),
@@ -342,62 +316,60 @@ class _Results extends StatelessWidget {
 
   final HospitalSearchState state;
   final SafetyCircleContact? existing;
-  final Future<void> Function(
-    HospitalSearchResult,
-    SafetyCircleContact?,
-  ) onSave;
-  final Future<void> Function({
-    HospitalSearchResult? result,
-    String? area,
-  }) onOpenMaps;
+
+  final Future<void> Function(HospitalSearchResult, SafetyCircleContact?)
+  onSave;
+
+  final Future<void> Function({HospitalSearchResult? result, String? area})
+  onOpenMaps;
+
   final VoidCallback onOpenLocationSettings;
   final VoidCallback onOpenAppSettings;
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.careL10n;
+
     final secondary = context.text.bodyMedium?.copyWith(
       color: context.colors.textSecondary,
     );
 
     return switch (state) {
       HospitalSearchIdle() => Text(
-          'Choose how you’d like to search. You can save one hospital or '
-          'maternity clinic to your Safety Circle.',
-          style: secondary,
-        ),
+        l10n.careCircleChooseSearch,
+        style: secondary,
+      ),
       HospitalSearchLoading() => const Padding(
-          padding: EdgeInsets.symmetric(vertical: 32),
-          child: Center(child: CircularProgressIndicator()),
-        ),
+        padding: EdgeInsets.symmetric(vertical: 32),
+        child: Center(child: CircularProgressIndicator()),
+      ),
       HospitalSearchFailed(:final failure) => Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            _Message(
-              icon: PhosphorIconsRegular.info,
-              text: _failureMessage(failure),
-            ),
-            const SizedBox(height: AppSpacing.tight),
-            if (failure == HospitalSearchFailure.locationServiceOff)
-              OutlinedButton.icon(
-                onPressed: onOpenLocationSettings,
-                icon: const Icon(Icons.location_on_outlined),
-                label: const Text('Open location settings'),
-              ),
-            if (failure == HospitalSearchFailure.locationDeniedForever)
-              OutlinedButton.icon(
-                onPressed: onOpenAppSettings,
-                icon: const Icon(Icons.settings_outlined),
-                label: const Text('Open Bloom settings'),
-              ),
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          _Message(
+            icon: PhosphorIconsRegular.info,
+            text: _failureMessage(context, failure),
+          ),
+          const SizedBox(height: AppSpacing.tight),
+          if (failure == HospitalSearchFailure.locationServiceOff)
             OutlinedButton.icon(
-              onPressed: () => onOpenMaps(
-                area: _areaFromFailure(failure),
-              ),
-              icon: const Icon(Icons.map_outlined),
-              label: const Text('Search hospitals in Google Maps'),
+              onPressed: onOpenLocationSettings,
+              icon: const Icon(Icons.location_on_outlined),
+              label: Text(l10n.careCircleOpenLocationSettings),
             ),
-          ],
-        ),
+          if (failure == HospitalSearchFailure.locationDeniedForever)
+            OutlinedButton.icon(
+              onPressed: onOpenAppSettings,
+              icon: const Icon(Icons.settings_outlined),
+              label: Text(l10n.careCircleOpenBloomSettings),
+            ),
+          OutlinedButton.icon(
+            onPressed: () => onOpenMaps(area: _areaFromFailure(failure)),
+            icon: const Icon(Icons.map_outlined),
+            label: Text(l10n.careCircleSearchGoogleMaps),
+          ),
+        ],
+      ),
       HospitalSearchLoaded(
         :final results,
         :final areaLabel,
@@ -409,17 +381,14 @@ class _Results extends StatelessWidget {
                 children: [
                   _Message(
                     icon: PhosphorIconsRegular.magnifyingGlass,
-                    text: 'We couldn’t find any hospitals $areaLabel in '
-                        'OpenStreetMap. Try a nearby town or use Google Maps '
-                        'to search more broadly.',
+                    text: l10n.careCircleNoHospitals(areaLabel),
                   ),
                   const SizedBox(height: AppSpacing.tight),
                   OutlinedButton.icon(
-                    onPressed: () => onOpenMaps(
-                      area: areaLabel.replaceFirst('near ', ''),
-                    ),
+                    onPressed: () =>
+                        onOpenMaps(area: areaLabel.replaceFirst('near ', '')),
                     icon: const Icon(Icons.map_outlined),
-                    label: const Text('Search in Google Maps'),
+                    label: Text(l10n.careCircleSearchInGoogleMaps),
                   ),
                 ],
               )
@@ -427,15 +396,11 @@ class _Results extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    '${results.length} ${results.length == 1 ? 'place' : 'places'} $areaLabel',
+                    l10n.careCirclePlaceCount(results.length, areaLabel),
                     style: context.text.titleMedium,
                   ),
                   const SizedBox(height: AppSpacing.tight),
-                  Text(
-                    'Details come from public map data and may be out of '
-                    'date. Please call to confirm before you travel.',
-                    style: secondary,
-                  ),
+                  Text(l10n.careCircleMapDataNotice, style: secondary),
                   const SizedBox(height: AppSpacing.standard),
                   for (final result in results) ...[
                     HospitalResultCard(
@@ -447,11 +412,10 @@ class _Results extends StatelessWidget {
                     const SizedBox(height: AppSpacing.standard),
                   ],
                   OutlinedButton.icon(
-                    onPressed: () => onOpenMaps(
-                      area: areaLabel.replaceFirst('near ', ''),
-                    ),
+                    onPressed: () =>
+                        onOpenMaps(area: areaLabel.replaceFirst('near ', '')),
                     icon: const Icon(Icons.map_outlined),
-                    label: const Text('Explore more in Google Maps'),
+                    label: Text(l10n.careCircleExploreGoogleMaps),
                   ),
                 ],
               ),
@@ -459,50 +423,33 @@ class _Results extends StatelessWidget {
   }
 
   static String _areaFromFailure(HospitalSearchFailure failure) {
-    return switch (failure) {
-      HospitalSearchFailure.locationDenied ||
-      HospitalSearchFailure.locationDeniedForever ||
-      HospitalSearchFailure.locationServiceOff ||
-      HospitalSearchFailure.locationUnavailable => 'near me',
-      _ => 'near me',
-    };
+    return 'near me';
   }
 
-  static String _failureMessage(HospitalSearchFailure failure) {
+  static String _failureMessage(
+    BuildContext context,
+    HospitalSearchFailure failure,
+  ) {
+    final l10n = context.careL10n;
+
     return switch (failure) {
-      HospitalSearchFailure.offline =>
-        'We couldn’t connect to the hospital search service. Check your '
-            'internet connection and try again. You can also search in Google Maps.',
-      HospitalSearchFailure.timedOut =>
-        'The hospital search is taking too long. Please try again or use '
-            'Google Maps instead.',
-      HospitalSearchFailure.placeNotFound =>
-        'We couldn’t find that place. Check the spelling or try a nearby '
-            'town or LGA.',
-      HospitalSearchFailure.locationDenied =>
-        'Bloom doesn’t have location permission. You can still search by '
-            'town or LGA above.',
+      HospitalSearchFailure.offline => l10n.careCircleSearchOffline,
+      HospitalSearchFailure.timedOut => l10n.careCircleSearchTimedOut,
+      HospitalSearchFailure.placeNotFound => l10n.careCirclePlaceNotFound,
+      HospitalSearchFailure.locationDenied => l10n.careCircleLocationDenied,
       HospitalSearchFailure.locationDeniedForever =>
-        'Location permission is disabled for Bloom. You can enable it in '
-            'your phone settings or search by town or LGA.',
+        l10n.careCircleLocationDeniedForever,
       HospitalSearchFailure.locationServiceOff =>
-        'Your phone’s location service is switched off. Turn it on or '
-            'search by town or LGA.',
+        l10n.careCircleLocationServiceOff,
       HospitalSearchFailure.locationUnavailable =>
-        'We couldn’t determine your location. Try again or search by '
-            'town or LGA.',
-      HospitalSearchFailure.serviceError =>
-        'The hospital search service is temporarily unavailable. Please '
-            'try again or continue in Google Maps.',
+        l10n.careCircleLocationUnavailable,
+      HospitalSearchFailure.serviceError => l10n.careCircleSearchServiceError,
     };
   }
 }
 
 class _Message extends StatelessWidget {
-  const _Message({
-    required this.icon,
-    required this.text,
-  });
+  const _Message({required this.icon, required this.text});
 
   final IconData icon;
   final String text;
@@ -521,18 +468,9 @@ class _Message extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          PhosphorIcon(
-            icon,
-            color: context.colors.icon,
-            size: 22,
-          ),
+          PhosphorIcon(icon, color: context.colors.icon, size: 22),
           const SizedBox(width: AppSpacing.standard),
-          Expanded(
-            child: Text(
-              text,
-              style: context.text.bodyMedium,
-            ),
-          ),
+          Expanded(child: Text(text, style: context.text.bodyMedium)),
         ],
       ),
     );

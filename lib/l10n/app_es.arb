@@ -916,5 +916,321 @@
   },
   "movementSingularSession": "sesión",
   "movementPluralSessions": "sesiones",
-  "movementStartNewSession": "Iniciar una nueva sesión"
+  "movementStartNewSession": "Iniciar una nueva sesión",
+  "careCircleTitle": "Círculo de apoyo",
+  "careCircleLoadErrorTitle": "No se pudo cargar tu círculo de apoyo",
+  "careCircleTryAgain": "Inténtalo de nuevo",
+  "careCircleYourCircle": "Tu círculo",
+  "careCircleHiddenContacts": "Contactos ocultos ({count})",
+  "@careCircleHiddenContacts": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "careCircleHiddenSubtitle": "Se conservan en tu teléfono, pero no aparecen en tu círculo.",
+  "careCircleHiddenNotice": "{name} está oculto. Puedes encontrarlo en Contactos ocultos.",
+  "@careCircleHiddenNotice": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "careCircleUpdateError": "No se pudo actualizar el contacto. Inténtalo de nuevo.",
+  "careCircleRemoveError": "No se pudo eliminar el contacto. Inténtalo de nuevo.",
+  "careCircleRemoveTitle": "¿Eliminar a {name}?",
+  "@careCircleRemoveTitle": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "careCircleRemoveMessage": "Se eliminará de tu círculo de apoyo en este teléfono. Puedes volver a añadirlo cuando quieras.",
+  "careCircleCancel": "Cancelar",
+  "careCircleRemove": "Eliminar",
+  "careCircleNeedHelp": "¿Necesitas ayuda?",
+  "careCircleFindNearbyHospital": "Encuentra un hospital o una maternidad cercana.",
+  "careCircleReachSavedHospital": "Contacta con el hospital que guardaste en tu círculo de apoyo.",
+  "careCircleCall": "Llamar a {name}",
+  "@careCircleCall": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "careCircleView": "Ver {name}",
+  "@careCircleView": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "careCircleFindHospital": "Buscar un hospital",
+  "careCircleIntroTitle": "Tu apoyo, siempre cerca",
+  "careCircleIntroBody": "Añade las personas y los lugares con los que podrías necesitar contactar durante el embarazo. Tus datos permanecen en este teléfono.",
+  "careCircleSafetyTitle": "Un pequeño recordatorio de seguridad",
+  "careCircleSafetyBody1": "Tu círculo de apoyo te ayuda a tener a mano tus contactos importantes.",
+  "careCircleSafetyBody2": "No es un servicio de emergencias ni sustituye la atención médica.",
+  "careCircleSafetyBody3": "Si crees que estás ante una emergencia, contacta con los servicios de emergencia locales o acude al centro sanitario adecuado más cercano.",
+  "careCircleSafetyBody4": "Informa a tu profesional sanitario de cualquier preocupación durante el embarazo.",
+  "careCirclePartner": "Pareja",
+  "careCircleDoctor": "Médico",
+  "careCircleHospital": "Hospital / Maternidad",
+  "careCircleFriend": "Amigo/a",
+  "careCircleTrustedPerson": "Persona de confianza",
+  "careCircleName": "Nombre",
+  "careCirclePartnerName": "Nombre de tu pareja",
+  "careCircleDoctorName": "Nombre del médico o centro",
+  "careCircleHospitalName": "Nombre del hospital o centro",
+  "careCircleAddPartner": "Añadir pareja",
+  "careCircleAddDoctor": "Añadir médico",
+  "careCircleAddFriend": "Añadir amigo/a",
+  "careCircleAddTrustedPerson": "Añadir persona de confianza",
+  "careCirclePartnerHelp": "Alguien que puede ofrecerte apoyo emocional y práctico durante el embarazo.",
+  "careCircleDoctorHelp": "Un profesional sanitario con quien puedes contactar sobre tu embarazo y atención.",
+  "careCircleHospitalHelp": "Un hospital o maternidad al que podrías acudir para recibir atención o dar a luz.",
+  "careCircleFriendHelp": "Un amigo con quien te sientes cómoda hablando cuando necesitas apoyo.",
+  "careCircleTrustedHelp": "Una persona de confianza a quien puedes contactar cuando necesitas ayuda.",
+  "careCircleEdit": "Editar",
+  "careCircleHide": "Ocultar contacto",
+  "careCircleUnhide": "Mostrar contacto",
+  "careCircleMoreOptions": "Más opciones",
+  "careCircleNoPhone": "No se ha añadido ningún teléfono",
+  "careCircleReported24Hours": "Indicado como abierto las 24 horas",
+  "careCircleAddDetailsMyself": "Añadir los datos manualmente",
+  "careCircleEditDetails": "Editar datos",
+  "careCirclePhone": "Teléfono",
+  "careCircleAddress": "Dirección",
+  "careCircleTownLga": "Ciudad / área local",
+  "careCircleHours": "Horario",
+  "careCircleReported24HourServices": "Indicado como servicio disponible las 24 horas",
+  "careCircleHospitalCallNotice": "La información del hospital puede cambiar. Llama para confirmarla antes de desplazarte.",
+  "careCircleCallContact": "Llamar a {name}",
+  "@careCircleCallContact": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "careCircleCallError": "No se pudo abrir la aplicación de teléfono. El número es {phone}.",
+  "@careCircleCallError": {
+    "placeholders": {
+      "phone": {}
+    }
+  },
+  "careCircleEditSlot": "Editar {slot}",
+  "@careCircleEditSlot": {
+    "placeholders": {
+      "slot": {}
+    }
+  },
+  "careCircleAddSlot": "Añadir {slot}",
+  "@careCircleAddSlot": {
+    "placeholders": {
+      "slot": {}
+    }
+  },
+  "careCirclePleaseAddName": "Añade un nombre.",
+  "careCirclePhoneNumber": "Número de teléfono",
+  "careCirclePhoneOptional": "Número de teléfono (opcional)",
+  "careCirclePhoneRequiredError": "Añade un número de teléfono para poder llamar.",
+  "careCirclePhoneCharactersError": "Usa solo números, espacios, +, paréntesis o guiones.",
+  "careCirclePhoneInvalidError": "Ese número no parece válido.",
+  "careCircleAddressOptional": "Dirección (opcional)",
+  "careCircleClinicAddressOptional": "Dirección del centro (opcional)",
+  "careCircleTownOptional": "Ciudad (opcional)",
+  "careCircleLgaOptional": "Área local (opcional)",
+  "careCircleOpen24Title": "Abierto las 24 horas",
+  "careCircleOpen24Subtitle": "Horario indicado. Confírmalo directamente con el hospital.",
+  "careCircleSave": "Guardar contacto",
+  "careCircleSaveChanges": "Guardar cambios",
+  "careCircleSavingError": "No se pudieron guardar los datos. Inténtalo de nuevo.",
+  "careCircleCallShort": "Llamar",
+  "careCircleFindHospitalTitle": "Buscar un hospital",
+  "careCircleFinderIntro": "Busca hospitales y maternidades cerca de ti o en otra ciudad. Los resultados requieren conexión a internet. Tu hospital guardado seguirá disponible sin conexión.",
+  "careCircleUseLocation": "Usar mi ubicación",
+  "careCircleOrSearchTown": "o buscar por ciudad o área local",
+  "careCirclePlaceHint": "p. ej., Bauchi o Ningi",
+  "careCircleChooseSearch": "Elige cómo quieres buscar. Puedes guardar un hospital o una maternidad en tu círculo de apoyo.",
+  "careCircleOpenLocationSettings": "Abrir ajustes de ubicación",
+  "careCircleOpenBloomSettings": "Abrir ajustes de Bloom",
+  "careCircleSearchGoogleMaps": "Buscar hospitales en Google Maps",
+  "careCircleSearchInGoogleMaps": "Buscar en Google Maps",
+  "careCircleExploreGoogleMaps": "Explorar más en Google Maps",
+  "careCircleMapsError": "No se pudo abrir Google Maps. Inténtalo de nuevo.",
+  "careCircleLocationSettingsError": "Activa la ubicación en los ajustes de tu teléfono.",
+  "careCircleBloomSettingsError": "Permite que Bloom acceda a tu ubicación.",
+  "careCircleNoHospitals": "No encontramos hospitales {area} en OpenStreetMap. Prueba con una ciudad cercana o amplía la búsqueda en Google Maps.",
+  "@careCircleNoHospitals": {
+    "placeholders": {
+      "area": {}
+    }
+  },
+  "careCirclePlaceCount": "{count, plural, =1{1 lugar} other{{count} lugares}} {area}",
+  "@careCirclePlaceCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "area": {}
+    }
+  },
+  "careCircleMapDataNotice": "Los datos proceden de mapas públicos y podrían estar desactualizados. Llama para confirmar antes de desplazarte.",
+  "careCircleHospitalSaveError": "No se pudo guardar el hospital. Inténtalo de nuevo.",
+  "careCircleReplaceHospitalTitle": "¿Reemplazar el hospital guardado?",
+  "careCircleReplaceHospitalMessage": "«{oldName}» será reemplazado por «{newName}».",
+  "@careCircleReplaceHospitalMessage": {
+    "placeholders": {
+      "oldName": {},
+      "newName": {}
+    }
+  },
+  "careCircleReplace": "Reemplazar",
+  "careCircleHospitalSaved": "{name} se ha guardado en tu teléfono.",
+  "@careCircleHospitalSaved": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "careCircleAddressNotListed": "Dirección no disponible",
+  "careCirclePhoneNotListed": "Teléfono no disponible",
+  "careCircleSourceLastChecked": "Fuente: {source} · Última comprobación: {date}",
+  "@careCircleSourceLastChecked": {
+    "placeholders": {
+      "source": {},
+      "date": {}
+    }
+  },
+  "careCircleSourceDateMissing": "Fuente: {source}",
+  "@careCircleSourceDateMissing": {
+    "placeholders": {
+      "source": {}
+    }
+  },
+  "careCircleSaveAsHospital": "Guardar como mi hospital",
+  "careCircleViewGoogleMaps": "Ver ubicación en Google Maps",
+  "careCircleSearchOffline": "No se pudo conectar con el servicio de búsqueda de hospitales. Comprueba tu conexión a internet e inténtalo de nuevo. También puedes buscar en Google Maps.",
+  "careCircleSearchTimedOut": "La búsqueda está tardando demasiado. Inténtalo de nuevo o usa Google Maps.",
+  "careCirclePlaceNotFound": "No encontramos ese lugar. Comprueba la escritura o prueba con una ciudad o área local cercana.",
+  "careCircleLocationDenied": "Bloom no tiene permiso para acceder a tu ubicación. Aún puedes buscar por ciudad o área local.",
+  "careCircleLocationDeniedForever": "El permiso de ubicación está desactivado para Bloom. Puedes activarlo en los ajustes del teléfono o buscar por ciudad.",
+  "careCircleLocationServiceOff": "El servicio de ubicación del teléfono está desactivado. Actívalo o busca por ciudad o área local.",
+  "careCircleLocationUnavailable": "No pudimos determinar tu ubicación. Inténtalo de nuevo o busca por ciudad o área local.",
+  "careCircleSearchServiceError": "El servicio de búsqueda de hospitales no está disponible temporalmente. Inténtalo de nuevo o continúa en Google Maps.",
+  "phrTitle": "Mis registros médicos",
+  "phrTipBanner": "Mantén organizados tus documentos del embarazo y listos para cada cita.",
+  "phrGroupPrescriptions": "Recetas",
+  "phrGroupPrescriptionsSubtitle": "Notas médicas y planes de medicación",
+  "phrGroupScans": "Ecografías",
+  "phrGroupScansSubtitle": "Imágenes e informes de ecografías",
+  "phrGroupTestResults": "Resultados de pruebas",
+  "phrGroupTestResultsSubtitle": "Análisis de sangre y resultados de laboratorio",
+  "phrGroupOther": "Otros registros",
+  "phrGroupOtherSubtitle": "Cartas de derivación y documentos adicionales",
+  "phrUploadPhotoOrPdf": "Subir una foto o un PDF",
+  "phrViewAll": "Ver todo",
+  "phrAddRecord": "Añadir registro",
+  "phrUploadTitle": "Subir registro médico",
+  "phrCamera": "Cámara",
+  "phrImages": "Imágenes",
+  "phrPdf": "PDF",
+  "phrSupportedFormats": "Formatos compatibles: JPG, PNG y PDF",
+  "phrOnlySupportedFormats": "Solo se admiten archivos JPG, PNG y PDF.",
+  "phrUploadSourceError": "No se pudo abrir esa fuente. Comprueba los permisos de la aplicación e inténtalo de nuevo.",
+  "phrNoRecordsInGroup": "Todavía no hay registros de {group}",
+  "@phrNoRecordsInGroup": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "phrCategoryPrescription": "Receta",
+  "phrCategoryUltrasound": "Ecografía",
+  "phrCategoryLabResult": "Resultado de laboratorio",
+  "phrCategoryAntenatal": "Registro prenatal",
+  "phrCategoryMedicalReport": "Informe médico",
+  "phrCategoryVaccination": "Vacunación",
+  "phrCategoryOther": "Otro",
+  "phrDefaultUltrasoundTitle": "Ecografía",
+  "phrDefaultLabTitle": "Informe de análisis",
+  "phrDefaultAntenatalTitle": "Registro prenatal",
+  "phrDefaultPrescriptionTitle": "Receta",
+  "phrDefaultMedicalReportTitle": "Informe médico",
+  "phrDefaultVaccinationTitle": "Registro de vacunación",
+  "phrDefaultOtherTitle": "Registro médico",
+  "phrRecordsTitle": "{group}",
+  "@phrRecordsTitle": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "phrEmptyGroupTitle": "Todavía no hay registros de {group}",
+  "@phrEmptyGroupTitle": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "phrEmptyGroupMessage": "Tus registros guardados en esta categoría aparecerán aquí.",
+  "phrRecordDetailsTitle": "Detalles del registro",
+  "phrRecordNotFound": "No se encontró el registro",
+  "phrRecordDeletedMessage": "Es posible que se haya eliminado.",
+  "phrDetails": "Detalles",
+  "phrNoExtraDetails": "No hay detalles adicionales",
+  "phrFilesCount": "Archivos ({count})",
+  "@phrFilesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "phrDate": "Fecha",
+  "phrPageCountOne": "1 página",
+  "phrPageCountOther": "{count} páginas",
+  "@phrPageCountOther": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "phrMoreOptions": "Más opciones",
+  "phrEdit": "Editar",
+  "phrDelete": "Eliminar",
+  "phrDeleteRecordTitle": "¿Eliminar registro?",
+  "phrDeleteRecordMessage": "Esto eliminará “{title}” y sus archivos de este teléfono. Esta acción no se puede deshacer.",
+  "@phrDeleteRecordMessage": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "phrCancel": "Cancelar",
+  "phrDeleteError": "No se pudo eliminar este registro. Inténtalo de nuevo.",
+  "phrOpenFileError": "No se encontró ninguna aplicación para abrir este archivo.",
+  "phrEditRecordTitle": "Editar registro",
+  "phrNewRecordTitle": "Nuevo registro",
+  "phrFilesLabel": "Archivos ({count})",
+  "@phrFilesLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "phrTitleLabel": "Título",
+  "phrTitleHint": "Ej.: Informe de análisis",
+  "phrTitleRequired": "Añade un título a este registro",
+  "phrTypeLabel": "Tipo",
+  "phrDateLabel": "Fecha",
+  "phrDetailsOptional": "Detalles (opcional)",
+  "phrDetailsHint": "Añade notas sobre este registro",
+  "phrAddAtLeastOneFile": "Añade al menos una foto o un PDF.",
+  "phrSaveError": "No se pudo guardar este registro. Inténtalo de nuevo.",
+  "phrSaveChanges": "Guardar cambios",
+  "phrSaveRecord": "Guardar registro",
+  "phrRemoveFile": "Eliminar archivo",
+  "phrAddAnotherFile": "Añadir otro archivo"
 }

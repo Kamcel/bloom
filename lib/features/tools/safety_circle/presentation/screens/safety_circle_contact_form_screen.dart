@@ -1,23 +1,17 @@
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
 import 'package:bloom/core/widgets/custom_app_bar.dart';
-
 import 'package:bloom/features/tools/safety_circle/data/models/safety_circle_contact.dart';
 import 'package:bloom/features/tools/safety_circle/data/models/safety_circle_slot.dart';
 import 'package:bloom/features/tools/safety_circle/presentation/controllers/safety_circle_controller.dart';
+import 'package:bloom/features/tools/safety_circle/presentation/utils/care_circle_l10n.dart';
 import 'package:bloom/features/tools/safety_circle/presentation/widgets/safety_circle_slot_style.dart';
 import 'package:bloom/features/tools/safety_circle/presentation/widgets/safety_circle_ui.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
-
 import 'package:uuid/uuid.dart';
 
-/// Add or edit the entry for one [slot].
-///
-/// New: only opened for an empty slot, so `saveContact` inserts a fresh row.
-/// Edit: `updateContact` with the existing id. The DAO keeps the original
-/// slot and createdAt, and rewrites the other fields.
 class SafetyCircleContactFormScreen extends ConsumerStatefulWidget {
   const SafetyCircleContactFormScreen({
     super.key,
@@ -80,7 +74,6 @@ class _SafetyCircleContactFormScreenState
     final now = DateTime.now();
     final existing = widget.existing;
 
-    // Fields a slot doesn't show keep whatever is already stored.
     final address = _slot.hasAddress
         ? nullIfBlank(_address.text)
         : existing?.address;
@@ -127,15 +120,15 @@ class _SafetyCircleContactFormScreenState
 
       if (!mounted) return;
       setState(() => _saving = false);
-      showScSnack(context, 'Couldn’t save. Please try again.');
+      showScSnack(context, context.careL10n.careCircleSavingError);
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    // Keeps the auto-dispose controller alive while save is awaiting.
     ref.watch(safetyCircleControllerProvider);
 
+    final l10n = context.careL10n;
     final accent = _slot.accent(context);
 
     return PopScope(
@@ -143,7 +136,9 @@ class _SafetyCircleContactFormScreenState
       child: Scaffold(
         backgroundColor: context.colors.background,
         appBar: CustomAppBar(
-          title: _isEdit ? 'Edit ${_slot.label}' : 'Add ${_slot.label}',
+          title: _isEdit
+              ? l10n.careCircleEditSlot(_slot.label(context))
+              : l10n.careCircleAddSlot(_slot.label(context)),
           showBack: true,
           showSkip: false,
         ),
@@ -152,10 +147,12 @@ class _SafetyCircleContactFormScreenState
           child: Padding(
             padding: scScreenInsets,
             child: ListView(
-              padding: EdgeInsets.symmetric(vertical: AppSpacing.standard),
+              padding: const EdgeInsets.symmetric(
+                vertical: AppSpacing.standard,
+              ),
               children: [
                 Container(
-                  padding: EdgeInsets.all(AppSpacing.standard),
+                  padding: const EdgeInsets.all(AppSpacing.standard),
                   decoration: BoxDecoration(
                     color: _slot.tint(context),
                     borderRadius: AppRadius.cardAll,
@@ -164,10 +161,10 @@ class _SafetyCircleContactFormScreenState
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       PhosphorIcon(_slot.icon, color: accent, size: 24),
-                      SizedBox(width: AppSpacing.standard),
+                      const SizedBox(width: AppSpacing.standard),
                       Expanded(
                         child: Text(
-                          _slot.whyItHelps,
+                          _slot.whyItHelps(context),
                           style: context.text.bodyMedium?.copyWith(
                             color: context.colors.textSecondary,
                           ),
@@ -176,23 +173,24 @@ class _SafetyCircleContactFormScreenState
                     ],
                   ),
                 ),
-                SizedBox(height: AppSpacing.group),
-                _Label(_slot.nameLabel),
-                SizedBox(height: AppSpacing.tight),
+                const SizedBox(height: AppSpacing.group),
+                _Label(_slot.nameLabel(context)),
+                const SizedBox(height: AppSpacing.tight),
                 TextFormField(
                   controller: _name,
                   textCapitalization: TextCapitalization.words,
                   textInputAction: TextInputAction.next,
-                  validator: (value) =>
-                      nullIfBlank(value) == null ? 'Please add a name' : null,
+                  validator: (value) => nullIfBlank(value) == null
+                      ? l10n.careCirclePleaseAddName
+                      : null,
                 ),
-                SizedBox(height: AppSpacing.group),
+                const SizedBox(height: AppSpacing.group),
                 _Label(
                   _slot.requiresPhone
-                      ? 'Phone number'
-                      : 'Phone number (optional)',
+                      ? l10n.careCirclePhoneNumber
+                      : l10n.careCirclePhoneOptional,
                 ),
-                SizedBox(height: AppSpacing.tight),
+                const SizedBox(height: AppSpacing.tight),
                 TextFormField(
                   controller: _phone,
                   keyboardType: TextInputType.phone,
@@ -200,17 +198,20 @@ class _SafetyCircleContactFormScreenState
                   decoration: const InputDecoration(
                     hintText: '+234 800 000 0000',
                   ),
-                  validator: (value) =>
-                      validateScPhone(value, required: _slot.requiresPhone),
+                  validator: (value) => validateScPhone(
+                    context,
+                    value,
+                    required: _slot.requiresPhone,
+                  ),
                 ),
                 if (_slot.hasAddress) ...[
-                  SizedBox(height: AppSpacing.group),
+                  const SizedBox(height: AppSpacing.group),
                   _Label(
                     _slot.isHospital
-                        ? 'Address (optional)'
-                        : 'Clinic or address (optional)',
+                        ? l10n.careCircleAddressOptional
+                        : l10n.careCircleClinicAddressOptional,
                   ),
-                  SizedBox(height: AppSpacing.tight),
+                  const SizedBox(height: AppSpacing.tight),
                   TextFormField(
                     controller: _address,
                     textCapitalization: TextCapitalization.sentences,
@@ -220,33 +221,30 @@ class _SafetyCircleContactFormScreenState
                   ),
                 ],
                 if (_slot.isHospital) ...[
-                  SizedBox(height: AppSpacing.group),
-                  const _Label('Town (optional)'),
-                  SizedBox(height: AppSpacing.tight),
+                  const SizedBox(height: AppSpacing.group),
+                  _Label(l10n.careCircleTownOptional),
+                  const SizedBox(height: AppSpacing.tight),
                   TextFormField(
                     controller: _town,
                     textCapitalization: TextCapitalization.words,
                     textInputAction: TextInputAction.next,
                   ),
-                  SizedBox(height: AppSpacing.group),
-                  const _Label('LGA (optional)'),
-                  SizedBox(height: AppSpacing.tight),
+                  const SizedBox(height: AppSpacing.group),
+                  _Label(l10n.careCircleLgaOptional),
+                  const SizedBox(height: AppSpacing.tight),
                   TextFormField(
                     controller: _lga,
                     textCapitalization: TextCapitalization.words,
                     textInputAction: TextInputAction.done,
                   ),
-                  SizedBox(height: AppSpacing.standard),
+                  const SizedBox(height: AppSpacing.standard),
                   SwitchListTile(
                     contentPadding: EdgeInsets.zero,
                     value: _isOpen24Hours,
                     onChanged: (value) =>
                         setState(() => _isOpen24Hours = value),
-                    title: const Text('Provides 24-hour services'),
-                    subtitle: const Text(
-                      'Only turn this on if you know it’s right. Call to '
-                      'confirm before you travel.',
-                    ),
+                    title: Text(l10n.careCircleOpen24Title),
+                    subtitle: Text(l10n.careCircleOpen24Subtitle),
                   ),
                 ],
               ],
@@ -257,7 +255,7 @@ class _SafetyCircleContactFormScreenState
           child: Padding(
             padding:
                 scScreenInsets +
-                EdgeInsets.symmetric(vertical: AppSpacing.standard),
+                const EdgeInsets.symmetric(vertical: AppSpacing.standard),
             child: SizedBox(
               height: kScButtonHeight,
               width: double.infinity,
@@ -268,7 +266,11 @@ class _SafetyCircleContactFormScreenState
                         dimension: 22,
                         child: CircularProgressIndicator(strokeWidth: 2.5),
                       )
-                    : Text(_isEdit ? 'Save changes' : 'Save'),
+                    : Text(
+                        _isEdit
+                            ? l10n.careCircleSaveChanges
+                            : l10n.careCircleSave,
+                      ),
               ),
             ),
           ),

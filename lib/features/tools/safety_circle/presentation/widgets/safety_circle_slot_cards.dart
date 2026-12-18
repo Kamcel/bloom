@@ -1,18 +1,14 @@
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
-
 import 'package:bloom/features/tools/phr/presentation/widgets/phr_dashed_button.dart';
 import 'package:bloom/features/tools/safety_circle/data/models/safety_circle_contact.dart';
 import 'package:bloom/features/tools/safety_circle/data/models/safety_circle_slot.dart';
+import 'package:bloom/features/tools/safety_circle/presentation/utils/care_circle_l10n.dart';
 import 'package:bloom/features/tools/safety_circle/presentation/widgets/safety_circle_slot_style.dart';
 import 'package:bloom/features/tools/safety_circle/presentation/widgets/safety_circle_ui.dart';
 import 'package:flutter/material.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
-/// A saved person or hospital. Tap opens the details sheet.
-///
-/// Hidden contacts show no call button, so they never surface as a quick
-/// action.
 class SafetyCircleContactCard extends StatelessWidget {
   const SafetyCircleContactCard({
     super.key,
@@ -35,6 +31,7 @@ class SafetyCircleContactCard extends StatelessWidget {
     final accent = slot.accent(context);
     final phone = contact.phoneNumber;
     final canCall = phone != null && !contact.isHidden;
+    final l10n = context.careL10n;
 
     return Material(
       color: context.colors.card,
@@ -46,7 +43,7 @@ class SafetyCircleContactCard extends StatelessWidget {
       child: InkWell(
         onTap: onTap,
         child: Padding(
-          padding: EdgeInsets.all(AppSpacing.standard),
+          padding: const EdgeInsets.all(AppSpacing.standard),
           child: Row(
             children: [
               Container(
@@ -60,13 +57,13 @@ class SafetyCircleContactCard extends StatelessWidget {
                   child: PhosphorIcon(slot.icon, color: accent, size: 26),
                 ),
               ),
-              SizedBox(width: AppSpacing.standard),
+              const SizedBox(width: AppSpacing.standard),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      slot.label,
+                      slot.label(context),
                       style: context.text.labelMedium?.copyWith(
                         color: context.colors.textSecondary,
                       ),
@@ -78,7 +75,7 @@ class SafetyCircleContactCard extends StatelessWidget {
                       style: context.text.titleMedium,
                     ),
                     Text(
-                      phone ?? 'No phone number saved',
+                      phone ?? l10n.careCircleNoPhone,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: context.text.bodyMedium?.copyWith(
@@ -86,17 +83,20 @@ class SafetyCircleContactCard extends StatelessWidget {
                       ),
                     ),
                     if (slot.isHospital && contact.isOpen24Hours) ...[
-                      SizedBox(height: AppSpacing.tight),
-                      _Badge(label: 'Reported 24 hours', color: accent),
+                      const SizedBox(height: AppSpacing.tight),
+                      _Badge(
+                        label: l10n.careCircleReported24Hours,
+                        color: accent,
+                      ),
                     ],
                   ],
                 ),
               ),
               if (canCall) ...[
-                SizedBox(width: AppSpacing.tight),
+                const SizedBox(width: AppSpacing.tight),
                 _CallButton(
                   color: accent,
-                  semanticLabel: 'Call ${contact.name}',
+                  semanticLabel: l10n.careCircleCallContact(contact.name),
                   onTap: () => callNumber(context, phone),
                 ),
               ],
@@ -114,9 +114,6 @@ class SafetyCircleContactCard extends StatelessWidget {
   }
 }
 
-/// An empty slot: says why it's worth filling, never pushes.
-///
-/// The hospital slot offers two routes: search, or type the details yourself.
 class SafetyCircleEmptySlotCard extends StatelessWidget {
   const SafetyCircleEmptySlotCard({
     super.key,
@@ -126,20 +123,17 @@ class SafetyCircleEmptySlotCard extends StatelessWidget {
   });
 
   final SafetyCircleSlot slot;
-
-  /// Opens the form for this slot.
   final VoidCallback onAdd;
-
-  /// Opens hospital search. Only used by the hospital slot.
   final VoidCallback? onFindHospital;
 
   @override
   Widget build(BuildContext context) {
     final accent = slot.accent(context);
     final searchFirst = slot.isHospital && onFindHospital != null;
+    final l10n = context.careL10n;
 
     return Container(
-      padding: EdgeInsets.all(AppSpacing.standard),
+      padding: const EdgeInsets.all(AppSpacing.standard),
       decoration: BoxDecoration(
         color: slot.tint(context),
         borderRadius: AppRadius.cardAll,
@@ -161,22 +155,25 @@ class SafetyCircleEmptySlotCard extends StatelessWidget {
                   child: PhosphorIcon(slot.icon, color: accent, size: 26),
                 ),
               ),
-              SizedBox(width: AppSpacing.standard),
+              const SizedBox(width: AppSpacing.standard),
               Expanded(
-                child: Text(slot.label, style: context.text.titleMedium),
+                child: Text(
+                  slot.label(context),
+                  style: context.text.titleMedium,
+                ),
               ),
             ],
           ),
-          SizedBox(height: AppSpacing.tight),
+          const SizedBox(height: AppSpacing.tight),
           Text(
-            slot.whyItHelps,
+            slot.whyItHelps(context),
             style: context.text.bodyMedium?.copyWith(
               color: context.colors.textSecondary,
             ),
           ),
-          SizedBox(height: AppSpacing.standard),
+          const SizedBox(height: AppSpacing.standard),
           PhrDashedButton(
-            label: slot.addLabel,
+            label: slot.addLabel(context),
             color: accent,
             onTap: searchFirst ? onFindHospital! : onAdd,
           ),
@@ -185,7 +182,7 @@ class SafetyCircleEmptySlotCard extends StatelessWidget {
               alignment: Alignment.center,
               child: TextButton(
                 onPressed: onAdd,
-                child: const Text('Or add details myself'),
+                child: Text(l10n.careCircleAddDetailsMyself),
               ),
             ),
         ],
@@ -256,7 +253,6 @@ class _CallButton extends StatelessWidget {
 
 enum _ContactAction { edit, toggleHidden, remove }
 
-/// "..." menu: Edit, Hide / Unhide, Remove.
 class SafetyCircleContactMenu extends StatelessWidget {
   const SafetyCircleContactMenu({
     super.key,
@@ -274,9 +270,10 @@ class SafetyCircleContactMenu extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final errorColor = Theme.of(context).colorScheme.error;
+    final l10n = context.careL10n;
 
     return PopupMenuButton<_ContactAction>(
-      tooltip: 'More options',
+      tooltip: l10n.careCircleMoreOptions,
       color: context.colors.card,
       shape: RoundedRectangleBorder(borderRadius: AppRadius.cardAll),
       icon: PhosphorIcon(
@@ -298,19 +295,19 @@ class SafetyCircleContactMenu extends StatelessWidget {
           context,
           _ContactAction.edit,
           PhosphorIconsRegular.pencilSimple,
-          'Edit',
+          l10n.careCircleEdit,
         ),
         _item(
           context,
           _ContactAction.toggleHidden,
           isHidden ? PhosphorIconsRegular.eye : PhosphorIconsRegular.eyeSlash,
-          isHidden ? 'Unhide' : 'Hide',
+          isHidden ? l10n.careCircleUnhide : l10n.careCircleHide,
         ),
         _item(
           context,
           _ContactAction.remove,
           PhosphorIconsRegular.trash,
-          'Remove',
+          l10n.careCircleRemove,
           color: errorColor,
         ),
       ],
@@ -330,7 +327,7 @@ class SafetyCircleContactMenu extends StatelessWidget {
       child: Row(
         children: [
           PhosphorIcon(icon, color: tint, size: 20),
-          SizedBox(width: AppSpacing.tight),
+          const SizedBox(width: AppSpacing.tight),
           Text(label, style: TextStyle(color: color)),
         ],
       ),

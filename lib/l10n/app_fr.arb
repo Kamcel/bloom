@@ -916,5 +916,321 @@
   },
   "movementSingularSession": "séance",
   "movementPluralSessions": "séances",
-  "movementStartNewSession": "Démarrer une nouvelle séance"
+  "movementStartNewSession": "Démarrer une nouvelle séance",
+  "careCircleTitle": "Cercle de soutien",
+  "careCircleLoadErrorTitle": "Impossible de charger votre cercle de soutien",
+  "careCircleTryAgain": "Veuillez réessayer",
+  "careCircleYourCircle": "Votre cercle",
+  "careCircleHiddenContacts": "Contacts masqués ({count})",
+  "@careCircleHiddenContacts": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "careCircleHiddenSubtitle": "Conservés sur votre téléphone, mais masqués de votre cercle.",
+  "careCircleHiddenNotice": "{name} est masqué. Retrouvez ce contact dans les contacts masqués.",
+  "@careCircleHiddenNotice": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "careCircleUpdateError": "Impossible de modifier ce contact. Veuillez réessayer.",
+  "careCircleRemoveError": "Impossible de supprimer ce contact. Veuillez réessayer.",
+  "careCircleRemoveTitle": "Supprimer {name} ?",
+  "@careCircleRemoveTitle": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "careCircleRemoveMessage": "Ce contact sera supprimé de votre cercle de soutien sur ce téléphone. Vous pourrez l'ajouter à nouveau à tout moment.",
+  "careCircleCancel": "Annuler",
+  "careCircleRemove": "Supprimer",
+  "careCircleNeedHelp": "Besoin d'aide ?",
+  "careCircleFindNearbyHospital": "Trouvez un hôpital ou une maternité à proximité.",
+  "careCircleReachSavedHospital": "Contactez l'hôpital enregistré dans votre cercle de soutien.",
+  "careCircleCall": "Appeler {name}",
+  "@careCircleCall": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "careCircleView": "Voir {name}",
+  "@careCircleView": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "careCircleFindHospital": "Trouver un hôpital",
+  "careCircleIntroTitle": "Votre soutien à portée de main",
+  "careCircleIntroBody": "Ajoutez les personnes et les lieux que vous pourriez vouloir contacter pendant votre grossesse. Vos informations restent sur ce téléphone.",
+  "careCircleSafetyTitle": "Un petit rappel de sécurité",
+  "careCircleSafetyBody1": "Votre cercle de soutien vous aide à garder vos contacts importants à portée de main.",
+  "careCircleSafetyBody2": "Il ne s'agit pas d'un service d'urgence et il ne remplace pas les soins médicaux.",
+  "careCircleSafetyBody3": "Si vous pensez vivre une urgence, contactez les services d'urgence locaux ou rendez-vous dans un établissement de santé adapté.",
+  "careCircleSafetyBody4": "Informez votre professionnel de santé de toute préoccupation pendant votre grossesse.",
+  "careCirclePartner": "Partenaire",
+  "careCircleDoctor": "Médecin",
+  "careCircleHospital": "Hôpital / Maternité",
+  "careCircleFriend": "Ami(e)",
+  "careCircleTrustedPerson": "Personne de confiance",
+  "careCircleName": "Nom",
+  "careCirclePartnerName": "Nom du partenaire",
+  "careCircleDoctorName": "Nom du médecin ou du cabinet",
+  "careCircleHospitalName": "Nom de l'hôpital ou de la maternité",
+  "careCircleAddPartner": "Ajouter un partenaire",
+  "careCircleAddDoctor": "Ajouter un médecin",
+  "careCircleAddFriend": "Ajouter un ami",
+  "careCircleAddTrustedPerson": "Ajouter une personne de confiance",
+  "careCirclePartnerHelp": "Une personne qui peut vous apporter un soutien émotionnel et pratique pendant votre grossesse.",
+  "careCircleDoctorHelp": "Un professionnel de santé que vous pouvez contacter au sujet de votre grossesse et de vos soins.",
+  "careCircleHospitalHelp": "Un hôpital ou une maternité où vous pourriez recevoir des soins ou accoucher.",
+  "careCircleFriendHelp": "Un ami que vous vous sentez à l'aise de contacter lorsque vous avez besoin de soutien.",
+  "careCircleTrustedHelp": "Une personne de confiance que vous pouvez contacter lorsque vous avez besoin d'aide.",
+  "careCircleEdit": "Modifier",
+  "careCircleHide": "Masquer le contact",
+  "careCircleUnhide": "Afficher le contact",
+  "careCircleMoreOptions": "Plus d'options",
+  "careCircleNoPhone": "Aucun numéro de téléphone ajouté",
+  "careCircleReported24Hours": "Indiqué comme ouvert 24 h/24",
+  "careCircleAddDetailsMyself": "Ajouter les informations moi-même",
+  "careCircleEditDetails": "Modifier les informations",
+  "careCirclePhone": "Téléphone",
+  "careCircleAddress": "Adresse",
+  "careCircleTownLga": "Ville / zone administrative",
+  "careCircleHours": "Horaires",
+  "careCircleReported24HourServices": "Services indiqués comme disponibles 24 h/24",
+  "careCircleHospitalCallNotice": "Les informations de l'hôpital peuvent changer. Veuillez appeler pour confirmer avant de vous déplacer.",
+  "careCircleCallContact": "Appeler {name}",
+  "@careCircleCallContact": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "careCircleCallError": "Impossible d'ouvrir l'application téléphone. Le numéro est {phone}.",
+  "@careCircleCallError": {
+    "placeholders": {
+      "phone": {}
+    }
+  },
+  "careCircleEditSlot": "Modifier : {slot}",
+  "@careCircleEditSlot": {
+    "placeholders": {
+      "slot": {}
+    }
+  },
+  "careCircleAddSlot": "Ajouter : {slot}",
+  "@careCircleAddSlot": {
+    "placeholders": {
+      "slot": {}
+    }
+  },
+  "careCirclePleaseAddName": "Veuillez saisir un nom.",
+  "careCirclePhoneNumber": "Numéro de téléphone",
+  "careCirclePhoneOptional": "Numéro de téléphone (facultatif)",
+  "careCirclePhoneRequiredError": "Ajoutez un numéro de téléphone pour pouvoir appeler ce contact.",
+  "careCirclePhoneCharactersError": "Utilisez uniquement des chiffres, espaces, +, parenthèses ou tirets.",
+  "careCirclePhoneInvalidError": "Ce numéro ne semble pas valide.",
+  "careCircleAddressOptional": "Adresse (facultatif)",
+  "careCircleClinicAddressOptional": "Adresse du cabinet (facultatif)",
+  "careCircleTownOptional": "Ville (facultatif)",
+  "careCircleLgaOptional": "Zone administrative (facultatif)",
+  "careCircleOpen24Title": "Ouvert 24 h/24",
+  "careCircleOpen24Subtitle": "Horaires indiqués. Veuillez confirmer directement auprès de l'hôpital.",
+  "careCircleSave": "Enregistrer le contact",
+  "careCircleSaveChanges": "Enregistrer les modifications",
+  "careCircleSavingError": "Impossible d'enregistrer ces informations. Veuillez réessayer.",
+  "careCircleCallShort": "Appeler",
+  "careCircleFindHospitalTitle": "Trouver un hôpital",
+  "careCircleFinderIntro": "Trouvez des hôpitaux et des maternités près de chez vous ou dans une autre ville. Une connexion Internet est nécessaire. Votre hôpital enregistré reste disponible hors ligne.",
+  "careCircleUseLocation": "Utiliser ma position",
+  "careCircleOrSearchTown": "ou rechercher par ville ou zone administrative",
+  "careCirclePlaceHint": "Ex. : Bauchi ou Ningi",
+  "careCircleChooseSearch": "Choisissez votre méthode de recherche. Vous pouvez enregistrer un hôpital ou une maternité dans votre cercle de soutien.",
+  "careCircleOpenLocationSettings": "Ouvrir les paramètres de localisation",
+  "careCircleOpenBloomSettings": "Ouvrir les paramètres de Bloom",
+  "careCircleSearchGoogleMaps": "Rechercher des hôpitaux sur Google Maps",
+  "careCircleSearchInGoogleMaps": "Rechercher sur Google Maps",
+  "careCircleExploreGoogleMaps": "Voir davantage sur Google Maps",
+  "careCircleMapsError": "Impossible d'ouvrir Google Maps. Veuillez réessayer.",
+  "careCircleLocationSettingsError": "Veuillez activer la localisation dans les paramètres de votre téléphone.",
+  "careCircleBloomSettingsError": "Veuillez autoriser Bloom à accéder à votre position.",
+  "careCircleNoHospitals": "Aucun hôpital trouvé {area} dans OpenStreetMap. Essayez une ville voisine ou élargissez la recherche sur Google Maps.",
+  "@careCircleNoHospitals": {
+    "placeholders": {
+      "area": {}
+    }
+  },
+  "careCirclePlaceCount": "{count, plural, =1{1 lieu} other{{count} lieux}} {area}",
+  "@careCirclePlaceCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "area": {}
+    }
+  },
+  "careCircleMapDataNotice": "Les informations proviennent de données cartographiques publiques et peuvent être obsolètes. Veuillez appeler pour confirmer avant de vous déplacer.",
+  "careCircleHospitalSaveError": "Impossible d'enregistrer cet hôpital. Veuillez réessayer.",
+  "careCircleReplaceHospitalTitle": "Remplacer l'hôpital enregistré ?",
+  "careCircleReplaceHospitalMessage": "« {oldName} » sera remplacé par « {newName} ».",
+  "@careCircleReplaceHospitalMessage": {
+    "placeholders": {
+      "oldName": {},
+      "newName": {}
+    }
+  },
+  "careCircleReplace": "Remplacer",
+  "careCircleHospitalSaved": "{name} est enregistré sur votre téléphone.",
+  "@careCircleHospitalSaved": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "careCircleAddressNotListed": "Adresse non renseignée",
+  "careCirclePhoneNotListed": "Numéro de téléphone non renseigné",
+  "careCircleSourceLastChecked": "Source : {source} · Dernière vérification : {date}",
+  "@careCircleSourceLastChecked": {
+    "placeholders": {
+      "source": {},
+      "date": {}
+    }
+  },
+  "careCircleSourceDateMissing": "Source : {source}",
+  "@careCircleSourceDateMissing": {
+    "placeholders": {
+      "source": {}
+    }
+  },
+  "careCircleSaveAsHospital": "Enregistrer comme mon hôpital",
+  "careCircleViewGoogleMaps": "Voir l'emplacement sur Google Maps",
+  "careCircleSearchOffline": "Impossible de se connecter au service de recherche d'hôpitaux. Vérifiez votre connexion Internet et réessayez. Vous pouvez aussi utiliser Google Maps.",
+  "careCircleSearchTimedOut": "La recherche prend trop de temps. Veuillez réessayer ou utiliser Google Maps.",
+  "careCirclePlaceNotFound": "Lieu introuvable. Vérifiez l'orthographe ou essayez une ville ou une zone administrative voisine.",
+  "careCircleLocationDenied": "Bloom n'a pas accès à votre position. Vous pouvez toujours rechercher par ville ou zone administrative.",
+  "careCircleLocationDeniedForever": "L'autorisation de localisation est désactivée pour Bloom. Activez-la dans les paramètres de votre téléphone ou recherchez par ville.",
+  "careCircleLocationServiceOff": "Le service de localisation de votre téléphone est désactivé. Activez-le ou recherchez par ville ou zone administrative.",
+  "careCircleLocationUnavailable": "Impossible de déterminer votre position. Réessayez ou recherchez par ville ou zone administrative.",
+  "careCircleSearchServiceError": "Le service de recherche d'hôpitaux est temporairement indisponible. Veuillez réessayer ou continuer sur Google Maps.",
+  "phrTitle": "Mes dossiers médicaux",
+  "phrTipBanner": "Gardez vos documents de grossesse organisés et prêts pour chaque rendez-vous.",
+  "phrGroupPrescriptions": "Ordonnances",
+  "phrGroupPrescriptionsSubtitle": "Notes du médecin et traitements prescrits",
+  "phrGroupScans": "Échographies",
+  "phrGroupScansSubtitle": "Images et comptes rendus d’échographie",
+  "phrGroupTestResults": "Résultats d’analyses",
+  "phrGroupTestResultsSubtitle": "Analyses sanguines et résultats de laboratoire",
+  "phrGroupOther": "Autres dossiers",
+  "phrGroupOtherSubtitle": "Lettres d’orientation et autres documents",
+  "phrUploadPhotoOrPdf": "Importer une photo ou un PDF",
+  "phrViewAll": "Tout voir",
+  "phrAddRecord": "Ajouter un dossier",
+  "phrUploadTitle": "Importer un dossier médical",
+  "phrCamera": "Appareil photo",
+  "phrImages": "Images",
+  "phrPdf": "PDF",
+  "phrSupportedFormats": "Formats acceptés : JPG, PNG et PDF",
+  "phrOnlySupportedFormats": "Seuls les fichiers JPG, PNG et PDF sont acceptés.",
+  "phrUploadSourceError": "Impossible d’ouvrir cette source. Vérifiez les autorisations de l’application et réessayez.",
+  "phrNoRecordsInGroup": "Aucun dossier {group} pour le moment",
+  "@phrNoRecordsInGroup": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "phrCategoryPrescription": "Ordonnance",
+  "phrCategoryUltrasound": "Échographie",
+  "phrCategoryLabResult": "Résultat d’analyse",
+  "phrCategoryAntenatal": "Dossier prénatal",
+  "phrCategoryMedicalReport": "Rapport médical",
+  "phrCategoryVaccination": "Vaccination",
+  "phrCategoryOther": "Autre",
+  "phrDefaultUltrasoundTitle": "Échographie",
+  "phrDefaultLabTitle": "Résultat d’analyse",
+  "phrDefaultAntenatalTitle": "Dossier prénatal",
+  "phrDefaultPrescriptionTitle": "Ordonnance",
+  "phrDefaultMedicalReportTitle": "Rapport médical",
+  "phrDefaultVaccinationTitle": "Carnet de vaccination",
+  "phrDefaultOtherTitle": "Dossier médical",
+  "phrRecordsTitle": "{group}",
+  "@phrRecordsTitle": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "phrEmptyGroupTitle": "Aucun dossier {group} pour le moment",
+  "@phrEmptyGroupTitle": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "phrEmptyGroupMessage": "Vos dossiers enregistrés dans cette catégorie apparaîtront ici.",
+  "phrRecordDetailsTitle": "Détails du dossier",
+  "phrRecordNotFound": "Dossier introuvable",
+  "phrRecordDeletedMessage": "Il a peut-être été supprimé.",
+  "phrDetails": "Détails",
+  "phrNoExtraDetails": "Aucun détail supplémentaire",
+  "phrFilesCount": "Fichiers ({count})",
+  "@phrFilesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "phrDate": "Date",
+  "phrPageCountOne": "1 page",
+  "phrPageCountOther": "{count} pages",
+  "@phrPageCountOther": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "phrMoreOptions": "Plus d’options",
+  "phrEdit": "Modifier",
+  "phrDelete": "Supprimer",
+  "phrDeleteRecordTitle": "Supprimer le dossier ?",
+  "phrDeleteRecordMessage": "Cela supprimera « {title} » ainsi que ses fichiers de ce téléphone. Cette action est irréversible.",
+  "@phrDeleteRecordMessage": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "phrCancel": "Annuler",
+  "phrDeleteError": "Impossible de supprimer ce dossier. Réessayez.",
+  "phrOpenFileError": "Aucune application ne permet d’ouvrir ce fichier.",
+  "phrEditRecordTitle": "Modifier le dossier",
+  "phrNewRecordTitle": "Nouveau dossier",
+  "phrFilesLabel": "Fichiers ({count})",
+  "@phrFilesLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "phrTitleLabel": "Titre",
+  "phrTitleHint": "Ex. : Résultat d’analyse",
+  "phrTitleRequired": "Donnez un titre à ce dossier",
+  "phrTypeLabel": "Type",
+  "phrDateLabel": "Date",
+  "phrDetailsOptional": "Détails (facultatif)",
+  "phrDetailsHint": "Ajoutez des notes sur ce dossier",
+  "phrAddAtLeastOneFile": "Ajoutez au moins une photo ou un PDF.",
+  "phrSaveError": "Impossible d’enregistrer ce dossier. Réessayez.",
+  "phrSaveChanges": "Enregistrer les modifications",
+  "phrSaveRecord": "Enregistrer le dossier",
+  "phrRemoveFile": "Supprimer le fichier",
+  "phrAddAnotherFile": "Ajouter un autre fichier"
 }

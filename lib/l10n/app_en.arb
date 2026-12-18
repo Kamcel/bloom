@@ -916,5 +916,321 @@
   },
   "movementSingularSession": "session",
   "movementPluralSessions": "sessions",
-  "movementStartNewSession": "Start new movement session"
+  "movementStartNewSession": "Start new movement session",
+  "careCircleTitle": "Safety Circle",
+  "careCircleLoadErrorTitle": "Couldn't load your Safety Circle",
+  "careCircleTryAgain": "Please try again",
+  "careCircleYourCircle": "Your circle",
+  "careCircleHiddenContacts": "Hidden contacts ({count})",
+  "@careCircleHiddenContacts": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "careCircleHiddenSubtitle": "Kept on your phone, not shown in your circle.",
+  "careCircleHiddenNotice": "{name} is hidden. Find them under Hidden contacts.",
+  "@careCircleHiddenNotice": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "careCircleUpdateError": "Couldn't update that contact. Try again.",
+  "careCircleRemoveError": "Couldn't remove that contact. Please try again.",
+  "careCircleRemoveTitle": "Remove {name}?",
+  "@careCircleRemoveTitle": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "careCircleRemoveMessage": "They'll be removed from your Safety Circle on this phone. You can add someone again any time.",
+  "careCircleCancel": "Cancel",
+  "careCircleRemove": "Remove",
+  "careCircleNeedHelp": "Need help?",
+  "careCircleFindNearbyHospital": "Find a nearby hospital or maternity clinic.",
+  "careCircleReachSavedHospital": "Reach the hospital you've saved in your Safety Circle.",
+  "careCircleCall": "Call {name}",
+  "@careCircleCall": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "careCircleView": "View {name}",
+  "@careCircleView": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "careCircleFindHospital": "Find a hospital",
+  "careCircleIntroTitle": "Your support, close at hand",
+  "careCircleIntroBody": "Add the people and places you may want to reach during your pregnancy. Your details stay on this phone.",
+  "careCircleSafetyTitle": "A little safety reminder",
+  "careCircleSafetyBody1": "Your Safety Circle is here to help you keep important contacts close.",
+  "careCircleSafetyBody2": "It is not an emergency service and does not replace medical care.",
+  "careCircleSafetyBody3": "If you think you may be experiencing an emergency, contact your local emergency service or go to the nearest appropriate health facility.",
+  "careCircleSafetyBody4": "Keep your care provider informed about any concerns during your pregnancy.",
+  "careCirclePartner": "Partner",
+  "careCircleDoctor": "GP / Doctor",
+  "careCircleHospital": "Hospital / Maternity Clinic",
+  "careCircleFriend": "Friend",
+  "careCircleTrustedPerson": "Trusted person",
+  "careCircleName": "Name",
+  "careCirclePartnerName": "Partner's name",
+  "careCircleDoctorName": "Doctor or clinic name",
+  "careCircleHospitalName": "Hospital or clinic name",
+  "careCircleAddPartner": "Add partner",
+  "careCircleAddDoctor": "Add GP or doctor",
+  "careCircleAddFriend": "Add friend",
+  "careCircleAddTrustedPerson": "Add trusted person",
+  "careCirclePartnerHelp": "Someone who can support you emotionally and practically throughout your pregnancy.",
+  "careCircleDoctorHelp": "A healthcare professional you can contact about your pregnancy and care.",
+  "careCircleHospitalHelp": "A hospital or maternity clinic you may plan to visit for care or birth.",
+  "careCircleFriendHelp": "A friend you feel comfortable reaching out to when you need support.",
+  "careCircleTrustedHelp": "Someone you trust and feel safe contacting when you need help.",
+  "careCircleEdit": "Edit",
+  "careCircleHide": "Hide contact",
+  "careCircleUnhide": "Show contact",
+  "careCircleMoreOptions": "More options",
+  "careCircleNoPhone": "No phone number added",
+  "careCircleReported24Hours": "Reported as open 24 hours",
+  "careCircleAddDetailsMyself": "Add details myself",
+  "careCircleEditDetails": "Edit details",
+  "careCirclePhone": "Phone",
+  "careCircleAddress": "Address",
+  "careCircleTownLga": "Town / LGA",
+  "careCircleHours": "Hours",
+  "careCircleReported24HourServices": "Reported as offering 24-hour services",
+  "careCircleHospitalCallNotice": "Hospital information may change. Please call to confirm before travelling.",
+  "careCircleCallContact": "Call {name}",
+  "@careCircleCallContact": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "careCircleCallError": "Couldn't open the phone app. The number is {phone}.",
+  "@careCircleCallError": {
+    "placeholders": {
+      "phone": {}
+    }
+  },
+  "careCircleEditSlot": "Edit {slot}",
+  "@careCircleEditSlot": {
+    "placeholders": {
+      "slot": {}
+    }
+  },
+  "careCircleAddSlot": "Add {slot}",
+  "@careCircleAddSlot": {
+    "placeholders": {
+      "slot": {}
+    }
+  },
+  "careCirclePleaseAddName": "Please add a name.",
+  "careCirclePhoneNumber": "Phone number",
+  "careCirclePhoneOptional": "Phone number (optional)",
+  "careCirclePhoneRequiredError": "Add a phone number so you can call them.",
+  "careCirclePhoneCharactersError": "Use digits, spaces, +, brackets or hyphens only.",
+  "careCirclePhoneInvalidError": "That number doesn't look right.",
+  "careCircleAddressOptional": "Address (optional)",
+  "careCircleClinicAddressOptional": "Clinic address (optional)",
+  "careCircleTownOptional": "Town (optional)",
+  "careCircleLgaOptional": "LGA (optional)",
+  "careCircleOpen24Title": "Open 24 hours",
+  "careCircleOpen24Subtitle": "Reported opening hours. Please confirm directly with the hospital.",
+  "careCircleSave": "Save contact",
+  "careCircleSaveChanges": "Save changes",
+  "careCircleSavingError": "Couldn't save those details. Please try again.",
+  "careCircleCallShort": "Call",
+  "careCircleFindHospitalTitle": "Find a hospital",
+  "careCircleFinderIntro": "Find hospitals and maternity clinics near you or in another town. Search results need an internet connection. Your saved hospital remains available offline.",
+  "careCircleUseLocation": "Use my location",
+  "careCircleOrSearchTown": "or search by town or LGA",
+  "careCirclePlaceHint": "e.g. Bauchi or Ningi",
+  "careCircleChooseSearch": "Choose how you'd like to search. You can save one hospital or maternity clinic to your Safety Circle.",
+  "careCircleOpenLocationSettings": "Open location settings",
+  "careCircleOpenBloomSettings": "Open Bloom settings",
+  "careCircleSearchGoogleMaps": "Search hospitals in Google Maps",
+  "careCircleSearchInGoogleMaps": "Search in Google Maps",
+  "careCircleExploreGoogleMaps": "Explore more in Google Maps",
+  "careCircleMapsError": "Google Maps could not be opened. Please try again.",
+  "careCircleLocationSettingsError": "Please enable location in your phone settings.",
+  "careCircleBloomSettingsError": "Please enable Bloom's location permission.",
+  "careCircleNoHospitals": "We couldn't find any hospitals {area} in OpenStreetMap. Try a nearby town or use Google Maps to search more broadly.",
+  "@careCircleNoHospitals": {
+    "placeholders": {
+      "area": {}
+    }
+  },
+  "careCirclePlaceCount": "{count, plural, =1{1 place} other{{count} places}} {area}",
+  "@careCirclePlaceCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "area": {}
+    }
+  },
+  "careCircleMapDataNotice": "Details come from public map data and may be out of date. Please call to confirm before you travel.",
+  "careCircleHospitalSaveError": "Couldn't save that hospital. Please try again.",
+  "careCircleReplaceHospitalTitle": "Replace your saved hospital?",
+  "careCircleReplaceHospitalMessage": "\"{oldName}\" will be replaced with \"{newName}\".",
+  "@careCircleReplaceHospitalMessage": {
+    "placeholders": {
+      "oldName": {},
+      "newName": {}
+    }
+  },
+  "careCircleReplace": "Replace",
+  "careCircleHospitalSaved": "{name} saved. It's on your phone now.",
+  "@careCircleHospitalSaved": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "careCircleAddressNotListed": "Address not listed",
+  "careCirclePhoneNotListed": "Phone number not listed",
+  "careCircleSourceLastChecked": "Source: {source} · Last checked: {date}",
+  "@careCircleSourceLastChecked": {
+    "placeholders": {
+      "source": {},
+      "date": {}
+    }
+  },
+  "careCircleSourceDateMissing": "Source: {source}",
+  "@careCircleSourceDateMissing": {
+    "placeholders": {
+      "source": {}
+    }
+  },
+  "careCircleSaveAsHospital": "Save as my hospital",
+  "careCircleViewGoogleMaps": "View location in Google Maps",
+  "careCircleSearchOffline": "We couldn't connect to the hospital search service. Check your internet connection and try again. You can also search in Google Maps.",
+  "careCircleSearchTimedOut": "The hospital search is taking too long. Please try again or use Google Maps instead.",
+  "careCirclePlaceNotFound": "We couldn't find that place. Check the spelling or try a nearby town or LGA.",
+  "careCircleLocationDenied": "Bloom doesn't have location permission. You can still search by town or LGA above.",
+  "careCircleLocationDeniedForever": "Location permission is disabled for Bloom. You can enable it in your phone settings or search by town or LGA.",
+  "careCircleLocationServiceOff": "Your phone's location service is switched off. Turn it on or search by town or LGA.",
+  "careCircleLocationUnavailable": "We couldn't determine your location. Try again or search by town or LGA.",
+  "careCircleSearchServiceError": "The hospital search service is temporarily unavailable. Please try again or continue in Google Maps.",
+  "phrTitle": "My Medical Records",
+  "phrTipBanner": "Keep your pregnancy documents organised and ready for every appointment.",
+  "phrGroupPrescriptions": "Prescriptions",
+  "phrGroupPrescriptionsSubtitle": "Doctor notes and medicine plans",
+  "phrGroupScans": "Scans",
+  "phrGroupScansSubtitle": "Ultrasound images and reports",
+  "phrGroupTestResults": "Test Results",
+  "phrGroupTestResultsSubtitle": "Bloodwork and laboratory reports",
+  "phrGroupOther": "Other Records",
+  "phrGroupOtherSubtitle": "Referral letters and additional documents",
+  "phrUploadPhotoOrPdf": "Upload a photo or PDF",
+  "phrViewAll": "View all",
+  "phrAddRecord": "Add record",
+  "phrUploadTitle": "Upload Medical Record",
+  "phrCamera": "Camera",
+  "phrImages": "Images",
+  "phrPdf": "PDF",
+  "phrSupportedFormats": "Supported formats: JPG, PNG and PDF",
+  "phrOnlySupportedFormats": "Only JPG, PNG and PDF files are supported.",
+  "phrUploadSourceError": "Couldn’t open that source. Check app permissions and try again.",
+  "phrNoRecordsInGroup": "No {group} yet",
+  "@phrNoRecordsInGroup": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "phrCategoryPrescription": "Prescription",
+  "phrCategoryUltrasound": "Ultrasound",
+  "phrCategoryLabResult": "Lab result",
+  "phrCategoryAntenatal": "Antenatal record",
+  "phrCategoryMedicalReport": "Medical report",
+  "phrCategoryVaccination": "Vaccination",
+  "phrCategoryOther": "Other",
+  "phrDefaultUltrasoundTitle": "Ultrasound Scan",
+  "phrDefaultLabTitle": "Lab Test Report",
+  "phrDefaultAntenatalTitle": "Antenatal Record",
+  "phrDefaultPrescriptionTitle": "Prescription",
+  "phrDefaultMedicalReportTitle": "Medical Report",
+  "phrDefaultVaccinationTitle": "Vaccination Record",
+  "phrDefaultOtherTitle": "Medical Record",
+  "phrRecordsTitle": "{group}",
+  "@phrRecordsTitle": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "phrEmptyGroupTitle": "No {group} yet",
+  "@phrEmptyGroupTitle": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "phrEmptyGroupMessage": "Your saved records in this category will appear here.",
+  "phrRecordDetailsTitle": "Record details",
+  "phrRecordNotFound": "Record not found",
+  "phrRecordDeletedMessage": "It may have been deleted.",
+  "phrDetails": "Details",
+  "phrNoExtraDetails": "No extra details",
+  "phrFilesCount": "Files ({count})",
+  "@phrFilesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "phrDate": "Date",
+  "phrPageCountOne": "1 Page",
+  "phrPageCountOther": "{count} Pages",
+  "@phrPageCountOther": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "phrMoreOptions": "More options",
+  "phrEdit": "Edit",
+  "phrDelete": "Delete",
+  "phrDeleteRecordTitle": "Delete record?",
+  "phrDeleteRecordMessage": "This will remove “{title}” and its files from this phone. This can’t be undone.",
+  "@phrDeleteRecordMessage": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "phrCancel": "Cancel",
+  "phrDeleteError": "Couldn’t delete this record. Try again.",
+  "phrOpenFileError": "No app found to open this file.",
+  "phrEditRecordTitle": "Edit record",
+  "phrNewRecordTitle": "New record",
+  "phrFilesLabel": "Files ({count})",
+  "@phrFilesLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "phrTitleLabel": "Title",
+  "phrTitleHint": "e.g. Lab Test Report",
+  "phrTitleRequired": "Give this record a title",
+  "phrTypeLabel": "Type",
+  "phrDateLabel": "Date",
+  "phrDetailsOptional": "Details (optional)",
+  "phrDetailsHint": "Add notes about this record",
+  "phrAddAtLeastOneFile": "Add at least one photo or PDF.",
+  "phrSaveError": "Couldn’t save this record. Try again.",
+  "phrSaveChanges": "Save changes",
+  "phrSaveRecord": "Save record",
+  "phrRemoveFile": "Remove file",
+  "phrAddAnotherFile": "Add another file"
 }

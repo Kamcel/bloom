@@ -1,16 +1,12 @@
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
-
+import 'package:bloom/features/tools/phr/presentation/utils/phr_l10n.dart';
 import 'package:bloom/features/tools/phr/presentation/widgets/phr_app_bar.dart';
 import 'package:bloom/features/tools/phr/presentation/widgets/phr_dashed_button.dart';
 import 'package:bloom/features/tools/phr/presentation/widgets/phr_record_group.dart';
 import 'package:flutter/material.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
-/// One of the four cards on "My Medical Records".
-///
-/// Empty group: dashed "Upload a photo or PDF".
-/// Group with records: "(01)" count, "+" button, dashed "View all".
 class PhrCategoryCard extends StatelessWidget {
   const PhrCategoryCard({
     super.key,
@@ -30,6 +26,7 @@ class PhrCategoryCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final accent = group.accent(context);
+    final l10n = context.phrL10n;
 
     return Container(
       padding: EdgeInsets.all(AppSpacing.standard),
@@ -61,7 +58,7 @@ class PhrCategoryCard extends StatelessWidget {
                   children: [
                     Text.rich(
                       TextSpan(
-                        text: group.title,
+                        text: group.localizedTitle(context),
                         children: [
                           if (_hasRecords)
                             TextSpan(
@@ -76,7 +73,7 @@ class PhrCategoryCard extends StatelessWidget {
                     ),
                     SizedBox(height: AppSpacing.tight),
                     Text(
-                      group.subtitle,
+                      group.localizedSubtitle(context),
                       style: context.text.bodyMedium?.copyWith(
                         color: context.colors.textSecondary,
                       ),
@@ -97,7 +94,7 @@ class PhrCategoryCard extends StatelessWidget {
           ),
           SizedBox(height: AppSpacing.standard),
           PhrDashedButton(
-            label: _hasRecords ? 'View all' : 'Upload a photo or PDF',
+            label: _hasRecords ? l10n.phrViewAll : l10n.phrUploadPhotoOrPdf,
             color: accent,
             onTap: _hasRecords ? onViewAll : onUpload,
           ),

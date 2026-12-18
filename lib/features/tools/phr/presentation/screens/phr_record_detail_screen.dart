@@ -5,24 +5,19 @@ import 'package:bloom/core/widgets/states/app_empty_view.dart';
 import 'package:bloom/core/widgets/states/app_error_view.dart';
 import 'package:bloom/features/tools/phr/data/models/phr_attachment.dart';
 import 'package:bloom/features/tools/phr/data/models/phr_record.dart';
-
 import 'package:bloom/features/tools/phr/presentation/controllers/phr_controller.dart';
 import 'package:bloom/features/tools/phr/presentation/provider/phr_provider.dart';
 import 'package:bloom/features/tools/phr/presentation/screens/phr_record_form_screen.dart';
-
+import 'package:bloom/features/tools/phr/presentation/utils/phr_l10n.dart';
 import 'package:bloom/features/tools/phr/presentation/widgets/phr_attachment_thumb.dart';
 import 'package:bloom/features/tools/phr/presentation/widgets/phr_record_actions.dart';
 import 'package:bloom/features/tools/phr/presentation/widgets/phr_record_card.dart';
 import 'package:bloom/features/tools/phr/presentation/widgets/phr_record_group.dart';
-
 import 'package:bloom/features/tools/phr/presentation/widgets/phr_ui.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
-/// One record in full. Reads `phrRecordByIdProvider`, which the controller
-/// invalidates after edits, so this refreshes itself after the form saves.
 class PhrRecordDetailScreen extends ConsumerWidget {
   const PhrRecordDetailScreen({super.key, required this.recordId});
 
@@ -30,15 +25,15 @@ class PhrRecordDetailScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    // Keeps the auto-dispose controller alive while delete is awaiting.
     ref.watch(phrControllerProvider);
     final async = ref.watch(phrRecordByIdProvider(recordId));
     final record = async.value;
+    final l10n = context.phrL10n;
 
     return Scaffold(
       backgroundColor: context.colors.background,
       appBar: CustomAppBar(
-        title: 'Record details',
+        title: l10n.phrRecordDetailsTitle,
         actions: [
           if (record != null)
             PhrRecordMenuButton(
@@ -53,7 +48,9 @@ class PhrRecordDetailScreen extends ConsumerWidget {
                   ref,
                   record,
                 );
-                if (deleted && context.mounted) Navigator.of(context).pop();
+                if (deleted && context.mounted) {
+                  Navigator.of(context).pop();
+                }
               },
             ),
         ],
@@ -69,9 +66,9 @@ class PhrRecordDetailScreen extends ConsumerWidget {
         ),
         data: (record) {
           if (record == null) {
-            return const AppEmptyView(
-              title: 'Record not found',
-              message: 'It may have been deleted.',
+            return AppEmptyView(
+              title: l10n.phrRecordNotFound,
+              message: l10n.phrRecordDeletedMessage,
             );
           }
           return _Body(record: record);
@@ -92,6 +89,7 @@ class _Body extends StatelessWidget {
     final accent = group.accent(context);
     final description = record.description?.trim();
     final hasDescription = description != null && description.isNotEmpty;
+    final l10n = context.phrL10n;
 
     return SingleChildScrollView(
       padding: phrScreenInsets.add(
@@ -114,7 +112,7 @@ class _Body extends StatelessWidget {
                   color: accent.withValues(alpha: 0.12),
                 ),
                 child: Text(
-                  record.category.label,
+                  record.category.localizedLabel(context),
                   style: context.text.labelMedium?.copyWith(color: accent),
                 ),
               ),
@@ -134,10 +132,10 @@ class _Body extends StatelessWidget {
             ],
           ),
           SizedBox(height: AppSpacing.group),
-          Text('Details', style: context.text.titleMedium),
+          Text(l10n.phrDetails, style: context.text.titleMedium),
           SizedBox(height: AppSpacing.tight),
           Text(
-            hasDescription ? description : 'No extra details',
+            hasDescription ? description : l10n.phrNoExtraDetails,
             style: context.text.bodyMedium?.copyWith(
               color: hasDescription
                   ? context.colors.textPrimary
@@ -146,7 +144,7 @@ class _Body extends StatelessWidget {
           ),
           SizedBox(height: AppSpacing.group),
           Text(
-            'Files (${record.attachments.length})',
+            l10n.phrFilesCount(record.attachments.length),
             style: context.text.titleMedium,
           ),
           SizedBox(height: AppSpacing.standard),

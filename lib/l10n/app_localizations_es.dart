@@ -2316,4 +2316,659 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get movementStartNewSession => 'Iniciar una nueva sesión';
+
+  @override
+  String get careCircleTitle => 'Círculo de apoyo';
+
+  @override
+  String get careCircleLoadErrorTitle =>
+      'No se pudo cargar tu círculo de apoyo';
+
+  @override
+  String get careCircleTryAgain => 'Inténtalo de nuevo';
+
+  @override
+  String get careCircleYourCircle => 'Tu círculo';
+
+  @override
+  String careCircleHiddenContacts(int count) {
+    return 'Contactos ocultos ($count)';
+  }
+
+  @override
+  String get careCircleHiddenSubtitle =>
+      'Se conservan en tu teléfono, pero no aparecen en tu círculo.';
+
+  @override
+  String careCircleHiddenNotice(Object name) {
+    return '$name está oculto. Puedes encontrarlo en Contactos ocultos.';
+  }
+
+  @override
+  String get careCircleUpdateError =>
+      'No se pudo actualizar el contacto. Inténtalo de nuevo.';
+
+  @override
+  String get careCircleRemoveError =>
+      'No se pudo eliminar el contacto. Inténtalo de nuevo.';
+
+  @override
+  String careCircleRemoveTitle(Object name) {
+    return '¿Eliminar a $name?';
+  }
+
+  @override
+  String get careCircleRemoveMessage =>
+      'Se eliminará de tu círculo de apoyo en este teléfono. Puedes volver a añadirlo cuando quieras.';
+
+  @override
+  String get careCircleCancel => 'Cancelar';
+
+  @override
+  String get careCircleRemove => 'Eliminar';
+
+  @override
+  String get careCircleNeedHelp => '¿Necesitas ayuda?';
+
+  @override
+  String get careCircleFindNearbyHospital =>
+      'Encuentra un hospital o una maternidad cercana.';
+
+  @override
+  String get careCircleReachSavedHospital =>
+      'Contacta con el hospital que guardaste en tu círculo de apoyo.';
+
+  @override
+  String careCircleCall(Object name) {
+    return 'Llamar a $name';
+  }
+
+  @override
+  String careCircleView(Object name) {
+    return 'Ver $name';
+  }
+
+  @override
+  String get careCircleFindHospital => 'Buscar un hospital';
+
+  @override
+  String get careCircleIntroTitle => 'Tu apoyo, siempre cerca';
+
+  @override
+  String get careCircleIntroBody =>
+      'Añade las personas y los lugares con los que podrías necesitar contactar durante el embarazo. Tus datos permanecen en este teléfono.';
+
+  @override
+  String get careCircleSafetyTitle => 'Un pequeño recordatorio de seguridad';
+
+  @override
+  String get careCircleSafetyBody1 =>
+      'Tu círculo de apoyo te ayuda a tener a mano tus contactos importantes.';
+
+  @override
+  String get careCircleSafetyBody2 =>
+      'No es un servicio de emergencias ni sustituye la atención médica.';
+
+  @override
+  String get careCircleSafetyBody3 =>
+      'Si crees que estás ante una emergencia, contacta con los servicios de emergencia locales o acude al centro sanitario adecuado más cercano.';
+
+  @override
+  String get careCircleSafetyBody4 =>
+      'Informa a tu profesional sanitario de cualquier preocupación durante el embarazo.';
+
+  @override
+  String get careCirclePartner => 'Pareja';
+
+  @override
+  String get careCircleDoctor => 'Médico';
+
+  @override
+  String get careCircleHospital => 'Hospital / Maternidad';
+
+  @override
+  String get careCircleFriend => 'Amigo/a';
+
+  @override
+  String get careCircleTrustedPerson => 'Persona de confianza';
+
+  @override
+  String get careCircleName => 'Nombre';
+
+  @override
+  String get careCirclePartnerName => 'Nombre de tu pareja';
+
+  @override
+  String get careCircleDoctorName => 'Nombre del médico o centro';
+
+  @override
+  String get careCircleHospitalName => 'Nombre del hospital o centro';
+
+  @override
+  String get careCircleAddPartner => 'Añadir pareja';
+
+  @override
+  String get careCircleAddDoctor => 'Añadir médico';
+
+  @override
+  String get careCircleAddFriend => 'Añadir amigo/a';
+
+  @override
+  String get careCircleAddTrustedPerson => 'Añadir persona de confianza';
+
+  @override
+  String get careCirclePartnerHelp =>
+      'Alguien que puede ofrecerte apoyo emocional y práctico durante el embarazo.';
+
+  @override
+  String get careCircleDoctorHelp =>
+      'Un profesional sanitario con quien puedes contactar sobre tu embarazo y atención.';
+
+  @override
+  String get careCircleHospitalHelp =>
+      'Un hospital o maternidad al que podrías acudir para recibir atención o dar a luz.';
+
+  @override
+  String get careCircleFriendHelp =>
+      'Un amigo con quien te sientes cómoda hablando cuando necesitas apoyo.';
+
+  @override
+  String get careCircleTrustedHelp =>
+      'Una persona de confianza a quien puedes contactar cuando necesitas ayuda.';
+
+  @override
+  String get careCircleEdit => 'Editar';
+
+  @override
+  String get careCircleHide => 'Ocultar contacto';
+
+  @override
+  String get careCircleUnhide => 'Mostrar contacto';
+
+  @override
+  String get careCircleMoreOptions => 'Más opciones';
+
+  @override
+  String get careCircleNoPhone => 'No se ha añadido ningún teléfono';
+
+  @override
+  String get careCircleReported24Hours => 'Indicado como abierto las 24 horas';
+
+  @override
+  String get careCircleAddDetailsMyself => 'Añadir los datos manualmente';
+
+  @override
+  String get careCircleEditDetails => 'Editar datos';
+
+  @override
+  String get careCirclePhone => 'Teléfono';
+
+  @override
+  String get careCircleAddress => 'Dirección';
+
+  @override
+  String get careCircleTownLga => 'Ciudad / área local';
+
+  @override
+  String get careCircleHours => 'Horario';
+
+  @override
+  String get careCircleReported24HourServices =>
+      'Indicado como servicio disponible las 24 horas';
+
+  @override
+  String get careCircleHospitalCallNotice =>
+      'La información del hospital puede cambiar. Llama para confirmarla antes de desplazarte.';
+
+  @override
+  String careCircleCallContact(Object name) {
+    return 'Llamar a $name';
+  }
+
+  @override
+  String careCircleCallError(Object phone) {
+    return 'No se pudo abrir la aplicación de teléfono. El número es $phone.';
+  }
+
+  @override
+  String careCircleEditSlot(Object slot) {
+    return 'Editar $slot';
+  }
+
+  @override
+  String careCircleAddSlot(Object slot) {
+    return 'Añadir $slot';
+  }
+
+  @override
+  String get careCirclePleaseAddName => 'Añade un nombre.';
+
+  @override
+  String get careCirclePhoneNumber => 'Número de teléfono';
+
+  @override
+  String get careCirclePhoneOptional => 'Número de teléfono (opcional)';
+
+  @override
+  String get careCirclePhoneRequiredError =>
+      'Añade un número de teléfono para poder llamar.';
+
+  @override
+  String get careCirclePhoneCharactersError =>
+      'Usa solo números, espacios, +, paréntesis o guiones.';
+
+  @override
+  String get careCirclePhoneInvalidError => 'Ese número no parece válido.';
+
+  @override
+  String get careCircleAddressOptional => 'Dirección (opcional)';
+
+  @override
+  String get careCircleClinicAddressOptional =>
+      'Dirección del centro (opcional)';
+
+  @override
+  String get careCircleTownOptional => 'Ciudad (opcional)';
+
+  @override
+  String get careCircleLgaOptional => 'Área local (opcional)';
+
+  @override
+  String get careCircleOpen24Title => 'Abierto las 24 horas';
+
+  @override
+  String get careCircleOpen24Subtitle =>
+      'Horario indicado. Confírmalo directamente con el hospital.';
+
+  @override
+  String get careCircleSave => 'Guardar contacto';
+
+  @override
+  String get careCircleSaveChanges => 'Guardar cambios';
+
+  @override
+  String get careCircleSavingError =>
+      'No se pudieron guardar los datos. Inténtalo de nuevo.';
+
+  @override
+  String get careCircleCallShort => 'Llamar';
+
+  @override
+  String get careCircleFindHospitalTitle => 'Buscar un hospital';
+
+  @override
+  String get careCircleFinderIntro =>
+      'Busca hospitales y maternidades cerca de ti o en otra ciudad. Los resultados requieren conexión a internet. Tu hospital guardado seguirá disponible sin conexión.';
+
+  @override
+  String get careCircleUseLocation => 'Usar mi ubicación';
+
+  @override
+  String get careCircleOrSearchTown => 'o buscar por ciudad o área local';
+
+  @override
+  String get careCirclePlaceHint => 'p. ej., Bauchi o Ningi';
+
+  @override
+  String get careCircleChooseSearch =>
+      'Elige cómo quieres buscar. Puedes guardar un hospital o una maternidad en tu círculo de apoyo.';
+
+  @override
+  String get careCircleOpenLocationSettings => 'Abrir ajustes de ubicación';
+
+  @override
+  String get careCircleOpenBloomSettings => 'Abrir ajustes de Bloom';
+
+  @override
+  String get careCircleSearchGoogleMaps => 'Buscar hospitales en Google Maps';
+
+  @override
+  String get careCircleSearchInGoogleMaps => 'Buscar en Google Maps';
+
+  @override
+  String get careCircleExploreGoogleMaps => 'Explorar más en Google Maps';
+
+  @override
+  String get careCircleMapsError =>
+      'No se pudo abrir Google Maps. Inténtalo de nuevo.';
+
+  @override
+  String get careCircleLocationSettingsError =>
+      'Activa la ubicación en los ajustes de tu teléfono.';
+
+  @override
+  String get careCircleBloomSettingsError =>
+      'Permite que Bloom acceda a tu ubicación.';
+
+  @override
+  String careCircleNoHospitals(Object area) {
+    return 'No encontramos hospitales $area en OpenStreetMap. Prueba con una ciudad cercana o amplía la búsqueda en Google Maps.';
+  }
+
+  @override
+  String careCirclePlaceCount(int count, Object area) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lugares',
+      one: '1 lugar',
+    );
+    return '$_temp0 $area';
+  }
+
+  @override
+  String get careCircleMapDataNotice =>
+      'Los datos proceden de mapas públicos y podrían estar desactualizados. Llama para confirmar antes de desplazarte.';
+
+  @override
+  String get careCircleHospitalSaveError =>
+      'No se pudo guardar el hospital. Inténtalo de nuevo.';
+
+  @override
+  String get careCircleReplaceHospitalTitle =>
+      '¿Reemplazar el hospital guardado?';
+
+  @override
+  String careCircleReplaceHospitalMessage(Object oldName, Object newName) {
+    return '«$oldName» será reemplazado por «$newName».';
+  }
+
+  @override
+  String get careCircleReplace => 'Reemplazar';
+
+  @override
+  String careCircleHospitalSaved(Object name) {
+    return '$name se ha guardado en tu teléfono.';
+  }
+
+  @override
+  String get careCircleAddressNotListed => 'Dirección no disponible';
+
+  @override
+  String get careCirclePhoneNotListed => 'Teléfono no disponible';
+
+  @override
+  String careCircleSourceLastChecked(Object source, Object date) {
+    return 'Fuente: $source · Última comprobación: $date';
+  }
+
+  @override
+  String careCircleSourceDateMissing(Object source) {
+    return 'Fuente: $source';
+  }
+
+  @override
+  String get careCircleSaveAsHospital => 'Guardar como mi hospital';
+
+  @override
+  String get careCircleViewGoogleMaps => 'Ver ubicación en Google Maps';
+
+  @override
+  String get careCircleSearchOffline =>
+      'No se pudo conectar con el servicio de búsqueda de hospitales. Comprueba tu conexión a internet e inténtalo de nuevo. También puedes buscar en Google Maps.';
+
+  @override
+  String get careCircleSearchTimedOut =>
+      'La búsqueda está tardando demasiado. Inténtalo de nuevo o usa Google Maps.';
+
+  @override
+  String get careCirclePlaceNotFound =>
+      'No encontramos ese lugar. Comprueba la escritura o prueba con una ciudad o área local cercana.';
+
+  @override
+  String get careCircleLocationDenied =>
+      'Bloom no tiene permiso para acceder a tu ubicación. Aún puedes buscar por ciudad o área local.';
+
+  @override
+  String get careCircleLocationDeniedForever =>
+      'El permiso de ubicación está desactivado para Bloom. Puedes activarlo en los ajustes del teléfono o buscar por ciudad.';
+
+  @override
+  String get careCircleLocationServiceOff =>
+      'El servicio de ubicación del teléfono está desactivado. Actívalo o busca por ciudad o área local.';
+
+  @override
+  String get careCircleLocationUnavailable =>
+      'No pudimos determinar tu ubicación. Inténtalo de nuevo o busca por ciudad o área local.';
+
+  @override
+  String get careCircleSearchServiceError =>
+      'El servicio de búsqueda de hospitales no está disponible temporalmente. Inténtalo de nuevo o continúa en Google Maps.';
+
+  @override
+  String get phrTitle => 'Mis registros médicos';
+
+  @override
+  String get phrTipBanner =>
+      'Mantén organizados tus documentos del embarazo y listos para cada cita.';
+
+  @override
+  String get phrGroupPrescriptions => 'Recetas';
+
+  @override
+  String get phrGroupPrescriptionsSubtitle =>
+      'Notas médicas y planes de medicación';
+
+  @override
+  String get phrGroupScans => 'Ecografías';
+
+  @override
+  String get phrGroupScansSubtitle => 'Imágenes e informes de ecografías';
+
+  @override
+  String get phrGroupTestResults => 'Resultados de pruebas';
+
+  @override
+  String get phrGroupTestResultsSubtitle =>
+      'Análisis de sangre y resultados de laboratorio';
+
+  @override
+  String get phrGroupOther => 'Otros registros';
+
+  @override
+  String get phrGroupOtherSubtitle =>
+      'Cartas de derivación y documentos adicionales';
+
+  @override
+  String get phrUploadPhotoOrPdf => 'Subir una foto o un PDF';
+
+  @override
+  String get phrViewAll => 'Ver todo';
+
+  @override
+  String get phrAddRecord => 'Añadir registro';
+
+  @override
+  String get phrUploadTitle => 'Subir registro médico';
+
+  @override
+  String get phrCamera => 'Cámara';
+
+  @override
+  String get phrImages => 'Imágenes';
+
+  @override
+  String get phrPdf => 'PDF';
+
+  @override
+  String get phrSupportedFormats => 'Formatos compatibles: JPG, PNG y PDF';
+
+  @override
+  String get phrOnlySupportedFormats =>
+      'Solo se admiten archivos JPG, PNG y PDF.';
+
+  @override
+  String get phrUploadSourceError =>
+      'No se pudo abrir esa fuente. Comprueba los permisos de la aplicación e inténtalo de nuevo.';
+
+  @override
+  String phrNoRecordsInGroup(String group) {
+    return 'Todavía no hay registros de $group';
+  }
+
+  @override
+  String get phrCategoryPrescription => 'Receta';
+
+  @override
+  String get phrCategoryUltrasound => 'Ecografía';
+
+  @override
+  String get phrCategoryLabResult => 'Resultado de laboratorio';
+
+  @override
+  String get phrCategoryAntenatal => 'Registro prenatal';
+
+  @override
+  String get phrCategoryMedicalReport => 'Informe médico';
+
+  @override
+  String get phrCategoryVaccination => 'Vacunación';
+
+  @override
+  String get phrCategoryOther => 'Otro';
+
+  @override
+  String get phrDefaultUltrasoundTitle => 'Ecografía';
+
+  @override
+  String get phrDefaultLabTitle => 'Informe de análisis';
+
+  @override
+  String get phrDefaultAntenatalTitle => 'Registro prenatal';
+
+  @override
+  String get phrDefaultPrescriptionTitle => 'Receta';
+
+  @override
+  String get phrDefaultMedicalReportTitle => 'Informe médico';
+
+  @override
+  String get phrDefaultVaccinationTitle => 'Registro de vacunación';
+
+  @override
+  String get phrDefaultOtherTitle => 'Registro médico';
+
+  @override
+  String phrRecordsTitle(String group) {
+    return '$group';
+  }
+
+  @override
+  String phrEmptyGroupTitle(String group) {
+    return 'Todavía no hay registros de $group';
+  }
+
+  @override
+  String get phrEmptyGroupMessage =>
+      'Tus registros guardados en esta categoría aparecerán aquí.';
+
+  @override
+  String get phrRecordDetailsTitle => 'Detalles del registro';
+
+  @override
+  String get phrRecordNotFound => 'No se encontró el registro';
+
+  @override
+  String get phrRecordDeletedMessage => 'Es posible que se haya eliminado.';
+
+  @override
+  String get phrDetails => 'Detalles';
+
+  @override
+  String get phrNoExtraDetails => 'No hay detalles adicionales';
+
+  @override
+  String phrFilesCount(int count) {
+    return 'Archivos ($count)';
+  }
+
+  @override
+  String get phrDate => 'Fecha';
+
+  @override
+  String get phrPageCountOne => '1 página';
+
+  @override
+  String phrPageCountOther(int count) {
+    return '$count páginas';
+  }
+
+  @override
+  String get phrMoreOptions => 'Más opciones';
+
+  @override
+  String get phrEdit => 'Editar';
+
+  @override
+  String get phrDelete => 'Eliminar';
+
+  @override
+  String get phrDeleteRecordTitle => '¿Eliminar registro?';
+
+  @override
+  String phrDeleteRecordMessage(String title) {
+    return 'Esto eliminará “$title” y sus archivos de este teléfono. Esta acción no se puede deshacer.';
+  }
+
+  @override
+  String get phrCancel => 'Cancelar';
+
+  @override
+  String get phrDeleteError =>
+      'No se pudo eliminar este registro. Inténtalo de nuevo.';
+
+  @override
+  String get phrOpenFileError =>
+      'No se encontró ninguna aplicación para abrir este archivo.';
+
+  @override
+  String get phrEditRecordTitle => 'Editar registro';
+
+  @override
+  String get phrNewRecordTitle => 'Nuevo registro';
+
+  @override
+  String phrFilesLabel(int count) {
+    return 'Archivos ($count)';
+  }
+
+  @override
+  String get phrTitleLabel => 'Título';
+
+  @override
+  String get phrTitleHint => 'Ej.: Informe de análisis';
+
+  @override
+  String get phrTitleRequired => 'Añade un título a este registro';
+
+  @override
+  String get phrTypeLabel => 'Tipo';
+
+  @override
+  String get phrDateLabel => 'Fecha';
+
+  @override
+  String get phrDetailsOptional => 'Detalles (opcional)';
+
+  @override
+  String get phrDetailsHint => 'Añade notas sobre este registro';
+
+  @override
+  String get phrAddAtLeastOneFile => 'Añade al menos una foto o un PDF.';
+
+  @override
+  String get phrSaveError =>
+      'No se pudo guardar este registro. Inténtalo de nuevo.';
+
+  @override
+  String get phrSaveChanges => 'Guardar cambios';
+
+  @override
+  String get phrSaveRecord => 'Guardar registro';
+
+  @override
+  String get phrRemoveFile => 'Eliminar archivo';
+
+  @override
+  String get phrAddAnotherFile => 'Añadir otro archivo';
 }

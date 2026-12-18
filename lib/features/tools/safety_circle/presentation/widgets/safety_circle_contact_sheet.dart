@@ -1,14 +1,12 @@
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
 import 'package:bloom/features/tools/safety_circle/data/models/safety_circle_contact.dart';
+import 'package:bloom/features/tools/safety_circle/presentation/utils/care_circle_l10n.dart';
 import 'package:bloom/features/tools/safety_circle/presentation/widgets/safety_circle_slot_style.dart';
 import 'package:bloom/features/tools/safety_circle/presentation/widgets/safety_circle_ui.dart';
-
 import 'package:flutter/material.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
-/// Full details for one saved entry. Everything here comes from the local
-/// database, so it works with no internet.
 Future<void> showSafetyCircleContactSheet(
   BuildContext context, {
   required SafetyCircleContact contact,
@@ -43,6 +41,7 @@ class _ContactSheet extends StatelessWidget {
     final slot = contact.slot;
     final accent = slot.accent(context);
     final phone = contact.phoneNumber;
+    final l10n = context.careL10n;
 
     final place = [
       contact.town,
@@ -56,8 +55,7 @@ class _ContactSheet extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            SizedBox(height: AppSpacing.standard),
-
+            const SizedBox(height: AppSpacing.standard),
             Row(
               children: [
                 Container(
@@ -71,13 +69,13 @@ class _ContactSheet extends StatelessWidget {
                     child: PhosphorIcon(slot.icon, color: accent, size: 28),
                   ),
                 ),
-                SizedBox(width: AppSpacing.standard),
+                const SizedBox(width: AppSpacing.standard),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        slot.label,
+                        slot.label(context),
                         style: context.text.labelMedium?.copyWith(
                           color: context.colors.textSecondary,
                         ),
@@ -88,40 +86,39 @@ class _ContactSheet extends StatelessWidget {
                 ),
               ],
             ),
-            SizedBox(height: AppSpacing.group),
+            const SizedBox(height: AppSpacing.group),
             if (phone != null)
               _DetailRow(
                 icon: PhosphorIconsRegular.phone,
-                label: 'Phone',
+                label: l10n.careCirclePhone,
                 value: phone,
               ),
             if (contact.address != null)
               _DetailRow(
                 icon: PhosphorIconsRegular.mapPin,
-                label: 'Address',
+                label: l10n.careCircleAddress,
                 value: contact.address!,
               ),
             if (place.isNotEmpty)
               _DetailRow(
                 icon: PhosphorIconsRegular.buildings,
-                label: 'Town / LGA',
+                label: l10n.careCircleTownLga,
                 value: place,
               ),
             if (slot.isHospital) ...[
               if (contact.isOpen24Hours)
                 _DetailRow(
                   icon: PhosphorIconsRegular.clock,
-                  label: 'Hours',
-                  value: 'Reported to provide 24-hour services',
+                  label: l10n.careCircleHours,
+                  value: l10n.careCircleReported24HourServices,
                 ),
               Text(
-                'Services can change, so please call to confirm before you '
-                'travel.',
+                l10n.careCircleHospitalCallNotice,
                 style: context.text.bodySmall?.copyWith(
                   color: context.colors.textSecondary,
                 ),
               ),
-              SizedBox(height: AppSpacing.standard),
+              const SizedBox(height: AppSpacing.standard),
             ],
             if (phone != null)
               SizedBox(
@@ -131,23 +128,23 @@ class _ContactSheet extends StatelessWidget {
                   onPressed: () => callNumber(context, phone),
                   icon: const PhosphorIcon(PhosphorIconsFill.phone, size: 22),
                   label: Text(
-                    'Call ${contact.name}',
+                    l10n.careCircleCall(contact.name),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),
               ),
-            SizedBox(height: AppSpacing.tight),
+            const SizedBox(height: AppSpacing.tight),
             SizedBox(
               width: double.infinity,
               height: kScButtonHeight,
               child: OutlinedButton.icon(
                 onPressed: onEdit,
                 icon: const PhosphorIcon(PhosphorIconsRegular.pencilSimple),
-                label: const Text('Edit details'),
+                label: Text(l10n.careCircleEditDetails),
               ),
             ),
-            SizedBox(height: AppSpacing.group),
+            const SizedBox(height: AppSpacing.group),
           ],
         ),
       ),
@@ -169,12 +166,12 @@ class _DetailRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.only(bottom: AppSpacing.standard),
+      padding: const EdgeInsets.only(bottom: AppSpacing.standard),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           PhosphorIcon(icon, color: context.colors.icon, size: 22),
-          SizedBox(width: AppSpacing.standard),
+          const SizedBox(width: AppSpacing.standard),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,

@@ -4,28 +4,17 @@ import 'package:bloom/core/widgets/custom_app_bar.dart';
 import 'package:bloom/features/tools/phr/data/models/phr_attachment.dart';
 import 'package:bloom/features/tools/phr/data/models/phr_record.dart';
 import 'package:bloom/features/tools/phr/data/models/phr_record_category.dart';
-
 import 'package:bloom/features/tools/phr/presentation/controllers/phr_controller.dart';
 import 'package:bloom/features/tools/phr/presentation/utils/phr_file_service.dart';
-
+import 'package:bloom/features/tools/phr/presentation/utils/phr_l10n.dart';
 import 'package:bloom/features/tools/phr/presentation/widgets/phr_attachment_thumb.dart';
 import 'package:bloom/features/tools/phr/presentation/widgets/phr_record_group.dart';
 import 'package:bloom/features/tools/phr/presentation/widgets/phr_ui.dart';
 import 'package:bloom/features/tools/phr/presentation/widgets/phr_upload_flow.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
-/// Create or edit a record.
-///
-/// Create: opened by `startPhrUpload` with files already picked and copied.
-/// Edit: opened from the "..." menu with an existing [PhrRecord].
-///
-/// Write order on save (edit): addAttachment -> deleteAttachment ->
-/// updateRecord -> delete removed files from disk. Create is a single
-/// `createRecord` carrying the attachments, which the datasource inserts in
-/// one transaction.
 class PhrRecordFormScreen extends ConsumerStatefulWidget {
   const PhrRecordFormScreen._({
     super.key,
@@ -81,8 +70,6 @@ class _PhrRecordFormScreenState extends ConsumerState<PhrRecordFormScreen> {
   late PhrRecordCategory _category;
   late DateTime _date;
   late List<PhrAttachment> _attachments;
-
-  /// Attachments already in the database when the form opened (edit only).
   late final Set<String> _persistedIds;
 
   bool _saving = false;
@@ -96,7 +83,7 @@ class _PhrRecordFormScreenState extends ConsumerState<PhrRecordFormScreen> {
 
     _category = existing?.category ?? widget.group.defaultCategory;
     _title = TextEditingController(
-      text: existing?.title ?? _category.defaultTitle,
+      text: existing?.title ?? _category.localizedDefaultTitle(context),
     );
     _details = TextEditingController(text: existing?.description ?? '');
     _date = existing?.recordDate ?? DateTime(now.year, now.month, now.day);
@@ -109,7 +96,6 @@ class _PhrRecordFormScreenState extends ConsumerState<PhrRecordFormScreen> {
 
   @override
   void dispose() {
-    // Left without saving: throw away files copied during this session.
     if (!_saved) {
       _fileService.deleteFiles(
         _attachments.where((a) => !_persistedIds.contains(a.id)),
@@ -136,8 +122,6 @@ class _PhrRecordFormScreenState extends ConsumerState<PhrRecordFormScreen> {
       _attachments = _attachments.where((a) => a.id != attachment.id).toList();
     });
 
-    // Files added this session can go now. Persisted ones wait for save,
-    // so cancelling the edit doesn't lose them.
     if (!_persistedIds.contains(attachment.id)) {
       _fileService.deleteFiles([attachment]);
     }
@@ -155,9 +139,8 @@ class _PhrRecordFormScreenState extends ConsumerState<PhrRecordFormScreen> {
 
   void _onCategoryChanged(PhrRecordCategory next) {
     setState(() {
-      // Only swap the title if the user hasn't customised it.
-      if (_title.text.trim() == _category.defaultTitle) {
-        _title.text = next.defaultTitle;
+      if (_title.text.trim() == _category.localizedDefaultTitle(context)) {
+        _title.text = next.localizedDefaultTitle(context);
       }
       _category = next;
     });
@@ -166,8 +149,10 @@ class _PhrRecordFormScreenState extends ConsumerState<PhrRecordFormScreen> {
   Future<void> _save() async {
     if (!_formKey.currentState!.validate()) return;
 
+    final l10n = context.phrL10n;
+
     if (_attachments.isEmpty) {
-      showPhrSnack(context, 'Add at least one photo or PDF.');
+      showPhrSnack(context, l10n.phrAddAtLeastOneFile);
       return;
     }
 
@@ -231,24 +216,26 @@ class _PhrRecordFormScreenState extends ConsumerState<PhrRecordFormScreen> {
     } catch (_) {
       if (!mounted) return;
       setState(() => _saving = false);
-      showPhrSnack(context, 'Couldn’t save this record. Try again.');
+      showPhrSnack(context, l10n.phrSaveError);
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    // Keeps the auto-dispose controller alive while save is awaiting.
     ref.watch(phrControllerProvider);
 
     final accent = widget.group.accent(context);
     final hasTypes = widget.group.categories.length > 1;
+    final l10n = context.phrL10n;
 
     return PopScope(
       canPop: !_saving,
       child: Scaffold(
         backgroundColor: context.colors.background,
         appBar: CustomAppBar(
-          title: widget.isEdit ? 'Edit record' : 'New record',
+          title: widget.isEdit
+              ? l10n.phrEditRecordTitle
+              : l10n.phrNewRecordTitle,
           showBack: true,
           showSkip: false,
         ),
@@ -259,7 +246,7 @@ class _PhrRecordFormScreenState extends ConsumerState<PhrRecordFormScreen> {
             child: ListView(
               padding: EdgeInsets.symmetric(vertical: AppSpacing.standard),
               children: [
-                _Label('Files (${_attachments.length})'),
+                _Label(l10n.phrFilesLabel(_attachments.length)),
                 SizedBox(height: AppSpacing.tight),
                 SizedBox(
                   height: 96,
@@ -281,22 +268,20 @@ class _PhrRecordFormScreenState extends ConsumerState<PhrRecordFormScreen> {
                   ),
                 ),
                 SizedBox(height: AppSpacing.group),
-                const _Label('Title'),
+                _Label(l10n.phrTitleLabel),
                 SizedBox(height: AppSpacing.tight),
                 TextFormField(
                   controller: _title,
                   textCapitalization: TextCapitalization.sentences,
                   textInputAction: TextInputAction.next,
-                  decoration: const InputDecoration(
-                    hintText: 'e.g. Lab Test Report',
-                  ),
+                  decoration: InputDecoration(hintText: l10n.phrTitleHint),
                   validator: (value) => (value == null || value.trim().isEmpty)
-                      ? 'Give this record a title'
+                      ? l10n.phrTitleRequired
                       : null,
                 ),
                 if (hasTypes) ...[
                   SizedBox(height: AppSpacing.group),
-                  const _Label('Type'),
+                  _Label(l10n.phrTypeLabel),
                   SizedBox(height: AppSpacing.tight),
                   Wrap(
                     spacing: AppSpacing.tight,
@@ -304,7 +289,7 @@ class _PhrRecordFormScreenState extends ConsumerState<PhrRecordFormScreen> {
                     children: [
                       for (final category in widget.group.categories)
                         ChoiceChip(
-                          label: Text(category.label),
+                          label: Text(category.localizedLabel(context)),
                           selected: category == _category,
                           selectedColor: accent.withValues(alpha: 0.15),
                           onSelected: (_) => _onCategoryChanged(category),
@@ -313,7 +298,7 @@ class _PhrRecordFormScreenState extends ConsumerState<PhrRecordFormScreen> {
                   ),
                 ],
                 SizedBox(height: AppSpacing.group),
-                const _Label('Date'),
+                _Label(l10n.phrDateLabel),
                 SizedBox(height: AppSpacing.tight),
                 InkWell(
                   onTap: _pickDate,
@@ -332,16 +317,14 @@ class _PhrRecordFormScreenState extends ConsumerState<PhrRecordFormScreen> {
                   ),
                 ),
                 SizedBox(height: AppSpacing.group),
-                const _Label('Details (optional)'),
+                _Label(l10n.phrDetailsOptional),
                 SizedBox(height: AppSpacing.tight),
                 TextFormField(
                   controller: _details,
                   minLines: 3,
                   maxLines: 5,
                   textCapitalization: TextCapitalization.sentences,
-                  decoration: const InputDecoration(
-                    hintText: 'Add notes about this record',
-                  ),
+                  decoration: InputDecoration(hintText: l10n.phrDetailsHint),
                 ),
               ],
             ),
@@ -362,7 +345,11 @@ class _PhrRecordFormScreenState extends ConsumerState<PhrRecordFormScreen> {
                         dimension: 22,
                         child: CircularProgressIndicator(strokeWidth: 2.5),
                       )
-                    : Text(widget.isEdit ? 'Save changes' : 'Save record'),
+                    : Text(
+                        widget.isEdit
+                            ? l10n.phrSaveChanges
+                            : l10n.phrSaveRecord,
+                      ),
               ),
             ),
           ),
@@ -405,7 +392,7 @@ class _FileTile extends StatelessWidget {
             right: 4,
             child: Semantics(
               button: true,
-              label: 'Remove file',
+              label: context.phrL10n.phrRemoveFile,
               child: GestureDetector(
                 onTap: onRemove,
                 child: Container(
@@ -442,7 +429,7 @@ class _AddFileTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return Semantics(
       button: true,
-      label: 'Add another file',
+      label: context.phrL10n.phrAddAnotherFile,
       child: Material(
         color: accent.withValues(alpha: 0.08),
         clipBehavior: Clip.antiAlias,

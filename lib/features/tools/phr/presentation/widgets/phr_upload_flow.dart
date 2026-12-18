@@ -1,17 +1,12 @@
 import 'package:bloom/features/tools/phr/presentation/screens/phr_record_form_screen.dart';
-
 import 'package:bloom/features/tools/phr/presentation/utils/phr_file_service.dart';
+import 'package:bloom/features/tools/phr/presentation/utils/phr_l10n.dart';
 import 'package:bloom/features/tools/phr/presentation/widgets/phr_record_group.dart';
 import 'package:bloom/features/tools/phr/presentation/widgets/phr_ui.dart';
 import 'package:bloom/features/tools/phr/presentation/widgets/phr_upload_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:uuid/uuid.dart';
 
-/// Shows the source sheet, picks files, and handles failures.
-///
-/// Returns null if the user cancelled or something failed (a snackbar is
-/// already shown for failures). Returns a result with an empty list if every
-/// picked file was unsupported.
 Future<PhrPickResult?> pickPhrAttachments(
   BuildContext context, {
   required String recordId,
@@ -30,24 +25,18 @@ Future<PhrPickResult?> pickPhrAttachments(
     }
 
     if (result.skipped > 0) {
-      showPhrSnack(context, 'Only JPG, PNG and PDF files are supported.');
+      showPhrSnack(context, context.phrL10n.phrOnlySupportedFormats);
     }
+
     return result;
   } catch (_) {
     if (context.mounted) {
-      showPhrSnack(
-        context,
-        'Couldn’t open that source. Check app permissions and try again.',
-      );
+      showPhrSnack(context, context.phrL10n.phrUploadSourceError);
     }
     return null;
   }
 }
 
-/// Entry point for every "upload" / "+" button.
-///
-/// The record id is generated up front so attachments can be tagged with it
-/// before the record exists in the database.
 Future<void> startPhrUpload(BuildContext context, PhrRecordGroup group) async {
   final recordId = const Uuid().v4();
 

@@ -1,15 +1,12 @@
 import 'package:bloom/core/theme/app_colors.dart';
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
-
+import 'package:bloom/features/tools/phr/presentation/utils/phr_l10n.dart';
 import 'package:bloom/features/tools/phr/presentation/utils/phr_file_service.dart';
 import 'package:bloom/features/tools/phr/presentation/widgets/phr_ui.dart';
 import 'package:flutter/material.dart';
-
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
-/// "Upload Medical Record" sheet. Resolves to the chosen source, or null if
-/// dismissed.
 Future<PhrUploadSource?> showPhrUploadSheet(BuildContext context) {
   return showModalBottomSheet<PhrUploadSource>(
     context: context,
@@ -29,6 +26,8 @@ class _UploadSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.phrL10n;
+
     return SafeArea(
       child: Padding(
         padding: EdgeInsets.all(AppSpacing.standard),
@@ -36,26 +35,26 @@ class _UploadSheet extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Upload Medical Record', style: context.text.titleLarge),
+            Text(l10n.phrUploadTitle, style: context.text.titleLarge),
             SizedBox(height: AppSpacing.group),
             Row(
               children: [
                 _SourceTile(
-                  label: 'Camera',
+                  label: l10n.phrCamera,
                   icon: PhosphorIconsRegular.camera,
                   color: AppColor.mutedRose,
                   source: PhrUploadSource.camera,
                 ),
                 SizedBox(width: AppSpacing.standard),
                 _SourceTile(
-                  label: 'Images',
+                  label: l10n.phrImages,
                   icon: PhosphorIconsRegular.image,
                   color: AppColor.deepLavender,
                   source: PhrUploadSource.images,
                 ),
                 SizedBox(width: AppSpacing.standard),
                 _SourceTile(
-                  label: 'PDF',
+                  label: l10n.phrPdf,
                   icon: PhosphorIconsRegular.filePdf,
                   color: context.colors.success,
                   source: PhrUploadSource.pdf,
@@ -65,7 +64,7 @@ class _UploadSheet extends StatelessWidget {
             SizedBox(height: AppSpacing.group),
             Center(
               child: Text(
-                'Supported formats: JPG, PNG and PDF',
+                l10n.phrSupportedFormats,
                 style: context.text.bodySmall?.copyWith(
                   color: context.colors.textSecondary,
                 ),

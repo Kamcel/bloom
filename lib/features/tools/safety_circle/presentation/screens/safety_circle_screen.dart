@@ -2,7 +2,6 @@ import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
 import 'package:bloom/core/widgets/custom_app_bar.dart';
 import 'package:bloom/core/widgets/states/app_empty_view.dart';
-
 import 'package:bloom/features/tools/safety_circle/data/models/safety_circle_contact.dart';
 import 'package:bloom/features/tools/safety_circle/data/models/safety_circle_slot.dart'
     show SafetyCircleSlot;
@@ -10,6 +9,7 @@ import 'package:bloom/features/tools/safety_circle/presentation/controllers/safe
 import 'package:bloom/features/tools/safety_circle/presentation/provider/safety_circle_provider.dart';
 import 'package:bloom/features/tools/safety_circle/presentation/screens/hospital_finder_screen.dart';
 import 'package:bloom/features/tools/safety_circle/presentation/screens/safety_circle_contact_form_screen.dart';
+import 'package:bloom/features/tools/safety_circle/presentation/utils/care_circle_l10n.dart';
 import 'package:bloom/features/tools/safety_circle/presentation/widgets/safety_circle_contact_sheet.dart';
 import 'package:bloom/features/tools/safety_circle/presentation/widgets/safety_circle_info_cards.dart';
 import 'package:bloom/features/tools/safety_circle/presentation/widgets/safety_circle_slot_cards.dart';
@@ -18,34 +18,29 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// Safety Circle home.
-///
-/// One watch on `safetyCircleContactsProvider()` (hidden entries included)
-/// feeds everything on screen: the emergency card, the five slots and the
-/// hidden section. Nothing here needs internet or an account.
 class SafetyCircleScreen extends ConsumerWidget {
   const SafetyCircleScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    // Keeps the auto-dispose controller alive while writes are awaiting.
     ref.watch(safetyCircleControllerProvider);
     final contacts = ref.watch(safetyCircleContactsProvider());
+    final l10n = context.careL10n;
 
     return Scaffold(
       backgroundColor: context.colors.background,
-      appBar: const CustomAppBar(
+      appBar: CustomAppBar(
         showBack: true,
         showSkip: false,
-        title: 'Safety Circle',
+        title: l10n.careCircleTitle,
       ),
       body: contacts.when(
         skipLoadingOnReload: true,
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (error, stackTrace) => AppEmptyView(
-          title: 'Couldn’t load your Safety Circle',
-          message: 'Please try again.',
-          actionLabel: 'Try again',
+          title: l10n.careCircleLoadErrorTitle,
+          message: l10n.careCircleTryAgain,
+          actionLabel: l10n.careCircleTryAgain,
           onAction: () => ref.invalidate(safetyCircleContactsProvider()),
         ),
         data: (all) => _Content(all: all),
@@ -61,12 +56,11 @@ class _Content extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    // The DAO orders by slot name, not enum order, so index by slot and walk
-    // SafetyCircleSlot.values to get the order we want.
+    final l10n = context.careL10n;
     final bySlot = {for (final contact in all) contact.slot: contact};
 
     final hospital = bySlot[SafetyCircleSlot.hospitalMaternityClinic];
-    final visibleHospital = (hospital != null && !hospital.isHidden)
+    final visibleHospital = hospital != null && !hospital.isHidden
         ? hospital
         : null;
 
@@ -75,8 +69,6 @@ class _Content extends ConsumerWidget {
         if (bySlot[slot]?.isHidden ?? false) bySlot[slot]!,
     ];
 
-    // A hidden contact still occupies its slot (one row per slot), so that
-    // slot must not offer "Add" or the save would hit the unique index.
     final slotWidgets = <Widget>[];
     for (final slot in SafetyCircleSlot.values) {
       final contact = bySlot[slot];
@@ -92,36 +84,36 @@ class _Content extends ConsumerWidget {
                 )
               : _contactCard(context, ref, contact),
         )
-        ..add(SizedBox(height: AppSpacing.standard));
+        ..add(const SizedBox(height: AppSpacing.standard));
     }
 
     return SafeArea(
       child: Padding(
         padding: scScreenInsets,
         child: ListView(
-          padding: EdgeInsets.symmetric(vertical: AppSpacing.standard),
+          padding: const EdgeInsets.symmetric(vertical: AppSpacing.standard),
           children: [
             SafetyCircleEmergencyCard(
               hospital: visibleHospital,
               onViewHospital: () => _openSheet(context, visibleHospital!),
               onFindHospital: () => _openFinder(context),
             ),
-            SizedBox(height: AppSpacing.group),
+            const SizedBox(height: AppSpacing.group),
             if (all.isEmpty) ...[
               const SafetyCircleIntroCard(),
-              SizedBox(height: AppSpacing.group),
+              const SizedBox(height: AppSpacing.group),
             ],
-            Text('Your circle', style: context.text.titleMedium),
-            SizedBox(height: AppSpacing.tight),
+            Text(l10n.careCircleYourCircle, style: context.text.titleMedium),
+            const SizedBox(height: AppSpacing.tight),
             ...slotWidgets,
             if (hidden.isNotEmpty) ...[
               _HiddenSection(
                 contacts: hidden,
                 cardBuilder: (contact) => _contactCard(context, ref, contact),
               ),
-              SizedBox(height: AppSpacing.standard),
+              const SizedBox(height: AppSpacing.standard),
             ],
-            SizedBox(height: AppSpacing.tight),
+            const SizedBox(height: AppSpacing.tight),
             const SafetyCircleSafetyNote(),
           ],
         ),
@@ -185,7 +177,7 @@ class _Content extends ConsumerWidget {
         if (context.mounted) {
           showScSnack(
             context,
-            '${contact.name} is hidden. Find them under Hidden contacts.',
+            context.careL10n.careCircleHiddenNotice(contact.name),
           );
         }
       }
@@ -194,7 +186,7 @@ class _Content extends ConsumerWidget {
         debugPrint('[SafetyCircle] hide/unhide failed: $error$stackTrace');
       }
       if (context.mounted) {
-        showScSnack(context, 'Couldn’t update that contact. Try again.');
+        showScSnack(context, context.careL10n.careCircleUpdateError);
       }
     }
   }
@@ -204,25 +196,23 @@ class _Content extends ConsumerWidget {
     WidgetRef ref,
     SafetyCircleContact contact,
   ) async {
+    final l10n = context.careL10n;
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: Text('Remove ${contact.name}?'),
-        content: const Text(
-          'They’ll be removed from your Safety Circle on this phone. '
-          'You can add someone again any time.',
-        ),
+        title: Text(l10n.careCircleRemoveTitle(contact.name)),
+        content: Text(l10n.careCircleRemoveMessage),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(false),
-            child: const Text('Cancel'),
+            child: Text(l10n.careCircleCancel),
           ),
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(true),
             style: TextButton.styleFrom(
               foregroundColor: Theme.of(dialogContext).colorScheme.error,
             ),
-            child: const Text('Remove'),
+            child: Text(l10n.careCircleRemove),
           ),
         ],
       ),
@@ -238,14 +228,12 @@ class _Content extends ConsumerWidget {
         debugPrint('[SafetyCircle] remove failed: $error$stackTrace');
       }
       if (context.mounted) {
-        showScSnack(context, 'Couldn’t remove that contact. Try again.');
+        showScSnack(context, context.careL10n.careCircleRemoveError);
       }
     }
   }
 }
 
-/// Collapsed by default. Hidden entries stay on the phone and can be edited,
-/// unhidden or removed from here.
 class _HiddenSection extends StatelessWidget {
   const _HiddenSection({required this.contacts, required this.cardBuilder});
 
@@ -254,17 +242,19 @@ class _HiddenSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.careL10n;
+
     return Theme(
       data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
       child: ExpansionTile(
         tilePadding: EdgeInsets.zero,
         childrenPadding: EdgeInsets.zero,
         title: Text(
-          'Hidden contacts (${contacts.length})',
+          l10n.careCircleHiddenContacts(contacts.length),
           style: context.text.titleMedium,
         ),
         subtitle: Text(
-          'Kept on your phone, not shown in your circle.',
+          l10n.careCircleHiddenSubtitle,
           style: context.text.bodySmall?.copyWith(
             color: context.colors.textSecondary,
           ),
@@ -272,7 +262,7 @@ class _HiddenSection extends StatelessWidget {
         children: [
           for (final contact in contacts) ...[
             cardBuilder(contact),
-            SizedBox(height: AppSpacing.standard),
+            const SizedBox(height: AppSpacing.standard),
           ],
         ],
       ),

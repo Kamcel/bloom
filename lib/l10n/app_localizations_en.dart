@@ -2287,4 +2287,651 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get movementStartNewSession => 'Start new movement session';
+
+  @override
+  String get careCircleTitle => 'Safety Circle';
+
+  @override
+  String get careCircleLoadErrorTitle => 'Couldn\'t load your Safety Circle';
+
+  @override
+  String get careCircleTryAgain => 'Please try again';
+
+  @override
+  String get careCircleYourCircle => 'Your circle';
+
+  @override
+  String careCircleHiddenContacts(int count) {
+    return 'Hidden contacts ($count)';
+  }
+
+  @override
+  String get careCircleHiddenSubtitle =>
+      'Kept on your phone, not shown in your circle.';
+
+  @override
+  String careCircleHiddenNotice(Object name) {
+    return '$name is hidden. Find them under Hidden contacts.';
+  }
+
+  @override
+  String get careCircleUpdateError =>
+      'Couldn\'t update that contact. Try again.';
+
+  @override
+  String get careCircleRemoveError =>
+      'Couldn\'t remove that contact. Please try again.';
+
+  @override
+  String careCircleRemoveTitle(Object name) {
+    return 'Remove $name?';
+  }
+
+  @override
+  String get careCircleRemoveMessage =>
+      'They\'ll be removed from your Safety Circle on this phone. You can add someone again any time.';
+
+  @override
+  String get careCircleCancel => 'Cancel';
+
+  @override
+  String get careCircleRemove => 'Remove';
+
+  @override
+  String get careCircleNeedHelp => 'Need help?';
+
+  @override
+  String get careCircleFindNearbyHospital =>
+      'Find a nearby hospital or maternity clinic.';
+
+  @override
+  String get careCircleReachSavedHospital =>
+      'Reach the hospital you\'ve saved in your Safety Circle.';
+
+  @override
+  String careCircleCall(Object name) {
+    return 'Call $name';
+  }
+
+  @override
+  String careCircleView(Object name) {
+    return 'View $name';
+  }
+
+  @override
+  String get careCircleFindHospital => 'Find a hospital';
+
+  @override
+  String get careCircleIntroTitle => 'Your support, close at hand';
+
+  @override
+  String get careCircleIntroBody =>
+      'Add the people and places you may want to reach during your pregnancy. Your details stay on this phone.';
+
+  @override
+  String get careCircleSafetyTitle => 'A little safety reminder';
+
+  @override
+  String get careCircleSafetyBody1 =>
+      'Your Safety Circle is here to help you keep important contacts close.';
+
+  @override
+  String get careCircleSafetyBody2 =>
+      'It is not an emergency service and does not replace medical care.';
+
+  @override
+  String get careCircleSafetyBody3 =>
+      'If you think you may be experiencing an emergency, contact your local emergency service or go to the nearest appropriate health facility.';
+
+  @override
+  String get careCircleSafetyBody4 =>
+      'Keep your care provider informed about any concerns during your pregnancy.';
+
+  @override
+  String get careCirclePartner => 'Partner';
+
+  @override
+  String get careCircleDoctor => 'GP / Doctor';
+
+  @override
+  String get careCircleHospital => 'Hospital / Maternity Clinic';
+
+  @override
+  String get careCircleFriend => 'Friend';
+
+  @override
+  String get careCircleTrustedPerson => 'Trusted person';
+
+  @override
+  String get careCircleName => 'Name';
+
+  @override
+  String get careCirclePartnerName => 'Partner\'s name';
+
+  @override
+  String get careCircleDoctorName => 'Doctor or clinic name';
+
+  @override
+  String get careCircleHospitalName => 'Hospital or clinic name';
+
+  @override
+  String get careCircleAddPartner => 'Add partner';
+
+  @override
+  String get careCircleAddDoctor => 'Add GP or doctor';
+
+  @override
+  String get careCircleAddFriend => 'Add friend';
+
+  @override
+  String get careCircleAddTrustedPerson => 'Add trusted person';
+
+  @override
+  String get careCirclePartnerHelp =>
+      'Someone who can support you emotionally and practically throughout your pregnancy.';
+
+  @override
+  String get careCircleDoctorHelp =>
+      'A healthcare professional you can contact about your pregnancy and care.';
+
+  @override
+  String get careCircleHospitalHelp =>
+      'A hospital or maternity clinic you may plan to visit for care or birth.';
+
+  @override
+  String get careCircleFriendHelp =>
+      'A friend you feel comfortable reaching out to when you need support.';
+
+  @override
+  String get careCircleTrustedHelp =>
+      'Someone you trust and feel safe contacting when you need help.';
+
+  @override
+  String get careCircleEdit => 'Edit';
+
+  @override
+  String get careCircleHide => 'Hide contact';
+
+  @override
+  String get careCircleUnhide => 'Show contact';
+
+  @override
+  String get careCircleMoreOptions => 'More options';
+
+  @override
+  String get careCircleNoPhone => 'No phone number added';
+
+  @override
+  String get careCircleReported24Hours => 'Reported as open 24 hours';
+
+  @override
+  String get careCircleAddDetailsMyself => 'Add details myself';
+
+  @override
+  String get careCircleEditDetails => 'Edit details';
+
+  @override
+  String get careCirclePhone => 'Phone';
+
+  @override
+  String get careCircleAddress => 'Address';
+
+  @override
+  String get careCircleTownLga => 'Town / LGA';
+
+  @override
+  String get careCircleHours => 'Hours';
+
+  @override
+  String get careCircleReported24HourServices =>
+      'Reported as offering 24-hour services';
+
+  @override
+  String get careCircleHospitalCallNotice =>
+      'Hospital information may change. Please call to confirm before travelling.';
+
+  @override
+  String careCircleCallContact(Object name) {
+    return 'Call $name';
+  }
+
+  @override
+  String careCircleCallError(Object phone) {
+    return 'Couldn\'t open the phone app. The number is $phone.';
+  }
+
+  @override
+  String careCircleEditSlot(Object slot) {
+    return 'Edit $slot';
+  }
+
+  @override
+  String careCircleAddSlot(Object slot) {
+    return 'Add $slot';
+  }
+
+  @override
+  String get careCirclePleaseAddName => 'Please add a name.';
+
+  @override
+  String get careCirclePhoneNumber => 'Phone number';
+
+  @override
+  String get careCirclePhoneOptional => 'Phone number (optional)';
+
+  @override
+  String get careCirclePhoneRequiredError =>
+      'Add a phone number so you can call them.';
+
+  @override
+  String get careCirclePhoneCharactersError =>
+      'Use digits, spaces, +, brackets or hyphens only.';
+
+  @override
+  String get careCirclePhoneInvalidError => 'That number doesn\'t look right.';
+
+  @override
+  String get careCircleAddressOptional => 'Address (optional)';
+
+  @override
+  String get careCircleClinicAddressOptional => 'Clinic address (optional)';
+
+  @override
+  String get careCircleTownOptional => 'Town (optional)';
+
+  @override
+  String get careCircleLgaOptional => 'LGA (optional)';
+
+  @override
+  String get careCircleOpen24Title => 'Open 24 hours';
+
+  @override
+  String get careCircleOpen24Subtitle =>
+      'Reported opening hours. Please confirm directly with the hospital.';
+
+  @override
+  String get careCircleSave => 'Save contact';
+
+  @override
+  String get careCircleSaveChanges => 'Save changes';
+
+  @override
+  String get careCircleSavingError =>
+      'Couldn\'t save those details. Please try again.';
+
+  @override
+  String get careCircleCallShort => 'Call';
+
+  @override
+  String get careCircleFindHospitalTitle => 'Find a hospital';
+
+  @override
+  String get careCircleFinderIntro =>
+      'Find hospitals and maternity clinics near you or in another town. Search results need an internet connection. Your saved hospital remains available offline.';
+
+  @override
+  String get careCircleUseLocation => 'Use my location';
+
+  @override
+  String get careCircleOrSearchTown => 'or search by town or LGA';
+
+  @override
+  String get careCirclePlaceHint => 'e.g. Bauchi or Ningi';
+
+  @override
+  String get careCircleChooseSearch =>
+      'Choose how you\'d like to search. You can save one hospital or maternity clinic to your Safety Circle.';
+
+  @override
+  String get careCircleOpenLocationSettings => 'Open location settings';
+
+  @override
+  String get careCircleOpenBloomSettings => 'Open Bloom settings';
+
+  @override
+  String get careCircleSearchGoogleMaps => 'Search hospitals in Google Maps';
+
+  @override
+  String get careCircleSearchInGoogleMaps => 'Search in Google Maps';
+
+  @override
+  String get careCircleExploreGoogleMaps => 'Explore more in Google Maps';
+
+  @override
+  String get careCircleMapsError =>
+      'Google Maps could not be opened. Please try again.';
+
+  @override
+  String get careCircleLocationSettingsError =>
+      'Please enable location in your phone settings.';
+
+  @override
+  String get careCircleBloomSettingsError =>
+      'Please enable Bloom\'s location permission.';
+
+  @override
+  String careCircleNoHospitals(Object area) {
+    return 'We couldn\'t find any hospitals $area in OpenStreetMap. Try a nearby town or use Google Maps to search more broadly.';
+  }
+
+  @override
+  String careCirclePlaceCount(int count, Object area) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count places',
+      one: '1 place',
+    );
+    return '$_temp0 $area';
+  }
+
+  @override
+  String get careCircleMapDataNotice =>
+      'Details come from public map data and may be out of date. Please call to confirm before you travel.';
+
+  @override
+  String get careCircleHospitalSaveError =>
+      'Couldn\'t save that hospital. Please try again.';
+
+  @override
+  String get careCircleReplaceHospitalTitle => 'Replace your saved hospital?';
+
+  @override
+  String careCircleReplaceHospitalMessage(Object oldName, Object newName) {
+    return '\"$oldName\" will be replaced with \"$newName\".';
+  }
+
+  @override
+  String get careCircleReplace => 'Replace';
+
+  @override
+  String careCircleHospitalSaved(Object name) {
+    return '$name saved. It\'s on your phone now.';
+  }
+
+  @override
+  String get careCircleAddressNotListed => 'Address not listed';
+
+  @override
+  String get careCirclePhoneNotListed => 'Phone number not listed';
+
+  @override
+  String careCircleSourceLastChecked(Object source, Object date) {
+    return 'Source: $source · Last checked: $date';
+  }
+
+  @override
+  String careCircleSourceDateMissing(Object source) {
+    return 'Source: $source';
+  }
+
+  @override
+  String get careCircleSaveAsHospital => 'Save as my hospital';
+
+  @override
+  String get careCircleViewGoogleMaps => 'View location in Google Maps';
+
+  @override
+  String get careCircleSearchOffline =>
+      'We couldn\'t connect to the hospital search service. Check your internet connection and try again. You can also search in Google Maps.';
+
+  @override
+  String get careCircleSearchTimedOut =>
+      'The hospital search is taking too long. Please try again or use Google Maps instead.';
+
+  @override
+  String get careCirclePlaceNotFound =>
+      'We couldn\'t find that place. Check the spelling or try a nearby town or LGA.';
+
+  @override
+  String get careCircleLocationDenied =>
+      'Bloom doesn\'t have location permission. You can still search by town or LGA above.';
+
+  @override
+  String get careCircleLocationDeniedForever =>
+      'Location permission is disabled for Bloom. You can enable it in your phone settings or search by town or LGA.';
+
+  @override
+  String get careCircleLocationServiceOff =>
+      'Your phone\'s location service is switched off. Turn it on or search by town or LGA.';
+
+  @override
+  String get careCircleLocationUnavailable =>
+      'We couldn\'t determine your location. Try again or search by town or LGA.';
+
+  @override
+  String get careCircleSearchServiceError =>
+      'The hospital search service is temporarily unavailable. Please try again or continue in Google Maps.';
+
+  @override
+  String get phrTitle => 'My Medical Records';
+
+  @override
+  String get phrTipBanner =>
+      'Keep your pregnancy documents organised and ready for every appointment.';
+
+  @override
+  String get phrGroupPrescriptions => 'Prescriptions';
+
+  @override
+  String get phrGroupPrescriptionsSubtitle => 'Doctor notes and medicine plans';
+
+  @override
+  String get phrGroupScans => 'Scans';
+
+  @override
+  String get phrGroupScansSubtitle => 'Ultrasound images and reports';
+
+  @override
+  String get phrGroupTestResults => 'Test Results';
+
+  @override
+  String get phrGroupTestResultsSubtitle => 'Bloodwork and laboratory reports';
+
+  @override
+  String get phrGroupOther => 'Other Records';
+
+  @override
+  String get phrGroupOtherSubtitle =>
+      'Referral letters and additional documents';
+
+  @override
+  String get phrUploadPhotoOrPdf => 'Upload a photo or PDF';
+
+  @override
+  String get phrViewAll => 'View all';
+
+  @override
+  String get phrAddRecord => 'Add record';
+
+  @override
+  String get phrUploadTitle => 'Upload Medical Record';
+
+  @override
+  String get phrCamera => 'Camera';
+
+  @override
+  String get phrImages => 'Images';
+
+  @override
+  String get phrPdf => 'PDF';
+
+  @override
+  String get phrSupportedFormats => 'Supported formats: JPG, PNG and PDF';
+
+  @override
+  String get phrOnlySupportedFormats =>
+      'Only JPG, PNG and PDF files are supported.';
+
+  @override
+  String get phrUploadSourceError =>
+      'Couldn’t open that source. Check app permissions and try again.';
+
+  @override
+  String phrNoRecordsInGroup(String group) {
+    return 'No $group yet';
+  }
+
+  @override
+  String get phrCategoryPrescription => 'Prescription';
+
+  @override
+  String get phrCategoryUltrasound => 'Ultrasound';
+
+  @override
+  String get phrCategoryLabResult => 'Lab result';
+
+  @override
+  String get phrCategoryAntenatal => 'Antenatal record';
+
+  @override
+  String get phrCategoryMedicalReport => 'Medical report';
+
+  @override
+  String get phrCategoryVaccination => 'Vaccination';
+
+  @override
+  String get phrCategoryOther => 'Other';
+
+  @override
+  String get phrDefaultUltrasoundTitle => 'Ultrasound Scan';
+
+  @override
+  String get phrDefaultLabTitle => 'Lab Test Report';
+
+  @override
+  String get phrDefaultAntenatalTitle => 'Antenatal Record';
+
+  @override
+  String get phrDefaultPrescriptionTitle => 'Prescription';
+
+  @override
+  String get phrDefaultMedicalReportTitle => 'Medical Report';
+
+  @override
+  String get phrDefaultVaccinationTitle => 'Vaccination Record';
+
+  @override
+  String get phrDefaultOtherTitle => 'Medical Record';
+
+  @override
+  String phrRecordsTitle(String group) {
+    return '$group';
+  }
+
+  @override
+  String phrEmptyGroupTitle(String group) {
+    return 'No $group yet';
+  }
+
+  @override
+  String get phrEmptyGroupMessage =>
+      'Your saved records in this category will appear here.';
+
+  @override
+  String get phrRecordDetailsTitle => 'Record details';
+
+  @override
+  String get phrRecordNotFound => 'Record not found';
+
+  @override
+  String get phrRecordDeletedMessage => 'It may have been deleted.';
+
+  @override
+  String get phrDetails => 'Details';
+
+  @override
+  String get phrNoExtraDetails => 'No extra details';
+
+  @override
+  String phrFilesCount(int count) {
+    return 'Files ($count)';
+  }
+
+  @override
+  String get phrDate => 'Date';
+
+  @override
+  String get phrPageCountOne => '1 Page';
+
+  @override
+  String phrPageCountOther(int count) {
+    return '$count Pages';
+  }
+
+  @override
+  String get phrMoreOptions => 'More options';
+
+  @override
+  String get phrEdit => 'Edit';
+
+  @override
+  String get phrDelete => 'Delete';
+
+  @override
+  String get phrDeleteRecordTitle => 'Delete record?';
+
+  @override
+  String phrDeleteRecordMessage(String title) {
+    return 'This will remove “$title” and its files from this phone. This can’t be undone.';
+  }
+
+  @override
+  String get phrCancel => 'Cancel';
+
+  @override
+  String get phrDeleteError => 'Couldn’t delete this record. Try again.';
+
+  @override
+  String get phrOpenFileError => 'No app found to open this file.';
+
+  @override
+  String get phrEditRecordTitle => 'Edit record';
+
+  @override
+  String get phrNewRecordTitle => 'New record';
+
+  @override
+  String phrFilesLabel(int count) {
+    return 'Files ($count)';
+  }
+
+  @override
+  String get phrTitleLabel => 'Title';
+
+  @override
+  String get phrTitleHint => 'e.g. Lab Test Report';
+
+  @override
+  String get phrTitleRequired => 'Give this record a title';
+
+  @override
+  String get phrTypeLabel => 'Type';
+
+  @override
+  String get phrDateLabel => 'Date';
+
+  @override
+  String get phrDetailsOptional => 'Details (optional)';
+
+  @override
+  String get phrDetailsHint => 'Add notes about this record';
+
+  @override
+  String get phrAddAtLeastOneFile => 'Add at least one photo or PDF.';
+
+  @override
+  String get phrSaveError => 'Couldn’t save this record. Try again.';
+
+  @override
+  String get phrSaveChanges => 'Save changes';
+
+  @override
+  String get phrSaveRecord => 'Save record';
+
+  @override
+  String get phrRemoveFile => 'Remove file';
+
+  @override
+  String get phrAddAnotherFile => 'Add another file';
 }
