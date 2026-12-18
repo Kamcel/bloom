@@ -1,22 +1,16 @@
 import 'package:bloom/core/theme/app_colors.dart';
 import 'package:bloom/core/theme/app_dimension.dart';
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
-/// Clinical safety notice. Required on the tracker home and summary screens.
-/// Wording comes from the Stage 1 spec, section 5. Do not shorten or soften it.
 class UrgentGuidanceNotice extends StatelessWidget {
-  final String message;
+  final String? message;
 
-  const UrgentGuidanceNotice({
-    super.key,
-    this.message =
-        'If your baby’s movements decrease, stop, become weaker or change '
-        'from their usual pattern, contact your maternity team immediately. '
-        'Do not wait until the following day.',
-  });
+  const UrgentGuidanceNotice({super.key, this.message});
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final textTheme = Theme.of(context).textTheme;
 
     return Container(
@@ -37,7 +31,7 @@ class UrgentGuidanceNotice extends StatelessWidget {
           const SizedBox(width: AppSpacing.min),
           Expanded(
             child: Text(
-              message,
+              message ?? l10n.movementUrgentGuidance,
               style: textTheme.bodySmall?.copyWith(
                 color: AppColor.onUrgentTint,
               ),

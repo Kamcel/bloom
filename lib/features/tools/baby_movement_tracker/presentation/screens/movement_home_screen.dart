@@ -9,10 +9,12 @@ import 'package:bloom/features/tools/baby_movement_tracker/data/models/movement_
 import 'package:bloom/features/tools/baby_movement_tracker/data/models/movement_session_status.dart';
 import 'package:bloom/features/tools/baby_movement_tracker/presentation/controllers/baby_movement_controller.dart';
 import 'package:bloom/features/tools/baby_movement_tracker/presentation/provider/baby_movement_provider.dart';
+import 'package:bloom/features/tools/baby_movement_tracker/presentation/utils/movement_format.dart';
 import 'package:bloom/features/tools/baby_movement_tracker/presentation/widgets/history_nav_card.dart';
 import 'package:bloom/features/tools/baby_movement_tracker/presentation/widgets/movement_ring_button.dart';
 import 'package:bloom/features/tools/baby_movement_tracker/presentation/widgets/session_stats_card.dart';
 import 'package:bloom/features/tools/baby_movement_tracker/presentation/widgets/urgent_guidance_notice.dart';
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
@@ -109,17 +111,16 @@ class _MovementHomeScreenState extends ConsumerState<MovementHomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
-    final colors = Theme.of(context).colorScheme;
+    final l10n = AppLocalizations.of(context)!;
     final activeAsync = ref.watch(activeBabyMovementSessionProvider);
     final historyAsync = ref.watch(babyMovementSessionHistoryProvider);
 
     return Scaffold(
-      backgroundColor: colors.surface,
+      backgroundColor: Theme.of(context).colorScheme.surface,
       appBar: CustomAppBar(
         title: activeAsync.value == null
-            ? 'Baby Movement'
-            : 'Session in progress',
+            ? l10n.movementTitle
+            : l10n.movementSessionInProgress,
         showBack: true,
         showSkip: false,
       ),
@@ -163,12 +164,17 @@ class _MovementHomeScreenState extends ConsumerState<MovementHomeScreen> {
                   SessionStatsCard(
                     session: shown == null
                         ? null
-                        : _formatDuration(
+                        : MovementFormat.duration(
                             shown.duration ??
                                 DateTime.now().difference(shown.startedAt),
+                            l10n,
                           ),
-                    period: shown == null ? null : _clock(shown.startedAt),
-                    last: lastMovement == null ? null : _clock(lastMovement),
+                    period: shown == null
+                        ? null
+                        : MovementFormat.clock(shown.startedAt),
+                    last: lastMovement == null
+                        ? null
+                        : MovementFormat.clock(lastMovement),
                     count: shown?.movementCount ?? 0,
                   ),
                   const SizedBox(height: AppSpacing.min),
@@ -176,9 +182,9 @@ class _MovementHomeScreenState extends ConsumerState<MovementHomeScreen> {
                     TextButton(
                       onPressed: () => _endSession(active.id),
                       child: Text(
-                        'End session',
-                        style: textTheme.labelLarge?.copyWith(
-                          color: colors.primary,
+                        l10n.movementEndSession,
+                        style: TextStyle(
+                          color: Theme.of(context).colorScheme.primary,
                         ),
                       ),
                     )
@@ -196,11 +202,4 @@ class _MovementHomeScreenState extends ConsumerState<MovementHomeScreen> {
       ),
     );
   }
-
-  String _clock(DateTime time) =>
-      '${time.hour.toString().padLeft(2, '0')}:'
-      '${time.minute.toString().padLeft(2, '0')}';
-
-  String _formatDuration(Duration duration) =>
-      '${duration.inHours}h ${duration.inMinutes.remainder(60)}m';
 }

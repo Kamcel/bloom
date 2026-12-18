@@ -1,9 +1,8 @@
 import 'package:bloom/core/theme/app_colors.dart';
 import 'package:bloom/core/theme/app_dimension.dart';
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
-/// Home-screen hero button that starts a movement session.
-/// Standalone: needs only [onTap]. Sizes come from the design tokens.
 class MovementRingButton extends StatelessWidget {
   final VoidCallback? onTap;
   final double diameter;
@@ -12,10 +11,12 @@ class MovementRingButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final inner = diameter * 0.74;
+
     return Semantics(
       button: true,
-      label: 'Start new movement session',
+      label: l10n.movementStartNewSession,
       child: GestureDetector(
         onTap: onTap,
         child: Container(

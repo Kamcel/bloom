@@ -2,14 +2,10 @@ import 'package:bloom/core/theme/app_colors.dart';
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
 import 'package:bloom/features/tools/preparation_checklist/presentation/widgets/preparation_checklist_progress.dart';
-
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
-/// Top card: a ring that fills as items are ticked, with a calm message.
-///
-/// The words say "done" and "organised", never "ready for birth", because
-/// ticking items says nothing about medical readiness.
 class ChecklistProgressHero extends StatelessWidget {
   const ChecklistProgressHero({super.key, required this.progress});
 
@@ -17,6 +13,7 @@ class ChecklistProgressHero extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final onPrimary = context.colors.onPrimary;
 
     return Container(
@@ -52,21 +49,26 @@ class ChecklistProgressHero extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        progress.isComplete ? 'All done' : 'Getting organised',
+                        progress.isComplete
+                            ? l10n.checklistAllDone
+                            : l10n.checklistGettingOrganised,
                         style: context.text.titleLarge?.copyWith(
                           color: onPrimary,
                         ),
                       ),
                       SizedBox(height: AppSpacing.tight),
                       Text(
-                        '${progress.completed} of ${progress.total} ticked off',
+                        l10n.checklistProgressCount(
+                          progress.completed,
+                          progress.total,
+                        ),
                         style: context.text.titleSmall?.copyWith(
                           color: onPrimary.withValues(alpha: 0.9),
                         ),
                       ),
                       SizedBox(height: AppSpacing.tight),
                       Text(
-                        encouragementFor(progress),
+                        encouragementFor(l10n, progress),
                         style: context.text.bodySmall?.copyWith(
                           color: onPrimary.withValues(alpha: 0.85),
                         ),

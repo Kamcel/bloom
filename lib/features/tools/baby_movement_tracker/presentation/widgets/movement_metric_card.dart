@@ -1,7 +1,6 @@
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:flutter/material.dart';
 
-/// Small stat tile for history: icon, big value with unit, and caption.
 class MovementMetricCard extends StatelessWidget {
   final IconData icon;
   final Color iconColor;

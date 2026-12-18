@@ -470,5 +470,451 @@
   "experienceCategoryBirthPrep": "Preparación para el parto",
   "experienceCategoryLabour": "Trabajo de parto y nacimiento",
   "experienceAttributionAnonymous": "Anónima",
-  "experienceAttributionNamed": "Nombre para mostrar"
+  "experienceAttributionNamed": "Nombre para mostrar",
+  "experienceFormShareTitle": "Comparte tu historia",
+  "experienceFormEditTitle": "Edita tu historia",
+  "experienceFormIntro": "Tu experiencia podría ayudar a otra mujer a sentirse menos sola.",
+  "experienceFormPrivacyNote": "Nada se compartirá hasta que lo revises y des tu consentimiento en el siguiente paso.",
+  "experienceFormTitleLabel": "Título",
+  "experienceFormTitleHint": "Ponle un título breve a tu historia",
+  "experienceFormTitleError": "Añade un título breve.",
+  "experienceFormTopicLabel": "Tema",
+  "experienceFormTopicHint": "Elige el tema que mejor encaje.",
+  "experienceFormTopicError": "Selecciona un tema.",
+  "experienceFormStoryLabel": "Tu historia",
+  "experienceFormStoryHint": "Escribe tanto o tan poco como quieras. No incluyas nombres, números de teléfono ni otros datos que puedan identificarte a ti o a otra persona.",
+  "experienceFormStoryPlaceholder": "Empieza a escribir…",
+  "experienceFormStoryError": "Tu historia necesita un poco más de detalle (al menos {count} caracteres).",
+  "@experienceFormStoryError": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "experienceFormAttributionLabel": "¿Cómo quieres aparecer?",
+  "experienceFormNameHint": "Un nombre o apodo",
+  "experienceFormNameError": "Añade un nombre para mostrar o elige Anónima.",
+  "experienceFormNamedPrivacy": "No utilices tu nombre completo.",
+  "experienceFormAnonymousPrivacy": "Tu historia aparecerá como «Anónima».",
+  "experienceFormReviewButton": "Revisar antes de compartir",
+  "experienceReviewTitle": "Revisa tu historia",
+  "experienceReviewIntro": "Así es como se verá tu historia.",
+  "experienceReviewSubmit": "Enviar para revisión",
+  "experienceReviewSaveDraft": "Guardar como borrador",
+  "experienceReviewKeepEditing": "Seguir editando",
+  "experienceReviewDraftNote": "El borrador permanece solo en este dispositivo y nunca se comparte. Puedes enviarlo cuando quieras.",
+  "experienceReviewSubmitError": "No se pudo enviar tu historia. Inténtalo de nuevo.",
+  "experienceReviewDraftSaved": "Borrador guardado en este dispositivo. No se ha compartido nada.",
+  "experienceReviewDraftError": "No se pudo guardar tu borrador. Inténtalo de nuevo.",
+  "experienceConsentText": "Quiero compartir esta historia en las experiencias compartidas de Bloom. Entiendo que primero será revisada y después se mostrará a otras mujeres como se ha descrito. Compartirla es totalmente opcional.",
+  "experiencePreviewLabel": "Vista previa",
+  "experienceShareInfoTitle": "Si la compartes",
+  "experienceShareInfoShown": "Tu título, historia y tema se mostrarán después de la revisión.",
+  "experienceShareInfoName": "Aparecerá con el nombre: {name}.",
+  "@experienceShareInfoName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "experienceShareInfoPrivateTitle": "Siempre privados",
+  "experienceShareInfoPrivateDetails": "Los datos de tu cuenta, ubicación, diario y registros de estado de ánimo.",
+  "experienceDisclaimer": "Esta es la experiencia personal de una mujer, no un consejo médico. Si algo te preocupa, habla con tu matrona o médico.",
+  "experienceSubmittedClose": "Cerrar",
+  "experienceSubmittedSavedTitle": "Tu historia está guardada",
+  "experienceSubmittedThankYouTitle": "Gracias por compartir",
+  "experienceSubmittedWaitingMessage": "Tu historia está guardada en este dispositivo, pero nuestro equipo aún no la ha recibido. Bloom volverá a intentarlo cuando haya conexión. Puedes consultar su estado en Mis historias.",
+  "experienceSubmittedMessage": "Hemos recibido tu historia y está pendiente de revisión. Aparecerá en Experiencias compartidas cuando sea aprobada. Puedes seguir su progreso en Mis historias.",
+  "experienceSubmittedEncouragement": "Cada pregunta y cada experiencia compartida ayuda a Bloom a crear un recurso más útil para las mujeres durante el embarazo.",
+  "experienceSubmittedViewStories": "Ver mis historias",
+  "experienceSubmittedBackToFeed": "Volver a Experiencias compartidas",
+  "myStoriesTitle": "Mis historias",
+  "myStoriesWrite": "Escribir una historia",
+  "myStoriesDeleteTitle": "¿Eliminar esta historia?",
+  "myStoriesDeleteMessage": "Se eliminará de este dispositivo.",
+  "myStoriesCancel": "Cancelar",
+  "myStoriesDelete": "Eliminar",
+  "myStoriesDeleteError": "No se pudo eliminar esa historia.",
+  "myStoriesLoadError": "No pudimos cargar tus historias.",
+  "myStoriesEmptyTitle": "No hay historias",
+  "myStoriesEmptyMessage": "Cuando quieras, puedes compartir tu experiencia.",
+  "myStoriesPrivateNote": "Tus historias son privadas hasta que las envías y nuestro equipo las aprueba.",
+  "myStoriesLoading": "Cargando tus historias",
+  "myStoriesEdit": "Editar",
+  "myStoriesReviewSubmit": "Revisar y enviar",
+  "myStoriesDeleteTooltip": "Eliminar",
+  "myStoriesTeamNote": "Una nota de nuestro equipo",
+  "experienceStatusDraft": "Borrador",
+  "experienceStatusPending": "Pendiente de revisión",
+  "experienceStatusUnderReview": "En revisión",
+  "experienceStatusPublished": "Publicada",
+  "experienceStatusNotPublished": "No publicada",
+  "experienceStatusDraftDescription": "Solo en este dispositivo. No se ha compartido nada.",
+  "experienceStatusPendingDescription": "A la espera de que nuestro equipo la revise.",
+  "experienceStatusUnderReviewDescription": "Nuestro equipo está leyendo tu historia con atención.",
+  "experienceStatusPublishedDescription": "Compartida con otras mujeres. Gracias.",
+  "experienceStatusNotPublishedDescription": "Esta vez no fue aprobada.",
+  "experienceSyncPending": "Pendiente de subir",
+  "experienceSyncFailed": "No se pudo subir. Lo volveremos a intentar.",
+  "experienceSubmissionLoading": "Cargando tus historias",
+  "toolsScreenTitle": "Herramientas",
+  "toolsScreenSubtitle": "Todo lo que Bloom puede ofrecerte, en un solo lugar.",
+  "toolCareCircleTitle": "Círculo de apoyo",
+  "toolCareCircleDescription": "Personas y lugares a los que acudir",
+  "toolGrowthTrackerTitle": "Seguimiento del crecimiento",
+  "toolGrowthTrackerDescription": "Sigue el desarrollo de tu bebé",
+  "toolHealthRecordsTitle": "Historial médico personal",
+  "toolHealthRecordsDescription": "Organiza tus documentos médicos del embarazo",
+  "toolCareLibraryTitle": "Biblioteca de cuidados",
+  "toolCareLibraryDescription": "Artículos sobre el embarazo para explorar",
+  "toolContractionTrackerTitle": "Seguimiento de contracciones",
+  "toolContractionTrackerDescription": "Cronometra y registra las contracciones",
+  "toolMovementTrackerTitle": "Seguimiento de movimientos del bebé",
+  "toolMovementTrackerDescription": "Anota las pataditas y los movimientos",
+  "toolBirthChecklistTitle": "Lista de preparación para el parto",
+  "toolBirthChecklistDescription": "Prepárate para el gran día",
+  "toolDueDateTitle": "Calculadora de fecha de parto",
+  "toolDueDateDescription": "Calcula tu fecha estimada de parto",
+  "toolStatusComingSoon": "Próximamente",
+  "toolStatusOpen": "Abrir herramienta",
+  "toolComingSoonMessage": "{tool} estará disponible próximamente.",
+  "@toolComingSoonMessage": {
+    "placeholders": {
+      "tool": {
+        "type": "String"
+      }
+    }
+  },
+  "toolCareCircleAddPeople": "Añade a las personas de confianza",
+  "toolCareCircleSaved": "{count} de {total} guardados",
+  "@toolCareCircleSaved": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "toolChecklistStart": "Empieza tu lista",
+  "toolChecklistComplete": "Todo listo",
+  "toolChecklistProgress": "{completed} de {total} marcados",
+  "@toolChecklistProgress": {
+    "placeholders": {
+      "completed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "toolDueDateAddDates": "Añade tus fechas",
+  "toolDueDateStatus": "Fecha prevista: {date}",
+  "@toolDueDateStatus": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dueDateSetupTitle": "Primero configuremos tu embarazo",
+  "dueDateSetupMessage": "Completa las breves preguntas iniciales para que puedas usar la calculadora de fecha de parto.",
+  "dueDateLoading": "Cargando la información del embarazo",
+  "dueDateCalculate": "Calcular fecha de parto",
+  "dueDateSave": "Guardar en mi embarazo",
+  "dueDateSaved": "Guardado. Tu fecha de parto está actualizada en Bloom.",
+  "dueDateSaveError": "No se pudo guardar ahora. Inténtalo de nuevo.",
+  "dueDateReplaceTitle": "¿Reemplazar tu fecha de parto confirmada?",
+  "dueDateReplaceMessage": "Tu fecha actual fue confirmada por un profesional sanitario. Cambiarla aquí no modificará los datos que tiene tu profesional. ¿Quieres reemplazarla?",
+  "dueDateKeep": "Conservarla",
+  "dueDateReplace": "Reemplazarla",
+  "dueDateConfirmedBanner": "Tu fecha de parto fue confirmada por un profesional sanitario. Si la cambias aquí, primero te pediremos que lo confirmes.",
+  "dueDateDisclaimer": "Esto es una estimación, no una promesa. Los bebés pueden nacer antes o después de la fecha prevista, y es muy habitual. Solo un profesional sanitario puede confirmar tu fecha de parto. Bloom no sustituye su atención.",
+  "dueDateCalculateMethod": "¿Cómo quieres calcularla?",
+  "dueDateMethodLmp": "Última menstruación",
+  "dueDateMethodConception": "Fecha de concepción",
+  "dueDateMethodIvf": "Transferencia de FIV",
+  "dueDateMethodUltrasound": "Ecografía",
+  "dueDateMethodKnown": "Conozco mi fecha de parto",
+  "dueDateMethodConfirmed": "Confirmada por mi profesional sanitario",
+  "dueDateMethodUnknown": "No lo sé",
+  "dueDateHintLmp": "Cuenta desde el primer día de tu última menstruación.",
+  "dueDateHintConception": "Usa esta opción si sabes el día en que concebiste.",
+  "dueDateHintIvf": "Usaremos la fecha de transferencia y la edad del embrión.",
+  "dueDateHintUltrasound": "Usa la fecha de la ecografía y las semanas que indicó.",
+  "dueDateHintKnown": "Añade una fecha que te hayan dado o que hayas calculado.",
+  "dueDateHintConfirmed": "Usa la fecha que te indicó tu médico o matrona.",
+  "dueDateHintUnknown": "No pasa nada. Puedes añadir tus fechas cuando quieras.",
+  "dueDateLabelLmp": "Primer día de la última menstruación",
+  "dueDateLabelConception": "Fecha de concepción",
+  "dueDateLabelTransfer": "Fecha de transferencia",
+  "dueDateLabelScan": "Fecha de la ecografía",
+  "dueDateLabelEstimated": "Fecha estimada de parto",
+  "dueDateLabelConfirmed": "Fecha de parto confirmada por un profesional",
+  "dueDateSelectDate": "Seleccionar una fecha",
+  "dueDateRegularQuestion": "¿Tus ciclos menstruales suelen ser regulares?",
+  "dueDateRegularYes": "Sí, son regulares",
+  "dueDateRegularNo": "No, son irregulares",
+  "dueDateCycleLength": "¿Cuánto suele durar tu ciclo?",
+  "dueDateDays": "{count} días",
+  "@dueDateDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dueDateCycleRange": "Los ciclos de entre 21 y 35 días pueden ajustar tu fecha de parto. Si tu ciclo queda fuera de ese rango, selecciona «irregular» y confirma la datación con tu profesional sanitario.",
+  "dueDateScanAge": "¿De cuántas semanas estabas en la ecografía?",
+  "dueDateWeeks": "Semanas",
+  "dueDateDaysLabel": "Días",
+  "dueDateEmbryoAge": "Edad del embrión",
+  "dueDateEmbryoDay": "Embrión de día {day}",
+  "@dueDateEmbryoDay": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "dueDateEstimatedLabel": "Fecha estimada de parto",
+  "dueDateConfidenceConfirmed": "Confirmada por un profesional",
+  "dueDateConfidenceLow": "Necesita confirmación",
+  "dueDateConfidenceEstimated": "Estimada",
+  "dueDateDatesNeedReview": "Conviene revisar tus fechas",
+  "dueDateFuturePregnancy": "Estas fechas sitúan el inicio de tu embarazo en el futuro.",
+  "dueDateUnknownReassurance": "No pasa nada. Puedes añadir tus fechas cuando quieras. Un profesional sanitario también puede ayudarte a calcular de cuánto tiempo estás.",
+  "dueDateGestationalAge": "{weeks} semanas y {days} días",
+  "@dueDateGestationalAge": {
+    "placeholders": {
+      "weeks": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "dueDateTrimester": "de embarazo hoy (trimestre {number})",
+  "@dueDateTrimester": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "dueDateAboutDate": "Sobre esta fecha",
+  "dueDateMilestones": "Hitos",
+  "dueDateTwelveWeeks": "12 semanas",
+  "dueDateReached": "Alcanzado",
+  "dueDateEstimated": "Estimado: {relative}",
+  "@dueDateEstimated": {
+    "placeholders": {
+      "relative": {
+        "type": "String"
+      }
+    }
+  },
+  "dueDateDueDate": "Fecha de parto",
+  "dueDateToday": "hoy",
+  "dueDateTomorrow": "mañana",
+  "dueDateYesterday": "ayer",
+  "dueDateInDays": "en {count} días",
+  "@dueDateInDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dueDateDaysAgo": "hace {count} días",
+  "@dueDateDaysAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dueDateNoteUserProvided": "Esta fecha la proporcionaste tú y no ha sido confirmada por un profesional sanitario.",
+  "dueDateNoteIrregularCycles": "Cuando los ciclos varían, una fecha basada en la última menstruación puede no ser fiable. Una ecografía de datación ofrece una fecha más precisa y tu matrona o médico puede confirmarla.",
+  "dueDateScreenTitle": "Calculadora de fecha de parto",
+  "dueDateErrorSelectMethod": "Selecciona cómo se ha calculado la fecha de tu embarazo.",
+  "dueDateErrorLmp": "Introduce el primer día de tu última menstruación.",
+  "dueDateErrorCycleRegularity": "Indica si tus ciclos menstruales son regulares.",
+  "dueDateErrorCycleLength": "Introduce una duración del ciclo de entre 21 y 35 días.",
+  "dueDateErrorConception": "Introduce tu fecha de concepción.",
+  "dueDateErrorTransfer": "Introduce la fecha de transferencia del embrión.",
+  "dueDateErrorEmbryoAge": "La edad del embrión debe ser de 3, 5 o 6 días.",
+  "dueDateErrorScanDate": "Introduce la fecha de tu ecografía.",
+  "dueDateErrorScanWeeks": "Introduce las semanas de embarazo indicadas en tu ecografía.",
+  "dueDateErrorScanDays": "Los días de gestación deben estar entre 0 y 6.",
+  "dueDateErrorEstimatedDate": "Introduce tu fecha estimada de parto.",
+  "dueDateErrorConfirmedDate": "Introduce la fecha de parto confirmada por tu profesional sanitario.",
+  "dueDateErrorCalculation": "No hemos podido calcular tu fecha estimada de parto. Comprueba tus datos.",
+  "dueDateErrorGeneral": "Comprueba la información sobre la datación de tu embarazo.",
+  "dueDateErrorLmpFuture": "La fecha de tu última menstruación no puede estar en el futuro.",
+  "dueDateErrorLmpTooOld": "Esa fecha es demasiado antigua para un embarazo actual.",
+  "dueDateErrorWeeksRange": "Las semanas de gestación deben estar entre 0 y 40.",
+  "dueDateErrorDaysRange": "Los días de gestación deben estar entre 0 y 6.",
+  "dueDateErrorAgeLimit": "La edad gestacional no puede superar las 40 semanas.",
+  "dueDateErrorScanFuture": "La fecha de la ecografía no puede estar en el futuro.",
+  "dueDateErrorConceptionFuture": "La fecha de concepción no puede estar en el futuro.",
+  "dueDateErrorTransferFuture": "La fecha de transferencia no puede estar en el futuro.",
+  "checklistScreenTitle": "Lista de preparación para el parto",
+  "checklistMoreOptions": "Más opciones",
+  "checklistStartOver": "Empezar de nuevo",
+  "checklistResetTitle": "¿Empezar de nuevo?",
+  "checklistResetMessage": "Se borrarán todas las casillas marcadas. Tu lista seguirá disponible para que puedas empezar otra vez.",
+  "checklistCancel": "Cancelar",
+  "checklistClearTicks": "Borrar marcas",
+  "checklistToggleError": "No se pudo guardar la marca. Inténtalo de nuevo.",
+  "checklistResetError": "No se pudieron borrar las marcas. Inténtalo de nuevo.",
+  "checklistEmptyTitle": "Tu lista estará disponible pronto",
+  "checklistEmptyMessage": "Los elementos aparecerán aquí próximamente.",
+  "checklistEverything": "Todo",
+  "checklistStillToDo": "Pendiente ({count})",
+  "@checklistStillToDo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "checklistEverythingDoneTitle": "Has marcado todos los elementos",
+  "checklistEverythingDoneMessage": "¡Genial! Selecciona «Todo» para ver la lista completa.",
+  "checklistSafetyNote": "Esta es una guía general, no una lista obligatoria. Pregunta en tu centro de maternidad qué debes llevar y sigue sus indicaciones. Marcar estos elementos solo te ayuda a organizarte. Si notas alguna señal de alarma, contacta con tu equipo médico o busca atención médica sin esperar a terminar la lista.",
+  "checklistAllDone": "Todo hecho",
+  "checklistGettingOrganised": "Preparándolo todo",
+  "checklistProgressCount": "{completed} de {total} marcados",
+  "@checklistProgressCount": {
+    "placeholders": {
+      "completed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "checklistCompletedOn": "Marcado el {date}",
+  "@checklistCompletedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "checklistEncouragementEmpty": "Tu lista aparecerá aquí.",
+  "checklistEncouragementComplete": "Todo está marcado. ¡Buen trabajo!",
+  "checklistEncouragementStart": "No hay prisa. Empieza por lo que te resulte más fácil.",
+  "checklistEncouragementHalfway": "Es un buen comienzo. Ve paso a paso.",
+  "checklistEncouragementAlmost": "Vas por muy buen camino.",
+  "checklistCategoryBirthPlanning": "Preparación para el parto",
+  "checklistCategoryMothersBag": "Tu bolso",
+  "checklistCategoryBabyBag": "Bolso del bebé",
+  "checklistCategoryTravel": "Transporte y apoyo",
+  "checklistCategoryHome": "Preparación del hogar",
+  "checklistTimingAntenatal": "Durante las consultas prenatales",
+  "checklistTimingBeforeFinalMonth": "Antes del último mes",
+  "checklistTimingBeforeDueDate": "Antes de la fecha prevista del parto",
+  "checklistTimingFewWeeks": "Unas semanas antes de la fecha prevista",
+  "checklistTimingFourToSixWeeks": "Aproximadamente 4–6 semanas antes de la fecha prevista",
+  "checklistTimingBeforeBabyArrives": "Antes de la llegada del bebé",
+  "checklistBirthPlanTitle": "Habla sobre tus preferencias para el parto",
+  "checklistBirthPlanDescription": "Habla con tu profesional de maternidad sobre tus preferencias, las opciones disponibles y los posibles cambios si tus necesidades de atención cambian.",
+  "checklistBirthCompanionTitle": "Elige a tu acompañante para el parto",
+  "checklistBirthCompanionDescription": "Decide quién te gustaría que te acompañara y confirma las normas de tu centro de maternidad.",
+  "checklistMaternityRecordsTitle": "Organiza tus documentos de maternidad",
+  "checklistMaternityRecordsDescription": "Guarda juntos tus notas prenatales, resultados de pruebas, informes de ecografías, identificación y documentos necesarios.",
+  "checklistFacilityTitle": "Confirma los requisitos de tu centro",
+  "checklistFacilityDescription": "Pregunta qué debes llevar, qué proporciona el centro, las normas de visita, las formas de pago y a quién debes contactar.",
+  "checklistMothersClothesTitle": "Prepara ropa cómoda",
+  "checklistMothersClothesDescription": "Prepara ropa holgada y cómoda, además de un conjunto para volver a casa.",
+  "checklistToiletriesTitle": "Prepara tus artículos de cuidado personal",
+  "checklistToiletriesDescription": "Añade artículos de aseo, una toalla, zapatillas, ropa interior y otros objetos personales que uses habitualmente.",
+  "checklistMaternityPadsTitle": "Prepara compresas de maternidad",
+  "checklistMaternityPadsDescription": "Prepara compresas de maternidad o la alternativa recomendada por tu centro.",
+  "checklistPhoneTitle": "Prepara tu teléfono y cargador",
+  "checklistPhoneDescription": "Guarda juntos tu teléfono, cargador y cualquier batería externa permitida.",
+  "checklistBabyClothesTitle": "Prepara ropa para el recién nacido",
+  "checklistBabyClothesDescription": "Prepara algunos conjuntos limpios adecuados al clima, incluido uno para volver a casa.",
+  "checklistNappiesTitle": "Prepara pañales y artículos para el cambio",
+  "checklistNappiesDescription": "Prepara pañales para recién nacido y los artículos para el cambio recomendados por tu centro.",
+  "checklistBlanketTitle": "Prepara una manta para el bebé",
+  "checklistBlanketDescription": "Elige una manta limpia y adecuada al clima y a las recomendaciones de tu centro.",
+  "checklistTransportTitle": "Organiza el transporte al centro",
+  "checklistTransportDescription": "Planifica cómo llegarás a tu centro de maternidad e incluye una alternativa.",
+  "checklistContactsTitle": "Guarda los números de contacto importantes",
+  "checklistContactsDescription": "Guarda los números de tu centro de maternidad, profesional sanitario, acompañante y transporte.",
+  "checklistHomeSupportTitle": "Organiza ayuda para las tareas del hogar",
+  "checklistHomeSupportDescription": "Habla sobre quién puede ayudarte con las comidas, las tareas domésticas, otros niños, mascotas o recados mientras estés fuera.",
+  "checklistSleepSpaceTitle": "Prepara un espacio seguro para dormir",
+  "checklistSleepSpaceDescription": "Prepara una superficie de descanso separada, firme y plana para tu bebé, siguiendo las recomendaciones actuales de sueño seguro.",
+  "checklistBabyLaundryTitle": "Lava y organiza la ropa del bebé",
+  "checklistBabyLaundryDescription": "Lava la ropa y la ropa de cama del bebé y guárdalas en un lugar limpio y fácil de alcanzar.",
+  "movementTitle": "Movimientos del bebé",
+  "movementSessionInProgress": "Sesión en curso",
+  "movementStartSession": "Iniciar una nueva sesión",
+  "movementEndSession": "Finalizar sesión",
+  "movementHistory": "Historial",
+  "movementSessionDetails": "Detalles de la sesión",
+  "movementSession": "SESIÓN",
+  "movementPeriod": "PERÍODO",
+  "movementLast": "ÚLTIMO",
+  "movementCount": "TOTAL",
+  "movementSessions": "Sesiones",
+  "movementTotalTime": "Tiempo total",
+  "movementAverageTime": "Tiempo promedio",
+  "movementTimes": "veces",
+  "movementMinutes": "min",
+  "movementHours": "h",
+  "movementNoSessions": "Todavía no hay sesiones",
+  "movementNoRecords": "No hay registros para este día",
+  "movementSessionSummary": "Resumen de la sesión",
+  "movementRecordedCount": "Movimientos registrados",
+  "movementDuration": "Duración",
+  "movementStarted": "Inicio",
+  "movementEnded": "Finalización",
+  "movementNotEnded": "No finalizada",
+  "movementInProgress": "En curso",
+  "movementRecordedMovements": "Movimientos registrados",
+  "movementNoMovements": "No se han registrado movimientos.",
+  "movementMovement": "Movimiento {number}",
+  "@movementMovement": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "movementNotes": "Notas",
+  "movementEditTime": "Editar hora",
+  "movementDelete": "Eliminar",
+  "movementDeleteMovement": "Eliminar movimiento",
+  "movementDeleteConfirmation": "Este registro de movimiento se eliminará permanentemente.",
+  "movementCancel": "Cancelar",
+  "movementUpdated": "Movimiento actualizado.",
+  "movementDeleted": "Movimiento eliminado.",
+  "movementNotFound": "No se pudo encontrar este movimiento.",
+  "movementSessionNotFound": "No se pudo encontrar esta sesión.",
+  "movementDeleteError": "No se pudo eliminar ese movimiento. Inténtalo de nuevo.",
+  "movementUrgentGuidance": "Si los movimientos de tu bebé disminuyen, se detienen, se vuelven más débiles o cambian respecto a su patrón habitual, contacta inmediatamente con tu equipo de maternidad. No esperes hasta el día siguiente.",
+  "movementSessionCount": "{count} {label}",
+  "@movementSessionCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "movementSingularSession": "sesión",
+  "movementPluralSessions": "sesiones",
+  "movementStartNewSession": "Iniciar una nueva sesión"
 }

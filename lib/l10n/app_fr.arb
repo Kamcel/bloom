@@ -470,5 +470,451 @@
   "experienceCategoryBirthPrep": "Préparation à la naissance",
   "experienceCategoryLabour": "Travail et accouchement",
   "experienceAttributionAnonymous": "Anonyme",
-  "experienceAttributionNamed": "Nom d’affichage"
+  "experienceAttributionNamed": "Nom d’affichage",
+  "experienceFormShareTitle": "Partager votre témoignage",
+  "experienceFormEditTitle": "Modifier votre témoignage",
+  "experienceFormIntro": "Votre expérience pourrait aider une autre femme à se sentir moins seule.",
+  "experienceFormPrivacyNote": "Votre témoignage ne sera partagé qu’après sa relecture et votre consentement à l’étape suivante.",
+  "experienceFormTitleLabel": "Titre",
+  "experienceFormTitleHint": "Donnez un titre court à votre témoignage",
+  "experienceFormTitleError": "Ajoutez un titre court.",
+  "experienceFormTopicLabel": "Sujet",
+  "experienceFormTopicHint": "Choisissez le sujet qui correspond le mieux.",
+  "experienceFormTopicError": "Veuillez choisir un sujet.",
+  "experienceFormStoryLabel": "Votre témoignage",
+  "experienceFormStoryHint": "Écrivez autant ou aussi peu que vous le souhaitez. N’indiquez pas de noms, de numéros de téléphone ni d’autres détails permettant de vous identifier ou d’identifier quelqu’un d’autre.",
+  "experienceFormStoryPlaceholder": "Commencez à écrire…",
+  "experienceFormStoryError": "Votre témoignage doit être un peu plus détaillé (au moins {count} caractères).",
+  "@experienceFormStoryError": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "experienceFormAttributionLabel": "Comment souhaitez-vous apparaître ?",
+  "experienceFormNameHint": "Un prénom ou un pseudonyme",
+  "experienceFormNameError": "Ajoutez un nom d’affichage ou choisissez Anonyme.",
+  "experienceFormNamedPrivacy": "N’utilisez pas votre nom complet.",
+  "experienceFormAnonymousPrivacy": "Votre témoignage apparaîtra sous le nom « Anonyme ».",
+  "experienceFormReviewButton": "Relire avant de partager",
+  "experienceReviewTitle": "Relire votre témoignage",
+  "experienceReviewIntro": "Voici comment votre témoignage apparaîtra.",
+  "experienceReviewSubmit": "Envoyer pour examen",
+  "experienceReviewSaveDraft": "Enregistrer comme brouillon",
+  "experienceReviewKeepEditing": "Continuer la modification",
+  "experienceReviewDraftNote": "Un brouillon reste uniquement sur cet appareil et n’est jamais partagé. Vous pourrez l’envoyer lorsque vous serez prête.",
+  "experienceReviewSubmitError": "Impossible d’envoyer votre témoignage. Veuillez réessayer.",
+  "experienceReviewDraftSaved": "Brouillon enregistré sur cet appareil. Rien n’a été partagé.",
+  "experienceReviewDraftError": "Impossible d’enregistrer votre brouillon. Veuillez réessayer.",
+  "experienceConsentText": "Je souhaite partager ce témoignage dans les expériences partagées de Bloom. Je comprends qu’il sera d’abord examiné, puis présenté aux autres femmes comme indiqué ci-dessus. Le partage est entièrement facultatif.",
+  "experiencePreviewLabel": "Aperçu",
+  "experienceShareInfoTitle": "Si vous le partagez",
+  "experienceShareInfoShown": "Votre titre, votre témoignage et son sujet seront affichés après examen.",
+  "experienceShareInfoName": "Il apparaîtra sous le nom : {name}.",
+  "@experienceShareInfoName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "experienceShareInfoPrivateTitle": "Toujours privés",
+  "experienceShareInfoPrivateDetails": "Les informations de votre compte, votre localisation, votre journal et vos suivis d’humeur.",
+  "experienceDisclaimer": "Il s’agit de l’expérience personnelle d’une femme, et non d’un avis médical. Si quelque chose vous inquiète, parlez-en à votre sage-femme ou à votre médecin.",
+  "experienceSubmittedClose": "Fermer",
+  "experienceSubmittedSavedTitle": "Votre témoignage est enregistré",
+  "experienceSubmittedThankYouTitle": "Merci pour votre partage",
+  "experienceSubmittedWaitingMessage": "Votre témoignage est enregistré sur cet appareil, mais notre équipe ne l’a pas encore reçu. Bloom réessaiera de l’envoyer lorsque la connexion sera disponible. Vous pouvez suivre son statut dans Mes témoignages.",
+  "experienceSubmittedMessage": "Votre témoignage a bien été reçu et est en attente d’examen. Il apparaîtra dans les expériences partagées après approbation. Vous pouvez suivre son évolution dans Mes témoignages.",
+  "experienceSubmittedEncouragement": "Chaque question et chaque témoignage partagé aide Bloom à enrichir ses ressources pour les femmes qui vivent une grossesse.",
+  "experienceSubmittedViewStories": "Voir mes témoignages",
+  "experienceSubmittedBackToFeed": "Retour aux expériences partagées",
+  "myStoriesTitle": "Mes témoignages",
+  "myStoriesWrite": "Écrire un témoignage",
+  "myStoriesDeleteTitle": "Supprimer ce témoignage ?",
+  "myStoriesDeleteMessage": "Il sera supprimé de cet appareil.",
+  "myStoriesCancel": "Annuler",
+  "myStoriesDelete": "Supprimer",
+  "myStoriesDeleteError": "Impossible de supprimer ce témoignage.",
+  "myStoriesLoadError": "Impossible de charger vos témoignages.",
+  "myStoriesEmptyTitle": "Aucun témoignage",
+  "myStoriesEmptyMessage": "Lorsque vous serez prête, vous pourrez partager votre expérience à tout moment.",
+  "myStoriesPrivateNote": "Vos témoignages restent privés jusqu’à leur envoi et leur approbation par notre équipe.",
+  "myStoriesLoading": "Chargement de vos témoignages",
+  "myStoriesEdit": "Modifier",
+  "myStoriesReviewSubmit": "Relire et envoyer",
+  "myStoriesDeleteTooltip": "Supprimer",
+  "myStoriesTeamNote": "Un message de notre équipe",
+  "experienceStatusDraft": "Brouillon",
+  "experienceStatusPending": "En attente d’examen",
+  "experienceStatusUnderReview": "En cours d’examen",
+  "experienceStatusPublished": "Publié",
+  "experienceStatusNotPublished": "Non publié",
+  "experienceStatusDraftDescription": "Uniquement sur cet appareil. Rien n’a été partagé.",
+  "experienceStatusPendingDescription": "En attente de lecture par notre équipe.",
+  "experienceStatusUnderReviewDescription": "Notre équipe lit attentivement votre témoignage.",
+  "experienceStatusPublishedDescription": "Partagé avec d’autres femmes. Merci.",
+  "experienceStatusNotPublishedDescription": "Il n’a pas été approuvé cette fois-ci.",
+  "experienceSyncPending": "En attente d’envoi",
+  "experienceSyncFailed": "L’envoi a échoué. Nous réessaierons.",
+  "experienceSubmissionLoading": "Chargement de vos témoignages",
+  "toolsScreenTitle": "Outils",
+  "toolsScreenSubtitle": "Tout ce que Bloom peut faire pour vous, au même endroit.",
+  "toolCareCircleTitle": "Cercle de confiance",
+  "toolCareCircleDescription": "Les personnes et les lieux vers lesquels vous tourner",
+  "toolGrowthTrackerTitle": "Suivi de la croissance",
+  "toolGrowthTrackerDescription": "Suivez le développement de votre bébé",
+  "toolHealthRecordsTitle": "Dossier médical personnel",
+  "toolHealthRecordsDescription": "Organisez vos documents médicaux de grossesse",
+  "toolCareLibraryTitle": "Bibliothèque santé",
+  "toolCareLibraryDescription": "Des articles à découvrir sur la grossesse",
+  "toolContractionTrackerTitle": "Suivi des contractions",
+  "toolContractionTrackerDescription": "Chronométrez et notez vos contractions",
+  "toolMovementTrackerTitle": "Suivi des mouvements du bébé",
+  "toolMovementTrackerDescription": "Notez les coups et les mouvements de bébé",
+  "toolBirthChecklistTitle": "Liste de préparation à la naissance",
+  "toolBirthChecklistDescription": "Préparez-vous pour le grand jour",
+  "toolDueDateTitle": "Calculateur de date d'accouchement",
+  "toolDueDateDescription": "Estimez votre date d'accouchement",
+  "toolStatusComingSoon": "Bientôt disponible",
+  "toolStatusOpen": "Ouvrir l'outil",
+  "toolComingSoonMessage": "{tool} sera bientôt disponible.",
+  "@toolComingSoonMessage": {
+    "placeholders": {
+      "tool": {
+        "type": "String"
+      }
+    }
+  },
+  "toolCareCircleAddPeople": "Ajoutez les personnes de confiance",
+  "toolCareCircleSaved": "{count} sur {total} enregistrés",
+  "@toolCareCircleSaved": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "toolChecklistStart": "Commencez votre liste",
+  "toolChecklistComplete": "Tout est terminé",
+  "toolChecklistProgress": "{completed} sur {total} éléments cochés",
+  "@toolChecklistProgress": {
+    "placeholders": {
+      "completed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "toolDueDateAddDates": "Ajoutez vos dates",
+  "toolDueDateStatus": "Date prévue : {date}",
+  "@toolDueDateStatus": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dueDateSetupTitle": "Commençons par configurer votre grossesse",
+  "dueDateSetupMessage": "Terminez les quelques questions de configuration pour pouvoir utiliser le calculateur de date d’accouchement.",
+  "dueDateLoading": "Chargement des informations sur la grossesse",
+  "dueDateCalculate": "Calculer la date d’accouchement",
+  "dueDateSave": "Enregistrer dans ma grossesse",
+  "dueDateSaved": "Enregistré. Votre date d’accouchement est à jour dans Bloom.",
+  "dueDateSaveError": "Impossible d’enregistrer pour le moment. Veuillez réessayer.",
+  "dueDateReplaceTitle": "Remplacer votre date d’accouchement confirmée ?",
+  "dueDateReplaceMessage": "Votre date actuelle a été confirmée par un professionnel de santé. La modifier ici ne changera pas les informations de votre professionnel. Voulez-vous la remplacer ?",
+  "dueDateKeep": "La conserver",
+  "dueDateReplace": "La remplacer",
+  "dueDateConfirmedBanner": "Votre date d’accouchement a été confirmée par un professionnel de santé. Toute modification ici nécessitera votre confirmation.",
+  "dueDateDisclaimer": "Il s’agit d’une estimation, pas d’une promesse. Les bébés peuvent naître avant ou après la date prévue, et c’est très courant. Seul un professionnel de santé peut confirmer votre date. Bloom ne remplace pas son suivi.",
+  "dueDateCalculateMethod": "Comment souhaitez-vous effectuer le calcul ?",
+  "dueDateMethodLmp": "Dernières règles",
+  "dueDateMethodConception": "Date de conception",
+  "dueDateMethodIvf": "Transfert d’embryon",
+  "dueDateMethodUltrasound": "Échographie",
+  "dueDateMethodKnown": "Je connais ma date prévue",
+  "dueDateMethodConfirmed": "Confirmée par mon professionnel de santé",
+  "dueDateMethodUnknown": "Je ne sais pas",
+  "dueDateHintLmp": "Comptez à partir du premier jour de vos dernières règles.",
+  "dueDateHintConception": "Utilisez cette option si vous connaissez votre date de conception.",
+  "dueDateHintIvf": "Nous utiliserons la date du transfert et l’âge de l’embryon.",
+  "dueDateHintUltrasound": "Utilisez la date de votre échographie et le terme indiqué.",
+  "dueDateHintKnown": "Saisissez une date qui vous a été communiquée ou que vous avez calculée.",
+  "dueDateHintConfirmed": "Utilisez la date donnée par votre médecin ou votre sage-femme.",
+  "dueDateHintUnknown": "Ce n’est pas grave. Vous pourrez ajouter vos dates quand vous le souhaiterez.",
+  "dueDateLabelLmp": "Premier jour des dernières règles",
+  "dueDateLabelConception": "Date de conception",
+  "dueDateLabelTransfer": "Date du transfert",
+  "dueDateLabelScan": "Date de l’échographie",
+  "dueDateLabelEstimated": "Date d’accouchement estimée",
+  "dueDateLabelConfirmed": "Date confirmée par un professionnel de santé",
+  "dueDateSelectDate": "Sélectionner une date",
+  "dueDateRegularQuestion": "Vos cycles menstruels sont-ils généralement réguliers ?",
+  "dueDateRegularYes": "Oui, ils sont réguliers",
+  "dueDateRegularNo": "Non, ils sont irréguliers",
+  "dueDateCycleLength": "Quelle est la durée habituelle de votre cycle ?",
+  "dueDateDays": "{count} jours",
+  "@dueDateDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dueDateCycleRange": "Une durée de cycle comprise entre 21 et 35 jours peut ajuster votre date prévue. En dehors de cette plage, choisissez « irréguliers » et confirmez votre datation avec votre professionnel de santé.",
+  "dueDateScanAge": "À combien de semaines étiez-vous lors de l’échographie ?",
+  "dueDateWeeks": "Semaines",
+  "dueDateDaysLabel": "Jours",
+  "dueDateEmbryoAge": "Âge de l’embryon",
+  "dueDateEmbryoDay": "Embryon de {day} jours",
+  "@dueDateEmbryoDay": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "dueDateEstimatedLabel": "Date d’accouchement estimée",
+  "dueDateConfidenceConfirmed": "Confirmée par un professionnel",
+  "dueDateConfidenceLow": "À confirmer",
+  "dueDateConfidenceEstimated": "Estimée",
+  "dueDateDatesNeedReview": "Vos dates méritent une vérification",
+  "dueDateFuturePregnancy": "Ces dates situent le début de votre grossesse dans le futur.",
+  "dueDateUnknownReassurance": "Ce n’est pas grave. Vous pourrez ajouter vos dates quand vous le souhaiterez. Un professionnel de santé peut également vous aider à déterminer votre terme.",
+  "dueDateGestationalAge": "{weeks} semaines et {days} jours",
+  "@dueDateGestationalAge": {
+    "placeholders": {
+      "weeks": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "dueDateTrimester": "de grossesse aujourd’hui (trimestre {number})",
+  "@dueDateTrimester": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "dueDateAboutDate": "À propos de cette date",
+  "dueDateMilestones": "Étapes importantes",
+  "dueDateTwelveWeeks": "12 semaines",
+  "dueDateReached": "Atteint",
+  "dueDateEstimated": "Estimé : {relative}",
+  "@dueDateEstimated": {
+    "placeholders": {
+      "relative": {
+        "type": "String"
+      }
+    }
+  },
+  "dueDateDueDate": "Date d’accouchement",
+  "dueDateToday": "aujourd’hui",
+  "dueDateTomorrow": "demain",
+  "dueDateYesterday": "hier",
+  "dueDateInDays": "dans {count} jours",
+  "@dueDateInDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dueDateDaysAgo": "il y a {count} jours",
+  "@dueDateDaysAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dueDateNoteUserProvided": "Cette date a été indiquée par vous et n’a pas été confirmée par un professionnel de santé.",
+  "dueDateNoteIrregularCycles": "Lorsque les cycles varient, une date basée sur les dernières règles peut être peu fiable. Une échographie de datation est plus précise et votre sage-femme ou médecin peut la confirmer.",
+  "dueDateScreenTitle": "Calculateur de date d’accouchement",
+  "dueDateErrorSelectMethod": "Veuillez sélectionner la méthode utilisée pour dater votre grossesse.",
+  "dueDateErrorLmp": "Veuillez saisir le premier jour de vos dernières règles.",
+  "dueDateErrorCycleRegularity": "Veuillez indiquer si vos cycles menstruels sont réguliers.",
+  "dueDateErrorCycleLength": "Veuillez saisir une durée de cycle comprise entre 21 et 35 jours.",
+  "dueDateErrorConception": "Veuillez saisir votre date de conception.",
+  "dueDateErrorTransfer": "Veuillez saisir la date de votre transfert embryonnaire.",
+  "dueDateErrorEmbryoAge": "L’âge de l’embryon doit être de 3, 5 ou 6 jours.",
+  "dueDateErrorScanDate": "Veuillez saisir la date de votre échographie.",
+  "dueDateErrorScanWeeks": "Veuillez saisir le nombre de semaines de grossesse indiqué par votre échographie.",
+  "dueDateErrorScanDays": "Le nombre de jours de grossesse doit être compris entre 0 et 6.",
+  "dueDateErrorEstimatedDate": "Veuillez saisir votre date d’accouchement estimée.",
+  "dueDateErrorConfirmedDate": "Veuillez saisir la date d’accouchement confirmée par votre professionnel de santé.",
+  "dueDateErrorCalculation": "Nous n’avons pas pu calculer votre date d’accouchement estimée. Veuillez vérifier vos informations.",
+  "dueDateErrorGeneral": "Veuillez vérifier les informations concernant la datation de votre grossesse.",
+  "dueDateErrorLmpFuture": "La date de vos dernières règles ne peut pas être dans le futur.",
+  "dueDateErrorLmpTooOld": "Cette date est trop ancienne pour une grossesse en cours.",
+  "dueDateErrorWeeksRange": "Le nombre de semaines de grossesse doit être compris entre 0 et 40.",
+  "dueDateErrorDaysRange": "Le nombre de jours de grossesse doit être compris entre 0 et 6.",
+  "dueDateErrorAgeLimit": "La durée de grossesse ne peut pas dépasser 40 semaines.",
+  "dueDateErrorScanFuture": "La date de l’échographie ne peut pas être dans le futur.",
+  "dueDateErrorConceptionFuture": "La date de conception ne peut pas être dans le futur.",
+  "dueDateErrorTransferFuture": "La date du transfert ne peut pas être dans le futur.",
+  "checklistScreenTitle": "Liste de préparation à la naissance",
+  "checklistMoreOptions": "Plus d’options",
+  "checklistStartOver": "Recommencer",
+  "checklistResetTitle": "Recommencer ?",
+  "checklistResetMessage": "Toutes les cases cochées seront effacées. Votre liste restera disponible pour recommencer.",
+  "checklistCancel": "Annuler",
+  "checklistClearTicks": "Effacer les cases",
+  "checklistToggleError": "Impossible d’enregistrer cette case. Veuillez réessayer.",
+  "checklistResetError": "Impossible d’effacer vos cases. Veuillez réessayer.",
+  "checklistEmptyTitle": "Votre liste arrive bientôt",
+  "checklistEmptyMessage": "Les éléments apparaîtront ici prochainement.",
+  "checklistEverything": "Tout",
+  "checklistStillToDo": "À faire ({count})",
+  "@checklistStillToDo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "checklistEverythingDoneTitle": "Tout est coché",
+  "checklistEverythingDoneMessage": "Bravo. Sélectionnez « Tout » pour revoir la liste complète.",
+  "checklistSafetyNote": "Ce guide est général et ne constitue pas une liste obligatoire. Demandez à votre maternité ce qu’il faut apporter et suivez ses conseils. Cocher ces éléments sert uniquement à vous organiser. En cas de signe d’alerte, contactez votre équipe médicale ou demandez de l’aide sans attendre de terminer cette liste.",
+  "checklistAllDone": "Tout est prêt",
+  "checklistGettingOrganised": "On s’organise",
+  "checklistProgressCount": "{completed} éléments cochés sur {total}",
+  "@checklistProgressCount": {
+    "placeholders": {
+      "completed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "checklistCompletedOn": "Coché le {date}",
+  "@checklistCompletedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "checklistEncouragementEmpty": "Votre liste apparaîtra ici.",
+  "checklistEncouragementComplete": "Tout est coché. Bravo !",
+  "checklistEncouragementStart": "Il n’y a pas d’urgence. Commencez par ce qui vous semble le plus facile.",
+  "checklistEncouragementHalfway": "C’est un très bon début. Avancez étape par étape.",
+  "checklistEncouragementAlmost": "Vous avancez très bien.",
+  "checklistCategoryBirthPlanning": "Préparer la naissance",
+  "checklistCategoryMothersBag": "Votre sac",
+  "checklistCategoryBabyBag": "Sac de bébé",
+  "checklistCategoryTravel": "Déplacements et soutien",
+  "checklistCategoryHome": "Préparer la maison",
+  "checklistTimingAntenatal": "Lors des consultations prénatales",
+  "checklistTimingBeforeFinalMonth": "Avant le dernier mois",
+  "checklistTimingBeforeDueDate": "Avant la date prévue d’accouchement",
+  "checklistTimingFewWeeks": "Quelques semaines avant la date prévue",
+  "checklistTimingFourToSixWeeks": "Environ 4 à 6 semaines avant la date prévue",
+  "checklistTimingBeforeBabyArrives": "Avant l’arrivée du bébé",
+  "checklistBirthPlanTitle": "Discuter de vos préférences pour l’accouchement",
+  "checklistBirthPlanDescription": "Parlez à votre professionnel de santé de vos préférences, des options disponibles et des changements possibles si vos besoins évoluent.",
+  "checklistBirthCompanionTitle": "Choisir votre accompagnant",
+  "checklistBirthCompanionDescription": "Choisissez la personne qui vous accompagnera et vérifiez les règles de votre maternité concernant les accompagnants.",
+  "checklistMaternityRecordsTitle": "Organiser votre dossier de maternité",
+  "checklistMaternityRecordsDescription": "Rassemblez vos notes prénatales, résultats d’analyses, comptes rendus d’échographie, pièces d’identité et documents nécessaires.",
+  "checklistFacilityTitle": "Vérifier les exigences de votre maternité",
+  "checklistFacilityDescription": "Demandez à votre maternité quoi apporter, ce qui est fourni, les règles de visite, les modalités de paiement et les contacts utiles.",
+  "checklistMothersClothesTitle": "Préparer des vêtements confortables",
+  "checklistMothersClothesDescription": "Prévoyez des vêtements amples et confortables ainsi qu’une tenue pour votre retour à la maison.",
+  "checklistToiletriesTitle": "Préparer vos affaires de toilette",
+  "checklistToiletriesDescription": "Ajoutez vos produits de toilette, une serviette, des chaussons, des sous-vêtements et vos effets personnels habituels.",
+  "checklistMaternityPadsTitle": "Préparer des protections maternité",
+  "checklistMaternityPadsDescription": "Prévoyez des protections maternité ou l’alternative recommandée par votre maternité.",
+  "checklistPhoneTitle": "Préparer votre téléphone et son chargeur",
+  "checklistPhoneDescription": "Gardez ensemble votre téléphone, son chargeur et une batterie externe si elle est autorisée.",
+  "checklistBabyClothesTitle": "Préparer les vêtements du nouveau-né",
+  "checklistBabyClothesDescription": "Prévoyez quelques tenues propres adaptées à la météo, dont une tenue pour le retour à la maison.",
+  "checklistNappiesTitle": "Préparer les couches et les accessoires de change",
+  "checklistNappiesDescription": "Prévoyez des couches pour nouveau-né et les accessoires de change recommandés par votre maternité.",
+  "checklistBlanketTitle": "Préparer une couverture pour bébé",
+  "checklistBlanketDescription": "Choisissez une couverture propre, adaptée à la météo et aux recommandations de votre maternité.",
+  "checklistTransportTitle": "Organiser le transport vers la maternité",
+  "checklistTransportDescription": "Prévoyez comment vous rendre à la maternité, avec une solution de secours.",
+  "checklistContactsTitle": "Enregistrer les numéros importants",
+  "checklistContactsDescription": "Enregistrez les numéros de votre maternité, de votre professionnel de santé, de votre accompagnant et de votre transport.",
+  "checklistHomeSupportTitle": "Organiser de l’aide pour la maison",
+  "checklistHomeSupportDescription": "Voyez qui pourra vous aider pour les repas, les tâches ménagères, les autres enfants, les animaux ou les courses pendant votre absence.",
+  "checklistSleepSpaceTitle": "Préparer un espace de sommeil sûr",
+  "checklistSleepSpaceDescription": "Préparez pour votre bébé une surface de sommeil séparée, ferme et plate, en suivant les recommandations actuelles de sommeil sécurisé.",
+  "checklistBabyLaundryTitle": "Laver et ranger les vêtements de bébé",
+  "checklistBabyLaundryDescription": "Lavez les vêtements et la literie de bébé, puis rangez-les dans un endroit propre et facile d’accès.",
+  "movementTitle": "Mouvements du bébé",
+  "movementSessionInProgress": "Séance en cours",
+  "movementStartSession": "Démarrer une nouvelle séance",
+  "movementEndSession": "Terminer la séance",
+  "movementHistory": "Historique",
+  "movementSessionDetails": "Détails de la séance",
+  "movementSession": "SÉANCE",
+  "movementPeriod": "DURÉE",
+  "movementLast": "DERNIER",
+  "movementCount": "TOTAL",
+  "movementSessions": "Séances",
+  "movementTotalTime": "Temps total",
+  "movementAverageTime": "Temps moyen",
+  "movementTimes": "fois",
+  "movementMinutes": "min",
+  "movementHours": "h",
+  "movementNoSessions": "Aucune séance pour le moment",
+  "movementNoRecords": "Aucun enregistrement pour cette journée",
+  "movementSessionSummary": "Résumé de la séance",
+  "movementRecordedCount": "Mouvements enregistrés",
+  "movementDuration": "Durée",
+  "movementStarted": "Début",
+  "movementEnded": "Fin",
+  "movementNotEnded": "Non terminée",
+  "movementInProgress": "En cours",
+  "movementRecordedMovements": "Mouvements enregistrés",
+  "movementNoMovements": "Aucun mouvement enregistré.",
+  "movementMovement": "Mouvement {number}",
+  "@movementMovement": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "movementNotes": "Notes",
+  "movementEditTime": "Modifier l’heure",
+  "movementDelete": "Supprimer",
+  "movementDeleteMovement": "Supprimer le mouvement",
+  "movementDeleteConfirmation": "Cet enregistrement de mouvement sera définitivement supprimé.",
+  "movementCancel": "Annuler",
+  "movementUpdated": "Mouvement mis à jour.",
+  "movementDeleted": "Mouvement supprimé.",
+  "movementNotFound": "Ce mouvement est introuvable.",
+  "movementSessionNotFound": "Cette séance est introuvable.",
+  "movementDeleteError": "Impossible de supprimer ce mouvement. Veuillez réessayer.",
+  "movementUrgentGuidance": "Si les mouvements de votre bébé diminuent, s’arrêtent, deviennent plus faibles ou changent par rapport à leur rythme habituel, contactez immédiatement votre équipe de maternité. N’attendez pas le lendemain.",
+  "movementSessionCount": "{count} {label}",
+  "@movementSessionCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "movementSingularSession": "séance",
+  "movementPluralSessions": "séances",
+  "movementStartNewSession": "Démarrer une nouvelle séance"
 }

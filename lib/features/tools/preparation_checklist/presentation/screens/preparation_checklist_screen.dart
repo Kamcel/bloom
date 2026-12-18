@@ -3,27 +3,19 @@ import 'package:bloom/core/theme/app_utils.dart';
 import 'package:bloom/core/widgets/custom_app_bar.dart';
 import 'package:bloom/core/widgets/states/app_empty_view.dart';
 import 'package:bloom/core/widgets/states/app_error_view.dart';
-
 import 'package:bloom/features/tools/phr/presentation/widgets/phr_ui.dart';
-
 import 'package:bloom/features/tools/preparation_checklist/data/models/preparation_checklist_item.dart';
 import 'package:bloom/features/tools/preparation_checklist/presentation/provider/preparation_checklist_provider.dart';
-
 import 'package:bloom/features/tools/preparation_checklist/presentation/widgets/checklist_category_card.dart';
 import 'package:bloom/features/tools/preparation_checklist/presentation/widgets/checklist_progress_hero.dart';
 import 'package:bloom/features/tools/preparation_checklist/presentation/widgets/preparation_checklist_progress.dart';
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
-/// Birth Preparation Checklist.
-///
-/// Reads `preparationChecklistItemsProvider`, a stream of the static catalog
-/// merged with saved progress, so a tick shows up the moment it's saved and
-/// everything works offline. Writes go through the repository:
-/// `setItemCompleted` for a tick, `resetProgress` for "Start over".
 class PreparationChecklistScreen extends ConsumerStatefulWidget {
   const PreparationChecklistScreen({super.key});
 
@@ -47,36 +39,40 @@ class _PreparationChecklistScreenState
       if (kDebugMode) {
         debugPrint('[Checklist] toggle failed: $error\n$stackTrace');
       }
+
       if (mounted) {
-        showPhrSnack(context, 'Couldn’t save that tick. Please try again.');
+        showPhrSnack(
+          context,
+          AppLocalizations.of(context)!.checklistToggleError,
+        );
       }
     }
   }
 
   Future<void> _confirmReset() async {
+    final l10n = AppLocalizations.of(context)!;
+
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('Start over?'),
-        content: const Text(
-          'This clears every tick. Your checklist stays, so you can begin '
-          'again.',
-        ),
+        title: Text(l10n.checklistResetTitle),
+        content: Text(l10n.checklistResetMessage),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(false),
-            child: const Text('Cancel'),
+            child: Text(l10n.checklistCancel),
           ),
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(true),
             style: TextButton.styleFrom(
               foregroundColor: Theme.of(dialogContext).colorScheme.error,
             ),
-            child: const Text('Clear ticks'),
+            child: Text(l10n.checklistClearTicks),
           ),
         ],
       ),
     );
+
     if (confirmed != true) return;
 
     try {
@@ -85,24 +81,29 @@ class _PreparationChecklistScreenState
       if (kDebugMode) {
         debugPrint('[Checklist] reset failed: $error\n$stackTrace');
       }
+
       if (mounted) {
-        showPhrSnack(context, 'Couldn’t clear your ticks. Please try again.');
+        showPhrSnack(
+          context,
+          AppLocalizations.of(context)!.checklistResetError,
+        );
       }
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final items = ref.watch(preparationChecklistItemsProvider);
     final hasTicks = items.value?.any((item) => item.isCompleted) ?? false;
 
     return Scaffold(
       backgroundColor: context.colors.background,
       appBar: CustomAppBar(
-        title: 'Birth Checklist',
+        title: l10n.checklistScreenTitle,
         actions: [
           PopupMenuButton<void>(
-            tooltip: 'More options',
+            tooltip: l10n.checklistMoreOptions,
             color: context.colors.card,
             shape: RoundedRectangleBorder(borderRadius: AppRadius.cardAll),
             icon: PhosphorIcon(
@@ -121,7 +122,7 @@ class _PreparationChecklistScreenState
                       color: context.colors.textPrimary,
                     ),
                     SizedBox(width: AppSpacing.tight),
-                    const Text('Start over'),
+                    Text(l10n.checklistStartOver),
                   ],
                 ),
               ),
@@ -140,11 +141,12 @@ class _PreparationChecklistScreenState
         ),
         data: (list) {
           if (list.isEmpty) {
-            return const AppEmptyView(
-              title: 'Your checklist is on its way',
-              message: 'Items will appear here soon.',
+            return AppEmptyView(
+              title: l10n.checklistEmptyTitle,
+              message: l10n.checklistEmptyMessage,
             );
           }
+
           return _content(context, list);
         },
       ),
@@ -152,14 +154,17 @@ class _PreparationChecklistScreenState
   }
 
   Widget _content(BuildContext context, List<PreparationChecklistItem> list) {
+    final l10n = AppLocalizations.of(context)!;
     final overall = ChecklistProgress.of(list);
     final grouped = groupByCategory(list);
 
     final cards = <Widget>[];
+
     for (final entry in grouped.entries) {
       final visible = _onlyRemaining
           ? entry.value.where((item) => !item.isCompleted).toList()
           : entry.value;
+
       if (visible.isEmpty) continue;
 
       cards
@@ -185,32 +190,32 @@ class _PreparationChecklistScreenState
             spacing: AppSpacing.tight,
             children: [
               ChoiceChip(
-                label: const Text('Everything'),
+                label: Text(l10n.checklistEverything),
                 selected: !_onlyRemaining,
-                onSelected: (_) => setState(() => _onlyRemaining = false),
+                onSelected: (_) {
+                  setState(() => _onlyRemaining = false);
+                },
               ),
               ChoiceChip(
-                label: Text('Still to do (${overall.remaining})'),
+                label: Text(l10n.checklistStillToDo(overall.remaining)),
                 selected: _onlyRemaining,
-                onSelected: (_) => setState(() => _onlyRemaining = true),
+                onSelected: (_) {
+                  setState(() => _onlyRemaining = true);
+                },
               ),
             ],
           ),
           SizedBox(height: AppSpacing.standard),
           if (cards.isEmpty)
-            const AppEmptyView(
-              title: 'Everything is ticked off',
-              message: 'Lovely. Switch to “Everything” to see your full list.',
+            AppEmptyView(
+              title: l10n.checklistEverythingDoneTitle,
+              message: l10n.checklistEverythingDoneMessage,
             )
           else
             ...cards,
           SizedBox(height: AppSpacing.tight),
           Text(
-            'This is a general guide, not a packing rule. Ask your maternity '
-            'facility what they need, and follow their advice. Ticking items '
-            'here is only about getting organised. If you notice any warning '
-            'signs, contact your maternity team or get medical help rather than '
-            'finishing the list.',
+            l10n.checklistSafetyNote,
             textAlign: TextAlign.center,
             style: context.text.bodySmall?.copyWith(
               color: context.colors.textSecondary,

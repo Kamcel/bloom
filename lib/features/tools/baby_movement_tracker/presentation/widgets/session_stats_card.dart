@@ -1,9 +1,8 @@
 import 'package:bloom/core/theme/app_colors.dart';
 import 'package:bloom/core/theme/app_dimension.dart';
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
-/// Four-column summary card for the home screen: session, period, last, count.
-/// Pass null for any value to show the "--" placeholder.
 class SessionStatsCard extends StatelessWidget {
   final String? session;
   final String? period;
@@ -20,6 +19,7 @@ class SessionStatsCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final textTheme = Theme.of(context).textTheme;
     final colors = Theme.of(context).colorScheme;
 
@@ -51,17 +51,13 @@ class SessionStatsCard extends StatelessWidget {
       ),
       child: Row(
         children: [
-          cell('SESSION', session ?? '--'),
+          cell(l10n.movementSession, session ?? '--'),
           divider(),
-          cell('PERIOD', period ?? '--'),
+          cell(l10n.movementPeriod, period ?? '--'),
           divider(),
-          cell('LAST', last ?? '--'),
+          cell(l10n.movementLast, last ?? '--'),
           divider(),
-          cell(
-            'COUNT',
-            '$count',
-            valueColor: colors.primary,
-          ),
+          cell(l10n.movementCount, '$count', valueColor: colors.primary),
         ],
       ),
     );

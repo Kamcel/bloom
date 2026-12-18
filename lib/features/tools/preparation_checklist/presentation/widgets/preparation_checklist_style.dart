@@ -1,19 +1,22 @@
 import 'package:bloom/core/theme/app_colors.dart';
 import 'package:bloom/core/theme/app_utils.dart';
 import 'package:bloom/features/tools/preparation_checklist/data/models/preparation_checklist_category.dart';
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
-/// Everything the UI needs to know about a category. Kept out of the data
-/// layer so the enum stays free of UI.
 extension PreparationChecklistCategoryUi on PreparationChecklistCategory {
-  String get title {
+  String localizedTitle(AppLocalizations l10n) {
     return switch (this) {
-      PreparationChecklistCategory.birthPlanning => 'Birth planning',
-      PreparationChecklistCategory.mothersBag => 'Your bag',
-      PreparationChecklistCategory.babysBag => 'Baby’s bag',
-      PreparationChecklistCategory.travelAndSupport => 'Travel and support',
-      PreparationChecklistCategory.homePreparation => 'Home preparation',
+      PreparationChecklistCategory.birthPlanning =>
+        l10n.checklistCategoryBirthPlanning,
+      PreparationChecklistCategory.mothersBag =>
+        l10n.checklistCategoryMothersBag,
+      PreparationChecklistCategory.babysBag => l10n.checklistCategoryBabyBag,
+      PreparationChecklistCategory.travelAndSupport =>
+        l10n.checklistCategoryTravel,
+      PreparationChecklistCategory.homePreparation =>
+        l10n.checklistCategoryHome,
     };
   }
 

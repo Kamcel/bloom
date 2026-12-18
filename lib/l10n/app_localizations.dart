@@ -2325,6 +2325,1836 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Display name'**
   String get experienceAttributionNamed;
+
+  /// No description provided for @experienceFormShareTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Share your story'**
+  String get experienceFormShareTitle;
+
+  /// No description provided for @experienceFormEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit your story'**
+  String get experienceFormEditTitle;
+
+  /// No description provided for @experienceFormIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Your experience might help another woman feel less alone.'**
+  String get experienceFormIntro;
+
+  /// No description provided for @experienceFormPrivacyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is shared until you review it and give your consent on the next step.'**
+  String get experienceFormPrivacyNote;
+
+  /// No description provided for @experienceFormTitleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get experienceFormTitleLabel;
+
+  /// No description provided for @experienceFormTitleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Give your story a short title'**
+  String get experienceFormTitleHint;
+
+  /// No description provided for @experienceFormTitleError.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a short title.'**
+  String get experienceFormTitleError;
+
+  /// No description provided for @experienceFormTopicLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Topic'**
+  String get experienceFormTopicLabel;
+
+  /// No description provided for @experienceFormTopicHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the one that fits best.'**
+  String get experienceFormTopicHint;
+
+  /// No description provided for @experienceFormTopicError.
+  ///
+  /// In en, this message translates to:
+  /// **'Please choose a topic.'**
+  String get experienceFormTopicError;
+
+  /// No description provided for @experienceFormStoryLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Your story'**
+  String get experienceFormStoryLabel;
+
+  /// No description provided for @experienceFormStoryHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write as much or as little as you like. Please don’t include names, phone numbers or other details that could identify you or anyone else.'**
+  String get experienceFormStoryHint;
+
+  /// No description provided for @experienceFormStoryPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Start writing…'**
+  String get experienceFormStoryPlaceholder;
+
+  /// No description provided for @experienceFormStoryError.
+  ///
+  /// In en, this message translates to:
+  /// **'Your story needs a little more detail (at least {count} characters).'**
+  String experienceFormStoryError(int count);
+
+  /// No description provided for @experienceFormAttributionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'How should we show you?'**
+  String get experienceFormAttributionLabel;
+
+  /// No description provided for @experienceFormNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A first name or nickname'**
+  String get experienceFormNameHint;
+
+  /// No description provided for @experienceFormNameError.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a display name, or choose Anonymous.'**
+  String get experienceFormNameError;
+
+  /// No description provided for @experienceFormNamedPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Please don’t use your full name.'**
+  String get experienceFormNamedPrivacy;
+
+  /// No description provided for @experienceFormAnonymousPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Your story will be shown as “Anonymous”.'**
+  String get experienceFormAnonymousPrivacy;
+
+  /// No description provided for @experienceFormReviewButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Review before sharing'**
+  String get experienceFormReviewButton;
+
+  /// No description provided for @experienceReviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Review your story'**
+  String get experienceReviewTitle;
+
+  /// No description provided for @experienceReviewIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Here’s how your story will look.'**
+  String get experienceReviewIntro;
+
+  /// No description provided for @experienceReviewSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit for review'**
+  String get experienceReviewSubmit;
+
+  /// No description provided for @experienceReviewSaveDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Save as a draft'**
+  String get experienceReviewSaveDraft;
+
+  /// No description provided for @experienceReviewKeepEditing.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep editing'**
+  String get experienceReviewKeepEditing;
+
+  /// No description provided for @experienceReviewDraftNote.
+  ///
+  /// In en, this message translates to:
+  /// **'A draft stays only on this device and is never shared. You can submit it whenever you’re ready.'**
+  String get experienceReviewDraftNote;
+
+  /// No description provided for @experienceReviewSubmitError.
+  ///
+  /// In en, this message translates to:
+  /// **'Your story couldn’t be submitted. Please try again.'**
+  String get experienceReviewSubmitError;
+
+  /// No description provided for @experienceReviewDraftSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved as a draft on this device. Nothing has been shared.'**
+  String get experienceReviewDraftSaved;
+
+  /// No description provided for @experienceReviewDraftError.
+  ///
+  /// In en, this message translates to:
+  /// **'Your draft couldn’t be saved. Please try again.'**
+  String get experienceReviewDraftError;
+
+  /// No description provided for @experienceConsentText.
+  ///
+  /// In en, this message translates to:
+  /// **'I’d like to share this story in Bloom’s Shared experiences. I understand it will be reviewed first, shown to other women as described above, and that sharing is entirely optional.'**
+  String get experienceConsentText;
+
+  /// No description provided for @experiencePreviewLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview'**
+  String get experiencePreviewLabel;
+
+  /// No description provided for @experienceShareInfoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'If you share it'**
+  String get experienceShareInfoTitle;
+
+  /// No description provided for @experienceShareInfoShown.
+  ///
+  /// In en, this message translates to:
+  /// **'Your title, story and topic will be shown, after review.'**
+  String get experienceShareInfoShown;
+
+  /// No description provided for @experienceShareInfoName.
+  ///
+  /// In en, this message translates to:
+  /// **'It will appear under the name: {name}.'**
+  String experienceShareInfoName(String name);
+
+  /// No description provided for @experienceShareInfoPrivateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Always private'**
+  String get experienceShareInfoPrivateTitle;
+
+  /// No description provided for @experienceShareInfoPrivateDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account details, location, journal and mood check-ins.'**
+  String get experienceShareInfoPrivateDetails;
+
+  /// No description provided for @experienceDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'This is one woman’s personal experience, not medical advice. If something is worrying you, please talk to your midwife or doctor.'**
+  String get experienceDisclaimer;
+
+  /// No description provided for @experienceSubmittedClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get experienceSubmittedClose;
+
+  /// No description provided for @experienceSubmittedSavedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your story is saved'**
+  String get experienceSubmittedSavedTitle;
+
+  /// No description provided for @experienceSubmittedThankYouTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you for sharing'**
+  String get experienceSubmittedThankYouTitle;
+
+  /// No description provided for @experienceSubmittedWaitingMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your story is saved on this device, but it hasn’t reached our review team yet. Bloom will try to send it again when it can connect. You can check its status in My stories.'**
+  String get experienceSubmittedWaitingMessage;
+
+  /// No description provided for @experienceSubmittedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your story has been received and is pending review. It will appear in Shared experiences once it has been approved. You can follow its progress in My stories.'**
+  String get experienceSubmittedMessage;
+
+  /// No description provided for @experienceSubmittedEncouragement.
+  ///
+  /// In en, this message translates to:
+  /// **'Every question and shared experience helps Bloom build a more helpful knowledge bank for women navigating pregnancy.'**
+  String get experienceSubmittedEncouragement;
+
+  /// No description provided for @experienceSubmittedViewStories.
+  ///
+  /// In en, this message translates to:
+  /// **'View my stories'**
+  String get experienceSubmittedViewStories;
+
+  /// No description provided for @experienceSubmittedBackToFeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Shared experiences'**
+  String get experienceSubmittedBackToFeed;
+
+  /// No description provided for @myStoriesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My stories'**
+  String get myStoriesTitle;
+
+  /// No description provided for @myStoriesWrite.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a story'**
+  String get myStoriesWrite;
+
+  /// No description provided for @myStoriesDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this story?'**
+  String get myStoriesDeleteTitle;
+
+  /// No description provided for @myStoriesDeleteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'It will be removed from this device.'**
+  String get myStoriesDeleteMessage;
+
+  /// No description provided for @myStoriesCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get myStoriesCancel;
+
+  /// No description provided for @myStoriesDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get myStoriesDelete;
+
+  /// No description provided for @myStoriesDeleteError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not delete that story.'**
+  String get myStoriesDeleteError;
+
+  /// No description provided for @myStoriesLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn’t load your stories.'**
+  String get myStoriesLoadError;
+
+  /// No description provided for @myStoriesEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No stories found'**
+  String get myStoriesEmptyTitle;
+
+  /// No description provided for @myStoriesEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Whenever you’re ready, you can share your experience at any time.'**
+  String get myStoriesEmptyMessage;
+
+  /// No description provided for @myStoriesPrivateNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Your stories stay private until you submit them and our team approves them.'**
+  String get myStoriesPrivateNote;
+
+  /// No description provided for @myStoriesLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading your stories'**
+  String get myStoriesLoading;
+
+  /// No description provided for @myStoriesEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get myStoriesEdit;
+
+  /// No description provided for @myStoriesReviewSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Review and submit'**
+  String get myStoriesReviewSubmit;
+
+  /// No description provided for @myStoriesDeleteTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get myStoriesDeleteTooltip;
+
+  /// No description provided for @myStoriesTeamNote.
+  ///
+  /// In en, this message translates to:
+  /// **'A note from our team'**
+  String get myStoriesTeamNote;
+
+  /// No description provided for @experienceStatusDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft'**
+  String get experienceStatusDraft;
+
+  /// No description provided for @experienceStatusPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending review'**
+  String get experienceStatusPending;
+
+  /// No description provided for @experienceStatusUnderReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Under review'**
+  String get experienceStatusUnderReview;
+
+  /// No description provided for @experienceStatusPublished.
+  ///
+  /// In en, this message translates to:
+  /// **'Published'**
+  String get experienceStatusPublished;
+
+  /// No description provided for @experienceStatusNotPublished.
+  ///
+  /// In en, this message translates to:
+  /// **'Not published'**
+  String get experienceStatusNotPublished;
+
+  /// No description provided for @experienceStatusDraftDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Only on this device. Nothing has been shared.'**
+  String get experienceStatusDraftDescription;
+
+  /// No description provided for @experienceStatusPendingDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for our team to take a look.'**
+  String get experienceStatusPendingDescription;
+
+  /// No description provided for @experienceStatusUnderReviewDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Our team is reading it carefully.'**
+  String get experienceStatusUnderReviewDescription;
+
+  /// No description provided for @experienceStatusPublishedDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared with other women. Thank you.'**
+  String get experienceStatusPublishedDescription;
+
+  /// No description provided for @experienceStatusNotPublishedDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'It wasn’t approved this time.'**
+  String get experienceStatusNotPublishedDescription;
+
+  /// No description provided for @experienceSyncPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting to upload'**
+  String get experienceSyncPending;
+
+  /// No description provided for @experienceSyncFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The upload didn’t go through. We’ll try again.'**
+  String get experienceSyncFailed;
+
+  /// No description provided for @experienceSubmissionLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading your stories'**
+  String get experienceSubmissionLoading;
+
+  /// No description provided for @toolsScreenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tools'**
+  String get toolsScreenTitle;
+
+  /// No description provided for @toolsScreenSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything Bloom can help you with, in one place.'**
+  String get toolsScreenSubtitle;
+
+  /// No description provided for @toolCareCircleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Care Circle'**
+  String get toolCareCircleTitle;
+
+  /// No description provided for @toolCareCircleDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'People and places to turn to'**
+  String get toolCareCircleDescription;
+
+  /// No description provided for @toolGrowthTrackerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Growth Tracker'**
+  String get toolGrowthTrackerTitle;
+
+  /// No description provided for @toolGrowthTrackerDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow your baby\'s development'**
+  String get toolGrowthTrackerDescription;
+
+  /// No description provided for @toolHealthRecordsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal Health Records'**
+  String get toolHealthRecordsTitle;
+
+  /// No description provided for @toolHealthRecordsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep your pregnancy medical documents organised'**
+  String get toolHealthRecordsDescription;
+
+  /// No description provided for @toolCareLibraryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Care Library'**
+  String get toolCareLibraryTitle;
+
+  /// No description provided for @toolCareLibraryDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Pregnancy articles to explore'**
+  String get toolCareLibraryDescription;
+
+  /// No description provided for @toolContractionTrackerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Contraction Tracker'**
+  String get toolContractionTrackerTitle;
+
+  /// No description provided for @toolContractionTrackerDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Time and record contractions'**
+  String get toolContractionTrackerDescription;
+
+  /// No description provided for @toolMovementTrackerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Baby Movement Tracker'**
+  String get toolMovementTrackerTitle;
+
+  /// No description provided for @toolMovementTrackerDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep a note of kicks and moves'**
+  String get toolMovementTrackerDescription;
+
+  /// No description provided for @toolBirthChecklistTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Birth Preparation Checklist'**
+  String get toolBirthChecklistTitle;
+
+  /// No description provided for @toolBirthChecklistDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Get organised for the big day'**
+  String get toolBirthChecklistDescription;
+
+  /// No description provided for @toolDueDateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Due Date Calculator'**
+  String get toolDueDateTitle;
+
+  /// No description provided for @toolDueDateDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimate your due date'**
+  String get toolDueDateDescription;
+
+  /// No description provided for @toolStatusComingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming soon'**
+  String get toolStatusComingSoon;
+
+  /// No description provided for @toolStatusOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open tool'**
+  String get toolStatusOpen;
+
+  /// No description provided for @toolComingSoonMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'{tool} is coming soon.'**
+  String toolComingSoonMessage(String tool);
+
+  /// No description provided for @toolCareCircleAddPeople.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the people you trust'**
+  String get toolCareCircleAddPeople;
+
+  /// No description provided for @toolCareCircleSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {total} saved'**
+  String toolCareCircleSaved(int count, int total);
+
+  /// No description provided for @toolChecklistStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start your list'**
+  String get toolChecklistStart;
+
+  /// No description provided for @toolChecklistComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'All done'**
+  String get toolChecklistComplete;
+
+  /// No description provided for @toolChecklistProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{completed} of {total} ticked off'**
+  String toolChecklistProgress(int completed, int total);
+
+  /// No description provided for @toolDueDateAddDates.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your dates'**
+  String get toolDueDateAddDates;
+
+  /// No description provided for @toolDueDateStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Due {date}'**
+  String toolDueDateStatus(String date);
+
+  /// No description provided for @dueDateSetupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Let’s set up your pregnancy first'**
+  String get dueDateSetupTitle;
+
+  /// No description provided for @dueDateSetupMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish the short setup questions and your due date calculator will be ready.'**
+  String get dueDateSetupMessage;
+
+  /// No description provided for @dueDateLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading pregnancy information'**
+  String get dueDateLoading;
+
+  /// No description provided for @dueDateCalculate.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculate due date'**
+  String get dueDateCalculate;
+
+  /// No description provided for @dueDateSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save to my pregnancy'**
+  String get dueDateSave;
+
+  /// No description provided for @dueDateSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved. Your due date is up to date in Bloom.'**
+  String get dueDateSaved;
+
+  /// No description provided for @dueDateSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t save just now. Please try again.'**
+  String get dueDateSaveError;
+
+  /// No description provided for @dueDateReplaceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace your confirmed due date?'**
+  String get dueDateReplaceTitle;
+
+  /// No description provided for @dueDateReplaceMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your current due date was confirmed by your healthcare professional. Changing it here won’t change what they have on record. Do you want to replace it?'**
+  String get dueDateReplaceMessage;
+
+  /// No description provided for @dueDateKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it'**
+  String get dueDateKeep;
+
+  /// No description provided for @dueDateReplace.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace it'**
+  String get dueDateReplace;
+
+  /// No description provided for @dueDateConfirmedBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Your due date was confirmed by your healthcare professional. If you change it here, we’ll ask you to confirm first.'**
+  String get dueDateConfirmedBanner;
+
+  /// No description provided for @dueDateDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'This is an estimate, not a promise. Babies can arrive before or after their due date, and that’s very common. Only your healthcare professional can confirm your due date, and Bloom can’t replace their care.'**
+  String get dueDateDisclaimer;
+
+  /// No description provided for @dueDateCalculateMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'How would you like to calculate?'**
+  String get dueDateCalculateMethod;
+
+  /// No description provided for @dueDateMethodLmp.
+  ///
+  /// In en, this message translates to:
+  /// **'Last menstrual period'**
+  String get dueDateMethodLmp;
+
+  /// No description provided for @dueDateMethodConception.
+  ///
+  /// In en, this message translates to:
+  /// **'Conception date'**
+  String get dueDateMethodConception;
+
+  /// No description provided for @dueDateMethodIvf.
+  ///
+  /// In en, this message translates to:
+  /// **'IVF transfer'**
+  String get dueDateMethodIvf;
+
+  /// No description provided for @dueDateMethodUltrasound.
+  ///
+  /// In en, this message translates to:
+  /// **'Ultrasound'**
+  String get dueDateMethodUltrasound;
+
+  /// No description provided for @dueDateMethodKnown.
+  ///
+  /// In en, this message translates to:
+  /// **'I know my due date'**
+  String get dueDateMethodKnown;
+
+  /// No description provided for @dueDateMethodConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed by my healthcare provider'**
+  String get dueDateMethodConfirmed;
+
+  /// No description provided for @dueDateMethodUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'I don’t know'**
+  String get dueDateMethodUnknown;
+
+  /// No description provided for @dueDateHintLmp.
+  ///
+  /// In en, this message translates to:
+  /// **'Count from the first day of your last period.'**
+  String get dueDateHintLmp;
+
+  /// No description provided for @dueDateHintConception.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this if you know the day you conceived.'**
+  String get dueDateHintConception;
+
+  /// No description provided for @dueDateHintIvf.
+  ///
+  /// In en, this message translates to:
+  /// **'We’ll use your transfer date and the age of the embryo.'**
+  String get dueDateHintIvf;
+
+  /// No description provided for @dueDateHintUltrasound.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the date of your scan and the age it gave you.'**
+  String get dueDateHintUltrasound;
+
+  /// No description provided for @dueDateHintKnown.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a date you were given or worked out yourself.'**
+  String get dueDateHintKnown;
+
+  /// No description provided for @dueDateHintConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the due date your doctor or midwife gave you.'**
+  String get dueDateHintConfirmed;
+
+  /// No description provided for @dueDateHintUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'That’s okay. You can add your dates whenever you’re ready.'**
+  String get dueDateHintUnknown;
+
+  /// No description provided for @dueDateLabelLmp.
+  ///
+  /// In en, this message translates to:
+  /// **'First day of last menstrual period'**
+  String get dueDateLabelLmp;
+
+  /// No description provided for @dueDateLabelConception.
+  ///
+  /// In en, this message translates to:
+  /// **'Conception date'**
+  String get dueDateLabelConception;
+
+  /// No description provided for @dueDateLabelTransfer.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer date'**
+  String get dueDateLabelTransfer;
+
+  /// No description provided for @dueDateLabelScan.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan date'**
+  String get dueDateLabelScan;
+
+  /// No description provided for @dueDateLabelEstimated.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated due date'**
+  String get dueDateLabelEstimated;
+
+  /// No description provided for @dueDateLabelConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Provider-confirmed due date'**
+  String get dueDateLabelConfirmed;
+
+  /// No description provided for @dueDateSelectDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a date'**
+  String get dueDateSelectDate;
+
+  /// No description provided for @dueDateRegularQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Are your menstrual cycles generally regular?'**
+  String get dueDateRegularQuestion;
+
+  /// No description provided for @dueDateRegularYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, they are regular'**
+  String get dueDateRegularYes;
+
+  /// No description provided for @dueDateRegularNo.
+  ///
+  /// In en, this message translates to:
+  /// **'No, they are irregular'**
+  String get dueDateRegularNo;
+
+  /// No description provided for @dueDateCycleLength.
+  ///
+  /// In en, this message translates to:
+  /// **'What is your usual cycle length?'**
+  String get dueDateCycleLength;
+
+  /// No description provided for @dueDateDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} days'**
+  String dueDateDays(int count);
+
+  /// No description provided for @dueDateCycleRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle lengths between 21 and 35 days can adjust your due date. Outside that range, please pick “irregular” and confirm your dating with your healthcare provider.'**
+  String get dueDateCycleRange;
+
+  /// No description provided for @dueDateScanAge.
+  ///
+  /// In en, this message translates to:
+  /// **'How far along were you at the scan?'**
+  String get dueDateScanAge;
+
+  /// No description provided for @dueDateWeeks.
+  ///
+  /// In en, this message translates to:
+  /// **'Weeks'**
+  String get dueDateWeeks;
+
+  /// No description provided for @dueDateDaysLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Days'**
+  String get dueDateDaysLabel;
+
+  /// No description provided for @dueDateEmbryoAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Embryo age'**
+  String get dueDateEmbryoAge;
+
+  /// No description provided for @dueDateEmbryoDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {day} embryo'**
+  String dueDateEmbryoDay(int day);
+
+  /// No description provided for @dueDateEstimatedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated due date'**
+  String get dueDateEstimatedLabel;
+
+  /// No description provided for @dueDateConfidenceConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Provider confirmed'**
+  String get dueDateConfidenceConfirmed;
+
+  /// No description provided for @dueDateConfidenceLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs confirmation'**
+  String get dueDateConfidenceLow;
+
+  /// No description provided for @dueDateConfidenceEstimated.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated'**
+  String get dueDateConfidenceEstimated;
+
+  /// No description provided for @dueDateDatesNeedReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Your dates need a second look'**
+  String get dueDateDatesNeedReview;
+
+  /// No description provided for @dueDateFuturePregnancy.
+  ///
+  /// In en, this message translates to:
+  /// **'They put the start of your pregnancy in the future.'**
+  String get dueDateFuturePregnancy;
+
+  /// No description provided for @dueDateUnknownReassurance.
+  ///
+  /// In en, this message translates to:
+  /// **'That’s completely okay. You can add your dates whenever you’re ready. A healthcare professional can also help you work out how far along you are.'**
+  String get dueDateUnknownReassurance;
+
+  /// No description provided for @dueDateGestationalAge.
+  ///
+  /// In en, this message translates to:
+  /// **'{weeks} weeks, {days} days'**
+  String dueDateGestationalAge(int weeks, int days);
+
+  /// No description provided for @dueDateTrimester.
+  ///
+  /// In en, this message translates to:
+  /// **'is how far along you are today (trimester {number})'**
+  String dueDateTrimester(int number);
+
+  /// No description provided for @dueDateAboutDate.
+  ///
+  /// In en, this message translates to:
+  /// **'About this date'**
+  String get dueDateAboutDate;
+
+  /// No description provided for @dueDateMilestones.
+  ///
+  /// In en, this message translates to:
+  /// **'Milestones'**
+  String get dueDateMilestones;
+
+  /// No description provided for @dueDateTwelveWeeks.
+  ///
+  /// In en, this message translates to:
+  /// **'12 weeks'**
+  String get dueDateTwelveWeeks;
+
+  /// No description provided for @dueDateReached.
+  ///
+  /// In en, this message translates to:
+  /// **'Reached'**
+  String get dueDateReached;
+
+  /// No description provided for @dueDateEstimated.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated {relative}'**
+  String dueDateEstimated(String relative);
+
+  /// No description provided for @dueDateDueDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Due date'**
+  String get dueDateDueDate;
+
+  /// No description provided for @dueDateToday.
+  ///
+  /// In en, this message translates to:
+  /// **'today'**
+  String get dueDateToday;
+
+  /// No description provided for @dueDateTomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'tomorrow'**
+  String get dueDateTomorrow;
+
+  /// No description provided for @dueDateYesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'yesterday'**
+  String get dueDateYesterday;
+
+  /// No description provided for @dueDateInDays.
+  ///
+  /// In en, this message translates to:
+  /// **'in {count} days'**
+  String dueDateInDays(int count);
+
+  /// No description provided for @dueDateDaysAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} days ago'**
+  String dueDateDaysAgo(int count);
+
+  /// No description provided for @dueDateNoteUserProvided.
+  ///
+  /// In en, this message translates to:
+  /// **'This date was provided by you and has not been confirmed by a healthcare professional.'**
+  String get dueDateNoteUserProvided;
+
+  /// No description provided for @dueDateNoteIrregularCycles.
+  ///
+  /// In en, this message translates to:
+  /// **'When cycles vary, a last-period date can be unreliable. A dating scan gives a more accurate date, and your midwife or doctor can confirm it.'**
+  String get dueDateNoteIrregularCycles;
+
+  /// No description provided for @dueDateScreenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Due Date Calculator'**
+  String get dueDateScreenTitle;
+
+  /// No description provided for @dueDateErrorSelectMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select how your pregnancy is dated.'**
+  String get dueDateErrorSelectMethod;
+
+  /// No description provided for @dueDateErrorLmp.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter the first day of your last menstrual period.'**
+  String get dueDateErrorLmp;
+
+  /// No description provided for @dueDateErrorCycleRegularity.
+  ///
+  /// In en, this message translates to:
+  /// **'Please tell us whether your menstrual cycles are regular.'**
+  String get dueDateErrorCycleRegularity;
+
+  /// No description provided for @dueDateErrorCycleLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a cycle length between 21 and 35 days.'**
+  String get dueDateErrorCycleLength;
+
+  /// No description provided for @dueDateErrorConception.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your conception date.'**
+  String get dueDateErrorConception;
+
+  /// No description provided for @dueDateErrorTransfer.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your embryo transfer date.'**
+  String get dueDateErrorTransfer;
+
+  /// No description provided for @dueDateErrorEmbryoAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Embryo age must be 3, 5 or 6 days.'**
+  String get dueDateErrorEmbryoAge;
+
+  /// No description provided for @dueDateErrorScanDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your ultrasound date.'**
+  String get dueDateErrorScanDate;
+
+  /// No description provided for @dueDateErrorScanWeeks.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter the gestational weeks from your scan.'**
+  String get dueDateErrorScanWeeks;
+
+  /// No description provided for @dueDateErrorScanDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Gestational days must be between 0 and 6.'**
+  String get dueDateErrorScanDays;
+
+  /// No description provided for @dueDateErrorEstimatedDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your estimated due date.'**
+  String get dueDateErrorEstimatedDate;
+
+  /// No description provided for @dueDateErrorConfirmedDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter the due date confirmed by your healthcare professional.'**
+  String get dueDateErrorConfirmedDate;
+
+  /// No description provided for @dueDateErrorCalculation.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not calculate your estimated due date. Please check your information.'**
+  String get dueDateErrorCalculation;
+
+  /// No description provided for @dueDateErrorGeneral.
+  ///
+  /// In en, this message translates to:
+  /// **'Please check your pregnancy dating information.'**
+  String get dueDateErrorGeneral;
+
+  /// No description provided for @dueDateErrorLmpFuture.
+  ///
+  /// In en, this message translates to:
+  /// **'The last period date cannot be in the future.'**
+  String get dueDateErrorLmpFuture;
+
+  /// No description provided for @dueDateErrorLmpTooOld.
+  ///
+  /// In en, this message translates to:
+  /// **'That date is too long ago for a current pregnancy.'**
+  String get dueDateErrorLmpTooOld;
+
+  /// No description provided for @dueDateErrorWeeksRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Gestational weeks must be between 0 and 40.'**
+  String get dueDateErrorWeeksRange;
+
+  /// No description provided for @dueDateErrorDaysRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Gestational days must be between 0 and 6.'**
+  String get dueDateErrorDaysRange;
+
+  /// No description provided for @dueDateErrorAgeLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Gestational age cannot exceed 40 weeks.'**
+  String get dueDateErrorAgeLimit;
+
+  /// No description provided for @dueDateErrorScanFuture.
+  ///
+  /// In en, this message translates to:
+  /// **'The scan date cannot be in the future.'**
+  String get dueDateErrorScanFuture;
+
+  /// No description provided for @dueDateErrorConceptionFuture.
+  ///
+  /// In en, this message translates to:
+  /// **'The conception date cannot be in the future.'**
+  String get dueDateErrorConceptionFuture;
+
+  /// No description provided for @dueDateErrorTransferFuture.
+  ///
+  /// In en, this message translates to:
+  /// **'The transfer date cannot be in the future.'**
+  String get dueDateErrorTransferFuture;
+
+  /// No description provided for @checklistScreenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Birth Preparation Checklist'**
+  String get checklistScreenTitle;
+
+  /// No description provided for @checklistMoreOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'More options'**
+  String get checklistMoreOptions;
+
+  /// No description provided for @checklistStartOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Start over'**
+  String get checklistStartOver;
+
+  /// No description provided for @checklistResetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Start over?'**
+  String get checklistResetTitle;
+
+  /// No description provided for @checklistResetMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This clears every tick. Your checklist stays, so you can begin again.'**
+  String get checklistResetMessage;
+
+  /// No description provided for @checklistCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get checklistCancel;
+
+  /// No description provided for @checklistClearTicks.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear ticks'**
+  String get checklistClearTicks;
+
+  /// No description provided for @checklistToggleError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t save that tick. Please try again.'**
+  String get checklistToggleError;
+
+  /// No description provided for @checklistResetError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t clear your ticks. Please try again.'**
+  String get checklistResetError;
+
+  /// No description provided for @checklistEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your checklist is on its way'**
+  String get checklistEmptyTitle;
+
+  /// No description provided for @checklistEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Items will appear here soon.'**
+  String get checklistEmptyMessage;
+
+  /// No description provided for @checklistEverything.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything'**
+  String get checklistEverything;
+
+  /// No description provided for @checklistStillToDo.
+  ///
+  /// In en, this message translates to:
+  /// **'Still to do ({count})'**
+  String checklistStillToDo(int count);
+
+  /// No description provided for @checklistEverythingDoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything is ticked off'**
+  String get checklistEverythingDoneTitle;
+
+  /// No description provided for @checklistEverythingDoneMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Lovely. Switch to “Everything” to see your full list.'**
+  String get checklistEverythingDoneMessage;
+
+  /// No description provided for @checklistSafetyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'This is a general guide, not a packing rule. Ask your maternity facility what they need, and follow their advice. Ticking items here is only about getting organised. If you notice any warning signs, contact your maternity team or get medical help rather than finishing the list.'**
+  String get checklistSafetyNote;
+
+  /// No description provided for @checklistAllDone.
+  ///
+  /// In en, this message translates to:
+  /// **'All done'**
+  String get checklistAllDone;
+
+  /// No description provided for @checklistGettingOrganised.
+  ///
+  /// In en, this message translates to:
+  /// **'Getting organised'**
+  String get checklistGettingOrganised;
+
+  /// No description provided for @checklistProgressCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{completed} of {total} ticked off'**
+  String checklistProgressCount(int completed, int total);
+
+  /// No description provided for @checklistCompletedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Ticked off {date}'**
+  String checklistCompletedOn(String date);
+
+  /// No description provided for @checklistEncouragementEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Your checklist will appear here.'**
+  String get checklistEncouragementEmpty;
+
+  /// No description provided for @checklistEncouragementComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything is ticked off. Well done.'**
+  String get checklistEncouragementComplete;
+
+  /// No description provided for @checklistEncouragementStart.
+  ///
+  /// In en, this message translates to:
+  /// **'There’s no rush. Start with whatever feels easiest.'**
+  String get checklistEncouragementStart;
+
+  /// No description provided for @checklistEncouragementHalfway.
+  ///
+  /// In en, this message translates to:
+  /// **'A lovely start. Take it one step at a time.'**
+  String get checklistEncouragementHalfway;
+
+  /// No description provided for @checklistEncouragementAlmost.
+  ///
+  /// In en, this message translates to:
+  /// **'You’re well on your way.'**
+  String get checklistEncouragementAlmost;
+
+  /// No description provided for @checklistCategoryBirthPlanning.
+  ///
+  /// In en, this message translates to:
+  /// **'Birth planning'**
+  String get checklistCategoryBirthPlanning;
+
+  /// No description provided for @checklistCategoryMothersBag.
+  ///
+  /// In en, this message translates to:
+  /// **'Your bag'**
+  String get checklistCategoryMothersBag;
+
+  /// No description provided for @checklistCategoryBabyBag.
+  ///
+  /// In en, this message translates to:
+  /// **'Baby’s bag'**
+  String get checklistCategoryBabyBag;
+
+  /// No description provided for @checklistCategoryTravel.
+  ///
+  /// In en, this message translates to:
+  /// **'Travel and support'**
+  String get checklistCategoryTravel;
+
+  /// No description provided for @checklistCategoryHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home preparation'**
+  String get checklistCategoryHome;
+
+  /// No description provided for @checklistTimingAntenatal.
+  ///
+  /// In en, this message translates to:
+  /// **'During antenatal visits'**
+  String get checklistTimingAntenatal;
+
+  /// No description provided for @checklistTimingBeforeFinalMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Before the final month'**
+  String get checklistTimingBeforeFinalMonth;
+
+  /// No description provided for @checklistTimingBeforeDueDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Before your due date'**
+  String get checklistTimingBeforeDueDate;
+
+  /// No description provided for @checklistTimingFewWeeks.
+  ///
+  /// In en, this message translates to:
+  /// **'A few weeks before your due date'**
+  String get checklistTimingFewWeeks;
+
+  /// No description provided for @checklistTimingFourToSixWeeks.
+  ///
+  /// In en, this message translates to:
+  /// **'Around 4–6 weeks before your due date'**
+  String get checklistTimingFourToSixWeeks;
+
+  /// No description provided for @checklistTimingBeforeBabyArrives.
+  ///
+  /// In en, this message translates to:
+  /// **'Before the baby arrives'**
+  String get checklistTimingBeforeBabyArrives;
+
+  /// No description provided for @checklistBirthPlanTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discuss your birth preferences'**
+  String get checklistBirthPlanTitle;
+
+  /// No description provided for @checklistBirthPlanDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Talk with your maternity care provider about your preferences, available options, and what may change if your care needs change.'**
+  String get checklistBirthPlanDescription;
+
+  /// No description provided for @checklistBirthCompanionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your birth companion'**
+  String get checklistBirthCompanionTitle;
+
+  /// No description provided for @checklistBirthCompanionDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Decide who you would like to support you and confirm your maternity facility’s companion policy.'**
+  String get checklistBirthCompanionDescription;
+
+  /// No description provided for @checklistMaternityRecordsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Organise your maternity records'**
+  String get checklistMaternityRecordsTitle;
+
+  /// No description provided for @checklistMaternityRecordsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep your antenatal notes, test results, scan reports, identification, and required documents together.'**
+  String get checklistMaternityRecordsDescription;
+
+  /// No description provided for @checklistFacilityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm your facility’s requirements'**
+  String get checklistFacilityTitle;
+
+  /// No description provided for @checklistFacilityDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask your maternity facility what to bring, what they provide, visiting rules, payment arrangements, and who to contact.'**
+  String get checklistFacilityDescription;
+
+  /// No description provided for @checklistMothersClothesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pack comfortable clothes'**
+  String get checklistMothersClothesTitle;
+
+  /// No description provided for @checklistMothersClothesDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Pack loose, comfortable clothing and a going-home outfit.'**
+  String get checklistMothersClothesDescription;
+
+  /// No description provided for @checklistToiletriesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pack personal care items'**
+  String get checklistToiletriesTitle;
+
+  /// No description provided for @checklistToiletriesDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Add toiletries, a towel, slippers, underwear, and other personal items you normally use.'**
+  String get checklistToiletriesDescription;
+
+  /// No description provided for @checklistMaternityPadsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pack maternity pads'**
+  String get checklistMaternityPadsTitle;
+
+  /// No description provided for @checklistMaternityPadsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Pack maternity pads or the alternative recommended by your maternity facility.'**
+  String get checklistMaternityPadsDescription;
+
+  /// No description provided for @checklistPhoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pack your phone and charger'**
+  String get checklistPhoneTitle;
+
+  /// No description provided for @checklistPhoneDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep your phone, charger, and any permitted power bank together.'**
+  String get checklistPhoneDescription;
+
+  /// No description provided for @checklistBabyClothesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pack newborn clothes'**
+  String get checklistBabyClothesTitle;
+
+  /// No description provided for @checklistBabyClothesDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Pack a few clean outfits appropriate for the weather, including a going-home outfit.'**
+  String get checklistBabyClothesDescription;
+
+  /// No description provided for @checklistNappiesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pack nappies and changing supplies'**
+  String get checklistNappiesTitle;
+
+  /// No description provided for @checklistNappiesDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Pack newborn nappies and the changing supplies recommended by your facility.'**
+  String get checklistNappiesDescription;
+
+  /// No description provided for @checklistBlanketTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pack a baby blanket'**
+  String get checklistBlanketTitle;
+
+  /// No description provided for @checklistBlanketDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a clean blanket suitable for the weather and your facility’s guidance.'**
+  String get checklistBlanketDescription;
+
+  /// No description provided for @checklistTransportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrange transport to the facility'**
+  String get checklistTransportTitle;
+
+  /// No description provided for @checklistTransportDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan how you will get to your maternity facility, including a backup option.'**
+  String get checklistTransportDescription;
+
+  /// No description provided for @checklistContactsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Save important contact numbers'**
+  String get checklistContactsTitle;
+
+  /// No description provided for @checklistContactsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Save your maternity facility, care provider, birth companion, and transport contact numbers.'**
+  String get checklistContactsDescription;
+
+  /// No description provided for @checklistHomeSupportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrange help with home responsibilities'**
+  String get checklistHomeSupportTitle;
+
+  /// No description provided for @checklistHomeSupportDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Discuss who can help with meals, household tasks, other children, pets, or errands while you are away.'**
+  String get checklistHomeSupportDescription;
+
+  /// No description provided for @checklistSleepSpaceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepare a safe sleep space'**
+  String get checklistSleepSpaceTitle;
+
+  /// No description provided for @checklistSleepSpaceDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepare a separate, firm, flat sleep surface for your baby and follow current safe-sleep guidance.'**
+  String get checklistSleepSpaceDescription;
+
+  /// No description provided for @checklistBabyLaundryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Wash and organise baby clothes'**
+  String get checklistBabyLaundryTitle;
+
+  /// No description provided for @checklistBabyLaundryDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Wash the baby’s clothes and bedding, then store them somewhere clean and easy to reach.'**
+  String get checklistBabyLaundryDescription;
+
+  /// No description provided for @movementTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Baby Movement'**
+  String get movementTitle;
+
+  /// No description provided for @movementSessionInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Session in progress'**
+  String get movementSessionInProgress;
+
+  /// No description provided for @movementStartSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Start new movement session'**
+  String get movementStartSession;
+
+  /// No description provided for @movementEndSession.
+  ///
+  /// In en, this message translates to:
+  /// **'End session'**
+  String get movementEndSession;
+
+  /// No description provided for @movementHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get movementHistory;
+
+  /// No description provided for @movementSessionDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Session Details'**
+  String get movementSessionDetails;
+
+  /// No description provided for @movementSession.
+  ///
+  /// In en, this message translates to:
+  /// **'SESSION'**
+  String get movementSession;
+
+  /// No description provided for @movementPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'PERIOD'**
+  String get movementPeriod;
+
+  /// No description provided for @movementLast.
+  ///
+  /// In en, this message translates to:
+  /// **'LAST'**
+  String get movementLast;
+
+  /// No description provided for @movementCount.
+  ///
+  /// In en, this message translates to:
+  /// **'COUNT'**
+  String get movementCount;
+
+  /// No description provided for @movementSessions.
+  ///
+  /// In en, this message translates to:
+  /// **'Sessions'**
+  String get movementSessions;
+
+  /// No description provided for @movementTotalTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Time'**
+  String get movementTotalTime;
+
+  /// No description provided for @movementAverageTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Avg. Time'**
+  String get movementAverageTime;
+
+  /// No description provided for @movementTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'times'**
+  String get movementTimes;
+
+  /// No description provided for @movementMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'min'**
+  String get movementMinutes;
+
+  /// No description provided for @movementHours.
+  ///
+  /// In en, this message translates to:
+  /// **'h'**
+  String get movementHours;
+
+  /// No description provided for @movementNoSessions.
+  ///
+  /// In en, this message translates to:
+  /// **'No sessions yet'**
+  String get movementNoSessions;
+
+  /// No description provided for @movementNoRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'No records for this day'**
+  String get movementNoRecords;
+
+  /// No description provided for @movementSessionSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Session Summary'**
+  String get movementSessionSummary;
+
+  /// No description provided for @movementRecordedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Movements recorded'**
+  String get movementRecordedCount;
+
+  /// No description provided for @movementDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Duration'**
+  String get movementDuration;
+
+  /// No description provided for @movementStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Started'**
+  String get movementStarted;
+
+  /// No description provided for @movementEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'Ended'**
+  String get movementEnded;
+
+  /// No description provided for @movementNotEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'Not ended'**
+  String get movementNotEnded;
+
+  /// No description provided for @movementInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get movementInProgress;
+
+  /// No description provided for @movementRecordedMovements.
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded Movements'**
+  String get movementRecordedMovements;
+
+  /// No description provided for @movementNoMovements.
+  ///
+  /// In en, this message translates to:
+  /// **'No movements recorded.'**
+  String get movementNoMovements;
+
+  /// No description provided for @movementMovement.
+  ///
+  /// In en, this message translates to:
+  /// **'Movement {number}'**
+  String movementMovement(int number);
+
+  /// No description provided for @movementNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get movementNotes;
+
+  /// No description provided for @movementEditTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit time'**
+  String get movementEditTime;
+
+  /// No description provided for @movementDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get movementDelete;
+
+  /// No description provided for @movementDeleteMovement.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete movement'**
+  String get movementDeleteMovement;
+
+  /// No description provided for @movementDeleteConfirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'This movement record will be permanently deleted.'**
+  String get movementDeleteConfirmation;
+
+  /// No description provided for @movementCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get movementCancel;
+
+  /// No description provided for @movementUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Movement updated.'**
+  String get movementUpdated;
+
+  /// No description provided for @movementDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Movement deleted.'**
+  String get movementDeleted;
+
+  /// No description provided for @movementNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This movement could not be found.'**
+  String get movementNotFound;
+
+  /// No description provided for @movementSessionNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This session could not be found.'**
+  String get movementSessionNotFound;
+
+  /// No description provided for @movementDeleteError.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn’t delete that movement. Please try again.'**
+  String get movementDeleteError;
+
+  /// No description provided for @movementUrgentGuidance.
+  ///
+  /// In en, this message translates to:
+  /// **'If your baby’s movements decrease, stop, become weaker or change from their usual pattern, contact your maternity team immediately. Do not wait until the following day.'**
+  String get movementUrgentGuidance;
+
+  /// No description provided for @movementSessionCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} {label}'**
+  String movementSessionCount(int count, String label);
+
+  /// No description provided for @movementSingularSession.
+  ///
+  /// In en, this message translates to:
+  /// **'session'**
+  String get movementSingularSession;
+
+  /// No description provided for @movementPluralSessions.
+  ///
+  /// In en, this message translates to:
+  /// **'sessions'**
+  String get movementPluralSessions;
+
+  /// No description provided for @movementStartNewSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Start new movement session'**
+  String get movementStartNewSession;
 }
 
 class _AppLocalizationsDelegate

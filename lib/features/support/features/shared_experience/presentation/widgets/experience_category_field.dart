@@ -2,7 +2,6 @@ import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
 import 'package:bloom/features/support/features/shared_experience/data/models/experience_category.dart';
 import 'package:bloom/features/support/features/shared_experience/presentation/provider/experience_presentation.dart';
-
 import 'package:flutter/material.dart';
 
 class ExperienceCategoryField extends StatelessWidget {
@@ -29,7 +28,7 @@ class ExperienceCategoryField extends StatelessWidget {
             for (final category in ExperienceCategory.values)
               ChoiceChip(
                 avatar: Icon(category.icon, size: 18),
-                label: Text(category.label),
+                label: Text(category.localizedLabel(context)),
                 selected: selected == category,
                 showCheckmark: false,
                 onSelected: (_) => onSelected(category),

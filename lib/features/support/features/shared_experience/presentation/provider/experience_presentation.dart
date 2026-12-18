@@ -16,6 +16,7 @@ extension ExperienceCategoryPresentation on ExperienceCategory {
     ExperienceCategory.birthPreparation => 'Birth preparation',
     ExperienceCategory.labourAndBirth => 'Labour and birth',
   };
+
   String localizedLabel(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
 
@@ -60,6 +61,19 @@ extension ExperienceModerationPresentation on ExperienceModerationStatus {
     ExperienceModerationStatus.rejected => 'Not published',
   };
 
+  String localizedLabel(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
+    return switch (this) {
+      ExperienceModerationStatus.draft => l10n.experienceStatusDraft,
+      ExperienceModerationStatus.pending => l10n.experienceStatusPending,
+      ExperienceModerationStatus.underReview =>
+        l10n.experienceStatusUnderReview,
+      ExperienceModerationStatus.approved => l10n.experienceStatusPublished,
+      ExperienceModerationStatus.rejected => l10n.experienceStatusNotPublished,
+    };
+  }
+
   String get description => switch (this) {
     ExperienceModerationStatus.draft =>
       'Only on this device. Nothing has been shared.',
@@ -71,6 +85,22 @@ extension ExperienceModerationPresentation on ExperienceModerationStatus {
       'Shared with other women. Thank you.',
     ExperienceModerationStatus.rejected => 'It wasn’t approved this time.',
   };
+
+  String localizedDescription(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
+    return switch (this) {
+      ExperienceModerationStatus.draft => l10n.experienceStatusDraftDescription,
+      ExperienceModerationStatus.pending =>
+        l10n.experienceStatusPendingDescription,
+      ExperienceModerationStatus.underReview =>
+        l10n.experienceStatusUnderReviewDescription,
+      ExperienceModerationStatus.approved =>
+        l10n.experienceStatusPublishedDescription,
+      ExperienceModerationStatus.rejected =>
+        l10n.experienceStatusNotPublishedDescription,
+    };
+  }
 
   IconData get icon => switch (this) {
     ExperienceModerationStatus.draft => Icons.edit_note_rounded,
@@ -97,4 +127,15 @@ extension ExperienceSyncPresentation on ExperienceSyncStatus {
     ExperienceSyncStatus.failed =>
       'The upload didn’t go through. We’ll try again.',
   };
+
+  String? localizedNote(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
+    return switch (this) {
+      ExperienceSyncStatus.localOnly => null,
+      ExperienceSyncStatus.pending => l10n.experienceSyncPending,
+      ExperienceSyncStatus.synced => null,
+      ExperienceSyncStatus.failed => l10n.experienceSyncFailed,
+    };
+  }
 }

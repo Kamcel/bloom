@@ -3,17 +3,13 @@ import 'package:bloom/core/theme/app_utils.dart';
 import 'package:bloom/core/utils/date_util.dart';
 import 'package:bloom/features/tools/preparation_checklist/data/models/preparation_checklist_category.dart';
 import 'package:bloom/features/tools/preparation_checklist/data/models/preparation_checklist_item.dart';
+import 'package:bloom/features/tools/preparation_checklist/presentation/widgets/preparation_checklist_localization.dart';
 import 'package:bloom/features/tools/preparation_checklist/presentation/widgets/preparation_checklist_progress.dart';
 import 'package:bloom/features/tools/preparation_checklist/presentation/widgets/preparation_checklist_style.dart';
-
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
-/// One category: a header with its own progress, and its items underneath.
-///
-/// [items] is what to show (the screen may hide ticked ones). [progress] is
-/// always for the whole category, so the count doesn't jump when a filter is
-/// on.
 class ChecklistCategoryCard extends StatelessWidget {
   const ChecklistCategoryCard({
     super.key,
@@ -30,6 +26,7 @@ class ChecklistCategoryCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final accent = category.accent(context);
 
     return Material(
@@ -40,7 +37,6 @@ class ChecklistCategoryCard extends StatelessWidget {
         side: BorderSide(color: accent.withValues(alpha: 0.2)),
       ),
       child: Theme(
-        // Hides ExpansionTile's own divider lines.
         data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
         child: ExpansionTile(
           key: PageStorageKey<String>('checklist_${category.name}'),
@@ -53,7 +49,10 @@ class ChecklistCategoryCard extends StatelessWidget {
           ),
           childrenPadding: EdgeInsets.zero,
           leading: _IconTile(icon: category.icon, color: accent),
-          title: Text(category.title, style: context.text.titleMedium),
+          title: Text(
+            category.localizedTitle(l10n),
+            style: context.text.titleMedium,
+          ),
           subtitle: Padding(
             padding: EdgeInsets.only(top: AppSpacing.tight),
             child: _CategoryProgress(progress: progress, accent: accent),
@@ -140,7 +139,6 @@ class _CategoryProgress extends StatelessWidget {
   }
 }
 
-/// A single tappable item. The whole row is the tap target.
 class _ItemRow extends StatelessWidget {
   const _ItemRow({
     required this.item,
@@ -154,16 +152,17 @@ class _ItemRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final done = item.isCompleted;
     final secondary = context.colors.textSecondary;
     final completedAt = item.completedAt;
-    final timing = item.suggestedTiming;
+    final timing = item.localizedTiming(l10n);
 
     return MergeSemantics(
       child: Semantics(
         checked: done,
         inMutuallyExclusiveGroup: false,
-        label: item.title,
+        label: item.localizedTitle(l10n),
         child: InkWell(
           onTap: onTap,
           child: Padding(
@@ -192,11 +191,11 @@ class _ItemRow extends StatelessWidget {
                                   : TextDecoration.none,
                               decorationColor: secondary,
                             ),
-                        child: Text(item.title),
+                        child: Text(item.localizedTitle(l10n)),
                       ),
                       SizedBox(height: AppSpacing.tight / 2),
                       Text(
-                        item.description,
+                        item.localizedDescription(l10n),
                         style: context.text.bodySmall?.copyWith(
                           color: secondary,
                           height: 1.45,
@@ -205,7 +204,7 @@ class _ItemRow extends StatelessWidget {
                       if (done && completedAt != null) ...[
                         SizedBox(height: AppSpacing.tight),
                         Text(
-                          'Ticked off ${completedAt.dateFormat()}',
+                          l10n.checklistCompletedOn(completedAt.dateFormat()),
                           style: context.text.labelSmall?.copyWith(
                             color: accent,
                           ),

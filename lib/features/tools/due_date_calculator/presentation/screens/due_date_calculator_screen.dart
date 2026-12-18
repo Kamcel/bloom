@@ -8,36 +8,30 @@ import 'package:bloom/core/widgets/states/app_error_view.dart';
 import 'package:bloom/features/my_pregnancy/data/models/pregnancy_record.dart';
 import 'package:bloom/features/tools/due_date_calculator/domain/services/due_date_calculator_service.dart';
 import 'package:bloom/features/tools/due_date_calculator/presentation/controllers/due_date_calculator_controller.dart';
-
 import 'package:bloom/features/tools/due_date_calculator/presentation/providers/due_date_calculator_provider.dart';
 import 'package:bloom/features/tools/due_date_calculator/presentation/widgets/due_date_input_fields.dart';
 import 'package:bloom/features/tools/due_date_calculator/presentation/widgets/due_date_result_card.dart';
-
 import 'package:bloom/features/tools/phr/presentation/widgets/phr_ui.dart';
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
-/// Due Date Calculator.
-///
-/// Data flow: `dueDateCalculatorPregnancyProvider` supplies the saved
-/// PregnancyRecord -> the screen edits a local draft copy -> Calculate runs
-/// `calculatePreview` (nothing is written) -> Save runs `saveDating`, the only
-/// call that writes.
 class DueDateCalculatorScreen extends ConsumerWidget {
   const DueDateCalculatorScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    // Keeps the auto-dispose controller alive while saveDating is awaiting.
+    final l10n = AppLocalizations.of(context)!;
+
     ref.watch(dueDateCalculatorControllerProvider);
     final pregnancy = ref.watch(dueDateCalculatorPregnancyProvider);
 
     return Scaffold(
       backgroundColor: context.colors.background,
-      appBar: const CustomAppBar(
-        title: 'Due Date Calculator',
+      appBar: CustomAppBar(
+        title: l10n.dueDateScreenTitle,
         showBack: true,
         showSkip: false,
       ),
@@ -50,15 +44,12 @@ class DueDateCalculatorScreen extends ConsumerWidget {
         ),
         data: (record) {
           if (record == null) {
-            return const AppEmptyView(
-              title: 'Let’s set up your pregnancy first',
-              message:
-                  'Finish the short setup questions and your due date '
-                  'calculator will be ready.',
+            return AppEmptyView(
+              title: l10n.dueDateSetupTitle,
+              message: l10n.dueDateSetupMessage,
             );
           }
-          // The body copies `record` once into its draft. Later saved
-          // updates don't overwrite what she is typing.
+
           return _CalculatorBody(saved: record);
         },
       ),
@@ -81,12 +72,8 @@ class _CalculatorBodyState extends ConsumerState<_CalculatorBody> {
   late PregnancyRecord _draft;
   DatingResult? _result;
 
-  /// True once Calculate has run for the current answers.
   bool _calculated = false;
-
-  /// True once she has edited anything since the last save.
   bool _changed = false;
-
   bool _saving = false;
   String? _error;
 
@@ -96,13 +83,9 @@ class _CalculatorBodyState extends ConsumerState<_CalculatorBody> {
   @override
   void initState() {
     super.initState();
-    // Same defaults the onboarding page shows, so the form and the maths
-    // always agree.
+
     _draft = applyMethodDefaults(widget.saved);
 
-    // Show the saved due date straight away, without a tap. If the saved
-    // answers can't be calculated (for example an onboarding cycle length
-    // outside 21-35), say why instead of showing nothing.
     final message = DueDateCalculatorService.validate(_draft);
     if (message == null) {
       _result = _controller.calculatePreview(_draft);
@@ -128,18 +111,27 @@ class _CalculatorBodyState extends ConsumerState<_CalculatorBody> {
     final message = DueDateCalculatorService.validate(_draft);
     if (message != null) {
       setState(() {
-        _error = message;
+        _error = _localizedValidationMessage(message);
         _result = null;
         _calculated = false;
       });
       return;
     }
 
-    setState(() {
-      _error = null;
-      _result = _controller.calculatePreview(_draft);
-      _calculated = true;
-    });
+    try {
+      setState(() {
+        _error = null;
+        _result = _controller.calculatePreview(_draft);
+        _calculated = true;
+      });
+    } on ArgumentError catch (error) {
+      setState(() {
+        _error = _localizedArgumentError('${error.message}');
+        _result = null;
+        _calculated = false;
+      });
+      return;
+    }
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final target = _resultKey.currentContext;
@@ -163,59 +155,120 @@ class _CalculatorBodyState extends ConsumerState<_CalculatorBody> {
       );
 
       if (!mounted) return;
+
       setState(() {
         _saving = false;
         _changed = false;
       });
-      showPhrSnack(context, 'Saved. Your due date is up to date in Bloom.');
+
+      final l10n = AppLocalizations.of(context)!;
+      showPhrSnack(context, l10n.dueDateSaved);
     } on ProviderConfirmedDateChangeRequiresConfirmation {
       if (!mounted) return;
+
       setState(() => _saving = false);
 
       final replace = await _confirmReplacingConfirmedDate();
-      if (replace == true && mounted) await _save(confirmReplace: true);
+      if (replace == true && mounted) {
+        await _save(confirmReplace: true);
+      }
     } on ArgumentError catch (error) {
       if (!mounted) return;
+
       setState(() {
         _saving = false;
-        _error = '${error.message}';
+        _error = _localizedArgumentError('${error.message}');
       });
     } catch (error, stackTrace) {
       if (kDebugMode) {
         debugPrint('[DueDate] save failed: $error\n$stackTrace');
       }
+
       if (!mounted) return;
+
       setState(() => _saving = false);
-      showPhrSnack(context, 'Couldn’t save just now. Please try again.');
+      final l10n = AppLocalizations.of(context)!;
+      showPhrSnack(context, l10n.dueDateSaveError);
     }
   }
 
   Future<bool?> _confirmReplacingConfirmedDate() {
+    final l10n = AppLocalizations.of(context)!;
+
     return showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('Replace your confirmed due date?'),
-        content: const Text(
-          'Your current due date was confirmed by your healthcare '
-          'professional. Changing it here won’t change what they have on '
-          'record. Do you want to replace it?',
-        ),
+        title: Text(l10n.dueDateReplaceTitle),
+        content: Text(l10n.dueDateReplaceMessage),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(false),
-            child: const Text('Keep it'),
+            child: Text(l10n.dueDateKeep),
           ),
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(true),
-            child: const Text('Replace it'),
+            child: Text(l10n.dueDateReplace),
           ),
         ],
       ),
     );
   }
 
+  String _localizedValidationMessage(String message) {
+    final l10n = AppLocalizations.of(context)!;
+
+    return switch (message) {
+      'Please select how your pregnancy is dated.' =>
+        l10n.dueDateErrorSelectMethod,
+      'Please enter the first day of your last menstrual period.' =>
+        l10n.dueDateErrorLmp,
+      'Please tell us whether your menstrual cycles are regular.' =>
+        l10n.dueDateErrorCycleRegularity,
+      'Please enter a cycle length between 21 and 35 days.' =>
+        l10n.dueDateErrorCycleLength,
+      'Please enter your conception date.' => l10n.dueDateErrorConception,
+      'Please enter your embryo transfer date.' => l10n.dueDateErrorTransfer,
+      'Embryo age must be 3, 5 or 6 days.' => l10n.dueDateErrorEmbryoAge,
+      'Please enter your ultrasound date.' => l10n.dueDateErrorScanDate,
+      'Please enter the gestational weeks from your scan.' =>
+        l10n.dueDateErrorScanWeeks,
+      'Gestational days must be between 0 and 6.' => l10n.dueDateErrorScanDays,
+      'Please enter your estimated due date.' => l10n.dueDateErrorEstimatedDate,
+      'Please enter the due date confirmed by your healthcare professional.' =>
+        l10n.dueDateErrorConfirmedDate,
+      'We could not calculate your estimated due date. Please check your information.' =>
+        l10n.dueDateErrorCalculation,
+      'Please check your pregnancy dating information.' =>
+        l10n.dueDateErrorGeneral,
+      _ => message,
+    };
+  }
+
+  String _localizedArgumentError(String message) {
+    final l10n = AppLocalizations.of(context)!;
+
+    return switch (message) {
+      'The last period date cannot be in the future.' =>
+        l10n.dueDateErrorLmpFuture,
+      'That date is too long ago for a current pregnancy.' =>
+        l10n.dueDateErrorLmpTooOld,
+      'Gestational weeks must be between 0 and 40.' =>
+        l10n.dueDateErrorWeeksRange,
+      'Gestational days must be between 0 and 6.' => l10n.dueDateErrorDaysRange,
+      'Gestational age cannot exceed 40 weeks.' => l10n.dueDateErrorAgeLimit,
+      'The scan date cannot be in the future.' => l10n.dueDateErrorScanFuture,
+      'The conception date cannot be in the future.' =>
+        l10n.dueDateErrorConceptionFuture,
+      'Embryo age must be 3, 5 or 6 days.' => l10n.dueDateErrorEmbryoAge,
+      'The transfer date cannot be in the future.' =>
+        l10n.dueDateErrorTransferFuture,
+      _ => l10n.dueDateErrorGeneral,
+    };
+  }
+
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final method = _draft.datingMethod;
     final isConfirmedOnFile =
         widget.saved.datingMethod == DatingMethod.providerConfirmed;
@@ -232,10 +285,7 @@ class _CalculatorBodyState extends ConsumerState<_CalculatorBody> {
           if (isConfirmedOnFile) ...[
             _Banner(
               icon: PhosphorIconsRegular.stethoscope,
-              text:
-                  'Your due date was confirmed by your healthcare '
-                  'professional. If you change it here, we’ll ask you to '
-                  'confirm first.',
+              text: l10n.dueDateConfirmedBanner,
             ),
             SizedBox(height: AppSpacing.standard),
           ],
@@ -256,12 +306,15 @@ class _CalculatorBodyState extends ConsumerState<_CalculatorBody> {
             child: FilledButton.icon(
               onPressed: _calculate,
               icon: const PhosphorIcon(PhosphorIconsFill.heart, size: 22),
-              label: const Text('Calculate due date'),
+              label: Text(l10n.dueDateCalculate),
             ),
           ),
           if (_error != null) ...[
             SizedBox(height: AppSpacing.standard),
-            _Banner(icon: PhosphorIconsRegular.info, text: _error!),
+            _Banner(
+              icon: PhosphorIconsRegular.info,
+              text: _localizedValidationMessage(_error!),
+            ),
           ],
           if (result != null) ...[
             SizedBox(height: AppSpacing.group),
@@ -274,12 +327,9 @@ class _CalculatorBodyState extends ConsumerState<_CalculatorBody> {
             SizedBox(height: AppSpacing.group),
             KeyedSubtree(
               key: _resultKey,
-              child: const _Banner(
+              child: _Banner(
                 icon: PhosphorIconsRegular.heart,
-                text:
-                    'That’s completely okay. You can add your dates whenever '
-                    'you’re ready. A healthcare professional can also help you '
-                    'work out how far along you are.',
+                text: l10n.dueDateUnknownReassurance,
               ),
             ),
           ],
@@ -295,16 +345,13 @@ class _CalculatorBodyState extends ConsumerState<_CalculatorBody> {
                         child: CircularProgressIndicator(strokeWidth: 2.5),
                       )
                     : const PhosphorIcon(PhosphorIconsRegular.floppyDisk),
-                label: const Text('Save to my pregnancy'),
+                label: Text(l10n.dueDateSave),
               ),
             ),
           ],
           SizedBox(height: AppSpacing.group),
           Text(
-            'This is an estimate, not a promise. Babies can arrive before or '
-            'after their due date, and that’s very common. Only your '
-            'healthcare professional can confirm your due date, and Bloom '
-            'can’t replace their care.',
+            l10n.dueDateDisclaimer,
             textAlign: TextAlign.center,
             style: context.text.bodySmall?.copyWith(
               color: context.colors.textSecondary,

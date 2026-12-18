@@ -1,11 +1,11 @@
 import 'package:bloom/core/theme/app_colors.dart';
 import 'package:bloom/core/theme/app_dimension.dart';
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
-/// One data row inside a history day group.
 class SessionHistoryRow {
-  final String timeRange; // e.g. "18:12 - 20:12"
-  final String duration; // e.g. "2h 0m"
+  final String timeRange;
+  final String duration;
   final int movementCount;
 
   const SessionHistoryRow({
@@ -15,10 +15,8 @@ class SessionHistoryRow {
   });
 }
 
-/// Card grouping a day's sessions under a date header.
-/// Standalone: pass [dateLabel], [rows], and [onRowTap].
 class SessionHistoryGroup extends StatelessWidget {
-  final String dateLabel; // e.g. "Dec 7"
+  final String dateLabel;
   final List<SessionHistoryRow> rows;
   final ValueChanged<int>? onRowTap;
 
@@ -31,9 +29,13 @@ class SessionHistoryGroup extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final textTheme = Theme.of(context).textTheme;
     final colors = Theme.of(context).colorScheme;
-    final sessionWord = rows.length == 1 ? 'session' : 'sessions';
+
+    final sessionLabel = rows.length == 1
+        ? l10n.movementSingularSession
+        : l10n.movementPluralSessions;
 
     return Container(
       padding: AppInsets.card,
@@ -63,7 +65,7 @@ class SessionHistoryGroup extends StatelessWidget {
                 const SizedBox(width: AppSpacing.min),
                 Expanded(child: Text(dateLabel, style: textTheme.titleMedium)),
                 Text(
-                  '${rows.length} $sessionWord',
+                  l10n.movementSessionCount(rows.length, sessionLabel),
                   style: textTheme.labelMedium?.copyWith(
                     color: colors.onSurfaceVariant,
                   ),

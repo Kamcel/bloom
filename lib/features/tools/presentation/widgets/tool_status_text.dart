@@ -1,25 +1,69 @@
 import 'package:bloom/features/tools/preparation_checklist/presentation/widgets/preparation_checklist_progress.dart';
-import 'package:bloom/features/tools/safety_circle/data/models/safety_circle_slot.dart';
 
-/// The small line at the bottom of a tool card. Pure functions, so the wording
-/// can be tested and changed in one place.
+class ToolCardStatus {
+  const ToolCardStatus({required this.type, this.count, this.total, this.date});
 
-String careCircleStatus(int saved) {
-  if (saved == 0) return 'Add the people you trust';
-  return '$saved of ${SafetyCircleSlot.values.length} saved';
+  const ToolCardStatus.comingSoon()
+    : type = ToolStatusType.comingSoon,
+      count = null,
+      total = null,
+      date = null;
+
+  const ToolCardStatus.open()
+    : type = ToolStatusType.open,
+      count = null,
+      total = null,
+      date = null;
+
+  final ToolStatusType type;
+  final int? count;
+  final int? total;
+  final String? date;
+
+  factory ToolCardStatus.careCircle(int saved, int total) {
+    return ToolCardStatus(
+      type: saved == 0
+          ? ToolStatusType.careCircleEmpty
+          : ToolStatusType.careCircleSaved,
+      count: saved,
+      total: total,
+    );
+  }
+
+  factory ToolCardStatus.checklist(ChecklistProgress progress) {
+    if (progress.total == 0) {
+      return const ToolCardStatus(type: ToolStatusType.checklistEmpty);
+    }
+
+    if (progress.isComplete) {
+      return const ToolCardStatus(type: ToolStatusType.checklistComplete);
+    }
+
+    return ToolCardStatus(
+      type: ToolStatusType.checklistProgress,
+      count: progress.completed,
+      total: progress.total,
+    );
+  }
+
+  factory ToolCardStatus.dueDate(String? formattedDate) {
+    return ToolCardStatus(
+      type: formattedDate == null
+          ? ToolStatusType.dueDateEmpty
+          : ToolStatusType.dueDate,
+      date: formattedDate,
+    );
+  }
 }
 
-String checklistStatus(ChecklistProgress progress) {
-  if (progress.total == 0) return 'Start your list';
-  if (progress.isComplete) return 'All done';
-  return '${progress.completed} of ${progress.total} ticked off';
+enum ToolStatusType {
+  comingSoon,
+  open,
+  careCircleEmpty,
+  careCircleSaved,
+  checklistEmpty,
+  checklistComplete,
+  checklistProgress,
+  dueDateEmpty,
+  dueDate,
 }
-
-/// [formattedDueDate] is null when there are no usable dating answers yet.
-String dueDateStatus(String? formattedDueDate) {
-  if (formattedDueDate == null) return 'Add your dates';
-  return 'Due $formattedDueDate';
-}
-
-/// Shown on tools that don't have a screen yet.
-const String comingSoonStatus = 'Coming soon';

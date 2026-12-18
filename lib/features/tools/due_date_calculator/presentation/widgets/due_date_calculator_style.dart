@@ -1,84 +1,67 @@
 import 'package:bloom/core/models/dating_method.dart';
 import 'package:bloom/core/models/dating_result.dart';
+import 'package:bloom/l10n/app_localizations.dart';
 
-/// UI text and icons for [DatingMethod].
-///
-/// The wording matches the onboarding page's `DatingMethodLabel` so the same
-/// answer reads the same everywhere. Once that extension moves into core
-/// (it's the only reason these labels exist twice), delete [uiLabel] and use it.
-/// Named `ui*` so both extensions can be imported together without a clash.
 extension DatingMethodUi on DatingMethod {
-  String get uiLabel {
+  String localizedLabel(AppLocalizations l10n) {
     return switch (this) {
-      DatingMethod.lastMenstrualPeriod => 'Last menstrual period',
-      DatingMethod.conceptionDate => 'Conception date',
-      DatingMethod.ivfTransfer => 'IVF transfer',
-      DatingMethod.ultrasound => 'Ultrasound',
-      DatingMethod.knownDueDate => 'I know my due date',
-      DatingMethod.providerConfirmed => 'Confirmed by my healthcare provider',
-      DatingMethod.unknown => 'I don\'t know',
+      DatingMethod.lastMenstrualPeriod => l10n.dueDateMethodLmp,
+      DatingMethod.conceptionDate => l10n.dueDateMethodConception,
+      DatingMethod.ivfTransfer => l10n.dueDateMethodIvf,
+      DatingMethod.ultrasound => l10n.dueDateMethodUltrasound,
+      DatingMethod.knownDueDate => l10n.dueDateMethodKnown,
+      DatingMethod.providerConfirmed => l10n.dueDateMethodConfirmed,
+      DatingMethod.unknown => l10n.dueDateMethodUnknown,
     };
   }
 
-  /// One calm line under the method picker.
-  String get uiHint {
+  String localizedHint(AppLocalizations l10n) {
     return switch (this) {
-      DatingMethod.lastMenstrualPeriod =>
-        'Count from the first day of your last period.',
-      DatingMethod.conceptionDate =>
-        'Use this if you know the day you conceived.',
-      DatingMethod.ivfTransfer =>
-        'We’ll use your transfer date and the age of the embryo.',
-      DatingMethod.ultrasound =>
-        'Use the date of your scan and the age it gave you.',
-      DatingMethod.knownDueDate =>
-        'Add a date you were given or worked out yourself.',
-      DatingMethod.providerConfirmed =>
-        'Use the due date your doctor or midwife gave you.',
-      DatingMethod.unknown =>
-        'That’s okay. You can add your dates whenever you’re ready.',
+      DatingMethod.lastMenstrualPeriod => l10n.dueDateHintLmp,
+      DatingMethod.conceptionDate => l10n.dueDateHintConception,
+      DatingMethod.ivfTransfer => l10n.dueDateHintIvf,
+      DatingMethod.ultrasound => l10n.dueDateHintUltrasound,
+      DatingMethod.knownDueDate => l10n.dueDateHintKnown,
+      DatingMethod.providerConfirmed => l10n.dueDateHintConfirmed,
+      DatingMethod.unknown => l10n.dueDateHintUnknown,
     };
   }
 
-  /// Which date the method asks for.
-  String get uiDateLabel {
+  String localizedDateLabel(AppLocalizations l10n) {
     return switch (this) {
-      DatingMethod.lastMenstrualPeriod => 'First day of last menstrual period',
-      DatingMethod.conceptionDate => 'Conception date',
-      DatingMethod.ivfTransfer => 'Transfer date',
-      DatingMethod.ultrasound => 'Scan date',
-      DatingMethod.knownDueDate => 'Estimated due date',
-      DatingMethod.providerConfirmed => 'Provider-confirmed due date',
+      DatingMethod.lastMenstrualPeriod => l10n.dueDateLabelLmp,
+      DatingMethod.conceptionDate => l10n.dueDateLabelConception,
+      DatingMethod.ivfTransfer => l10n.dueDateLabelTransfer,
+      DatingMethod.ultrasound => l10n.dueDateLabelScan,
+      DatingMethod.knownDueDate => l10n.dueDateLabelEstimated,
+      DatingMethod.providerConfirmed => l10n.dueDateLabelConfirmed,
       DatingMethod.unknown => '',
     };
   }
 
-  /// Due-date methods pick a future date; every other method picks a past one.
   bool get uiIsDueDateMethod =>
       this == DatingMethod.knownDueDate ||
       this == DatingMethod.providerConfirmed;
 }
 
 extension DatingConfidenceUi on DatingConfidence {
-  /// Same three labels as the onboarding result card.
-  String get uiLabel {
-    if (this == DatingConfidence.confirmed) return 'Provider confirmed';
-    if (this == DatingConfidence.low) return 'Needs confirmation';
-    return 'Estimated';
+  String localizedLabel(AppLocalizations l10n) {
+    return switch (this) {
+      DatingConfidence.confirmed => l10n.dueDateConfidenceConfirmed,
+      DatingConfidence.low => l10n.dueDateConfidenceLow,
+      _ => l10n.dueDateConfidenceEstimated,
+    };
   }
 }
 
-/// "10 weeks, 4 days" (and "1 week, 1 day").
-String formatGestationalAge(int weeks, int days) {
-  final w = weeks == 1 ? '1 week' : '$weeks weeks';
-  final d = days == 1 ? '1 day' : '$days days';
-  return '$w, $d';
+String formatGestationalAge(AppLocalizations l10n, int weeks, int days) {
+  return l10n.dueDateGestationalAge(weeks, days);
 }
 
-/// "in 24 days", "tomorrow", "today", "3 days ago"
-String relativeDays(int days) {
-  if (days == 0) return 'today';
-  if (days == 1) return 'tomorrow';
-  if (days == -1) return 'yesterday';
-  return days > 0 ? 'in $days days' : '${-days} days ago';
+String relativeDays(AppLocalizations l10n, int days) {
+  if (days == 0) return l10n.dueDateToday;
+  if (days == 1) return l10n.dueDateTomorrow;
+  if (days == -1) return l10n.dueDateYesterday;
+
+  return days > 0 ? l10n.dueDateInDays(days) : l10n.dueDateDaysAgo(-days);
 }

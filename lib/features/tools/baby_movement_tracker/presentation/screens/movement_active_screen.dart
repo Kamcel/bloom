@@ -2,15 +2,13 @@ import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/widgets/custom_app_bar.dart';
 import 'package:bloom/features/tools/baby_movement_tracker/presentation/widgets/movement_ring_button.dart';
 import 'package:bloom/features/tools/baby_movement_tracker/presentation/widgets/session_stats_card.dart';
-
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
-/// Active tracking: record movements, see count, duration and last time, then end.
-/// Durations come from timestamps passed in, not a running timer (spec section 4).
 class MovementActiveScreen extends StatelessWidget {
   final int count;
-  final String duration; // e.g. "0h 12m"
-  final String lastTime; // e.g. "18:42" or "--"
+  final String duration;
+  final String lastTime;
   final VoidCallback? onRecordMovement;
   final VoidCallback? onEndSession;
 
@@ -25,16 +23,16 @@ class MovementActiveScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
+    final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).colorScheme;
+
     return Scaffold(
       backgroundColor: colors.surface,
       appBar: CustomAppBar(
-        title: 'Session in progress',
+        title: l10n.movementSessionInProgress,
         showBack: true,
         showSkip: false,
       ),
-
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.symmetric(
@@ -56,8 +54,8 @@ class MovementActiveScreen extends StatelessWidget {
               TextButton(
                 onPressed: onEndSession,
                 child: Text(
-                  'End session',
-                  style: textTheme.labelLarge?.copyWith(color: colors.primary),
+                  l10n.movementEndSession,
+                  style: TextStyle(color: colors.primary),
                 ),
               ),
               const SizedBox(height: AppSpacing.standard),

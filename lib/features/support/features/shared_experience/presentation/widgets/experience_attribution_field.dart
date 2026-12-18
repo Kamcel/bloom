@@ -2,10 +2,9 @@ import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
 import 'package:bloom/features/support/features/shared_experience/data/models/experience_attribution.dart';
 import 'package:bloom/features/support/features/shared_experience/utils/experience_constants.dart';
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
-/// Anonymous or a chosen display name. Must sit inside a Form (the name box
-/// validates itself).
 class ExperienceAttributionField extends StatelessWidget {
   const ExperienceAttributionField({
     super.key,
@@ -20,6 +19,7 @@ class ExperienceAttributionField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final isNamed = attribution == ExperienceAttribution.named;
 
     return Column(
@@ -27,16 +27,16 @@ class ExperienceAttributionField extends StatelessWidget {
       children: [
         SegmentedButton<ExperienceAttribution>(
           showSelectedIcon: false,
-          segments: const [
+          segments: [
             ButtonSegment(
               value: ExperienceAttribution.anonymous,
-              icon: Icon(Icons.visibility_off_outlined),
-              label: Text('Anonymous'),
+              icon: const Icon(Icons.visibility_off_outlined),
+              label: Text(l10n.experienceAttributionAnonymous),
             ),
             ButtonSegment(
               value: ExperienceAttribution.named,
-              icon: Icon(Icons.badge_outlined),
-              label: Text('Display name'),
+              icon: const Icon(Icons.badge_outlined),
+              label: Text(l10n.experienceAttributionNamed),
             ),
           ],
           selected: {attribution},
@@ -48,17 +48,15 @@ class ExperienceAttributionField extends StatelessWidget {
             controller: nameController,
             maxLength: kExperienceNameMax,
             textCapitalization: TextCapitalization.words,
-            decoration: const InputDecoration(
-              hintText: 'A first name or nickname',
-            ),
+            decoration: InputDecoration(hintText: l10n.experienceFormNameHint),
             validator: (value) => value == null || value.trim().isEmpty
-                ? 'Add a display name, or choose Anonymous.'
+                ? l10n.experienceFormNameError
                 : null,
           ),
         Text(
           isNamed
-              ? 'Please don’t use your full name.'
-              : 'Your story will be shown as “Anonymous”.',
+              ? l10n.experienceFormNamedPrivacy
+              : l10n.experienceFormAnonymousPrivacy,
           style: context.text.bodySmall?.copyWith(
             color: context.colors.textSecondary,
           ),

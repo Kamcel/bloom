@@ -6,28 +6,21 @@ import 'package:bloom/core/utils/date_util.dart';
 import 'package:bloom/core/utils/edd_calculator.dart';
 import 'package:bloom/features/tools/due_date_calculator/presentation/widgets/due_date_calculator_style.dart';
 import 'package:bloom/features/tools/due_date_calculator/presentation/widgets/due_date_milestones.dart';
+import 'package:bloom/l10n/app_localizations.dart';
 
 import 'package:flutter/material.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
-/// What she sees after tapping Calculate: the due date, how far along she is,
-/// the milestones, and the core note about how reliable the date is.
-///
-/// Every number comes from core `edd_calculator.dart` (`gestationalAge`,
-/// `trimester`, `daysUntilDue`) except the 12-week date, which core doesn't
-/// have. The "less reliable" message for irregular cycles is core's own
-/// `DatingResult.note`, shown once below.
 class DueDateResultCard extends StatelessWidget {
   const DueDateResultCard({super.key, required this.result, this.now});
 
   final DatingResult result;
-
-  /// For tests and previews. Defaults to the current time.
   final DateTime? now;
 
   @override
   Widget build(BuildContext context) {
-    final note = result.note;
+    final l10n = AppLocalizations.of(context)!;
+    final note = _localizedNote(l10n, result.note);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -39,12 +32,28 @@ class DueDateResultCard extends StatelessWidget {
           SizedBox(height: AppSpacing.standard),
           _Callout(
             icon: PhosphorIconsRegular.info,
-            title: 'About this date',
+            title: l10n.dueDateAboutDate,
             body: note,
           ),
         ],
       ],
     );
+  }
+
+  String? _localizedNote(AppLocalizations l10n, String? note) {
+    if (note == null || note.trim().isEmpty) return note;
+
+    if (note.startsWith(
+      'This date was provided by you and has not been confirmed',
+    )) {
+      return l10n.dueDateNoteUserProvided;
+    }
+
+    if (note.startsWith('When cycles vary')) {
+      return l10n.dueDateNoteIrregularCycles;
+    }
+
+    return note;
   }
 }
 
@@ -56,11 +65,10 @@ class _HeroCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final onPrimary = context.colors.onPrimary;
     final age = gestationalAge(result.edd, now: now);
 
-    // gestationalAge clamps at 0, so a due date more than 40 weeks away
-    // would silently read "0 weeks". Say so instead.
     final datesLookOff = daysUntilDue(result.edd, now: now) > 280;
 
     return Container(
@@ -76,7 +84,7 @@ class _HeroCard extends StatelessWidget {
       child: Column(
         children: [
           Text(
-            'Estimated due date'.toUpperCase(),
+            l10n.dueDateEstimatedLabel.toUpperCase(),
             style: context.text.labelMedium?.copyWith(
               color: onPrimary.withValues(alpha: 0.85),
               letterSpacing: 1.2,
@@ -96,7 +104,7 @@ class _HeroCard extends StatelessWidget {
               color: onPrimary.withValues(alpha: 0.18),
             ),
             child: Text(
-              result.confidence.uiLabel,
+              result.confidence.localizedLabel(l10n),
               style: context.text.labelMedium?.copyWith(color: onPrimary),
             ),
           ),
@@ -109,8 +117,8 @@ class _HeroCard extends StatelessWidget {
               Flexible(
                 child: Text(
                   datesLookOff
-                      ? 'Your dates need a second look'
-                      : formatGestationalAge(age.weeks, age.days),
+                      ? l10n.dueDateDatesNeedReview
+                      : formatGestationalAge(l10n, age.weeks, age.days),
                   textAlign: TextAlign.center,
                   style: context.text.titleMedium?.copyWith(color: onPrimary),
                 ),
@@ -120,9 +128,8 @@ class _HeroCard extends StatelessWidget {
           SizedBox(height: AppSpacing.tight),
           Text(
             datesLookOff
-                ? 'They put the start of your pregnancy in the future.'
-                : 'is how far along you are today '
-                      '(trimester ${trimester(result.edd, now: now)})',
+                ? l10n.dueDateFuturePregnancy
+                : l10n.dueDateTrimester(trimester(result.edd, now: now)),
             textAlign: TextAlign.center,
             style: context.text.bodySmall?.copyWith(
               color: onPrimary.withValues(alpha: 0.85),
@@ -142,6 +149,7 @@ class _MilestonesCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final reached = hasReachedTwelveWeeks(edd, now: now);
 
     return Container(
@@ -156,24 +164,28 @@ class _MilestonesCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Milestones', style: context.text.titleMedium),
+          Text(l10n.dueDateMilestones, style: context.text.titleMedium),
           SizedBox(height: AppSpacing.standard),
           _MilestoneRow(
             icon: reached
                 ? PhosphorIconsFill.checkCircle
                 : PhosphorIconsRegular.circle,
-            title: '12 weeks',
+            title: l10n.dueDateTwelveWeeks,
             date: twelveWeeksDate(edd).dateFormat(),
             detail: reached
-                ? 'Reached'
-                : 'Estimated ${relativeDays(daysUntilTwelveWeeks(edd, now: now))}',
+                ? l10n.dueDateReached
+                : l10n.dueDateEstimated(
+                    relativeDays(l10n, daysUntilTwelveWeeks(edd, now: now)),
+                  ),
           ),
           SizedBox(height: AppSpacing.standard),
           _MilestoneRow(
             icon: PhosphorIconsRegular.calendarHeart,
-            title: 'Due date',
+            title: l10n.dueDateDueDate,
             date: edd.dateFormat(),
-            detail: 'Estimated ${relativeDays(daysUntilDue(edd, now: now))}',
+            detail: l10n.dueDateEstimated(
+              relativeDays(l10n, daysUntilDue(edd, now: now)),
+            ),
           ),
         ],
       ),
@@ -224,10 +236,13 @@ class _MilestoneRow extends StatelessWidget {
             ],
           ),
         ),
-        Text(
-          detail,
-          style: context.text.labelMedium?.copyWith(
-            color: context.colors.textSecondary,
+        Flexible(
+          child: Text(
+            detail,
+            textAlign: TextAlign.end,
+            style: context.text.labelMedium?.copyWith(
+              color: context.colors.textSecondary,
+            ),
           ),
         ),
       ],

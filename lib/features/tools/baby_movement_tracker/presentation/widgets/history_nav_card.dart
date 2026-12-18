@@ -1,16 +1,17 @@
 import 'package:bloom/core/theme/app_colors.dart';
 import 'package:bloom/core/theme/app_dimension.dart';
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
-/// Home-screen row that opens movement history.
 class HistoryNavCard extends StatelessWidget {
   final VoidCallback? onTap;
-  final String title;
+  final String? title;
 
-  const HistoryNavCard({super.key, this.onTap, this.title = 'History'});
+  const HistoryNavCard({super.key, this.onTap, this.title});
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final textTheme = Theme.of(context).textTheme;
     final colors = Theme.of(context).colorScheme;
 
@@ -38,7 +39,12 @@ class HistoryNavCard extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: AppSpacing.min),
-              Expanded(child: Text(title, style: textTheme.titleMedium)),
+              Expanded(
+                child: Text(
+                  title ?? l10n.movementHistory,
+                  style: textTheme.titleMedium,
+                ),
+              ),
               Icon(
                 Icons.chevron_right,
                 color: colors.outline,

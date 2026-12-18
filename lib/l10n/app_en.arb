@@ -470,5 +470,451 @@
   "experienceCategoryBirthPrep": "Birth preparation",
   "experienceCategoryLabour": "Labour and birth",
   "experienceAttributionAnonymous": "Anonymous",
-  "experienceAttributionNamed": "Display name"
+  "experienceAttributionNamed": "Display name",
+  "experienceFormShareTitle": "Share your story",
+  "experienceFormEditTitle": "Edit your story",
+  "experienceFormIntro": "Your experience might help another woman feel less alone.",
+  "experienceFormPrivacyNote": "Nothing is shared until you review it and give your consent on the next step.",
+  "experienceFormTitleLabel": "Title",
+  "experienceFormTitleHint": "Give your story a short title",
+  "experienceFormTitleError": "Add a short title.",
+  "experienceFormTopicLabel": "Topic",
+  "experienceFormTopicHint": "Choose the one that fits best.",
+  "experienceFormTopicError": "Please choose a topic.",
+  "experienceFormStoryLabel": "Your story",
+  "experienceFormStoryHint": "Write as much or as little as you like. Please don’t include names, phone numbers or other details that could identify you or anyone else.",
+  "experienceFormStoryPlaceholder": "Start writing…",
+  "experienceFormStoryError": "Your story needs a little more detail (at least {count} characters).",
+  "@experienceFormStoryError": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "experienceFormAttributionLabel": "How should we show you?",
+  "experienceFormNameHint": "A first name or nickname",
+  "experienceFormNameError": "Add a display name, or choose Anonymous.",
+  "experienceFormNamedPrivacy": "Please don’t use your full name.",
+  "experienceFormAnonymousPrivacy": "Your story will be shown as “Anonymous”.",
+  "experienceFormReviewButton": "Review before sharing",
+  "experienceReviewTitle": "Review your story",
+  "experienceReviewIntro": "Here’s how your story will look.",
+  "experienceReviewSubmit": "Submit for review",
+  "experienceReviewSaveDraft": "Save as a draft",
+  "experienceReviewKeepEditing": "Keep editing",
+  "experienceReviewDraftNote": "A draft stays only on this device and is never shared. You can submit it whenever you’re ready.",
+  "experienceReviewSubmitError": "Your story couldn’t be submitted. Please try again.",
+  "experienceReviewDraftSaved": "Saved as a draft on this device. Nothing has been shared.",
+  "experienceReviewDraftError": "Your draft couldn’t be saved. Please try again.",
+  "experienceConsentText": "I’d like to share this story in Bloom’s Shared experiences. I understand it will be reviewed first, shown to other women as described above, and that sharing is entirely optional.",
+  "experiencePreviewLabel": "Preview",
+  "experienceShareInfoTitle": "If you share it",
+  "experienceShareInfoShown": "Your title, story and topic will be shown, after review.",
+  "experienceShareInfoName": "It will appear under the name: {name}.",
+  "@experienceShareInfoName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "experienceShareInfoPrivateTitle": "Always private",
+  "experienceShareInfoPrivateDetails": "Your account details, location, journal and mood check-ins.",
+  "experienceDisclaimer": "This is one woman’s personal experience, not medical advice. If something is worrying you, please talk to your midwife or doctor.",
+  "experienceSubmittedClose": "Close",
+  "experienceSubmittedSavedTitle": "Your story is saved",
+  "experienceSubmittedThankYouTitle": "Thank you for sharing",
+  "experienceSubmittedWaitingMessage": "Your story is saved on this device, but it hasn’t reached our review team yet. Bloom will try to send it again when it can connect. You can check its status in My stories.",
+  "experienceSubmittedMessage": "Your story has been received and is pending review. It will appear in Shared experiences once it has been approved. You can follow its progress in My stories.",
+  "experienceSubmittedEncouragement": "Every question and shared experience helps Bloom build a more helpful knowledge bank for women navigating pregnancy.",
+  "experienceSubmittedViewStories": "View my stories",
+  "experienceSubmittedBackToFeed": "Back to Shared experiences",
+  "myStoriesTitle": "My stories",
+  "myStoriesWrite": "Write a story",
+  "myStoriesDeleteTitle": "Delete this story?",
+  "myStoriesDeleteMessage": "It will be removed from this device.",
+  "myStoriesCancel": "Cancel",
+  "myStoriesDelete": "Delete",
+  "myStoriesDeleteError": "Could not delete that story.",
+  "myStoriesLoadError": "We couldn’t load your stories.",
+  "myStoriesEmptyTitle": "No stories found",
+  "myStoriesEmptyMessage": "Whenever you’re ready, you can share your experience at any time.",
+  "myStoriesPrivateNote": "Your stories stay private until you submit them and our team approves them.",
+  "myStoriesLoading": "Loading your stories",
+  "myStoriesEdit": "Edit",
+  "myStoriesReviewSubmit": "Review and submit",
+  "myStoriesDeleteTooltip": "Delete",
+  "myStoriesTeamNote": "A note from our team",
+  "experienceStatusDraft": "Draft",
+  "experienceStatusPending": "Pending review",
+  "experienceStatusUnderReview": "Under review",
+  "experienceStatusPublished": "Published",
+  "experienceStatusNotPublished": "Not published",
+  "experienceStatusDraftDescription": "Only on this device. Nothing has been shared.",
+  "experienceStatusPendingDescription": "Waiting for our team to take a look.",
+  "experienceStatusUnderReviewDescription": "Our team is reading it carefully.",
+  "experienceStatusPublishedDescription": "Shared with other women. Thank you.",
+  "experienceStatusNotPublishedDescription": "It wasn’t approved this time.",
+  "experienceSyncPending": "Waiting to upload",
+  "experienceSyncFailed": "The upload didn’t go through. We’ll try again.",
+  "experienceSubmissionLoading": "Loading your stories",
+  "toolsScreenTitle": "Tools",
+  "toolsScreenSubtitle": "Everything Bloom can help you with, in one place.",
+  "toolCareCircleTitle": "Care Circle",
+  "toolCareCircleDescription": "People and places to turn to",
+  "toolGrowthTrackerTitle": "Growth Tracker",
+  "toolGrowthTrackerDescription": "Follow your baby's development",
+  "toolHealthRecordsTitle": "Personal Health Records",
+  "toolHealthRecordsDescription": "Keep your pregnancy medical documents organised",
+  "toolCareLibraryTitle": "Care Library",
+  "toolCareLibraryDescription": "Pregnancy articles to explore",
+  "toolContractionTrackerTitle": "Contraction Tracker",
+  "toolContractionTrackerDescription": "Time and record contractions",
+  "toolMovementTrackerTitle": "Baby Movement Tracker",
+  "toolMovementTrackerDescription": "Keep a note of kicks and moves",
+  "toolBirthChecklistTitle": "Birth Preparation Checklist",
+  "toolBirthChecklistDescription": "Get organised for the big day",
+  "toolDueDateTitle": "Due Date Calculator",
+  "toolDueDateDescription": "Estimate your due date",
+  "toolStatusComingSoon": "Coming soon",
+  "toolStatusOpen": "Open tool",
+  "toolComingSoonMessage": "{tool} is coming soon.",
+  "@toolComingSoonMessage": {
+    "placeholders": {
+      "tool": {
+        "type": "String"
+      }
+    }
+  },
+  "toolCareCircleAddPeople": "Add the people you trust",
+  "toolCareCircleSaved": "{count} of {total} saved",
+  "@toolCareCircleSaved": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "toolChecklistStart": "Start your list",
+  "toolChecklistComplete": "All done",
+  "toolChecklistProgress": "{completed} of {total} ticked off",
+  "@toolChecklistProgress": {
+    "placeholders": {
+      "completed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "toolDueDateAddDates": "Add your dates",
+  "toolDueDateStatus": "Due {date}",
+  "@toolDueDateStatus": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dueDateSetupTitle": "Let’s set up your pregnancy first",
+  "dueDateSetupMessage": "Finish the short setup questions and your due date calculator will be ready.",
+  "dueDateLoading": "Loading pregnancy information",
+  "dueDateCalculate": "Calculate due date",
+  "dueDateSave": "Save to my pregnancy",
+  "dueDateSaved": "Saved. Your due date is up to date in Bloom.",
+  "dueDateSaveError": "Couldn’t save just now. Please try again.",
+  "dueDateReplaceTitle": "Replace your confirmed due date?",
+  "dueDateReplaceMessage": "Your current due date was confirmed by your healthcare professional. Changing it here won’t change what they have on record. Do you want to replace it?",
+  "dueDateKeep": "Keep it",
+  "dueDateReplace": "Replace it",
+  "dueDateConfirmedBanner": "Your due date was confirmed by your healthcare professional. If you change it here, we’ll ask you to confirm first.",
+  "dueDateDisclaimer": "This is an estimate, not a promise. Babies can arrive before or after their due date, and that’s very common. Only your healthcare professional can confirm your due date, and Bloom can’t replace their care.",
+  "dueDateCalculateMethod": "How would you like to calculate?",
+  "dueDateMethodLmp": "Last menstrual period",
+  "dueDateMethodConception": "Conception date",
+  "dueDateMethodIvf": "IVF transfer",
+  "dueDateMethodUltrasound": "Ultrasound",
+  "dueDateMethodKnown": "I know my due date",
+  "dueDateMethodConfirmed": "Confirmed by my healthcare provider",
+  "dueDateMethodUnknown": "I don’t know",
+  "dueDateHintLmp": "Count from the first day of your last period.",
+  "dueDateHintConception": "Use this if you know the day you conceived.",
+  "dueDateHintIvf": "We’ll use your transfer date and the age of the embryo.",
+  "dueDateHintUltrasound": "Use the date of your scan and the age it gave you.",
+  "dueDateHintKnown": "Add a date you were given or worked out yourself.",
+  "dueDateHintConfirmed": "Use the due date your doctor or midwife gave you.",
+  "dueDateHintUnknown": "That’s okay. You can add your dates whenever you’re ready.",
+  "dueDateLabelLmp": "First day of last menstrual period",
+  "dueDateLabelConception": "Conception date",
+  "dueDateLabelTransfer": "Transfer date",
+  "dueDateLabelScan": "Scan date",
+  "dueDateLabelEstimated": "Estimated due date",
+  "dueDateLabelConfirmed": "Provider-confirmed due date",
+  "dueDateSelectDate": "Select a date",
+  "dueDateRegularQuestion": "Are your menstrual cycles generally regular?",
+  "dueDateRegularYes": "Yes, they are regular",
+  "dueDateRegularNo": "No, they are irregular",
+  "dueDateCycleLength": "What is your usual cycle length?",
+  "dueDateDays": "{count} days",
+  "@dueDateDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dueDateCycleRange": "Cycle lengths between 21 and 35 days can adjust your due date. Outside that range, please pick “irregular” and confirm your dating with your healthcare provider.",
+  "dueDateScanAge": "How far along were you at the scan?",
+  "dueDateWeeks": "Weeks",
+  "dueDateDaysLabel": "Days",
+  "dueDateEmbryoAge": "Embryo age",
+  "dueDateEmbryoDay": "Day {day} embryo",
+  "@dueDateEmbryoDay": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "dueDateEstimatedLabel": "Estimated due date",
+  "dueDateConfidenceConfirmed": "Provider confirmed",
+  "dueDateConfidenceLow": "Needs confirmation",
+  "dueDateConfidenceEstimated": "Estimated",
+  "dueDateDatesNeedReview": "Your dates need a second look",
+  "dueDateFuturePregnancy": "They put the start of your pregnancy in the future.",
+  "dueDateUnknownReassurance": "That’s completely okay. You can add your dates whenever you’re ready. A healthcare professional can also help you work out how far along you are.",
+  "dueDateGestationalAge": "{weeks} weeks, {days} days",
+  "@dueDateGestationalAge": {
+    "placeholders": {
+      "weeks": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "dueDateTrimester": "is how far along you are today (trimester {number})",
+  "@dueDateTrimester": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "dueDateAboutDate": "About this date",
+  "dueDateMilestones": "Milestones",
+  "dueDateTwelveWeeks": "12 weeks",
+  "dueDateReached": "Reached",
+  "dueDateEstimated": "Estimated {relative}",
+  "@dueDateEstimated": {
+    "placeholders": {
+      "relative": {
+        "type": "String"
+      }
+    }
+  },
+  "dueDateDueDate": "Due date",
+  "dueDateToday": "today",
+  "dueDateTomorrow": "tomorrow",
+  "dueDateYesterday": "yesterday",
+  "dueDateInDays": "in {count} days",
+  "@dueDateInDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dueDateDaysAgo": "{count} days ago",
+  "@dueDateDaysAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dueDateNoteUserProvided": "This date was provided by you and has not been confirmed by a healthcare professional.",
+  "dueDateNoteIrregularCycles": "When cycles vary, a last-period date can be unreliable. A dating scan gives a more accurate date, and your midwife or doctor can confirm it.",
+  "dueDateScreenTitle": "Due Date Calculator",
+  "dueDateErrorSelectMethod": "Please select how your pregnancy is dated.",
+  "dueDateErrorLmp": "Please enter the first day of your last menstrual period.",
+  "dueDateErrorCycleRegularity": "Please tell us whether your menstrual cycles are regular.",
+  "dueDateErrorCycleLength": "Please enter a cycle length between 21 and 35 days.",
+  "dueDateErrorConception": "Please enter your conception date.",
+  "dueDateErrorTransfer": "Please enter your embryo transfer date.",
+  "dueDateErrorEmbryoAge": "Embryo age must be 3, 5 or 6 days.",
+  "dueDateErrorScanDate": "Please enter your ultrasound date.",
+  "dueDateErrorScanWeeks": "Please enter the gestational weeks from your scan.",
+  "dueDateErrorScanDays": "Gestational days must be between 0 and 6.",
+  "dueDateErrorEstimatedDate": "Please enter your estimated due date.",
+  "dueDateErrorConfirmedDate": "Please enter the due date confirmed by your healthcare professional.",
+  "dueDateErrorCalculation": "We could not calculate your estimated due date. Please check your information.",
+  "dueDateErrorGeneral": "Please check your pregnancy dating information.",
+  "dueDateErrorLmpFuture": "The last period date cannot be in the future.",
+  "dueDateErrorLmpTooOld": "That date is too long ago for a current pregnancy.",
+  "dueDateErrorWeeksRange": "Gestational weeks must be between 0 and 40.",
+  "dueDateErrorDaysRange": "Gestational days must be between 0 and 6.",
+  "dueDateErrorAgeLimit": "Gestational age cannot exceed 40 weeks.",
+  "dueDateErrorScanFuture": "The scan date cannot be in the future.",
+  "dueDateErrorConceptionFuture": "The conception date cannot be in the future.",
+  "dueDateErrorTransferFuture": "The transfer date cannot be in the future.",
+  "checklistScreenTitle": "Birth Preparation Checklist",
+  "checklistMoreOptions": "More options",
+  "checklistStartOver": "Start over",
+  "checklistResetTitle": "Start over?",
+  "checklistResetMessage": "This clears every tick. Your checklist stays, so you can begin again.",
+  "checklistCancel": "Cancel",
+  "checklistClearTicks": "Clear ticks",
+  "checklistToggleError": "Couldn’t save that tick. Please try again.",
+  "checklistResetError": "Couldn’t clear your ticks. Please try again.",
+  "checklistEmptyTitle": "Your checklist is on its way",
+  "checklistEmptyMessage": "Items will appear here soon.",
+  "checklistEverything": "Everything",
+  "checklistStillToDo": "Still to do ({count})",
+  "@checklistStillToDo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "checklistEverythingDoneTitle": "Everything is ticked off",
+  "checklistEverythingDoneMessage": "Lovely. Switch to “Everything” to see your full list.",
+  "checklistSafetyNote": "This is a general guide, not a packing rule. Ask your maternity facility what they need, and follow their advice. Ticking items here is only about getting organised. If you notice any warning signs, contact your maternity team or get medical help rather than finishing the list.",
+  "checklistAllDone": "All done",
+  "checklistGettingOrganised": "Getting organised",
+  "checklistProgressCount": "{completed} of {total} ticked off",
+  "@checklistProgressCount": {
+    "placeholders": {
+      "completed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "checklistCompletedOn": "Ticked off {date}",
+  "@checklistCompletedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "checklistEncouragementEmpty": "Your checklist will appear here.",
+  "checklistEncouragementComplete": "Everything is ticked off. Well done.",
+  "checklistEncouragementStart": "There’s no rush. Start with whatever feels easiest.",
+  "checklistEncouragementHalfway": "A lovely start. Take it one step at a time.",
+  "checklistEncouragementAlmost": "You’re well on your way.",
+  "checklistCategoryBirthPlanning": "Birth planning",
+  "checklistCategoryMothersBag": "Your bag",
+  "checklistCategoryBabyBag": "Baby’s bag",
+  "checklistCategoryTravel": "Travel and support",
+  "checklistCategoryHome": "Home preparation",
+  "checklistTimingAntenatal": "During antenatal visits",
+  "checklistTimingBeforeFinalMonth": "Before the final month",
+  "checklistTimingBeforeDueDate": "Before your due date",
+  "checklistTimingFewWeeks": "A few weeks before your due date",
+  "checklistTimingFourToSixWeeks": "Around 4–6 weeks before your due date",
+  "checklistTimingBeforeBabyArrives": "Before the baby arrives",
+  "checklistBirthPlanTitle": "Discuss your birth preferences",
+  "checklistBirthPlanDescription": "Talk with your maternity care provider about your preferences, available options, and what may change if your care needs change.",
+  "checklistBirthCompanionTitle": "Choose your birth companion",
+  "checklistBirthCompanionDescription": "Decide who you would like to support you and confirm your maternity facility’s companion policy.",
+  "checklistMaternityRecordsTitle": "Organise your maternity records",
+  "checklistMaternityRecordsDescription": "Keep your antenatal notes, test results, scan reports, identification, and required documents together.",
+  "checklistFacilityTitle": "Confirm your facility’s requirements",
+  "checklistFacilityDescription": "Ask your maternity facility what to bring, what they provide, visiting rules, payment arrangements, and who to contact.",
+  "checklistMothersClothesTitle": "Pack comfortable clothes",
+  "checklistMothersClothesDescription": "Pack loose, comfortable clothing and a going-home outfit.",
+  "checklistToiletriesTitle": "Pack personal care items",
+  "checklistToiletriesDescription": "Add toiletries, a towel, slippers, underwear, and other personal items you normally use.",
+  "checklistMaternityPadsTitle": "Pack maternity pads",
+  "checklistMaternityPadsDescription": "Pack maternity pads or the alternative recommended by your maternity facility.",
+  "checklistPhoneTitle": "Pack your phone and charger",
+  "checklistPhoneDescription": "Keep your phone, charger, and any permitted power bank together.",
+  "checklistBabyClothesTitle": "Pack newborn clothes",
+  "checklistBabyClothesDescription": "Pack a few clean outfits appropriate for the weather, including a going-home outfit.",
+  "checklistNappiesTitle": "Pack nappies and changing supplies",
+  "checklistNappiesDescription": "Pack newborn nappies and the changing supplies recommended by your facility.",
+  "checklistBlanketTitle": "Pack a baby blanket",
+  "checklistBlanketDescription": "Choose a clean blanket suitable for the weather and your facility’s guidance.",
+  "checklistTransportTitle": "Arrange transport to the facility",
+  "checklistTransportDescription": "Plan how you will get to your maternity facility, including a backup option.",
+  "checklistContactsTitle": "Save important contact numbers",
+  "checklistContactsDescription": "Save your maternity facility, care provider, birth companion, and transport contact numbers.",
+  "checklistHomeSupportTitle": "Arrange help with home responsibilities",
+  "checklistHomeSupportDescription": "Discuss who can help with meals, household tasks, other children, pets, or errands while you are away.",
+  "checklistSleepSpaceTitle": "Prepare a safe sleep space",
+  "checklistSleepSpaceDescription": "Prepare a separate, firm, flat sleep surface for your baby and follow current safe-sleep guidance.",
+  "checklistBabyLaundryTitle": "Wash and organise baby clothes",
+  "checklistBabyLaundryDescription": "Wash the baby’s clothes and bedding, then store them somewhere clean and easy to reach.",
+  "movementTitle": "Baby Movement",
+  "movementSessionInProgress": "Session in progress",
+  "movementStartSession": "Start new movement session",
+  "movementEndSession": "End session",
+  "movementHistory": "History",
+  "movementSessionDetails": "Session Details",
+  "movementSession": "SESSION",
+  "movementPeriod": "PERIOD",
+  "movementLast": "LAST",
+  "movementCount": "COUNT",
+  "movementSessions": "Sessions",
+  "movementTotalTime": "Total Time",
+  "movementAverageTime": "Avg. Time",
+  "movementTimes": "times",
+  "movementMinutes": "min",
+  "movementHours": "h",
+  "movementNoSessions": "No sessions yet",
+  "movementNoRecords": "No records for this day",
+  "movementSessionSummary": "Session Summary",
+  "movementRecordedCount": "Movements recorded",
+  "movementDuration": "Duration",
+  "movementStarted": "Started",
+  "movementEnded": "Ended",
+  "movementNotEnded": "Not ended",
+  "movementInProgress": "In progress",
+  "movementRecordedMovements": "Recorded Movements",
+  "movementNoMovements": "No movements recorded.",
+  "movementMovement": "Movement {number}",
+  "@movementMovement": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "movementNotes": "Notes",
+  "movementEditTime": "Edit time",
+  "movementDelete": "Delete",
+  "movementDeleteMovement": "Delete movement",
+  "movementDeleteConfirmation": "This movement record will be permanently deleted.",
+  "movementCancel": "Cancel",
+  "movementUpdated": "Movement updated.",
+  "movementDeleted": "Movement deleted.",
+  "movementNotFound": "This movement could not be found.",
+  "movementSessionNotFound": "This session could not be found.",
+  "movementDeleteError": "We couldn’t delete that movement. Please try again.",
+  "movementUrgentGuidance": "If your baby’s movements decrease, stop, become weaker or change from their usual pattern, contact your maternity team immediately. Do not wait until the following day.",
+  "movementSessionCount": "{count} {label}",
+  "@movementSessionCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "movementSingularSession": "session",
+  "movementPluralSessions": "sessions",
+  "movementStartNewSession": "Start new movement session"
 }

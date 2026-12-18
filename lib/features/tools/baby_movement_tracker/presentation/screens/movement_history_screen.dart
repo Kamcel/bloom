@@ -5,10 +5,12 @@ import 'package:bloom/core/widgets/custom_app_bar.dart';
 import 'package:bloom/core/widgets/states/app_error_view.dart';
 import 'package:bloom/features/tools/baby_movement_tracker/data/models/movement_session.dart';
 import 'package:bloom/features/tools/baby_movement_tracker/presentation/provider/baby_movement_provider.dart';
+import 'package:bloom/features/tools/baby_movement_tracker/presentation/utils/movement_format.dart';
 import 'package:bloom/features/tools/baby_movement_tracker/presentation/widgets/movement_day_chart.dart';
 import 'package:bloom/features/tools/baby_movement_tracker/presentation/widgets/movement_empty_state.dart';
 import 'package:bloom/features/tools/baby_movement_tracker/presentation/widgets/movement_metric_card.dart';
 import 'package:bloom/features/tools/baby_movement_tracker/presentation/widgets/session_history_group.dart';
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -39,15 +41,17 @@ class _MovementHistoryScreenState extends ConsumerState<MovementHistoryScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).colorScheme;
     final historyAsync = ref.watch(babyMovementSessionHistoryProvider);
 
     return Scaffold(
       backgroundColor: colors.surface,
       appBar: CustomAppBar(
-        title: 'History',
+        title: l10n.movementHistory,
         actions: [
           IconButton(
+            tooltip: _showChart ? l10n.movementHistory : l10n.movementTotalTime,
             onPressed: () => setState(() => _showChart = !_showChart),
             icon: Icon(
               _showChart ? Icons.list_rounded : Icons.bar_chart_rounded,
@@ -74,8 +78,12 @@ class _MovementHistoryScreenState extends ConsumerState<MovementHistoryScreen> {
   }
 
   Widget _buildList(BuildContext context, List<MovementSession> sessions) {
+    final locale = Localizations.localeOf(context).toString();
+
     if (sessions.isEmpty) {
-      return const MovementEmptyState(message: 'No sessions yet');
+      return MovementEmptyState(
+        message: AppLocalizations.of(context)!.movementNoSessions,
+      );
     }
 
     final groups = <DateTime, List<MovementSession>>{};
@@ -97,11 +105,13 @@ class _MovementHistoryScreenState extends ConsumerState<MovementHistoryScreen> {
           ..sort((a, b) => a.startedAt.compareTo(b.startedAt));
 
         return SessionHistoryGroup(
-          dateLabel: _dayLabel(day),
-          rows: [for (final session in daySessions) _rowFor(session)],
+          dateLabel: MovementFormat.shortDate(day, locale),
+          rows: [
+            for (final session in daySessions)
+              _rowFor(session, AppLocalizations.of(context)!),
+          ],
           onRowTap: (rowIndex) {
             final session = daySessions[rowIndex];
-
             context.push(
               Routes.movementSessionDetailsScreen.replaceFirst(
                 ':sessionId',
@@ -115,7 +125,8 @@ class _MovementHistoryScreenState extends ConsumerState<MovementHistoryScreen> {
   }
 
   Widget _buildChart(BuildContext context, List<MovementSession> sessions) {
-    final textTheme = Theme.of(context).textTheme;
+    final l10n = AppLocalizations.of(context)!;
+    final locale = Localizations.localeOf(context).toString();
     final days = _chartDays;
     final selectedDay = days[_selectedIndex];
 
@@ -135,7 +146,7 @@ class _MovementHistoryScreenState extends ConsumerState<MovementHistoryScreen> {
     final chartDays = [
       for (final day in days)
         MovementChartDay(
-          weekday: _monthAbbr(day),
+          weekday: MovementFormat.month(day, locale),
           dayNumber: '${day.day}',
           totalMinutes: minutesOn(day),
         ),
@@ -160,8 +171,8 @@ class _MovementHistoryScreenState extends ConsumerState<MovementHistoryScreen> {
                 iconColor: AppColor.deepLavender,
                 iconBackground: AppColor.softLavender.withValues(alpha: 0.4),
                 value: '${daySessions.length}',
-                unit: 'times',
-                label: 'Sessions',
+                unit: l10n.movementTimes,
+                label: l10n.movementSessions,
               ),
             ),
             const SizedBox(width: AppSpacing.tight),
@@ -171,8 +182,8 @@ class _MovementHistoryScreenState extends ConsumerState<MovementHistoryScreen> {
                 iconColor: AppColor.deepLavender,
                 iconBackground: AppColor.softLavender.withValues(alpha: 0.4),
                 value: '$total',
-                unit: 'min',
-                label: 'Total Time',
+                unit: l10n.movementMinutes,
+                label: l10n.movementTotalTime,
               ),
             ),
             const SizedBox(width: AppSpacing.tight),
@@ -182,89 +193,47 @@ class _MovementHistoryScreenState extends ConsumerState<MovementHistoryScreen> {
                 iconColor: AppColor.softSage,
                 iconBackground: AppColor.sageTint,
                 value: '$average',
-                unit: 'min',
-                label: 'Avg. Time',
+                unit: l10n.movementMinutes,
+                label: l10n.movementAverageTime,
               ),
             ),
           ],
         ),
         const SizedBox(height: AppSpacing.group),
-        Text(_fullDayLabel(selectedDay), style: textTheme.titleMedium),
+        Text(
+          MovementFormat.fullDate(selectedDay, locale),
+          style: Theme.of(context).textTheme.titleMedium,
+        ),
         const SizedBox(height: AppSpacing.min),
         if (daySessions.isEmpty)
           const SizedBox(height: 240, child: MovementEmptyState())
         else
           SessionHistoryGroup(
-            dateLabel: _dayLabel(selectedDay),
-            rows: [for (final session in daySessions) _rowFor(session)],
-            onRowTap: (index) {
-              final session = daySessions[index];
-
-              context.push(
-                Routes.movementSessionDetailsScreen.replaceFirst(
-                  ':sessionId',
-                  session.id,
-                ),
-              );
-            },
+            dateLabel: MovementFormat.shortDate(selectedDay, locale),
+            rows: [for (final session in daySessions) _rowFor(session, l10n)],
           ),
       ],
     );
   }
 
-  SessionHistoryRow _rowFor(MovementSession session) {
-    final end = session.endedAt == null ? '--:--' : _clock(session.endedAt!);
-
-    final duration = session.duration ?? Duration.zero;
+  SessionHistoryRow _rowFor(MovementSession session, AppLocalizations l10n) {
+    final end = session.endedAt == null
+        ? '--:--'
+        : MovementFormat.clock(session.endedAt!);
 
     return SessionHistoryRow(
-      timeRange: '${_clock(session.startedAt)} - $end',
-      duration: '${duration.inHours}h ${duration.inMinutes.remainder(60)}m',
+      timeRange: '${MovementFormat.clock(session.startedAt)} - $end',
+      duration: MovementFormat.duration(
+        session.duration ?? Duration.zero,
+        l10n,
+      ),
       movementCount: session.movementCount,
     );
   }
-
-  static const _months = [
-    'Jan',
-    'Feb',
-    'Mar',
-    'Apr',
-    'May',
-    'Jun',
-    'Jul',
-    'Aug',
-    'Sep',
-    'Oct',
-    'Nov',
-    'Dec',
-  ];
-
-  static const _weekdays = [
-    'Monday',
-    'Tuesday',
-    'Wednesday',
-    'Thursday',
-    'Friday',
-    'Saturday',
-    'Sunday',
-  ];
 
   static DateTime _dateOnly(DateTime date) =>
       DateTime(date.year, date.month, date.day);
 
   static bool _sameDay(DateTime a, DateTime b) =>
       a.year == b.year && a.month == b.month && a.day == b.day;
-
-  static String _clock(DateTime time) =>
-      '${time.hour.toString().padLeft(2, '0')}:'
-      '${time.minute.toString().padLeft(2, '0')}';
-
-  static String _dayLabel(DateTime date) =>
-      '${_months[date.month - 1]} ${date.day}';
-
-  static String _monthAbbr(DateTime date) => _months[date.month - 1];
-
-  static String _fullDayLabel(DateTime date) =>
-      '${_weekdays[date.weekday - 1]}, '
-      '${_months[date.month - 1]} ${date.day}';
 }

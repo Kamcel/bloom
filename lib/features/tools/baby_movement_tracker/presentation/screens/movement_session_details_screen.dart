@@ -5,6 +5,8 @@ import 'package:bloom/core/widgets/states/app_error_view.dart';
 import 'package:bloom/features/tools/baby_movement_tracker/data/models/baby_movement.dart';
 import 'package:bloom/features/tools/baby_movement_tracker/presentation/controllers/baby_movement_controller.dart';
 import 'package:bloom/features/tools/baby_movement_tracker/presentation/provider/baby_movement_provider.dart';
+import 'package:bloom/features/tools/baby_movement_tracker/presentation/utils/movement_format.dart';
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -12,15 +14,6 @@ class MovementSessionDetailsScreen extends ConsumerWidget {
   final String sessionId;
 
   const MovementSessionDetailsScreen({super.key, required this.sessionId});
-
-  String _clock(DateTime date) =>
-      '${date.hour.toString().padLeft(2, '0')}:'
-      '${date.minute.toString().padLeft(2, '0')}';
-
-  String _date(DateTime date) => '${date.day}/${date.month}/${date.year}';
-
-  String _duration(Duration duration) =>
-      '${duration.inHours}h ${duration.inMinutes.remainder(60)}m';
 
   void _showError(
     BuildContext context,
@@ -81,8 +74,9 @@ class MovementSessionDetailsScreen extends ConsumerWidget {
 
       if (!context.mounted) return;
 
+      final l10n = AppLocalizations.of(context)!;
       ScaffoldMessenger.of(context)
-          .showSnackBar(const SnackBar(content: Text('Movement updated.')));
+          .showSnackBar(SnackBar(content: Text(l10n.movementUpdated)));
     } catch (error, stackTrace) {
       _showError(
         context,
@@ -99,21 +93,21 @@ class MovementSessionDetailsScreen extends ConsumerWidget {
     WidgetRef ref,
     BabyMovement movement,
   ) async {
+    final l10n = AppLocalizations.of(context)!;
+
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('Delete movement'),
-        content: const Text(
-          'This movement record will be permanently deleted.',
-        ),
+        title: Text(l10n.movementDeleteMovement),
+        content: Text(l10n.movementDeleteConfirmation),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, false),
-            child: const Text('Cancel'),
+            child: Text(l10n.movementCancel),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(dialogContext, true),
-            child: const Text('Delete'),
+            child: Text(l10n.movementDelete),
           ),
         ],
       ),
@@ -133,9 +127,7 @@ class MovementSessionDetailsScreen extends ConsumerWidget {
 
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(
-            deleted ? 'Movement deleted.' : 'This movement could not be found.',
-          ),
+          content: Text(deleted ? l10n.movementDeleted : l10n.movementNotFound),
         ),
       );
     } catch (error, stackTrace) {
@@ -144,22 +136,24 @@ class MovementSessionDetailsScreen extends ConsumerWidget {
         error,
         stackTrace,
         operation: 'Delete baby movement',
-        fallback: 'We couldn’t delete that movement. Please try again.',
+        fallback: l10n.movementDeleteError,
       );
     }
   }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
+    final locale = Localizations.localeOf(context).toString();
 
     final sessionAsync = ref.watch(babyMovementSessionByIdProvider(sessionId));
 
     return Scaffold(
       backgroundColor: colors.surface,
       appBar: CustomAppBar(
-        title: 'Session Details',
+        title: l10n.movementSessionDetails,
         showBack: true,
         showSkip: false,
       ),
@@ -173,9 +167,7 @@ class MovementSessionDetailsScreen extends ConsumerWidget {
           ),
           data: (session) {
             if (session == null) {
-              return const Center(
-                child: Text('This session could not be found.'),
-              );
+              return Center(child: Text(l10n.movementSessionNotFound));
             }
 
             final duration = session.duration ?? Duration.zero;
@@ -186,11 +178,14 @@ class MovementSessionDetailsScreen extends ConsumerWidget {
             return ListView(
               padding: const EdgeInsets.all(AppInsets.screenHorizontal),
               children: [
-                Text(_date(session.startedAt), style: textTheme.titleLarge),
+                Text(
+                  MovementFormat.fullDate(session.startedAt, locale),
+                  style: textTheme.titleLarge,
+                ),
                 const SizedBox(height: AppSpacing.min),
                 Text(
-                  '${_clock(session.startedAt)}'
-                  ' - ${session.endedAt == null ? 'In progress' : _clock(session.endedAt!)}',
+                  '${MovementFormat.clock(session.startedAt)} - '
+                  '${session.endedAt == null ? l10n.movementInProgress : MovementFormat.clock(session.endedAt!)}',
                   style: textTheme.bodyMedium,
                 ),
                 const SizedBox(height: AppSpacing.group),
@@ -200,37 +195,43 @@ class MovementSessionDetailsScreen extends ConsumerWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Session Summary', style: textTheme.titleMedium),
+                        Text(
+                          l10n.movementSessionSummary,
+                          style: textTheme.titleMedium,
+                        ),
                         const SizedBox(height: AppSpacing.standard),
                         _SummaryRow(
-                          label: 'Movements recorded',
+                          label: l10n.movementRecordedCount,
                           value: '${session.movementCount}',
                         ),
                         _SummaryRow(
-                          label: 'Duration',
-                          value: _duration(duration),
+                          label: l10n.movementDuration,
+                          value: MovementFormat.duration(duration, l10n),
                         ),
                         _SummaryRow(
-                          label: 'Started',
-                          value: _clock(session.startedAt),
+                          label: l10n.movementStarted,
+                          value: MovementFormat.clock(session.startedAt),
                         ),
                         _SummaryRow(
-                          label: 'Ended',
+                          label: l10n.movementEnded,
                           value: session.endedAt == null
-                              ? 'Not ended'
-                              : _clock(session.endedAt!),
+                              ? l10n.movementNotEnded
+                              : MovementFormat.clock(session.endedAt!),
                         ),
                       ],
                     ),
                   ),
                 ),
                 const SizedBox(height: AppSpacing.group),
-                Text('Recorded Movements', style: textTheme.titleMedium),
+                Text(
+                  l10n.movementRecordedMovements,
+                  style: textTheme.titleMedium,
+                ),
                 const SizedBox(height: AppSpacing.min),
                 if (movements.isEmpty)
-                  const Padding(
-                    padding: EdgeInsets.all(AppSpacing.standard),
-                    child: Text('No movements recorded.'),
+                  Padding(
+                    padding: const EdgeInsets.all(AppSpacing.standard),
+                    child: Text(l10n.movementNoMovements),
                   )
                 else
                   ...movements.asMap().entries.map((entry) {
@@ -243,13 +244,15 @@ class MovementSessionDetailsScreen extends ConsumerWidget {
                         backgroundColor: colors.primaryContainer,
                         child: Text('${index + 1}'),
                       ),
-                      title: Text('Movement ${index + 1}'),
-                      subtitle: Text(_date(movement.recordedAt)),
+                      title: Text(l10n.movementMovement(index + 1)),
+                      subtitle: Text(
+                        MovementFormat.date(movement.recordedAt, locale),
+                      ),
                       trailing: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           Text(
-                            _clock(movement.recordedAt),
+                            MovementFormat.clock(movement.recordedAt),
                             style: textTheme.titleSmall,
                           ),
                           PopupMenuButton<String>(
@@ -260,14 +263,14 @@ class MovementSessionDetailsScreen extends ConsumerWidget {
                                 _deleteMovement(context, ref, movement);
                               }
                             },
-                            itemBuilder: (context) => const [
+                            itemBuilder: (context) => [
                               PopupMenuItem(
                                 value: 'edit',
-                                child: Text('Edit time'),
+                                child: Text(l10n.movementEditTime),
                               ),
                               PopupMenuItem(
                                 value: 'delete',
-                                child: Text('Delete movement'),
+                                child: Text(l10n.movementDeleteMovement),
                               ),
                             ],
                           ),
@@ -277,7 +280,7 @@ class MovementSessionDetailsScreen extends ConsumerWidget {
                   }),
                 if (session.notes?.isNotEmpty == true) ...[
                   const SizedBox(height: AppSpacing.group),
-                  Text('Notes', style: textTheme.titleMedium),
+                  Text(l10n.movementNotes, style: textTheme.titleMedium),
                   const SizedBox(height: AppSpacing.min),
                   Card(
                     child: Padding(

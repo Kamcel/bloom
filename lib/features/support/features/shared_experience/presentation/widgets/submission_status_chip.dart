@@ -23,7 +23,7 @@ class SubmissionStatusChip extends StatelessWidget {
         children: [
           Icon(status.icon, size: 14, color: color),
           const SizedBox(width: 6),
-          Text(status.label, style: context.text.labelSmall),
+          Text(status.localizedLabel(context), style: context.text.labelSmall),
         ],
       ),
     );

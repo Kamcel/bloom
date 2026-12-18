@@ -3,24 +3,20 @@ import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
 import 'package:bloom/features/tools/learn/presentation/widgets/learn_style.dart';
 import 'package:bloom/features/tools/presentation/widgets/tool_catalog.dart';
-
+import 'package:bloom/features/tools/presentation/widgets/tool_status_text.dart';
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
-/// A tool card in the chunky "sticker" style: a pastel face, a thick dark
-/// outline, a hard offset shadow, a round initials badge top right, and three
-/// lines of text. It dips into its shadow when pressed.
 class ToolCard extends StatefulWidget {
   const ToolCard({
     super.key,
     required this.tool,
-    required this.statusText,
+    required this.status,
     required this.onTap,
   });
 
   final ToolEntry tool;
-
-  /// The small bottom line, e.g. "3 of 5 saved".
-  final String statusText;
+  final ToolCardStatus status;
   final VoidCallback onTap;
 
   @override
@@ -39,21 +35,47 @@ class _ToolCardState extends State<ToolCard> {
     if (_pressed != value) setState(() => _pressed = value);
   }
 
+  String _localizedStatus(AppLocalizations l10n) {
+    final status = widget.status;
+
+    return switch (status.type) {
+      ToolStatusType.comingSoon => l10n.toolStatusComingSoon,
+      ToolStatusType.open => l10n.toolStatusOpen,
+      ToolStatusType.careCircleEmpty => l10n.toolCareCircleAddPeople,
+      ToolStatusType.careCircleSaved => l10n.toolCareCircleSaved(
+        status.count!,
+        status.total!,
+      ),
+      ToolStatusType.checklistEmpty => l10n.toolChecklistStart,
+      ToolStatusType.checklistComplete => l10n.toolChecklistComplete,
+      ToolStatusType.checklistProgress => l10n.toolChecklistProgress(
+        status.count!,
+        status.total!,
+      ),
+      ToolStatusType.dueDateEmpty => l10n.toolDueDateAddDates,
+      ToolStatusType.dueDate => l10n.toolDueDateStatus(status.date!),
+    };
+  }
+
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final title = widget.tool.localizedTitle(l10n);
+    final description = widget.tool.localizedDescription(l10n);
+    final statusText = _localizedStatus(l10n);
+
     final accent = widget.tool.accent.resolve(context);
-    // A light tint of the accent over white gives the pastel face.
+
     final face = Color.alphaBlend(
       accent.withValues(alpha: 0.4),
       const Color(0xFFFFFFFF),
     );
+
     final dip = _pressed ? _shadow - 1 : 0.0;
 
     return Semantics(
       button: true,
-      label:
-          '${widget.tool.title}. ${widget.tool.tagline}. '
-          '${widget.statusText}',
+      label: '$title. $description. $statusText',
       excludeSemantics: true,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
@@ -62,7 +84,6 @@ class _ToolCardState extends State<ToolCard> {
         onTapUp: (_) => _setPressed(false),
         onTapCancel: () => _setPressed(false),
         child: Padding(
-          // Room for the shadow so the list spacing stays even.
           padding: const EdgeInsets.only(bottom: _shadow),
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 90),
@@ -89,7 +110,7 @@ class _ToolCardState extends State<ToolCard> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        widget.tool.title,
+                        title,
                         style: context.text.headlineSmall?.copyWith(
                           color: _ink,
                           fontWeight: FontWeight.w800,
@@ -99,12 +120,12 @@ class _ToolCardState extends State<ToolCard> {
                       ),
                       SizedBox(height: AppSpacing.tight),
                       Text(
-                        widget.tool.tagline,
+                        description,
                         style: context.text.bodyLarge?.copyWith(color: _ink),
                       ),
                       SizedBox(height: AppSpacing.standard),
                       Text(
-                        widget.statusText,
+                        statusText,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: context.text.labelMedium?.copyWith(

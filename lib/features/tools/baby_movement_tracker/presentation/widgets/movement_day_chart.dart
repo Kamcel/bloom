@@ -1,10 +1,10 @@
 import 'package:bloom/core/theme/app_dimension.dart';
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
-/// One day's total for the chart. [totalMinutes] is the session time for that day.
 class MovementChartDay {
-  final String weekday; // e.g. "Dec"
-  final String dayNumber; // e.g. "7"
+  final String weekday;
+  final String dayNumber;
   final int totalMinutes;
 
   const MovementChartDay({
@@ -14,8 +14,6 @@ class MovementChartDay {
   });
 }
 
-/// Simple bar chart of daily session time with a selected-day underline.
-/// Standalone: pass [days] and [selectedIndex]. Y axis is 0h to 2h.
 class MovementDayChart extends StatelessWidget {
   final List<MovementChartDay> days;
   final int selectedIndex;
@@ -32,6 +30,7 @@ class MovementDayChart extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final textTheme = Theme.of(context).textTheme;
     final colors = Theme.of(context).colorScheme;
     final maxMinutes = maxHours * 60;
@@ -55,12 +54,18 @@ class MovementDayChart extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('${maxHours.toInt()}h', style: textTheme.labelSmall),
                       Text(
-                        '${(maxHours / 2).toStringAsFixed(0)}h',
+                        '${maxHours.toInt()}${l10n.movementHours}',
                         style: textTheme.labelSmall,
                       ),
-                      Text('0h', style: textTheme.labelSmall),
+                      Text(
+                        '${(maxHours / 2).toStringAsFixed(0)}${l10n.movementHours}',
+                        style: textTheme.labelSmall,
+                      ),
+                      Text(
+                        '0${l10n.movementHours}',
+                        style: textTheme.labelSmall,
+                      ),
                     ],
                   ),
                 ),

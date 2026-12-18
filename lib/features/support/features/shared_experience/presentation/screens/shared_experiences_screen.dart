@@ -9,22 +9,16 @@ import 'package:bloom/features/support/features/shared_experience/presentation/p
 import 'package:bloom/features/support/features/shared_experience/presentation/provider/shared_experience_provider.dart';
 import 'package:bloom/features/support/features/shared_experience/presentation/screens/experience_detail_screen.dart';
 import 'package:bloom/features/support/features/shared_experience/presentation/screens/my_experience_screen.dart';
-
-import 'package:bloom/features/support/features/shared_experience/presentation/screens/share_experience_screen.dart';
 import 'package:bloom/features/support/features/shared_experience/presentation/screens/share_experience_screen.dart';
 import 'package:bloom/features/support/features/shared_experience/presentation/widgets/experience_category_filters.dart';
-
 import 'package:bloom/features/support/features/shared_experience/presentation/widgets/experience_error_view.dart';
 import 'package:bloom/features/support/features/shared_experience/presentation/widgets/experience_list.dart';
 import 'package:bloom/features/support/features/shared_experience/presentation/widgets/experience_loading_view.dart';
 import 'package:bloom/features/support/features/shared_experience/utils/experience_filter.dart';
-
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// Owns the topic filter and the refresh, and picks which state to show.
-/// The list always reads the local cache, so it works offline; a refresh
-/// quietly tops the cache up from the server.
 class SharedExperiencesScreen extends ConsumerStatefulWidget {
   const SharedExperiencesScreen({super.key});
 
@@ -40,7 +34,6 @@ class _SharedExperiencesScreenState
   @override
   void initState() {
     super.initState();
-    // Top up the cache once on open. Failing (offline) is fine and silent.
     WidgetsBinding.instance.addPostFrameCallback((_) => _sync(silent: true));
   }
 
@@ -49,13 +42,11 @@ class _SharedExperiencesScreenState
       await syncSharedExperiences(ref);
     } catch (_) {
       if (silent || !mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text(
-            'Couldn’t refresh just now. Showing the stories saved on this device.',
-          ),
-        ),
-      );
+
+      final l10n = AppLocalizations.of(context)!;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.experienceFeedRefreshError)));
     }
   }
 
@@ -76,17 +67,17 @@ class _SharedExperiencesScreenState
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final experiencesAsync = ref.watch(sharedExperiencesProvider);
 
-    // Keeps the auto-dispose controller alive while a refresh is running.
     ref.watch(sharedExperienceControllerProvider);
 
     return Scaffold(
       appBar: CustomAppBar(
-        title: 'Shared experiences',
+        title: l10n.experienceFeedTitle,
         actions: [
           IconButton(
-            tooltip: 'My stories',
+            tooltip: l10n.experienceFeedMyStories,
             onPressed: _openMyStories,
             icon: const Icon(Icons.auto_stories_outlined),
           ),
@@ -97,7 +88,7 @@ class _SharedExperiencesScreenState
       floatingActionButton: FloatingActionButton.extended(
         onPressed: _share,
         icon: const Icon(Icons.add_rounded),
-        label: const Text('Share your story'),
+        label: Text(l10n.experienceFeedShareStory),
       ),
       body: SafeArea(
         child: Padding(
@@ -109,7 +100,7 @@ class _SharedExperiencesScreenState
             children: [
               const SizedBox(height: AppSpacing.tight),
               Text(
-                'Real stories from women on the same journey.',
+                l10n.experienceFeedSubtitle,
                 style: context.text.bodyMedium?.copyWith(
                   color: context.colors.textSecondary,
                 ),
@@ -132,9 +123,9 @@ class _SharedExperiencesScreenState
                     final filtered = _filter.apply(experiences);
 
                     if (filtered.isEmpty) {
-                      return const AppEmptyView(
-                        title: 'No Experiences Found',
-                        message: 'Check back later for more stories from the community.',
+                      return AppEmptyView(
+                        title: l10n.experienceFeedEmptyTitle,
+                        message: l10n.experienceFeedEmptyMessage,
                       );
                     }
 

@@ -3,15 +3,12 @@ import 'package:bloom/core/theme/app_utils.dart';
 import 'package:bloom/features/support/features/shared_experience/data/models/experience_status.dart';
 import 'package:bloom/features/support/features/shared_experience/data/models/experience_submission.dart';
 import 'package:bloom/features/support/features/shared_experience/presentation/provider/experience_presentation.dart';
-
 import 'package:bloom/features/support/features/shared_experience/presentation/widgets/experience_category_pill.dart';
 import 'package:bloom/features/support/features/shared_experience/presentation/widgets/submission_status_chip.dart';
 import 'package:bloom/features/support/features/shared_experience/utils/experience_formatters.dart';
-
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
-/// One of the mother's own stories, with where it is in moderation.
-/// Only drafts can be edited or submitted. Rejected ones can be deleted.
 class SubmissionCard extends StatelessWidget {
   const SubmissionCard({
     super.key,
@@ -28,12 +25,13 @@ class SubmissionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final status = submission.moderationStatus;
     final isDraft = status == ExperienceModerationStatus.draft;
     final canDelete = isDraft || status == ExperienceModerationStatus.rejected;
     final feedback = submission.moderationFeedback?.trim() ?? '';
     final syncNote = status == ExperienceModerationStatus.pending
-        ? submission.syncStatus.note
+        ? submission.syncStatus.localizedNote(context)
         : null;
 
     return Container(
@@ -76,7 +74,10 @@ class SubmissionCard extends StatelessWidget {
             children: [ExperienceCategoryPill(category: submission.category)],
           ),
           const SizedBox(height: AppSpacing.standard),
-          Text(status.description, style: context.text.bodySmall),
+          Text(
+            status.localizedDescription(context),
+            style: context.text.bodySmall,
+          ),
           if (syncNote != null) ...[
             const SizedBox(height: 4),
             Text(
@@ -99,7 +100,7 @@ class SubmissionCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('A note from our team', style: context.text.labelMedium),
+                  Text(l10n.myStoriesTeamNote, style: context.text.labelMedium),
                   const SizedBox(height: 4),
                   Text(feedback, style: context.text.bodySmall),
                 ],
@@ -111,16 +112,19 @@ class SubmissionCard extends StatelessWidget {
             Row(
               children: [
                 if (isDraft) ...[
-                  TextButton(onPressed: onEdit, child: const Text('Edit')),
+                  TextButton(
+                    onPressed: onEdit,
+                    child: Text(l10n.myStoriesEdit),
+                  ),
                   FilledButton.tonal(
                     onPressed: onReview,
-                    child: const Text('Review and submit'),
+                    child: Text(l10n.myStoriesReviewSubmit),
                   ),
                 ],
                 const Spacer(),
                 if (canDelete)
                   IconButton(
-                    tooltip: 'Delete',
+                    tooltip: l10n.myStoriesDeleteTooltip,
                     onPressed: onDelete,
                     icon: const Icon(Icons.delete_outline_rounded),
                   ),

@@ -9,11 +9,10 @@ import 'package:bloom/features/support/features/shared_experience/presentation/s
 import 'package:bloom/features/support/features/shared_experience/presentation/widgets/experience_error_view.dart';
 import 'package:bloom/features/support/features/shared_experience/presentation/widgets/submission_list.dart';
 import 'package:bloom/features/support/features/shared_experience/presentation/widgets/submission_loading_view.dart';
-
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// The mother's own stories and where each one is in review. Private.
 class MyExperiencesScreen extends ConsumerStatefulWidget {
   const MyExperiencesScreen({super.key});
 
@@ -24,19 +23,21 @@ class MyExperiencesScreen extends ConsumerStatefulWidget {
 
 class _MyExperiencesScreenState extends ConsumerState<MyExperiencesScreen> {
   Future<void> _confirmDelete(ExperienceSubmission submission) async {
+    final l10n = AppLocalizations.of(context)!;
+
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Delete this story?'),
-        content: const Text('It will be removed from this device.'),
+        title: Text(l10n.myStoriesDeleteTitle),
+        content: Text(l10n.myStoriesDeleteMessage),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(false),
-            child: const Text('Cancel'),
+            child: Text(l10n.myStoriesCancel),
           ),
           TextButton(
             onPressed: () => Navigator.of(context).pop(true),
-            child: const Text('Delete'),
+            child: Text(l10n.myStoriesDelete),
           ),
         ],
       ),
@@ -50,25 +51,28 @@ class _MyExperiencesScreenState extends ConsumerState<MyExperiencesScreen> {
           .deleteSubmission(submission.id);
     } catch (_) {
       if (!mounted) return;
+
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Could not delete that story.')),
+        SnackBar(
+          content: Text(AppLocalizations.of(context)!.myStoriesDeleteError),
+        ),
       );
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final submissionsAsync = ref.watch(experienceSubmissionsProvider);
 
-    // Keeps the auto-dispose controller alive while a delete is running.
     ref.watch(experienceSubmissionControllerProvider);
 
     return Scaffold(
       appBar: CustomAppBar(
-        title: 'My stories',
+        title: l10n.myStoriesTitle,
         actions: [
           IconButton(
-            tooltip: 'Write a story',
+            tooltip: l10n.myStoriesWrite,
             onPressed: () => ShareExperienceScreen.open(context),
             icon: const Icon(Icons.add_rounded),
           ),
@@ -84,14 +88,14 @@ class _MyExperiencesScreenState extends ConsumerState<MyExperiencesScreen> {
           child: submissionsAsync.when(
             loading: () => const SubmissionsLoadingView(),
             error: (error, stackTrace) => ExperienceErrorView(
-              message: 'We couldn’t load your stories.',
+              message: l10n.myStoriesLoadError,
               onRetry: () => ref.invalidate(experienceSubmissionsProvider),
             ),
             data: (submissions) {
               if (submissions.isEmpty) {
-                return const AppEmptyView(
-                  title: 'No Stories Found',
-                  message: 'Whenever you’re ready, you can share your experience at any time.',
+                return AppEmptyView(
+                  title: l10n.myStoriesEmptyTitle,
+                  message: l10n.myStoriesEmptyMessage,
                 );
               }
 
@@ -100,10 +104,11 @@ class _MyExperiencesScreenState extends ConsumerState<MyExperiencesScreen> {
 
               return SubmissionList(
                 submissions: newestFirst,
-                onEdit: (s) => ShareExperienceScreen.open(context, existing: s),
-                onReview: (s) => ExperienceReviewScreen.open(
+                onEdit: (submission) =>
+                    ShareExperienceScreen.open(context, existing: submission),
+                onReview: (submission) => ExperienceReviewScreen.open(
                   context,
-                  submission: s,
+                  submission: submission,
                   isExisting: true,
                 ),
                 onDelete: _confirmDelete,

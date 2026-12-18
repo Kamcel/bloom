@@ -1,17 +1,15 @@
 import 'package:bloom/core/theme/app_dimension.dart';
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
-/// Shown in history when a selected day has no sessions.
 class MovementEmptyState extends StatelessWidget {
-  final String message;
+  final String? message;
 
-  const MovementEmptyState({
-    super.key,
-    this.message = 'No records for this day',
-  });
+  const MovementEmptyState({super.key, this.message});
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final textTheme = Theme.of(context).textTheme;
     final colors = Theme.of(context).colorScheme;
 
@@ -26,7 +24,7 @@ class MovementEmptyState extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.min),
           Text(
-            message,
+            message ?? l10n.movementNoRecords,
             style: textTheme.bodyLarge?.copyWith(color: colors.outline),
           ),
         ],

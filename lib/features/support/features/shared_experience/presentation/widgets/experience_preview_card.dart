@@ -3,9 +3,9 @@ import 'package:bloom/core/theme/app_utils.dart';
 import 'package:bloom/features/support/features/shared_experience/data/models/experience_submission.dart';
 import 'package:bloom/features/support/features/shared_experience/presentation/widgets/experience_attribution_badge.dart';
 import 'package:bloom/features/support/features/shared_experience/presentation/widgets/experience_category_pill.dart';
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
-/// The story as other women would see it.
 class ExperiencePreviewCard extends StatelessWidget {
   const ExperiencePreviewCard({super.key, required this.submission});
 
@@ -13,6 +13,8 @@ class ExperiencePreviewCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     return Container(
       padding: const EdgeInsets.all(AppSpacing.group),
       decoration: BoxDecoration(
@@ -26,7 +28,7 @@ class ExperiencePreviewCard extends StatelessWidget {
             children: [
               ExperienceCategoryPill(category: submission.category),
               const Spacer(),
-              Text('Preview', style: context.text.labelSmall),
+              Text(l10n.experiencePreviewLabel, style: context.text.labelSmall),
             ],
           ),
           const SizedBox(height: AppSpacing.standard),

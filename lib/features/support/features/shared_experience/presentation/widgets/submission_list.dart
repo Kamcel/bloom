@@ -2,9 +2,9 @@ import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
 import 'package:bloom/features/support/features/shared_experience/data/models/experience_submission.dart';
 import 'package:bloom/features/support/features/shared_experience/presentation/widgets/submission_card.dart';
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
-/// The success view of My stories.
 class SubmissionList extends StatelessWidget {
   const SubmissionList({
     super.key,
@@ -21,6 +21,8 @@ class SubmissionList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     return ListView(
       padding: const EdgeInsets.only(
         top: AppSpacing.standard,
@@ -37,7 +39,7 @@ class SubmissionList extends StatelessWidget {
             const SizedBox(width: AppSpacing.tight),
             Expanded(
               child: Text(
-                'Your stories stay private until you submit them and our team approves them.',
+                l10n.myStoriesPrivateNote,
                 style: context.text.bodySmall,
               ),
             ),

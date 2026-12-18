@@ -1,13 +1,15 @@
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
-/// Reminds readers that a story is one woman's experience, not advice.
 class ExperienceDisclaimerNote extends StatelessWidget {
   const ExperienceDisclaimerNote({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     return Container(
       padding: const EdgeInsets.all(AppSpacing.standard),
       decoration: BoxDecoration(
@@ -17,12 +19,15 @@ class ExperienceDisclaimerNote extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(Icons.info_outline_rounded, size: 20, color: context.colors.primary),
+          Icon(
+            Icons.info_outline_rounded,
+            size: 20,
+            color: context.colors.primary,
+          ),
           const SizedBox(width: AppSpacing.tight),
           Expanded(
             child: Text(
-              'This is one woman’s personal experience, not medical advice. '
-              'If something is worrying you, please talk to your midwife or doctor.',
+              l10n.experienceDisclaimer,
               style: context.text.bodySmall?.copyWith(
                 color: context.colors.textPrimary,
                 height: 1.5,

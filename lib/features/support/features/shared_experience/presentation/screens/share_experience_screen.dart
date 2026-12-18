@@ -12,18 +12,15 @@ import 'package:bloom/features/support/features/shared_experience/presentation/w
 import 'package:bloom/features/support/features/shared_experience/presentation/widgets/experience_submission_builder.dart';
 import 'package:bloom/features/support/features/shared_experience/route/experience_navigation.dart';
 import 'package:bloom/features/support/features/shared_experience/utils/experience_constants.dart';
-
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// Step 1 of 2: write the story. Nothing is saved or shared here.
 class ShareExperienceScreen extends ConsumerStatefulWidget {
   const ShareExperienceScreen({super.key, this.existing});
 
-  /// A saved draft being edited. Null when writing a new story.
   final ExperienceSubmission? existing;
 
-  /// Opens the screen as the start of the share flow.
   static Future<void> open(
     BuildContext context, {
     ExperienceSubmission? existing,
@@ -68,10 +65,12 @@ class _ShareExperienceScreenState extends ConsumerState<ShareExperienceScreen> {
   }
 
   void _continue() {
+    final l10n = AppLocalizations.of(context)!;
     final formValid = _formKey.currentState!.validate();
     final category = _category;
 
     setState(() => _showCategoryError = category == null);
+
     if (!formValid || category == null) return;
 
     final submission = buildSubmission(
@@ -96,9 +95,13 @@ class _ShareExperienceScreenState extends ConsumerState<ShareExperienceScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     return Scaffold(
       appBar: CustomAppBar(
-        title: widget.existing == null ? 'Share your story' : 'Edit your story',
+        title: widget.existing == null
+            ? l10n.experienceFormShareTitle
+            : l10n.experienceFormEditTitle,
         showBack: true,
         showSkip: false,
       ),
@@ -113,10 +116,7 @@ class _ShareExperienceScreenState extends ConsumerState<ShareExperienceScreen> {
               AppSpacing.breathing,
             ),
             children: [
-              Text(
-                'Your experience might help another woman feel less alone.',
-                style: context.text.headlineSmall,
-              ),
+              Text(l10n.experienceFormIntro, style: context.text.headlineSmall),
               const SizedBox(height: AppSpacing.tight),
               Row(
                 children: [
@@ -128,7 +128,7 @@ class _ShareExperienceScreenState extends ConsumerState<ShareExperienceScreen> {
                   const SizedBox(width: AppSpacing.tight),
                   Expanded(
                     child: Text(
-                      'Nothing is shared until you review it and give your consent on the next step.',
+                      l10n.experienceFormPrivacyNote,
                       style: context.text.bodySmall,
                     ),
                   ),
@@ -136,26 +136,26 @@ class _ShareExperienceScreenState extends ConsumerState<ShareExperienceScreen> {
               ),
               const SizedBox(height: AppSpacing.group),
               ExperienceFormSection(
-                label: 'Title',
+                label: l10n.experienceFormTitleLabel,
                 child: TextFormField(
                   controller: _titleController,
                   maxLength: kExperienceTitleMax,
                   textCapitalization: TextCapitalization.sentences,
-                  decoration: const InputDecoration(
-                    hintText: 'Give your story a short title',
+                  decoration: InputDecoration(
+                    hintText: l10n.experienceFormTitleHint,
                   ),
                   validator: (value) => value == null || value.trim().length < 3
-                      ? 'Add a short title.'
+                      ? l10n.experienceFormTitleError
                       : null,
                 ),
               ),
               ExperienceFormSection(
-                label: 'Topic',
-                hint: 'Choose the one that fits best.',
+                label: l10n.experienceFormTopicLabel,
+                hint: l10n.experienceFormTopicHint,
                 child: ExperienceCategoryField(
                   selected: _category,
                   errorText: _showCategoryError
-                      ? 'Please choose a topic.'
+                      ? l10n.experienceFormTopicError
                       : null,
                   onSelected: (category) => setState(() {
                     _category = category;
@@ -164,26 +164,26 @@ class _ShareExperienceScreenState extends ConsumerState<ShareExperienceScreen> {
                 ),
               ),
               ExperienceFormSection(
-                label: 'Your story',
-                hint: 'Write as much or as little as you like. Please don’t include names, phone numbers or other details that could identify you or anyone else.',
+                label: l10n.experienceFormStoryLabel,
+                hint: l10n.experienceFormStoryHint,
                 child: TextFormField(
                   controller: _storyController,
                   minLines: 8,
                   maxLines: null,
                   maxLength: kExperienceStoryMax,
                   textCapitalization: TextCapitalization.sentences,
-                  decoration: const InputDecoration(
-                    hintText: 'Start writing…',
+                  decoration: InputDecoration(
+                    hintText: l10n.experienceFormStoryPlaceholder,
                     alignLabelWithHint: true,
                   ),
                   validator: (value) =>
                       value == null || value.trim().length < kExperienceStoryMin
-                      ? 'Your story needs a little more detail (at least $kExperienceStoryMin characters).'
+                      ? l10n.experienceFormStoryError(kExperienceStoryMin)
                       : null,
                 ),
               ),
               ExperienceFormSection(
-                label: 'How should we show you?',
+                label: l10n.experienceFormAttributionLabel,
                 child: ExperienceAttributionField(
                   attribution: _attribution,
                   nameController: _nameController,
@@ -193,7 +193,7 @@ class _ShareExperienceScreenState extends ConsumerState<ShareExperienceScreen> {
               ),
               FilledButton(
                 onPressed: _continue,
-                child: const Text('Review before sharing'),
+                child: Text(l10n.experienceFormReviewButton),
               ),
             ],
           ),

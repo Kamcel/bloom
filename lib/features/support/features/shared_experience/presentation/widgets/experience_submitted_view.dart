@@ -1,6 +1,6 @@
-
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 class ExperienceSubmittedView extends StatelessWidget {
@@ -17,13 +17,15 @@ class ExperienceSubmittedView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     final title = isWaitingToSync
-        ? 'Your story is saved'
-        : 'Thank you for sharing';
+        ? l10n.experienceSubmittedSavedTitle
+        : l10n.experienceSubmittedThankYouTitle;
 
     final message = isWaitingToSync
-        ? 'Your story is saved on this device, but it hasn’t reached our review team yet. Bloom will try to send it again when it can connect. You can check its status in My stories.'
-        : 'Your story has been received and is pending review. It will appear in Shared experiences once it has been approved. You can follow its progress in My stories.';
+        ? l10n.experienceSubmittedWaitingMessage
+        : l10n.experienceSubmittedMessage;
 
     return ListView(
       padding: const EdgeInsets.all(AppInsets.screenHorizontal),
@@ -59,7 +61,7 @@ class ExperienceSubmittedView extends StatelessWidget {
             borderRadius: AppRadius.cardAll,
           ),
           child: Text(
-            'Every question and shared experience helps Bloom build a more helpful knowledge bank for women navigating pregnancy.',
+            l10n.experienceSubmittedEncouragement,
             textAlign: TextAlign.center,
             style: context.text.bodySmall?.copyWith(height: 1.5),
           ),
@@ -67,12 +69,12 @@ class ExperienceSubmittedView extends StatelessWidget {
         const SizedBox(height: AppSpacing.breathing),
         FilledButton(
           onPressed: onViewMyStories,
-          child: const Text('View my stories'),
+          child: Text(l10n.experienceSubmittedViewStories),
         ),
         const SizedBox(height: AppSpacing.tight),
         OutlinedButton(
           onPressed: onDone,
-          child: const Text('Back to Shared experiences'),
+          child: Text(l10n.experienceSubmittedBackToFeed),
         ),
       ],
     );

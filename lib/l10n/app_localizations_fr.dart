@@ -1267,4 +1267,1077 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get experienceAttributionNamed => 'Nom d’affichage';
+
+  @override
+  String get experienceFormShareTitle => 'Partager votre témoignage';
+
+  @override
+  String get experienceFormEditTitle => 'Modifier votre témoignage';
+
+  @override
+  String get experienceFormIntro =>
+      'Votre expérience pourrait aider une autre femme à se sentir moins seule.';
+
+  @override
+  String get experienceFormPrivacyNote =>
+      'Votre témoignage ne sera partagé qu’après sa relecture et votre consentement à l’étape suivante.';
+
+  @override
+  String get experienceFormTitleLabel => 'Titre';
+
+  @override
+  String get experienceFormTitleHint =>
+      'Donnez un titre court à votre témoignage';
+
+  @override
+  String get experienceFormTitleError => 'Ajoutez un titre court.';
+
+  @override
+  String get experienceFormTopicLabel => 'Sujet';
+
+  @override
+  String get experienceFormTopicHint =>
+      'Choisissez le sujet qui correspond le mieux.';
+
+  @override
+  String get experienceFormTopicError => 'Veuillez choisir un sujet.';
+
+  @override
+  String get experienceFormStoryLabel => 'Votre témoignage';
+
+  @override
+  String get experienceFormStoryHint =>
+      'Écrivez autant ou aussi peu que vous le souhaitez. N’indiquez pas de noms, de numéros de téléphone ni d’autres détails permettant de vous identifier ou d’identifier quelqu’un d’autre.';
+
+  @override
+  String get experienceFormStoryPlaceholder => 'Commencez à écrire…';
+
+  @override
+  String experienceFormStoryError(int count) {
+    return 'Votre témoignage doit être un peu plus détaillé (au moins $count caractères).';
+  }
+
+  @override
+  String get experienceFormAttributionLabel =>
+      'Comment souhaitez-vous apparaître ?';
+
+  @override
+  String get experienceFormNameHint => 'Un prénom ou un pseudonyme';
+
+  @override
+  String get experienceFormNameError =>
+      'Ajoutez un nom d’affichage ou choisissez Anonyme.';
+
+  @override
+  String get experienceFormNamedPrivacy => 'N’utilisez pas votre nom complet.';
+
+  @override
+  String get experienceFormAnonymousPrivacy =>
+      'Votre témoignage apparaîtra sous le nom « Anonyme ».';
+
+  @override
+  String get experienceFormReviewButton => 'Relire avant de partager';
+
+  @override
+  String get experienceReviewTitle => 'Relire votre témoignage';
+
+  @override
+  String get experienceReviewIntro =>
+      'Voici comment votre témoignage apparaîtra.';
+
+  @override
+  String get experienceReviewSubmit => 'Envoyer pour examen';
+
+  @override
+  String get experienceReviewSaveDraft => 'Enregistrer comme brouillon';
+
+  @override
+  String get experienceReviewKeepEditing => 'Continuer la modification';
+
+  @override
+  String get experienceReviewDraftNote =>
+      'Un brouillon reste uniquement sur cet appareil et n’est jamais partagé. Vous pourrez l’envoyer lorsque vous serez prête.';
+
+  @override
+  String get experienceReviewSubmitError =>
+      'Impossible d’envoyer votre témoignage. Veuillez réessayer.';
+
+  @override
+  String get experienceReviewDraftSaved =>
+      'Brouillon enregistré sur cet appareil. Rien n’a été partagé.';
+
+  @override
+  String get experienceReviewDraftError =>
+      'Impossible d’enregistrer votre brouillon. Veuillez réessayer.';
+
+  @override
+  String get experienceConsentText =>
+      'Je souhaite partager ce témoignage dans les expériences partagées de Bloom. Je comprends qu’il sera d’abord examiné, puis présenté aux autres femmes comme indiqué ci-dessus. Le partage est entièrement facultatif.';
+
+  @override
+  String get experiencePreviewLabel => 'Aperçu';
+
+  @override
+  String get experienceShareInfoTitle => 'Si vous le partagez';
+
+  @override
+  String get experienceShareInfoShown =>
+      'Votre titre, votre témoignage et son sujet seront affichés après examen.';
+
+  @override
+  String experienceShareInfoName(String name) {
+    return 'Il apparaîtra sous le nom : $name.';
+  }
+
+  @override
+  String get experienceShareInfoPrivateTitle => 'Toujours privés';
+
+  @override
+  String get experienceShareInfoPrivateDetails =>
+      'Les informations de votre compte, votre localisation, votre journal et vos suivis d’humeur.';
+
+  @override
+  String get experienceDisclaimer =>
+      'Il s’agit de l’expérience personnelle d’une femme, et non d’un avis médical. Si quelque chose vous inquiète, parlez-en à votre sage-femme ou à votre médecin.';
+
+  @override
+  String get experienceSubmittedClose => 'Fermer';
+
+  @override
+  String get experienceSubmittedSavedTitle => 'Votre témoignage est enregistré';
+
+  @override
+  String get experienceSubmittedThankYouTitle => 'Merci pour votre partage';
+
+  @override
+  String get experienceSubmittedWaitingMessage =>
+      'Votre témoignage est enregistré sur cet appareil, mais notre équipe ne l’a pas encore reçu. Bloom réessaiera de l’envoyer lorsque la connexion sera disponible. Vous pouvez suivre son statut dans Mes témoignages.';
+
+  @override
+  String get experienceSubmittedMessage =>
+      'Votre témoignage a bien été reçu et est en attente d’examen. Il apparaîtra dans les expériences partagées après approbation. Vous pouvez suivre son évolution dans Mes témoignages.';
+
+  @override
+  String get experienceSubmittedEncouragement =>
+      'Chaque question et chaque témoignage partagé aide Bloom à enrichir ses ressources pour les femmes qui vivent une grossesse.';
+
+  @override
+  String get experienceSubmittedViewStories => 'Voir mes témoignages';
+
+  @override
+  String get experienceSubmittedBackToFeed =>
+      'Retour aux expériences partagées';
+
+  @override
+  String get myStoriesTitle => 'Mes témoignages';
+
+  @override
+  String get myStoriesWrite => 'Écrire un témoignage';
+
+  @override
+  String get myStoriesDeleteTitle => 'Supprimer ce témoignage ?';
+
+  @override
+  String get myStoriesDeleteMessage => 'Il sera supprimé de cet appareil.';
+
+  @override
+  String get myStoriesCancel => 'Annuler';
+
+  @override
+  String get myStoriesDelete => 'Supprimer';
+
+  @override
+  String get myStoriesDeleteError => 'Impossible de supprimer ce témoignage.';
+
+  @override
+  String get myStoriesLoadError => 'Impossible de charger vos témoignages.';
+
+  @override
+  String get myStoriesEmptyTitle => 'Aucun témoignage';
+
+  @override
+  String get myStoriesEmptyMessage =>
+      'Lorsque vous serez prête, vous pourrez partager votre expérience à tout moment.';
+
+  @override
+  String get myStoriesPrivateNote =>
+      'Vos témoignages restent privés jusqu’à leur envoi et leur approbation par notre équipe.';
+
+  @override
+  String get myStoriesLoading => 'Chargement de vos témoignages';
+
+  @override
+  String get myStoriesEdit => 'Modifier';
+
+  @override
+  String get myStoriesReviewSubmit => 'Relire et envoyer';
+
+  @override
+  String get myStoriesDeleteTooltip => 'Supprimer';
+
+  @override
+  String get myStoriesTeamNote => 'Un message de notre équipe';
+
+  @override
+  String get experienceStatusDraft => 'Brouillon';
+
+  @override
+  String get experienceStatusPending => 'En attente d’examen';
+
+  @override
+  String get experienceStatusUnderReview => 'En cours d’examen';
+
+  @override
+  String get experienceStatusPublished => 'Publié';
+
+  @override
+  String get experienceStatusNotPublished => 'Non publié';
+
+  @override
+  String get experienceStatusDraftDescription =>
+      'Uniquement sur cet appareil. Rien n’a été partagé.';
+
+  @override
+  String get experienceStatusPendingDescription =>
+      'En attente de lecture par notre équipe.';
+
+  @override
+  String get experienceStatusUnderReviewDescription =>
+      'Notre équipe lit attentivement votre témoignage.';
+
+  @override
+  String get experienceStatusPublishedDescription =>
+      'Partagé avec d’autres femmes. Merci.';
+
+  @override
+  String get experienceStatusNotPublishedDescription =>
+      'Il n’a pas été approuvé cette fois-ci.';
+
+  @override
+  String get experienceSyncPending => 'En attente d’envoi';
+
+  @override
+  String get experienceSyncFailed => 'L’envoi a échoué. Nous réessaierons.';
+
+  @override
+  String get experienceSubmissionLoading => 'Chargement de vos témoignages';
+
+  @override
+  String get toolsScreenTitle => 'Outils';
+
+  @override
+  String get toolsScreenSubtitle =>
+      'Tout ce que Bloom peut faire pour vous, au même endroit.';
+
+  @override
+  String get toolCareCircleTitle => 'Cercle de confiance';
+
+  @override
+  String get toolCareCircleDescription =>
+      'Les personnes et les lieux vers lesquels vous tourner';
+
+  @override
+  String get toolGrowthTrackerTitle => 'Suivi de la croissance';
+
+  @override
+  String get toolGrowthTrackerDescription =>
+      'Suivez le développement de votre bébé';
+
+  @override
+  String get toolHealthRecordsTitle => 'Dossier médical personnel';
+
+  @override
+  String get toolHealthRecordsDescription =>
+      'Organisez vos documents médicaux de grossesse';
+
+  @override
+  String get toolCareLibraryTitle => 'Bibliothèque santé';
+
+  @override
+  String get toolCareLibraryDescription =>
+      'Des articles à découvrir sur la grossesse';
+
+  @override
+  String get toolContractionTrackerTitle => 'Suivi des contractions';
+
+  @override
+  String get toolContractionTrackerDescription =>
+      'Chronométrez et notez vos contractions';
+
+  @override
+  String get toolMovementTrackerTitle => 'Suivi des mouvements du bébé';
+
+  @override
+  String get toolMovementTrackerDescription =>
+      'Notez les coups et les mouvements de bébé';
+
+  @override
+  String get toolBirthChecklistTitle => 'Liste de préparation à la naissance';
+
+  @override
+  String get toolBirthChecklistDescription =>
+      'Préparez-vous pour le grand jour';
+
+  @override
+  String get toolDueDateTitle => 'Calculateur de date d\'accouchement';
+
+  @override
+  String get toolDueDateDescription => 'Estimez votre date d\'accouchement';
+
+  @override
+  String get toolStatusComingSoon => 'Bientôt disponible';
+
+  @override
+  String get toolStatusOpen => 'Ouvrir l\'outil';
+
+  @override
+  String toolComingSoonMessage(String tool) {
+    return '$tool sera bientôt disponible.';
+  }
+
+  @override
+  String get toolCareCircleAddPeople => 'Ajoutez les personnes de confiance';
+
+  @override
+  String toolCareCircleSaved(int count, int total) {
+    return '$count sur $total enregistrés';
+  }
+
+  @override
+  String get toolChecklistStart => 'Commencez votre liste';
+
+  @override
+  String get toolChecklistComplete => 'Tout est terminé';
+
+  @override
+  String toolChecklistProgress(int completed, int total) {
+    return '$completed sur $total éléments cochés';
+  }
+
+  @override
+  String get toolDueDateAddDates => 'Ajoutez vos dates';
+
+  @override
+  String toolDueDateStatus(String date) {
+    return 'Date prévue : $date';
+  }
+
+  @override
+  String get dueDateSetupTitle => 'Commençons par configurer votre grossesse';
+
+  @override
+  String get dueDateSetupMessage =>
+      'Terminez les quelques questions de configuration pour pouvoir utiliser le calculateur de date d’accouchement.';
+
+  @override
+  String get dueDateLoading => 'Chargement des informations sur la grossesse';
+
+  @override
+  String get dueDateCalculate => 'Calculer la date d’accouchement';
+
+  @override
+  String get dueDateSave => 'Enregistrer dans ma grossesse';
+
+  @override
+  String get dueDateSaved =>
+      'Enregistré. Votre date d’accouchement est à jour dans Bloom.';
+
+  @override
+  String get dueDateSaveError =>
+      'Impossible d’enregistrer pour le moment. Veuillez réessayer.';
+
+  @override
+  String get dueDateReplaceTitle =>
+      'Remplacer votre date d’accouchement confirmée ?';
+
+  @override
+  String get dueDateReplaceMessage =>
+      'Votre date actuelle a été confirmée par un professionnel de santé. La modifier ici ne changera pas les informations de votre professionnel. Voulez-vous la remplacer ?';
+
+  @override
+  String get dueDateKeep => 'La conserver';
+
+  @override
+  String get dueDateReplace => 'La remplacer';
+
+  @override
+  String get dueDateConfirmedBanner =>
+      'Votre date d’accouchement a été confirmée par un professionnel de santé. Toute modification ici nécessitera votre confirmation.';
+
+  @override
+  String get dueDateDisclaimer =>
+      'Il s’agit d’une estimation, pas d’une promesse. Les bébés peuvent naître avant ou après la date prévue, et c’est très courant. Seul un professionnel de santé peut confirmer votre date. Bloom ne remplace pas son suivi.';
+
+  @override
+  String get dueDateCalculateMethod =>
+      'Comment souhaitez-vous effectuer le calcul ?';
+
+  @override
+  String get dueDateMethodLmp => 'Dernières règles';
+
+  @override
+  String get dueDateMethodConception => 'Date de conception';
+
+  @override
+  String get dueDateMethodIvf => 'Transfert d’embryon';
+
+  @override
+  String get dueDateMethodUltrasound => 'Échographie';
+
+  @override
+  String get dueDateMethodKnown => 'Je connais ma date prévue';
+
+  @override
+  String get dueDateMethodConfirmed =>
+      'Confirmée par mon professionnel de santé';
+
+  @override
+  String get dueDateMethodUnknown => 'Je ne sais pas';
+
+  @override
+  String get dueDateHintLmp =>
+      'Comptez à partir du premier jour de vos dernières règles.';
+
+  @override
+  String get dueDateHintConception =>
+      'Utilisez cette option si vous connaissez votre date de conception.';
+
+  @override
+  String get dueDateHintIvf =>
+      'Nous utiliserons la date du transfert et l’âge de l’embryon.';
+
+  @override
+  String get dueDateHintUltrasound =>
+      'Utilisez la date de votre échographie et le terme indiqué.';
+
+  @override
+  String get dueDateHintKnown =>
+      'Saisissez une date qui vous a été communiquée ou que vous avez calculée.';
+
+  @override
+  String get dueDateHintConfirmed =>
+      'Utilisez la date donnée par votre médecin ou votre sage-femme.';
+
+  @override
+  String get dueDateHintUnknown =>
+      'Ce n’est pas grave. Vous pourrez ajouter vos dates quand vous le souhaiterez.';
+
+  @override
+  String get dueDateLabelLmp => 'Premier jour des dernières règles';
+
+  @override
+  String get dueDateLabelConception => 'Date de conception';
+
+  @override
+  String get dueDateLabelTransfer => 'Date du transfert';
+
+  @override
+  String get dueDateLabelScan => 'Date de l’échographie';
+
+  @override
+  String get dueDateLabelEstimated => 'Date d’accouchement estimée';
+
+  @override
+  String get dueDateLabelConfirmed =>
+      'Date confirmée par un professionnel de santé';
+
+  @override
+  String get dueDateSelectDate => 'Sélectionner une date';
+
+  @override
+  String get dueDateRegularQuestion =>
+      'Vos cycles menstruels sont-ils généralement réguliers ?';
+
+  @override
+  String get dueDateRegularYes => 'Oui, ils sont réguliers';
+
+  @override
+  String get dueDateRegularNo => 'Non, ils sont irréguliers';
+
+  @override
+  String get dueDateCycleLength =>
+      'Quelle est la durée habituelle de votre cycle ?';
+
+  @override
+  String dueDateDays(int count) {
+    return '$count jours';
+  }
+
+  @override
+  String get dueDateCycleRange =>
+      'Une durée de cycle comprise entre 21 et 35 jours peut ajuster votre date prévue. En dehors de cette plage, choisissez « irréguliers » et confirmez votre datation avec votre professionnel de santé.';
+
+  @override
+  String get dueDateScanAge =>
+      'À combien de semaines étiez-vous lors de l’échographie ?';
+
+  @override
+  String get dueDateWeeks => 'Semaines';
+
+  @override
+  String get dueDateDaysLabel => 'Jours';
+
+  @override
+  String get dueDateEmbryoAge => 'Âge de l’embryon';
+
+  @override
+  String dueDateEmbryoDay(int day) {
+    return 'Embryon de $day jours';
+  }
+
+  @override
+  String get dueDateEstimatedLabel => 'Date d’accouchement estimée';
+
+  @override
+  String get dueDateConfidenceConfirmed => 'Confirmée par un professionnel';
+
+  @override
+  String get dueDateConfidenceLow => 'À confirmer';
+
+  @override
+  String get dueDateConfidenceEstimated => 'Estimée';
+
+  @override
+  String get dueDateDatesNeedReview => 'Vos dates méritent une vérification';
+
+  @override
+  String get dueDateFuturePregnancy =>
+      'Ces dates situent le début de votre grossesse dans le futur.';
+
+  @override
+  String get dueDateUnknownReassurance =>
+      'Ce n’est pas grave. Vous pourrez ajouter vos dates quand vous le souhaiterez. Un professionnel de santé peut également vous aider à déterminer votre terme.';
+
+  @override
+  String dueDateGestationalAge(int weeks, int days) {
+    return '$weeks semaines et $days jours';
+  }
+
+  @override
+  String dueDateTrimester(int number) {
+    return 'de grossesse aujourd’hui (trimestre $number)';
+  }
+
+  @override
+  String get dueDateAboutDate => 'À propos de cette date';
+
+  @override
+  String get dueDateMilestones => 'Étapes importantes';
+
+  @override
+  String get dueDateTwelveWeeks => '12 semaines';
+
+  @override
+  String get dueDateReached => 'Atteint';
+
+  @override
+  String dueDateEstimated(String relative) {
+    return 'Estimé : $relative';
+  }
+
+  @override
+  String get dueDateDueDate => 'Date d’accouchement';
+
+  @override
+  String get dueDateToday => 'aujourd’hui';
+
+  @override
+  String get dueDateTomorrow => 'demain';
+
+  @override
+  String get dueDateYesterday => 'hier';
+
+  @override
+  String dueDateInDays(int count) {
+    return 'dans $count jours';
+  }
+
+  @override
+  String dueDateDaysAgo(int count) {
+    return 'il y a $count jours';
+  }
+
+  @override
+  String get dueDateNoteUserProvided =>
+      'Cette date a été indiquée par vous et n’a pas été confirmée par un professionnel de santé.';
+
+  @override
+  String get dueDateNoteIrregularCycles =>
+      'Lorsque les cycles varient, une date basée sur les dernières règles peut être peu fiable. Une échographie de datation est plus précise et votre sage-femme ou médecin peut la confirmer.';
+
+  @override
+  String get dueDateScreenTitle => 'Calculateur de date d’accouchement';
+
+  @override
+  String get dueDateErrorSelectMethod =>
+      'Veuillez sélectionner la méthode utilisée pour dater votre grossesse.';
+
+  @override
+  String get dueDateErrorLmp =>
+      'Veuillez saisir le premier jour de vos dernières règles.';
+
+  @override
+  String get dueDateErrorCycleRegularity =>
+      'Veuillez indiquer si vos cycles menstruels sont réguliers.';
+
+  @override
+  String get dueDateErrorCycleLength =>
+      'Veuillez saisir une durée de cycle comprise entre 21 et 35 jours.';
+
+  @override
+  String get dueDateErrorConception =>
+      'Veuillez saisir votre date de conception.';
+
+  @override
+  String get dueDateErrorTransfer =>
+      'Veuillez saisir la date de votre transfert embryonnaire.';
+
+  @override
+  String get dueDateErrorEmbryoAge =>
+      'L’âge de l’embryon doit être de 3, 5 ou 6 jours.';
+
+  @override
+  String get dueDateErrorScanDate =>
+      'Veuillez saisir la date de votre échographie.';
+
+  @override
+  String get dueDateErrorScanWeeks =>
+      'Veuillez saisir le nombre de semaines de grossesse indiqué par votre échographie.';
+
+  @override
+  String get dueDateErrorScanDays =>
+      'Le nombre de jours de grossesse doit être compris entre 0 et 6.';
+
+  @override
+  String get dueDateErrorEstimatedDate =>
+      'Veuillez saisir votre date d’accouchement estimée.';
+
+  @override
+  String get dueDateErrorConfirmedDate =>
+      'Veuillez saisir la date d’accouchement confirmée par votre professionnel de santé.';
+
+  @override
+  String get dueDateErrorCalculation =>
+      'Nous n’avons pas pu calculer votre date d’accouchement estimée. Veuillez vérifier vos informations.';
+
+  @override
+  String get dueDateErrorGeneral =>
+      'Veuillez vérifier les informations concernant la datation de votre grossesse.';
+
+  @override
+  String get dueDateErrorLmpFuture =>
+      'La date de vos dernières règles ne peut pas être dans le futur.';
+
+  @override
+  String get dueDateErrorLmpTooOld =>
+      'Cette date est trop ancienne pour une grossesse en cours.';
+
+  @override
+  String get dueDateErrorWeeksRange =>
+      'Le nombre de semaines de grossesse doit être compris entre 0 et 40.';
+
+  @override
+  String get dueDateErrorDaysRange =>
+      'Le nombre de jours de grossesse doit être compris entre 0 et 6.';
+
+  @override
+  String get dueDateErrorAgeLimit =>
+      'La durée de grossesse ne peut pas dépasser 40 semaines.';
+
+  @override
+  String get dueDateErrorScanFuture =>
+      'La date de l’échographie ne peut pas être dans le futur.';
+
+  @override
+  String get dueDateErrorConceptionFuture =>
+      'La date de conception ne peut pas être dans le futur.';
+
+  @override
+  String get dueDateErrorTransferFuture =>
+      'La date du transfert ne peut pas être dans le futur.';
+
+  @override
+  String get checklistScreenTitle => 'Liste de préparation à la naissance';
+
+  @override
+  String get checklistMoreOptions => 'Plus d’options';
+
+  @override
+  String get checklistStartOver => 'Recommencer';
+
+  @override
+  String get checklistResetTitle => 'Recommencer ?';
+
+  @override
+  String get checklistResetMessage =>
+      'Toutes les cases cochées seront effacées. Votre liste restera disponible pour recommencer.';
+
+  @override
+  String get checklistCancel => 'Annuler';
+
+  @override
+  String get checklistClearTicks => 'Effacer les cases';
+
+  @override
+  String get checklistToggleError =>
+      'Impossible d’enregistrer cette case. Veuillez réessayer.';
+
+  @override
+  String get checklistResetError =>
+      'Impossible d’effacer vos cases. Veuillez réessayer.';
+
+  @override
+  String get checklistEmptyTitle => 'Votre liste arrive bientôt';
+
+  @override
+  String get checklistEmptyMessage =>
+      'Les éléments apparaîtront ici prochainement.';
+
+  @override
+  String get checklistEverything => 'Tout';
+
+  @override
+  String checklistStillToDo(int count) {
+    return 'À faire ($count)';
+  }
+
+  @override
+  String get checklistEverythingDoneTitle => 'Tout est coché';
+
+  @override
+  String get checklistEverythingDoneMessage =>
+      'Bravo. Sélectionnez « Tout » pour revoir la liste complète.';
+
+  @override
+  String get checklistSafetyNote =>
+      'Ce guide est général et ne constitue pas une liste obligatoire. Demandez à votre maternité ce qu’il faut apporter et suivez ses conseils. Cocher ces éléments sert uniquement à vous organiser. En cas de signe d’alerte, contactez votre équipe médicale ou demandez de l’aide sans attendre de terminer cette liste.';
+
+  @override
+  String get checklistAllDone => 'Tout est prêt';
+
+  @override
+  String get checklistGettingOrganised => 'On s’organise';
+
+  @override
+  String checklistProgressCount(int completed, int total) {
+    return '$completed éléments cochés sur $total';
+  }
+
+  @override
+  String checklistCompletedOn(String date) {
+    return 'Coché le $date';
+  }
+
+  @override
+  String get checklistEncouragementEmpty => 'Votre liste apparaîtra ici.';
+
+  @override
+  String get checklistEncouragementComplete => 'Tout est coché. Bravo !';
+
+  @override
+  String get checklistEncouragementStart =>
+      'Il n’y a pas d’urgence. Commencez par ce qui vous semble le plus facile.';
+
+  @override
+  String get checklistEncouragementHalfway =>
+      'C’est un très bon début. Avancez étape par étape.';
+
+  @override
+  String get checklistEncouragementAlmost => 'Vous avancez très bien.';
+
+  @override
+  String get checklistCategoryBirthPlanning => 'Préparer la naissance';
+
+  @override
+  String get checklistCategoryMothersBag => 'Votre sac';
+
+  @override
+  String get checklistCategoryBabyBag => 'Sac de bébé';
+
+  @override
+  String get checklistCategoryTravel => 'Déplacements et soutien';
+
+  @override
+  String get checklistCategoryHome => 'Préparer la maison';
+
+  @override
+  String get checklistTimingAntenatal => 'Lors des consultations prénatales';
+
+  @override
+  String get checklistTimingBeforeFinalMonth => 'Avant le dernier mois';
+
+  @override
+  String get checklistTimingBeforeDueDate =>
+      'Avant la date prévue d’accouchement';
+
+  @override
+  String get checklistTimingFewWeeks =>
+      'Quelques semaines avant la date prévue';
+
+  @override
+  String get checklistTimingFourToSixWeeks =>
+      'Environ 4 à 6 semaines avant la date prévue';
+
+  @override
+  String get checklistTimingBeforeBabyArrives => 'Avant l’arrivée du bébé';
+
+  @override
+  String get checklistBirthPlanTitle =>
+      'Discuter de vos préférences pour l’accouchement';
+
+  @override
+  String get checklistBirthPlanDescription =>
+      'Parlez à votre professionnel de santé de vos préférences, des options disponibles et des changements possibles si vos besoins évoluent.';
+
+  @override
+  String get checklistBirthCompanionTitle => 'Choisir votre accompagnant';
+
+  @override
+  String get checklistBirthCompanionDescription =>
+      'Choisissez la personne qui vous accompagnera et vérifiez les règles de votre maternité concernant les accompagnants.';
+
+  @override
+  String get checklistMaternityRecordsTitle =>
+      'Organiser votre dossier de maternité';
+
+  @override
+  String get checklistMaternityRecordsDescription =>
+      'Rassemblez vos notes prénatales, résultats d’analyses, comptes rendus d’échographie, pièces d’identité et documents nécessaires.';
+
+  @override
+  String get checklistFacilityTitle =>
+      'Vérifier les exigences de votre maternité';
+
+  @override
+  String get checklistFacilityDescription =>
+      'Demandez à votre maternité quoi apporter, ce qui est fourni, les règles de visite, les modalités de paiement et les contacts utiles.';
+
+  @override
+  String get checklistMothersClothesTitle =>
+      'Préparer des vêtements confortables';
+
+  @override
+  String get checklistMothersClothesDescription =>
+      'Prévoyez des vêtements amples et confortables ainsi qu’une tenue pour votre retour à la maison.';
+
+  @override
+  String get checklistToiletriesTitle => 'Préparer vos affaires de toilette';
+
+  @override
+  String get checklistToiletriesDescription =>
+      'Ajoutez vos produits de toilette, une serviette, des chaussons, des sous-vêtements et vos effets personnels habituels.';
+
+  @override
+  String get checklistMaternityPadsTitle =>
+      'Préparer des protections maternité';
+
+  @override
+  String get checklistMaternityPadsDescription =>
+      'Prévoyez des protections maternité ou l’alternative recommandée par votre maternité.';
+
+  @override
+  String get checklistPhoneTitle => 'Préparer votre téléphone et son chargeur';
+
+  @override
+  String get checklistPhoneDescription =>
+      'Gardez ensemble votre téléphone, son chargeur et une batterie externe si elle est autorisée.';
+
+  @override
+  String get checklistBabyClothesTitle =>
+      'Préparer les vêtements du nouveau-né';
+
+  @override
+  String get checklistBabyClothesDescription =>
+      'Prévoyez quelques tenues propres adaptées à la météo, dont une tenue pour le retour à la maison.';
+
+  @override
+  String get checklistNappiesTitle =>
+      'Préparer les couches et les accessoires de change';
+
+  @override
+  String get checklistNappiesDescription =>
+      'Prévoyez des couches pour nouveau-né et les accessoires de change recommandés par votre maternité.';
+
+  @override
+  String get checklistBlanketTitle => 'Préparer une couverture pour bébé';
+
+  @override
+  String get checklistBlanketDescription =>
+      'Choisissez une couverture propre, adaptée à la météo et aux recommandations de votre maternité.';
+
+  @override
+  String get checklistTransportTitle =>
+      'Organiser le transport vers la maternité';
+
+  @override
+  String get checklistTransportDescription =>
+      'Prévoyez comment vous rendre à la maternité, avec une solution de secours.';
+
+  @override
+  String get checklistContactsTitle => 'Enregistrer les numéros importants';
+
+  @override
+  String get checklistContactsDescription =>
+      'Enregistrez les numéros de votre maternité, de votre professionnel de santé, de votre accompagnant et de votre transport.';
+
+  @override
+  String get checklistHomeSupportTitle => 'Organiser de l’aide pour la maison';
+
+  @override
+  String get checklistHomeSupportDescription =>
+      'Voyez qui pourra vous aider pour les repas, les tâches ménagères, les autres enfants, les animaux ou les courses pendant votre absence.';
+
+  @override
+  String get checklistSleepSpaceTitle => 'Préparer un espace de sommeil sûr';
+
+  @override
+  String get checklistSleepSpaceDescription =>
+      'Préparez pour votre bébé une surface de sommeil séparée, ferme et plate, en suivant les recommandations actuelles de sommeil sécurisé.';
+
+  @override
+  String get checklistBabyLaundryTitle =>
+      'Laver et ranger les vêtements de bébé';
+
+  @override
+  String get checklistBabyLaundryDescription =>
+      'Lavez les vêtements et la literie de bébé, puis rangez-les dans un endroit propre et facile d’accès.';
+
+  @override
+  String get movementTitle => 'Mouvements du bébé';
+
+  @override
+  String get movementSessionInProgress => 'Séance en cours';
+
+  @override
+  String get movementStartSession => 'Démarrer une nouvelle séance';
+
+  @override
+  String get movementEndSession => 'Terminer la séance';
+
+  @override
+  String get movementHistory => 'Historique';
+
+  @override
+  String get movementSessionDetails => 'Détails de la séance';
+
+  @override
+  String get movementSession => 'SÉANCE';
+
+  @override
+  String get movementPeriod => 'DURÉE';
+
+  @override
+  String get movementLast => 'DERNIER';
+
+  @override
+  String get movementCount => 'TOTAL';
+
+  @override
+  String get movementSessions => 'Séances';
+
+  @override
+  String get movementTotalTime => 'Temps total';
+
+  @override
+  String get movementAverageTime => 'Temps moyen';
+
+  @override
+  String get movementTimes => 'fois';
+
+  @override
+  String get movementMinutes => 'min';
+
+  @override
+  String get movementHours => 'h';
+
+  @override
+  String get movementNoSessions => 'Aucune séance pour le moment';
+
+  @override
+  String get movementNoRecords => 'Aucun enregistrement pour cette journée';
+
+  @override
+  String get movementSessionSummary => 'Résumé de la séance';
+
+  @override
+  String get movementRecordedCount => 'Mouvements enregistrés';
+
+  @override
+  String get movementDuration => 'Durée';
+
+  @override
+  String get movementStarted => 'Début';
+
+  @override
+  String get movementEnded => 'Fin';
+
+  @override
+  String get movementNotEnded => 'Non terminée';
+
+  @override
+  String get movementInProgress => 'En cours';
+
+  @override
+  String get movementRecordedMovements => 'Mouvements enregistrés';
+
+  @override
+  String get movementNoMovements => 'Aucun mouvement enregistré.';
+
+  @override
+  String movementMovement(int number) {
+    return 'Mouvement $number';
+  }
+
+  @override
+  String get movementNotes => 'Notes';
+
+  @override
+  String get movementEditTime => 'Modifier l’heure';
+
+  @override
+  String get movementDelete => 'Supprimer';
+
+  @override
+  String get movementDeleteMovement => 'Supprimer le mouvement';
+
+  @override
+  String get movementDeleteConfirmation =>
+      'Cet enregistrement de mouvement sera définitivement supprimé.';
+
+  @override
+  String get movementCancel => 'Annuler';
+
+  @override
+  String get movementUpdated => 'Mouvement mis à jour.';
+
+  @override
+  String get movementDeleted => 'Mouvement supprimé.';
+
+  @override
+  String get movementNotFound => 'Ce mouvement est introuvable.';
+
+  @override
+  String get movementSessionNotFound => 'Cette séance est introuvable.';
+
+  @override
+  String get movementDeleteError =>
+      'Impossible de supprimer ce mouvement. Veuillez réessayer.';
+
+  @override
+  String get movementUrgentGuidance =>
+      'Si les mouvements de votre bébé diminuent, s’arrêtent, deviennent plus faibles ou changent par rapport à leur rythme habituel, contactez immédiatement votre équipe de maternité. N’attendez pas le lendemain.';
+
+  @override
+  String movementSessionCount(int count, String label) {
+    return '$count $label';
+  }
+
+  @override
+  String get movementSingularSession => 'séance';
+
+  @override
+  String get movementPluralSessions => 'séances';
+
+  @override
+  String get movementStartNewSession => 'Démarrer une nouvelle séance';
 }

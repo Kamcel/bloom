@@ -5,14 +5,14 @@ import 'package:bloom/features/tools/baby_movement_tracker/presentation/widgets/
 import 'package:bloom/features/tools/baby_movement_tracker/presentation/widgets/movement_empty_state.dart';
 import 'package:bloom/features/tools/baby_movement_tracker/presentation/widgets/movement_metric_card.dart';
 import 'package:bloom/features/tools/baby_movement_tracker/presentation/widgets/session_history_group.dart';
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
-/// Chart view of history: daily totals, three metric tiles, then the selected day's sessions.
 class MovementChartScreen extends StatelessWidget {
   final List<MovementChartDay> days;
   final int selectedIndex;
   final ValueChanged<int>? onDaySelected;
-  final String selectedDayTitle; // e.g. "Tuesday, Dec 8"
+  final String selectedDayTitle;
   final int sessionCount;
   final int totalMinutes;
   final int avgMinutes;
@@ -36,14 +36,17 @@ class MovementChartScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final textTheme = Theme.of(context).textTheme;
     final colors = Theme.of(context).colorScheme;
+
     return Scaffold(
       backgroundColor: colors.surface,
       appBar: CustomAppBar(
-        title: 'History',
+        title: l10n.movementHistory,
         actions: [
           IconButton(
+            tooltip: l10n.movementHistory,
             onPressed: onSwitchToList,
             icon: Icon(Icons.list_rounded, color: colors.primary),
           ),
@@ -71,8 +74,8 @@ class MovementChartScreen extends StatelessWidget {
                       alpha: 0.4,
                     ),
                     value: '$sessionCount',
-                    unit: 'times',
-                    label: 'Sessions',
+                    unit: l10n.movementTimes,
+                    label: l10n.movementSessions,
                   ),
                 ),
                 const SizedBox(width: AppSpacing.tight),
@@ -84,8 +87,8 @@ class MovementChartScreen extends StatelessWidget {
                       alpha: 0.4,
                     ),
                     value: '$totalMinutes',
-                    unit: 'min',
-                    label: 'Total Time',
+                    unit: l10n.movementMinutes,
+                    label: l10n.movementTotalTime,
                   ),
                 ),
                 const SizedBox(width: AppSpacing.tight),
@@ -95,8 +98,8 @@ class MovementChartScreen extends StatelessWidget {
                     iconColor: AppColor.softSage,
                     iconBackground: AppColor.sageTint,
                     value: '$avgMinutes',
-                    unit: 'min',
-                    label: 'Avg. Time',
+                    unit: l10n.movementMinutes,
+                    label: l10n.movementAverageTime,
                   ),
                 ),
               ],

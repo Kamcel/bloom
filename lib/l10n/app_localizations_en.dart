@@ -1247,4 +1247,1044 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get experienceAttributionNamed => 'Display name';
+
+  @override
+  String get experienceFormShareTitle => 'Share your story';
+
+  @override
+  String get experienceFormEditTitle => 'Edit your story';
+
+  @override
+  String get experienceFormIntro =>
+      'Your experience might help another woman feel less alone.';
+
+  @override
+  String get experienceFormPrivacyNote =>
+      'Nothing is shared until you review it and give your consent on the next step.';
+
+  @override
+  String get experienceFormTitleLabel => 'Title';
+
+  @override
+  String get experienceFormTitleHint => 'Give your story a short title';
+
+  @override
+  String get experienceFormTitleError => 'Add a short title.';
+
+  @override
+  String get experienceFormTopicLabel => 'Topic';
+
+  @override
+  String get experienceFormTopicHint => 'Choose the one that fits best.';
+
+  @override
+  String get experienceFormTopicError => 'Please choose a topic.';
+
+  @override
+  String get experienceFormStoryLabel => 'Your story';
+
+  @override
+  String get experienceFormStoryHint =>
+      'Write as much or as little as you like. Please don’t include names, phone numbers or other details that could identify you or anyone else.';
+
+  @override
+  String get experienceFormStoryPlaceholder => 'Start writing…';
+
+  @override
+  String experienceFormStoryError(int count) {
+    return 'Your story needs a little more detail (at least $count characters).';
+  }
+
+  @override
+  String get experienceFormAttributionLabel => 'How should we show you?';
+
+  @override
+  String get experienceFormNameHint => 'A first name or nickname';
+
+  @override
+  String get experienceFormNameError =>
+      'Add a display name, or choose Anonymous.';
+
+  @override
+  String get experienceFormNamedPrivacy => 'Please don’t use your full name.';
+
+  @override
+  String get experienceFormAnonymousPrivacy =>
+      'Your story will be shown as “Anonymous”.';
+
+  @override
+  String get experienceFormReviewButton => 'Review before sharing';
+
+  @override
+  String get experienceReviewTitle => 'Review your story';
+
+  @override
+  String get experienceReviewIntro => 'Here’s how your story will look.';
+
+  @override
+  String get experienceReviewSubmit => 'Submit for review';
+
+  @override
+  String get experienceReviewSaveDraft => 'Save as a draft';
+
+  @override
+  String get experienceReviewKeepEditing => 'Keep editing';
+
+  @override
+  String get experienceReviewDraftNote =>
+      'A draft stays only on this device and is never shared. You can submit it whenever you’re ready.';
+
+  @override
+  String get experienceReviewSubmitError =>
+      'Your story couldn’t be submitted. Please try again.';
+
+  @override
+  String get experienceReviewDraftSaved =>
+      'Saved as a draft on this device. Nothing has been shared.';
+
+  @override
+  String get experienceReviewDraftError =>
+      'Your draft couldn’t be saved. Please try again.';
+
+  @override
+  String get experienceConsentText =>
+      'I’d like to share this story in Bloom’s Shared experiences. I understand it will be reviewed first, shown to other women as described above, and that sharing is entirely optional.';
+
+  @override
+  String get experiencePreviewLabel => 'Preview';
+
+  @override
+  String get experienceShareInfoTitle => 'If you share it';
+
+  @override
+  String get experienceShareInfoShown =>
+      'Your title, story and topic will be shown, after review.';
+
+  @override
+  String experienceShareInfoName(String name) {
+    return 'It will appear under the name: $name.';
+  }
+
+  @override
+  String get experienceShareInfoPrivateTitle => 'Always private';
+
+  @override
+  String get experienceShareInfoPrivateDetails =>
+      'Your account details, location, journal and mood check-ins.';
+
+  @override
+  String get experienceDisclaimer =>
+      'This is one woman’s personal experience, not medical advice. If something is worrying you, please talk to your midwife or doctor.';
+
+  @override
+  String get experienceSubmittedClose => 'Close';
+
+  @override
+  String get experienceSubmittedSavedTitle => 'Your story is saved';
+
+  @override
+  String get experienceSubmittedThankYouTitle => 'Thank you for sharing';
+
+  @override
+  String get experienceSubmittedWaitingMessage =>
+      'Your story is saved on this device, but it hasn’t reached our review team yet. Bloom will try to send it again when it can connect. You can check its status in My stories.';
+
+  @override
+  String get experienceSubmittedMessage =>
+      'Your story has been received and is pending review. It will appear in Shared experiences once it has been approved. You can follow its progress in My stories.';
+
+  @override
+  String get experienceSubmittedEncouragement =>
+      'Every question and shared experience helps Bloom build a more helpful knowledge bank for women navigating pregnancy.';
+
+  @override
+  String get experienceSubmittedViewStories => 'View my stories';
+
+  @override
+  String get experienceSubmittedBackToFeed => 'Back to Shared experiences';
+
+  @override
+  String get myStoriesTitle => 'My stories';
+
+  @override
+  String get myStoriesWrite => 'Write a story';
+
+  @override
+  String get myStoriesDeleteTitle => 'Delete this story?';
+
+  @override
+  String get myStoriesDeleteMessage => 'It will be removed from this device.';
+
+  @override
+  String get myStoriesCancel => 'Cancel';
+
+  @override
+  String get myStoriesDelete => 'Delete';
+
+  @override
+  String get myStoriesDeleteError => 'Could not delete that story.';
+
+  @override
+  String get myStoriesLoadError => 'We couldn’t load your stories.';
+
+  @override
+  String get myStoriesEmptyTitle => 'No stories found';
+
+  @override
+  String get myStoriesEmptyMessage =>
+      'Whenever you’re ready, you can share your experience at any time.';
+
+  @override
+  String get myStoriesPrivateNote =>
+      'Your stories stay private until you submit them and our team approves them.';
+
+  @override
+  String get myStoriesLoading => 'Loading your stories';
+
+  @override
+  String get myStoriesEdit => 'Edit';
+
+  @override
+  String get myStoriesReviewSubmit => 'Review and submit';
+
+  @override
+  String get myStoriesDeleteTooltip => 'Delete';
+
+  @override
+  String get myStoriesTeamNote => 'A note from our team';
+
+  @override
+  String get experienceStatusDraft => 'Draft';
+
+  @override
+  String get experienceStatusPending => 'Pending review';
+
+  @override
+  String get experienceStatusUnderReview => 'Under review';
+
+  @override
+  String get experienceStatusPublished => 'Published';
+
+  @override
+  String get experienceStatusNotPublished => 'Not published';
+
+  @override
+  String get experienceStatusDraftDescription =>
+      'Only on this device. Nothing has been shared.';
+
+  @override
+  String get experienceStatusPendingDescription =>
+      'Waiting for our team to take a look.';
+
+  @override
+  String get experienceStatusUnderReviewDescription =>
+      'Our team is reading it carefully.';
+
+  @override
+  String get experienceStatusPublishedDescription =>
+      'Shared with other women. Thank you.';
+
+  @override
+  String get experienceStatusNotPublishedDescription =>
+      'It wasn’t approved this time.';
+
+  @override
+  String get experienceSyncPending => 'Waiting to upload';
+
+  @override
+  String get experienceSyncFailed =>
+      'The upload didn’t go through. We’ll try again.';
+
+  @override
+  String get experienceSubmissionLoading => 'Loading your stories';
+
+  @override
+  String get toolsScreenTitle => 'Tools';
+
+  @override
+  String get toolsScreenSubtitle =>
+      'Everything Bloom can help you with, in one place.';
+
+  @override
+  String get toolCareCircleTitle => 'Care Circle';
+
+  @override
+  String get toolCareCircleDescription => 'People and places to turn to';
+
+  @override
+  String get toolGrowthTrackerTitle => 'Growth Tracker';
+
+  @override
+  String get toolGrowthTrackerDescription => 'Follow your baby\'s development';
+
+  @override
+  String get toolHealthRecordsTitle => 'Personal Health Records';
+
+  @override
+  String get toolHealthRecordsDescription =>
+      'Keep your pregnancy medical documents organised';
+
+  @override
+  String get toolCareLibraryTitle => 'Care Library';
+
+  @override
+  String get toolCareLibraryDescription => 'Pregnancy articles to explore';
+
+  @override
+  String get toolContractionTrackerTitle => 'Contraction Tracker';
+
+  @override
+  String get toolContractionTrackerDescription =>
+      'Time and record contractions';
+
+  @override
+  String get toolMovementTrackerTitle => 'Baby Movement Tracker';
+
+  @override
+  String get toolMovementTrackerDescription => 'Keep a note of kicks and moves';
+
+  @override
+  String get toolBirthChecklistTitle => 'Birth Preparation Checklist';
+
+  @override
+  String get toolBirthChecklistDescription => 'Get organised for the big day';
+
+  @override
+  String get toolDueDateTitle => 'Due Date Calculator';
+
+  @override
+  String get toolDueDateDescription => 'Estimate your due date';
+
+  @override
+  String get toolStatusComingSoon => 'Coming soon';
+
+  @override
+  String get toolStatusOpen => 'Open tool';
+
+  @override
+  String toolComingSoonMessage(String tool) {
+    return '$tool is coming soon.';
+  }
+
+  @override
+  String get toolCareCircleAddPeople => 'Add the people you trust';
+
+  @override
+  String toolCareCircleSaved(int count, int total) {
+    return '$count of $total saved';
+  }
+
+  @override
+  String get toolChecklistStart => 'Start your list';
+
+  @override
+  String get toolChecklistComplete => 'All done';
+
+  @override
+  String toolChecklistProgress(int completed, int total) {
+    return '$completed of $total ticked off';
+  }
+
+  @override
+  String get toolDueDateAddDates => 'Add your dates';
+
+  @override
+  String toolDueDateStatus(String date) {
+    return 'Due $date';
+  }
+
+  @override
+  String get dueDateSetupTitle => 'Let’s set up your pregnancy first';
+
+  @override
+  String get dueDateSetupMessage =>
+      'Finish the short setup questions and your due date calculator will be ready.';
+
+  @override
+  String get dueDateLoading => 'Loading pregnancy information';
+
+  @override
+  String get dueDateCalculate => 'Calculate due date';
+
+  @override
+  String get dueDateSave => 'Save to my pregnancy';
+
+  @override
+  String get dueDateSaved => 'Saved. Your due date is up to date in Bloom.';
+
+  @override
+  String get dueDateSaveError => 'Couldn’t save just now. Please try again.';
+
+  @override
+  String get dueDateReplaceTitle => 'Replace your confirmed due date?';
+
+  @override
+  String get dueDateReplaceMessage =>
+      'Your current due date was confirmed by your healthcare professional. Changing it here won’t change what they have on record. Do you want to replace it?';
+
+  @override
+  String get dueDateKeep => 'Keep it';
+
+  @override
+  String get dueDateReplace => 'Replace it';
+
+  @override
+  String get dueDateConfirmedBanner =>
+      'Your due date was confirmed by your healthcare professional. If you change it here, we’ll ask you to confirm first.';
+
+  @override
+  String get dueDateDisclaimer =>
+      'This is an estimate, not a promise. Babies can arrive before or after their due date, and that’s very common. Only your healthcare professional can confirm your due date, and Bloom can’t replace their care.';
+
+  @override
+  String get dueDateCalculateMethod => 'How would you like to calculate?';
+
+  @override
+  String get dueDateMethodLmp => 'Last menstrual period';
+
+  @override
+  String get dueDateMethodConception => 'Conception date';
+
+  @override
+  String get dueDateMethodIvf => 'IVF transfer';
+
+  @override
+  String get dueDateMethodUltrasound => 'Ultrasound';
+
+  @override
+  String get dueDateMethodKnown => 'I know my due date';
+
+  @override
+  String get dueDateMethodConfirmed => 'Confirmed by my healthcare provider';
+
+  @override
+  String get dueDateMethodUnknown => 'I don’t know';
+
+  @override
+  String get dueDateHintLmp => 'Count from the first day of your last period.';
+
+  @override
+  String get dueDateHintConception =>
+      'Use this if you know the day you conceived.';
+
+  @override
+  String get dueDateHintIvf =>
+      'We’ll use your transfer date and the age of the embryo.';
+
+  @override
+  String get dueDateHintUltrasound =>
+      'Use the date of your scan and the age it gave you.';
+
+  @override
+  String get dueDateHintKnown =>
+      'Add a date you were given or worked out yourself.';
+
+  @override
+  String get dueDateHintConfirmed =>
+      'Use the due date your doctor or midwife gave you.';
+
+  @override
+  String get dueDateHintUnknown =>
+      'That’s okay. You can add your dates whenever you’re ready.';
+
+  @override
+  String get dueDateLabelLmp => 'First day of last menstrual period';
+
+  @override
+  String get dueDateLabelConception => 'Conception date';
+
+  @override
+  String get dueDateLabelTransfer => 'Transfer date';
+
+  @override
+  String get dueDateLabelScan => 'Scan date';
+
+  @override
+  String get dueDateLabelEstimated => 'Estimated due date';
+
+  @override
+  String get dueDateLabelConfirmed => 'Provider-confirmed due date';
+
+  @override
+  String get dueDateSelectDate => 'Select a date';
+
+  @override
+  String get dueDateRegularQuestion =>
+      'Are your menstrual cycles generally regular?';
+
+  @override
+  String get dueDateRegularYes => 'Yes, they are regular';
+
+  @override
+  String get dueDateRegularNo => 'No, they are irregular';
+
+  @override
+  String get dueDateCycleLength => 'What is your usual cycle length?';
+
+  @override
+  String dueDateDays(int count) {
+    return '$count days';
+  }
+
+  @override
+  String get dueDateCycleRange =>
+      'Cycle lengths between 21 and 35 days can adjust your due date. Outside that range, please pick “irregular” and confirm your dating with your healthcare provider.';
+
+  @override
+  String get dueDateScanAge => 'How far along were you at the scan?';
+
+  @override
+  String get dueDateWeeks => 'Weeks';
+
+  @override
+  String get dueDateDaysLabel => 'Days';
+
+  @override
+  String get dueDateEmbryoAge => 'Embryo age';
+
+  @override
+  String dueDateEmbryoDay(int day) {
+    return 'Day $day embryo';
+  }
+
+  @override
+  String get dueDateEstimatedLabel => 'Estimated due date';
+
+  @override
+  String get dueDateConfidenceConfirmed => 'Provider confirmed';
+
+  @override
+  String get dueDateConfidenceLow => 'Needs confirmation';
+
+  @override
+  String get dueDateConfidenceEstimated => 'Estimated';
+
+  @override
+  String get dueDateDatesNeedReview => 'Your dates need a second look';
+
+  @override
+  String get dueDateFuturePregnancy =>
+      'They put the start of your pregnancy in the future.';
+
+  @override
+  String get dueDateUnknownReassurance =>
+      'That’s completely okay. You can add your dates whenever you’re ready. A healthcare professional can also help you work out how far along you are.';
+
+  @override
+  String dueDateGestationalAge(int weeks, int days) {
+    return '$weeks weeks, $days days';
+  }
+
+  @override
+  String dueDateTrimester(int number) {
+    return 'is how far along you are today (trimester $number)';
+  }
+
+  @override
+  String get dueDateAboutDate => 'About this date';
+
+  @override
+  String get dueDateMilestones => 'Milestones';
+
+  @override
+  String get dueDateTwelveWeeks => '12 weeks';
+
+  @override
+  String get dueDateReached => 'Reached';
+
+  @override
+  String dueDateEstimated(String relative) {
+    return 'Estimated $relative';
+  }
+
+  @override
+  String get dueDateDueDate => 'Due date';
+
+  @override
+  String get dueDateToday => 'today';
+
+  @override
+  String get dueDateTomorrow => 'tomorrow';
+
+  @override
+  String get dueDateYesterday => 'yesterday';
+
+  @override
+  String dueDateInDays(int count) {
+    return 'in $count days';
+  }
+
+  @override
+  String dueDateDaysAgo(int count) {
+    return '$count days ago';
+  }
+
+  @override
+  String get dueDateNoteUserProvided =>
+      'This date was provided by you and has not been confirmed by a healthcare professional.';
+
+  @override
+  String get dueDateNoteIrregularCycles =>
+      'When cycles vary, a last-period date can be unreliable. A dating scan gives a more accurate date, and your midwife or doctor can confirm it.';
+
+  @override
+  String get dueDateScreenTitle => 'Due Date Calculator';
+
+  @override
+  String get dueDateErrorSelectMethod =>
+      'Please select how your pregnancy is dated.';
+
+  @override
+  String get dueDateErrorLmp =>
+      'Please enter the first day of your last menstrual period.';
+
+  @override
+  String get dueDateErrorCycleRegularity =>
+      'Please tell us whether your menstrual cycles are regular.';
+
+  @override
+  String get dueDateErrorCycleLength =>
+      'Please enter a cycle length between 21 and 35 days.';
+
+  @override
+  String get dueDateErrorConception => 'Please enter your conception date.';
+
+  @override
+  String get dueDateErrorTransfer => 'Please enter your embryo transfer date.';
+
+  @override
+  String get dueDateErrorEmbryoAge => 'Embryo age must be 3, 5 or 6 days.';
+
+  @override
+  String get dueDateErrorScanDate => 'Please enter your ultrasound date.';
+
+  @override
+  String get dueDateErrorScanWeeks =>
+      'Please enter the gestational weeks from your scan.';
+
+  @override
+  String get dueDateErrorScanDays =>
+      'Gestational days must be between 0 and 6.';
+
+  @override
+  String get dueDateErrorEstimatedDate =>
+      'Please enter your estimated due date.';
+
+  @override
+  String get dueDateErrorConfirmedDate =>
+      'Please enter the due date confirmed by your healthcare professional.';
+
+  @override
+  String get dueDateErrorCalculation =>
+      'We could not calculate your estimated due date. Please check your information.';
+
+  @override
+  String get dueDateErrorGeneral =>
+      'Please check your pregnancy dating information.';
+
+  @override
+  String get dueDateErrorLmpFuture =>
+      'The last period date cannot be in the future.';
+
+  @override
+  String get dueDateErrorLmpTooOld =>
+      'That date is too long ago for a current pregnancy.';
+
+  @override
+  String get dueDateErrorWeeksRange =>
+      'Gestational weeks must be between 0 and 40.';
+
+  @override
+  String get dueDateErrorDaysRange =>
+      'Gestational days must be between 0 and 6.';
+
+  @override
+  String get dueDateErrorAgeLimit => 'Gestational age cannot exceed 40 weeks.';
+
+  @override
+  String get dueDateErrorScanFuture => 'The scan date cannot be in the future.';
+
+  @override
+  String get dueDateErrorConceptionFuture =>
+      'The conception date cannot be in the future.';
+
+  @override
+  String get dueDateErrorTransferFuture =>
+      'The transfer date cannot be in the future.';
+
+  @override
+  String get checklistScreenTitle => 'Birth Preparation Checklist';
+
+  @override
+  String get checklistMoreOptions => 'More options';
+
+  @override
+  String get checklistStartOver => 'Start over';
+
+  @override
+  String get checklistResetTitle => 'Start over?';
+
+  @override
+  String get checklistResetMessage =>
+      'This clears every tick. Your checklist stays, so you can begin again.';
+
+  @override
+  String get checklistCancel => 'Cancel';
+
+  @override
+  String get checklistClearTicks => 'Clear ticks';
+
+  @override
+  String get checklistToggleError =>
+      'Couldn’t save that tick. Please try again.';
+
+  @override
+  String get checklistResetError =>
+      'Couldn’t clear your ticks. Please try again.';
+
+  @override
+  String get checklistEmptyTitle => 'Your checklist is on its way';
+
+  @override
+  String get checklistEmptyMessage => 'Items will appear here soon.';
+
+  @override
+  String get checklistEverything => 'Everything';
+
+  @override
+  String checklistStillToDo(int count) {
+    return 'Still to do ($count)';
+  }
+
+  @override
+  String get checklistEverythingDoneTitle => 'Everything is ticked off';
+
+  @override
+  String get checklistEverythingDoneMessage =>
+      'Lovely. Switch to “Everything” to see your full list.';
+
+  @override
+  String get checklistSafetyNote =>
+      'This is a general guide, not a packing rule. Ask your maternity facility what they need, and follow their advice. Ticking items here is only about getting organised. If you notice any warning signs, contact your maternity team or get medical help rather than finishing the list.';
+
+  @override
+  String get checklistAllDone => 'All done';
+
+  @override
+  String get checklistGettingOrganised => 'Getting organised';
+
+  @override
+  String checklistProgressCount(int completed, int total) {
+    return '$completed of $total ticked off';
+  }
+
+  @override
+  String checklistCompletedOn(String date) {
+    return 'Ticked off $date';
+  }
+
+  @override
+  String get checklistEncouragementEmpty => 'Your checklist will appear here.';
+
+  @override
+  String get checklistEncouragementComplete =>
+      'Everything is ticked off. Well done.';
+
+  @override
+  String get checklistEncouragementStart =>
+      'There’s no rush. Start with whatever feels easiest.';
+
+  @override
+  String get checklistEncouragementHalfway =>
+      'A lovely start. Take it one step at a time.';
+
+  @override
+  String get checklistEncouragementAlmost => 'You’re well on your way.';
+
+  @override
+  String get checklistCategoryBirthPlanning => 'Birth planning';
+
+  @override
+  String get checklistCategoryMothersBag => 'Your bag';
+
+  @override
+  String get checklistCategoryBabyBag => 'Baby’s bag';
+
+  @override
+  String get checklistCategoryTravel => 'Travel and support';
+
+  @override
+  String get checklistCategoryHome => 'Home preparation';
+
+  @override
+  String get checklistTimingAntenatal => 'During antenatal visits';
+
+  @override
+  String get checklistTimingBeforeFinalMonth => 'Before the final month';
+
+  @override
+  String get checklistTimingBeforeDueDate => 'Before your due date';
+
+  @override
+  String get checklistTimingFewWeeks => 'A few weeks before your due date';
+
+  @override
+  String get checklistTimingFourToSixWeeks =>
+      'Around 4–6 weeks before your due date';
+
+  @override
+  String get checklistTimingBeforeBabyArrives => 'Before the baby arrives';
+
+  @override
+  String get checklistBirthPlanTitle => 'Discuss your birth preferences';
+
+  @override
+  String get checklistBirthPlanDescription =>
+      'Talk with your maternity care provider about your preferences, available options, and what may change if your care needs change.';
+
+  @override
+  String get checklistBirthCompanionTitle => 'Choose your birth companion';
+
+  @override
+  String get checklistBirthCompanionDescription =>
+      'Decide who you would like to support you and confirm your maternity facility’s companion policy.';
+
+  @override
+  String get checklistMaternityRecordsTitle =>
+      'Organise your maternity records';
+
+  @override
+  String get checklistMaternityRecordsDescription =>
+      'Keep your antenatal notes, test results, scan reports, identification, and required documents together.';
+
+  @override
+  String get checklistFacilityTitle => 'Confirm your facility’s requirements';
+
+  @override
+  String get checklistFacilityDescription =>
+      'Ask your maternity facility what to bring, what they provide, visiting rules, payment arrangements, and who to contact.';
+
+  @override
+  String get checklistMothersClothesTitle => 'Pack comfortable clothes';
+
+  @override
+  String get checklistMothersClothesDescription =>
+      'Pack loose, comfortable clothing and a going-home outfit.';
+
+  @override
+  String get checklistToiletriesTitle => 'Pack personal care items';
+
+  @override
+  String get checklistToiletriesDescription =>
+      'Add toiletries, a towel, slippers, underwear, and other personal items you normally use.';
+
+  @override
+  String get checklistMaternityPadsTitle => 'Pack maternity pads';
+
+  @override
+  String get checklistMaternityPadsDescription =>
+      'Pack maternity pads or the alternative recommended by your maternity facility.';
+
+  @override
+  String get checklistPhoneTitle => 'Pack your phone and charger';
+
+  @override
+  String get checklistPhoneDescription =>
+      'Keep your phone, charger, and any permitted power bank together.';
+
+  @override
+  String get checklistBabyClothesTitle => 'Pack newborn clothes';
+
+  @override
+  String get checklistBabyClothesDescription =>
+      'Pack a few clean outfits appropriate for the weather, including a going-home outfit.';
+
+  @override
+  String get checklistNappiesTitle => 'Pack nappies and changing supplies';
+
+  @override
+  String get checklistNappiesDescription =>
+      'Pack newborn nappies and the changing supplies recommended by your facility.';
+
+  @override
+  String get checklistBlanketTitle => 'Pack a baby blanket';
+
+  @override
+  String get checklistBlanketDescription =>
+      'Choose a clean blanket suitable for the weather and your facility’s guidance.';
+
+  @override
+  String get checklistTransportTitle => 'Arrange transport to the facility';
+
+  @override
+  String get checklistTransportDescription =>
+      'Plan how you will get to your maternity facility, including a backup option.';
+
+  @override
+  String get checklistContactsTitle => 'Save important contact numbers';
+
+  @override
+  String get checklistContactsDescription =>
+      'Save your maternity facility, care provider, birth companion, and transport contact numbers.';
+
+  @override
+  String get checklistHomeSupportTitle =>
+      'Arrange help with home responsibilities';
+
+  @override
+  String get checklistHomeSupportDescription =>
+      'Discuss who can help with meals, household tasks, other children, pets, or errands while you are away.';
+
+  @override
+  String get checklistSleepSpaceTitle => 'Prepare a safe sleep space';
+
+  @override
+  String get checklistSleepSpaceDescription =>
+      'Prepare a separate, firm, flat sleep surface for your baby and follow current safe-sleep guidance.';
+
+  @override
+  String get checklistBabyLaundryTitle => 'Wash and organise baby clothes';
+
+  @override
+  String get checklistBabyLaundryDescription =>
+      'Wash the baby’s clothes and bedding, then store them somewhere clean and easy to reach.';
+
+  @override
+  String get movementTitle => 'Baby Movement';
+
+  @override
+  String get movementSessionInProgress => 'Session in progress';
+
+  @override
+  String get movementStartSession => 'Start new movement session';
+
+  @override
+  String get movementEndSession => 'End session';
+
+  @override
+  String get movementHistory => 'History';
+
+  @override
+  String get movementSessionDetails => 'Session Details';
+
+  @override
+  String get movementSession => 'SESSION';
+
+  @override
+  String get movementPeriod => 'PERIOD';
+
+  @override
+  String get movementLast => 'LAST';
+
+  @override
+  String get movementCount => 'COUNT';
+
+  @override
+  String get movementSessions => 'Sessions';
+
+  @override
+  String get movementTotalTime => 'Total Time';
+
+  @override
+  String get movementAverageTime => 'Avg. Time';
+
+  @override
+  String get movementTimes => 'times';
+
+  @override
+  String get movementMinutes => 'min';
+
+  @override
+  String get movementHours => 'h';
+
+  @override
+  String get movementNoSessions => 'No sessions yet';
+
+  @override
+  String get movementNoRecords => 'No records for this day';
+
+  @override
+  String get movementSessionSummary => 'Session Summary';
+
+  @override
+  String get movementRecordedCount => 'Movements recorded';
+
+  @override
+  String get movementDuration => 'Duration';
+
+  @override
+  String get movementStarted => 'Started';
+
+  @override
+  String get movementEnded => 'Ended';
+
+  @override
+  String get movementNotEnded => 'Not ended';
+
+  @override
+  String get movementInProgress => 'In progress';
+
+  @override
+  String get movementRecordedMovements => 'Recorded Movements';
+
+  @override
+  String get movementNoMovements => 'No movements recorded.';
+
+  @override
+  String movementMovement(int number) {
+    return 'Movement $number';
+  }
+
+  @override
+  String get movementNotes => 'Notes';
+
+  @override
+  String get movementEditTime => 'Edit time';
+
+  @override
+  String get movementDelete => 'Delete';
+
+  @override
+  String get movementDeleteMovement => 'Delete movement';
+
+  @override
+  String get movementDeleteConfirmation =>
+      'This movement record will be permanently deleted.';
+
+  @override
+  String get movementCancel => 'Cancel';
+
+  @override
+  String get movementUpdated => 'Movement updated.';
+
+  @override
+  String get movementDeleted => 'Movement deleted.';
+
+  @override
+  String get movementNotFound => 'This movement could not be found.';
+
+  @override
+  String get movementSessionNotFound => 'This session could not be found.';
+
+  @override
+  String get movementDeleteError =>
+      'We couldn’t delete that movement. Please try again.';
+
+  @override
+  String get movementUrgentGuidance =>
+      'If your baby’s movements decrease, stop, become weaker or change from their usual pattern, contact your maternity team immediately. Do not wait until the following day.';
+
+  @override
+  String movementSessionCount(int count, String label) {
+    return '$count $label';
+  }
+
+  @override
+  String get movementSingularSession => 'session';
+
+  @override
+  String get movementPluralSessions => 'sessions';
+
+  @override
+  String get movementStartNewSession => 'Start new movement session';
 }

@@ -1,7 +1,7 @@
-
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
 import 'package:bloom/core/widgets/custom_app_bar.dart';
+import 'package:bloom/features/support/features/shared_experience/data/models/experience_attribution.dart';
 import 'package:bloom/features/support/features/shared_experience/data/models/experience_status.dart';
 import 'package:bloom/features/support/features/shared_experience/data/models/experience_submission.dart';
 import 'package:bloom/features/support/features/shared_experience/data/models/experience_sync_status.dart';
@@ -14,7 +14,8 @@ import 'package:bloom/features/support/features/shared_experience/presentation/w
 import 'package:bloom/features/support/features/shared_experience/presentation/widgets/experience_share_info_card.dart';
 import 'package:bloom/features/support/features/shared_experience/presentation/widgets/experience_submission_builder.dart';
 import 'package:bloom/features/support/features/shared_experience/route/experience_navigation.dart';
-import 'package:bloom/features/support/features/shared_experience/utils/experience_formatters.dart';
+
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -35,10 +36,7 @@ class ExperienceReviewScreen extends ConsumerStatefulWidget {
   }) {
     return Navigator.of(context).push(
       experienceFlowRoute(
-        ExperienceReviewScreen(
-          submission: submission,
-          isExisting: isExisting,
-        ),
+        ExperienceReviewScreen(submission: submission, isExisting: isExisting),
       ),
     );
   }
@@ -60,9 +58,7 @@ class _ExperienceReviewScreenState
       final notifier = ref.read(
         experienceSubmissionControllerProvider.notifier,
       );
-      final repository = ref.read(
-        experienceSubmissionRepositoryProvider,
-      );
+      final repository = ref.read(experienceSubmissionRepositoryProvider);
 
       final consented = withConsent(widget.submission).copyWith(
         moderationStatus: ExperienceModerationStatus.pending,
@@ -76,28 +72,22 @@ class _ExperienceReviewScreenState
         await notifier.submitForReview(consented);
       }
 
-      // New and edited submissions must both be uploaded.
       await syncPendingExperienceSubmissions(ref);
 
-      // Do not claim the story reached moderation unless Supabase confirmed
-      // the upload and the local record was marked as synced.
       final saved = await repository.getSubmissionById(consented.id);
-      final isWaitingToSync =
-          saved?.syncStatus != ExperienceSyncStatus.synced;
+      final isWaitingToSync = saved?.syncStatus != ExperienceSyncStatus.synced;
 
       if (!mounted) return;
 
       Navigator.of(context).pushReplacement(
         experienceFlowRoute(
-          ExperienceSubmittedScreen(
-            isWaitingToSync: isWaitingToSync,
-          ),
+          ExperienceSubmittedScreen(isWaitingToSync: isWaitingToSync),
         ),
       );
     } catch (_) {
       if (!mounted) return;
       setState(() => _busy = false);
-      _tell('Your story couldn’t be submitted. Please try again.');
+      _tell(AppLocalizations.of(context)!.experienceReviewSubmitError);
     }
   }
 
@@ -116,12 +106,13 @@ class _ExperienceReviewScreenState
       }
 
       if (!mounted) return;
-      _tell('Saved as a draft on this device. Nothing has been shared.');
+
+      _tell(AppLocalizations.of(context)!.experienceReviewDraftSaved);
       closeExperienceFlow(context);
     } catch (_) {
       if (!mounted) return;
       setState(() => _busy = false);
-      _tell('Your draft couldn’t be saved. Please try again.');
+      _tell(AppLocalizations.of(context)!.experienceReviewDraftError);
     }
   }
 
@@ -132,13 +123,21 @@ class _ExperienceReviewScreenState
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final submission = widget.submission;
 
     ref.watch(experienceSubmissionControllerProvider);
 
+    final nameShownAs =
+        submission.attribution == ExperienceAttribution.anonymous
+        ? l10n.experienceAttributionAnonymous
+        : (submission.displayName?.trim().isNotEmpty == true
+              ? submission.displayName!.trim()
+              : l10n.experienceAttributionNamed);
+
     return Scaffold(
       appBar: CustomAppBar(
-        title: 'Review your story',
+        title: l10n.experienceReviewTitle,
         showBack: true,
         showSkip: false,
       ),
@@ -151,19 +150,11 @@ class _ExperienceReviewScreenState
             AppSpacing.breathing,
           ),
           children: [
-            Text(
-              'Here’s how your story will look.',
-              style: context.text.headlineSmall,
-            ),
+            Text(l10n.experienceReviewIntro, style: context.text.headlineSmall),
             const SizedBox(height: AppSpacing.standard),
             ExperiencePreviewCard(submission: submission),
             const SizedBox(height: AppSpacing.standard),
-            ExperienceShareInfoCard(
-              nameShownAs: attributionLabel(
-                submission.attribution,
-                submission.displayName,
-              ),
-            ),
+            ExperienceShareInfoCard(nameShownAs: nameShownAs),
             const SizedBox(height: AppSpacing.group),
             ExperienceConsentTile(
               value: _consent,
@@ -178,22 +169,21 @@ class _ExperienceReviewScreenState
                       width: 20,
                       child: CircularProgressIndicator(strokeWidth: 2),
                     )
-                  : const Text('Submit for review'),
+                  : Text(l10n.experienceReviewSubmit),
             ),
             const SizedBox(height: AppSpacing.tight),
             OutlinedButton(
               onPressed: _busy ? null : _saveDraft,
-              child: const Text('Save as a draft'),
+              child: Text(l10n.experienceReviewSaveDraft),
             ),
             Center(
               child: TextButton(
                 onPressed: _busy ? null : () => Navigator.of(context).pop(),
-                child: const Text('Keep editing'),
+                child: Text(l10n.experienceReviewKeepEditing),
               ),
             ),
             Text(
-              'A draft stays only on this device and is never shared. '
-              'You can submit it whenever you’re ready.',
+              l10n.experienceReviewDraftNote,
               textAlign: TextAlign.center,
               style: context.text.bodySmall,
             ),

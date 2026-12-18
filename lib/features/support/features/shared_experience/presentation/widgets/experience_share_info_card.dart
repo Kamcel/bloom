@@ -1,16 +1,17 @@
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
-/// Plain-language answer to "what will other women see?".
 class ExperienceShareInfoCard extends StatelessWidget {
   const ExperienceShareInfoCard({super.key, required this.nameShownAs});
 
-  /// "Anonymous" or the chosen display name.
   final String nameShownAs;
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     return Container(
       padding: const EdgeInsets.all(AppSpacing.group),
       decoration: BoxDecoration(
@@ -20,22 +21,22 @@ class ExperienceShareInfoCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('If you share it', style: context.text.titleMedium),
+          Text(l10n.experienceShareInfoTitle, style: context.text.titleMedium),
           const SizedBox(height: AppSpacing.tight),
+          _Line(icon: Icons.check_rounded, text: l10n.experienceShareInfoShown),
           _Line(
             icon: Icons.check_rounded,
-            text: 'Your title, story and topic will be shown, after review.',
-          ),
-          _Line(
-            icon: Icons.check_rounded,
-            text: 'It will appear under the name: $nameShownAs.',
+            text: l10n.experienceShareInfoName(nameShownAs),
           ),
           const SizedBox(height: AppSpacing.standard),
-          Text('Always private', style: context.text.titleMedium),
+          Text(
+            l10n.experienceShareInfoPrivateTitle,
+            style: context.text.titleMedium,
+          ),
           const SizedBox(height: AppSpacing.tight),
-          const _Line(
+          _Line(
             icon: Icons.lock_outline_rounded,
-            text: 'Your account details, location, journal and mood check-ins.',
+            text: l10n.experienceShareInfoPrivateDetails,
           ),
         ],
       ),
