@@ -5,11 +5,12 @@ import 'package:bloom/core/router/routes.dart';
 import 'package:bloom/features/auth/data/models/auth_state.dart';
 import 'package:bloom/features/auth/presentation/providers/auth_controller.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+/// Resolves the initial destination while the native splash remains visible.
 class SplashScreen extends ConsumerStatefulWidget {
   const SplashScreen({super.key});
 
@@ -17,40 +18,20 @@ class SplashScreen extends ConsumerStatefulWidget {
   ConsumerState<SplashScreen> createState() => _SplashScreenState();
 }
 
-class _SplashScreenState extends ConsumerState<SplashScreen>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _controller;
-  late final Animation<double> _fadeAnimation;
-  late final Animation<double> _scaleAnimation;
-
+class _SplashScreenState extends ConsumerState<SplashScreen> {
   bool _isInitializing = false;
   bool _didNavigate = false;
+  bool _nativeSplashRemoved = false;
   String? _errorMessage;
 
   @override
   void initState() {
     super.initState();
 
-    _controller = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 700),
-    );
-
-    _fadeAnimation = CurvedAnimation(
-      parent: _controller,
-      curve: Curves.easeOutCubic,
-    );
-
-    _scaleAnimation = Tween<double>(
-      begin: 0.94,
-      end: 1.0,
-    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOutCubic));
-
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted) return;
-
-      _controller.forward();
-      unawaited(_initializeApp());
+      if (mounted) {
+        unawaited(_initializeApp());
+      }
     });
   }
 
@@ -63,10 +44,6 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
     });
 
     try {
-      await Future<void>.delayed(const Duration(milliseconds: 700));
-
-      if (!mounted || _didNavigate) return;
-
       final authState = ref.read(authControllerProvider);
 
       final isRecovering = authState.maybeWhen(
@@ -75,22 +52,23 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
       );
 
       if (isRecovering) {
-        _navigate(Routes.createNewPasswordScreen);
+        await _navigate(Routes.createNewPasswordScreen);
         return;
       }
 
       final user = Supabase.instance.client.auth.currentUser;
 
       if (user == null || user.emailConfirmedAt == null) {
-        _navigate(Routes.welcome1);
+        await _navigate(Routes.welcome1);
         return;
       }
 
+      // Preserve existing returning-user and pregnancy restoration logic.
       final destination = await resolveAuthenticatedDestination(ref);
 
       if (!mounted || _didNavigate) return;
 
-      _navigate(destination);
+      await _navigate(destination);
     } catch (error, stackTrace) {
       debugPrint('[Bloom][Startup] $error');
       debugPrintStack(stackTrace: stackTrace);
@@ -100,6 +78,8 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
       setState(() {
         _errorMessage = 'We couldn’t verify your saved information. Please check your connection and try again.';
       });
+
+      await _removeNativeSplashAfterFrame();
     } finally {
       if (mounted) {
         setState(() => _isInitializing = false);
@@ -107,64 +87,62 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
     }
   }
 
-  void _navigate(String route) {
+  Future<void> _navigate(String route) async {
     if (!mounted || _didNavigate) return;
 
     _didNavigate = true;
     context.go(route);
+
+    await _removeNativeSplashAfterFrame();
+  }
+
+  Future<void> _removeNativeSplashAfterFrame() async {
+    if (_nativeSplashRemoved) return;
+
+    // Allow the destination or error UI to render first.
+    await WidgetsBinding.instance.endOfFrame;
+    await WidgetsBinding.instance.endOfFrame;
+
+    if (_nativeSplashRemoved) return;
+
+    _nativeSplashRemoved = true;
+    FlutterNativeSplash.remove();
   }
 
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
+
     return Scaffold(
       backgroundColor: colors.surface,
-      body: Center(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              FadeTransition(
-                opacity: _fadeAnimation,
-                child: ScaleTransition(
-                  scale: _scaleAnimation,
-                  child: SvgPicture.asset(
-                    'assets/images/bloom_logo.svg',
-                    height: 150,
-                    width: 150,
-                  ),
+      body: _errorMessage == null
+          ? const SizedBox.expand()
+          : Center(
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      _errorMessage!,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        color: Color(0xFF493C4B),
+                        fontSize: 14,
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    TextButton(
+                      onPressed: _isInitializing ? null : _initializeApp,
+                      child: const Text(
+                        'Try again',
+                        style: TextStyle(color: Color(0xFF806B9B)),
+                      ),
+                    ),
+                  ],
                 ),
               ),
-              if (_errorMessage != null) ...[
-                const SizedBox(height: 24),
-                Text(
-                  _errorMessage!,
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(
-                    color: Color(0xFF493C4B),
-                    fontSize: 14,
-                  ),
-                ),
-                const SizedBox(height: 12),
-                TextButton(
-                  onPressed: _initializeApp,
-                  child: const Text(
-                    'Try again',
-                    style: TextStyle(color: Color(0xFF806B9B)),
-                  ),
-                ),
-              ],
-            ],
-          ),
-        ),
-      ),
+            ),
     );
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
   }
 }
