@@ -74,6 +74,8 @@ dependencies:
   crypto: ^3.0.8
   flutter_localizations:
     sdk: flutter
+  flutter_launcher_icons: ^0.9.3
+  flutter_native_splash: ^2.2.16
 
 dev_dependencies:
   flutter_test:
@@ -154,3 +156,11 @@ flutter:
   
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/branding/bloom_launcher_icon.png"
+
+  adaptive_icon_background: "#F7F0E8"
+  adaptive_icon_foreground: "assets/branding/bloom_flower.png"
