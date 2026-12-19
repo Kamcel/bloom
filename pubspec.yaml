@@ -119,6 +119,9 @@ flutter:
     - assets/images/assessment.webp
     - assets/images/calm_space_images/
     - lib/features/tools/learn/data/contents/
+    - assets/images/welcome_hero_1.webp
+    - assets/images/welcome_hero_2.webp
+    - assets/images/welcome_hero_3.webp
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images
