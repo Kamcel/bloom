@@ -74,8 +74,7 @@ dependencies:
   crypto: ^3.0.8
   flutter_localizations:
     sdk: flutter
-  flutter_launcher_icons: ^0.9.3
-  flutter_native_splash: ^2.2.16
+
 
 dev_dependencies:
   flutter_test:
@@ -92,6 +91,8 @@ dev_dependencies:
   drift_dev: ^2.35.3
   riverpod_generator: ^4.0.10
   json_serializable: ^6.15.2
+  flutter_launcher_icons: ^0.9.3
+  flutter_native_splash: ^2.2.16
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
