@@ -13,8 +13,6 @@ import 'package:bloom/features/my_pregnancy/presentation/screens/my_pregnancy_sc
 import 'package:bloom/features/onboarding/presentation/screens/onboarding_screen.dart';
 import 'package:bloom/features/onboarding/presentation/screens/splash_screen.dart';
 import 'package:bloom/features/onboarding/presentation/screens/welcome_screen_1.dart';
-import 'package:bloom/features/onboarding/presentation/screens/welcome_screen_2.dart';
-import 'package:bloom/features/onboarding/presentation/screens/welcome_screen_3.dart';
 import 'package:bloom/features/profile/presentation/screens/profile_screen.dart';
 import 'package:bloom/features/profile/presentation/screens/settings_screen.dart';
 import 'package:bloom/features/support/features/journals/presentation/screens/journal_screen.dart';
@@ -117,13 +115,6 @@ GoRouter createRouter({String? initialLocation}) {
         return isAuthenticated ? null : Routes.loginScreen;
       }
 
-      // Authenticated users should pass through SplashScreen.
-      // SplashScreen checks onboarding and restores pregnancy data
-      // before deciding whether to open onboarding or Home.
-      if (isAuthenticated && _publicRoutes.contains(location)) {
-        return Routes.splash;
-      }
-
       // Every other non-public route requires a verified session.
       if (!isAuthenticated && !_publicRoutes.contains(location)) {
         return Routes.loginScreen;
@@ -145,14 +136,7 @@ GoRouter createRouter({String? initialLocation}) {
             path: Routes.welcome1,
             builder: (context, state) => const WelcomeScreen1(),
           ),
-          GoRoute(
-            path: Routes.welcome2,
-            builder: (context, state) => const WelcomeScreen2(),
-          ),
-          GoRoute(
-            path: Routes.welcome3,
-            builder: (context, state) => const WelcomeScreen3(),
-          ),
+
           GoRoute(
             path: Routes.onboardingScreen,
             builder: (context, state) => const OnboardingScreen(),

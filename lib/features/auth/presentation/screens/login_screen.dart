@@ -1,3 +1,4 @@
+import 'package:bloom/core/router/auth_destination.dart';
 import 'package:bloom/core/router/routes.dart';
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
@@ -88,6 +89,30 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     );
   }
 
+  Future<void> _navigateAfterLogin() async {
+    try {
+      final destination = await resolveAuthenticatedDestination(ref);
+
+      if (!mounted) return;
+
+      TextInput.finishAutofillContext(shouldSave: true);
+      context.go(destination);
+    } catch (error, stackTrace) {
+      debugPrint('[Bloom][Login navigation] $error');
+      debugPrintStack(stackTrace: stackTrace);
+
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            'We could not load your saved setup. Please check your connection and try again.',
+          ),
+        ),
+      );
+    }
+  }
+
   Future<void> _onLoginPressed() async {
     if (!(_formKey.currentState?.validate() ?? false)) return;
 
@@ -121,11 +146,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       next.maybeWhen(
         authenticated: (user) {
           if (!mounted) return;
-
-          // Save credentials only after successful authentication.
-          TextInput.finishAutofillContext(shouldSave: true);
-
-          context.go(Routes.splash);
+          _navigateAfterLogin();
         },
         emailVerificationPending: (message) {
           ScaffoldMessenger.of(context)

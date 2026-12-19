@@ -1,3 +1,4 @@
+import 'package:bloom/core/router/auth_destination.dart';
 import 'package:bloom/core/router/routes.dart';
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
@@ -58,6 +59,29 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
       return l10n.signUpNameRequired;
     }
     return null;
+  }
+
+  Future<void> _navigateAfterSignUp() async {
+    try {
+      final destination = await resolveAuthenticatedDestination(ref);
+
+      if (!mounted) return;
+
+      context.go(destination);
+    } catch (error, stackTrace) {
+      debugPrint('[Bloom][Sign-up navigation] $error');
+      debugPrintStack(stackTrace: stackTrace);
+
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            'Your account is ready, but we could not load your setup. Please try again.',
+          ),
+        ),
+      );
+    }
   }
 
   void _onEmailChanged(String value) {
@@ -209,7 +233,7 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
       next.maybeWhen(
         authenticated: (user) {
           if (!mounted) return;
-          context.go(Routes.splash);
+          _navigateAfterSignUp();
         },
         emailVerificationPending: (message) {
           ScaffoldMessenger.of(context)

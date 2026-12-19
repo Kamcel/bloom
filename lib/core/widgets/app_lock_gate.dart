@@ -71,30 +71,51 @@ class _AppLockGateState extends ConsumerState<AppLockGate>
 
       final enabled = settings?.appLockEnabled ?? false;
       final biometric = settings?.biometricEnabled ?? false;
+
+      // No lock means no need to read secure storage for a saved PIN.
+      if (!enabled) {
+        _security.update(appLock: false, biometric: false);
+
+        if (!mounted) return;
+
+        setState(() {
+          _isLocked = false;
+          _isLoading = false;
+        });
+        return;
+      }
+
+      // Only check secure storage when the user has enabled app lock.
       final hasPin = await AppLockService.instance.hasPin;
 
-      _security.update(
-        appLock: enabled && hasPin,
-        biometric: enabled && hasPin && biometric,
-      );
+      _security.update(appLock: hasPin, biometric: hasPin && biometric);
 
       if (!mounted) return;
 
       setState(() {
-        _isLocked = enabled && hasPin;
+        _isLocked = hasPin;
         _isLoading = false;
       });
 
-      if (enabled && hasPin && biometric) {
+      if (hasPin && biometric) {
         WidgetsBinding.instance.addPostFrameCallback((_) {
           if (mounted && _isLocked) {
             unawaited(_tryBiometric());
           }
         });
       }
-    } catch (_) {
+    } catch (error, stackTrace) {
+      debugPrint('[Bloom][AppLock] $error');
+      debugPrintStack(stackTrace: stackTrace);
+
       if (!mounted) return;
-      setState(() => _isLoading = false);
+
+      // Fail closed if the lock state cannot be read. Do not expose
+      // potentially protected content after a settings read failure.
+      setState(() {
+        _isLocked = _security.appLockEnabled.value;
+        _isLoading = false;
+      });
     }
   }
 
@@ -215,12 +236,15 @@ class _AppLockGateState extends ConsumerState<AppLockGate>
     final colors = Theme.of(context).colorScheme;
 
     if (_isLoading) {
-      return const Stack(
-        fit: StackFit.expand,
-        children: [
-          ColoredBox(color: Color(0xFFFFFCFB)),
-          Center(child: CircularProgressIndicator()),
-        ],
+      return Center(
+        child: SizedBox(
+          height: 200,
+          width: 200,
+          child: Image(
+            image: AssetImage('assets/images/bloom_logo.png'),
+            fit: BoxFit.contain,
+          ),
+        ),
       );
     }
 

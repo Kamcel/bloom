@@ -1,9 +1,9 @@
+import 'dart:async';
+
+import 'package:bloom/core/router/auth_destination.dart';
 import 'package:bloom/core/router/routes.dart';
-import 'package:bloom/core/theme/app_utils.dart';
 import 'package:bloom/features/auth/data/models/auth_state.dart';
 import 'package:bloom/features/auth/presentation/providers/auth_controller.dart';
-import 'package:bloom/features/my_pregnancy/presentation/provider/pregnancy_provider.dart';
-import 'package:bloom/features/onboarding/presentation/providers/onboarding_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -23,9 +23,9 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
   late final Animation<double> _fadeAnimation;
   late final Animation<double> _scaleAnimation;
 
-  bool _didNavigate = false;
   bool _isInitializing = false;
-  String? _startupError;
+  bool _didNavigate = false;
+  String? _errorMessage;
 
   @override
   void initState() {
@@ -49,25 +49,24 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
 
-      if (context.reduceMotion) {
-        _controller.value = 1.0;
-      } else {
-        _controller.forward();
-      }
-
-      _initializeApp();
+      _controller.forward();
+      unawaited(_initializeApp());
     });
   }
 
   Future<void> _initializeApp() async {
-    if (_didNavigate || _isInitializing || !mounted) return;
+    if (_isInitializing || _didNavigate || !mounted) return;
 
     setState(() {
       _isInitializing = true;
-      _startupError = null;
+      _errorMessage = null;
     });
 
     try {
+      await Future<void>.delayed(const Duration(milliseconds: 700));
+
+      if (!mounted || _didNavigate) return;
+
       final authState = ref.read(authControllerProvider);
 
       final isRecovering = authState.maybeWhen(
@@ -82,39 +81,16 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
 
       final user = Supabase.instance.client.auth.currentUser;
 
-      // New or unverified users must authenticate first.
       if (user == null || user.emailConfirmedAt == null) {
         _navigate(Routes.welcome1);
         return;
       }
 
-      // Supabase is the source of truth for onboarding completion.
-      final onboardingCompleted = await ref
-          .read(onboardingRepositoryProvider)
-          .isOnboardingCompleted();
+      final destination = await resolveAuthenticatedDestination(ref);
 
       if (!mounted || _didNavigate) return;
 
-      if (!onboardingCompleted) {
-        _navigate(Routes.onboardingScreen);
-        return;
-      }
-
-      // Restore the local pregnancy record from remote onboarding data
-      // when the app has been reinstalled or its data was cleared.
-      final pregnancy = await ref
-          .read(pregnancyRepositoryProvider)
-          .initializeFromOnboarding();
-
-      if (!mounted || _didNavigate) return;
-
-      if (pregnancy == null) {
-        throw StateError(
-          'Onboarding is complete, but pregnancy data could not be restored.',
-        );
-      }
-
-      _navigate(Routes.homeScreen);
+      _navigate(destination);
     } catch (error, stackTrace) {
       debugPrint('[Bloom][Startup] $error');
       debugPrintStack(stackTrace: stackTrace);
@@ -122,9 +98,12 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
       if (!mounted || _didNavigate) return;
 
       setState(() {
-        _isInitializing = false;
-        _startupError = 'We could not load your information. Please check your connection and try again.';
+        _errorMessage = 'We couldn’t verify your saved information. Please check your connection and try again.';
       });
+    } finally {
+      if (mounted) {
+        setState(() => _isInitializing = false);
+      }
     }
   }
 
@@ -137,10 +116,9 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
-
+    final colors = Theme.of(context).colorScheme;
     return Scaffold(
-      backgroundColor: colors.background,
+      backgroundColor: colors.surface,
       body: Center(
         child: Padding(
           padding: const EdgeInsets.all(24),
@@ -153,22 +131,29 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
                   scale: _scaleAnimation,
                   child: SvgPicture.asset(
                     'assets/images/bloom_logo.svg',
-                    height: 100,
-                    width: 100,
+                    height: 150,
+                    width: 150,
                   ),
                 ),
               ),
-              if (_startupError != null) ...[
+              if (_errorMessage != null) ...[
                 const SizedBox(height: 24),
-                Text(_startupError!, textAlign: TextAlign.center),
+                Text(
+                  _errorMessage!,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    color: Color(0xFF493C4B),
+                    fontSize: 14,
+                  ),
+                ),
                 const SizedBox(height: 12),
                 TextButton(
                   onPressed: _initializeApp,
-                  child: const Text('Try again'),
+                  child: const Text(
+                    'Try again',
+                    style: TextStyle(color: Color(0xFF806B9B)),
+                  ),
                 ),
-              ] else if (_isInitializing) ...[
-                const SizedBox(height: 24),
-                const CircularProgressIndicator(),
               ],
             ],
           ),
