@@ -3855,4 +3855,79 @@ class AppLocalizationsEn extends AppLocalizations {
   String onboardingGestationalAge(int weeks, int days, int trimester) {
     return '${weeks}w ${days}d • Trimester $trimester';
   }
+
+  @override
+  String get learnHowToUseBloom => 'How to use Bloom';
+
+  @override
+  String get learnLoadErrorTitle => 'Couldn’t load Learn';
+
+  @override
+  String get learnLoadErrorMessage => 'Please try again.';
+
+  @override
+  String get learnEmptyTitle => 'Nothing here yet';
+
+  @override
+  String get learnEmptyMessage => 'New guides and terms will appear here.';
+
+  @override
+  String get learnStartHere => 'START HERE';
+
+  @override
+  String learnNoResultsTitle(String query) {
+    return 'Nothing found for “$query”';
+  }
+
+  @override
+  String get learnNoResultsMessage =>
+      'Try a shorter word, like “due date” or “scan”.';
+
+  @override
+  String get learnGuideTag => 'Guide';
+
+  @override
+  String get learnGlossaryTag => 'Glossary';
+
+  @override
+  String learnGuideCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count guides',
+      one: '1 guide',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String learnGlossaryCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count terms, A to Z',
+      one: '1 term, A to Z',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String learnResultCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count results',
+      one: '1 result',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String learnFeaturedGuide(String title) {
+    return 'Featured guide: $title';
+  }
+
+  @override
+  String get learnFootnote =>
+      'Learn is here to help you understand Bloom and your pregnancy. It isn’t medical advice. Talk to your healthcare professional about anything that worries you.';
 }

@@ -3937,4 +3937,80 @@ class AppLocalizationsFr extends AppLocalizations {
   String onboardingGestationalAge(int weeks, int days, int trimester) {
     return '$weeks sem. $days j • Trimestre $trimester';
   }
+
+  @override
+  String get learnHowToUseBloom => 'Comment utiliser Bloom';
+
+  @override
+  String get learnLoadErrorTitle => 'Impossible de charger Découvrir';
+
+  @override
+  String get learnLoadErrorMessage => 'Veuillez réessayer.';
+
+  @override
+  String get learnEmptyTitle => 'Rien pour le moment';
+
+  @override
+  String get learnEmptyMessage =>
+      'De nouveaux guides et termes apparaîtront ici.';
+
+  @override
+  String get learnStartHere => 'COMMENCEZ ICI';
+
+  @override
+  String learnNoResultsTitle(String query) {
+    return 'Aucun résultat pour « $query »';
+  }
+
+  @override
+  String get learnNoResultsMessage =>
+      'Essayez un mot plus court, comme « date d’accouchement » ou « échographie ».';
+
+  @override
+  String get learnGuideTag => 'Guide';
+
+  @override
+  String get learnGlossaryTag => 'Glossaire';
+
+  @override
+  String learnGuideCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count guides',
+      one: '1 guide',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String learnGlossaryCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count termes, de A à Z',
+      one: '1 terme, de A à Z',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String learnResultCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count résultats',
+      one: '1 résultat',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String learnFeaturedGuide(String title) {
+    return 'Guide à découvrir : $title';
+  }
+
+  @override
+  String get learnFootnote =>
+      'La section Découvrir vous aide à mieux comprendre Bloom et votre grossesse. Elle ne remplace pas un avis médical. Parlez à votre professionnel de santé de toute inquiétude.';
 }

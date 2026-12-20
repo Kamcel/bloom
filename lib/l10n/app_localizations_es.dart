@@ -3902,4 +3902,79 @@ class AppLocalizationsEs extends AppLocalizations {
   String onboardingGestationalAge(int weeks, int days, int trimester) {
     return '$weeks sem. $days días • Trimestre $trimester';
   }
+
+  @override
+  String get learnHowToUseBloom => 'Cómo usar Bloom';
+
+  @override
+  String get learnLoadErrorTitle => 'No se pudo cargar Aprender';
+
+  @override
+  String get learnLoadErrorMessage => 'Inténtalo de nuevo.';
+
+  @override
+  String get learnEmptyTitle => 'Todavía no hay contenido';
+
+  @override
+  String get learnEmptyMessage => 'Aquí aparecerán nuevas guías y términos.';
+
+  @override
+  String get learnStartHere => 'EMPIEZA AQUÍ';
+
+  @override
+  String learnNoResultsTitle(String query) {
+    return 'No se encontraron resultados para «$query»';
+  }
+
+  @override
+  String get learnNoResultsMessage =>
+      'Prueba con una palabra más corta, como «fecha de parto» o «ecografía».';
+
+  @override
+  String get learnGuideTag => 'Guía';
+
+  @override
+  String get learnGlossaryTag => 'Glosario';
+
+  @override
+  String learnGuideCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count guías',
+      one: '1 guía',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String learnGlossaryCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count términos, de la A a la Z',
+      one: '1 término, de la A a la Z',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String learnResultCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count resultados',
+      one: '1 resultado',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String learnFeaturedGuide(String title) {
+    return 'Guía destacada: $title';
+  }
+
+  @override
+  String get learnFootnote =>
+      'Aprender te ayuda a comprender Bloom y tu embarazo. No sustituye el consejo médico. Habla con tu profesional sanitario sobre cualquier preocupación.';
 }

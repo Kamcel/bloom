@@ -6885,6 +6885,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{weeks}w {days}d • Trimester {trimester}'**
   String onboardingGestationalAge(int weeks, int days, int trimester);
+
+  /// No description provided for @learnHowToUseBloom.
+  ///
+  /// In en, this message translates to:
+  /// **'How to use Bloom'**
+  String get learnHowToUseBloom;
+
+  /// No description provided for @learnLoadErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load Learn'**
+  String get learnLoadErrorTitle;
+
+  /// No description provided for @learnLoadErrorMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Please try again.'**
+  String get learnLoadErrorMessage;
+
+  /// No description provided for @learnEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here yet'**
+  String get learnEmptyTitle;
+
+  /// No description provided for @learnEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'New guides and terms will appear here.'**
+  String get learnEmptyMessage;
+
+  /// No description provided for @learnStartHere.
+  ///
+  /// In en, this message translates to:
+  /// **'START HERE'**
+  String get learnStartHere;
+
+  /// No description provided for @learnNoResultsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing found for “{query}”'**
+  String learnNoResultsTitle(String query);
+
+  /// No description provided for @learnNoResultsMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Try a shorter word, like “due date” or “scan”.'**
+  String get learnNoResultsMessage;
+
+  /// No description provided for @learnGuideTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Guide'**
+  String get learnGuideTag;
+
+  /// No description provided for @learnGlossaryTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Glossary'**
+  String get learnGlossaryTag;
+
+  /// No description provided for @learnGuideCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 guide} other{{count} guides}}'**
+  String learnGuideCount(int count);
+
+  /// No description provided for @learnGlossaryCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 term, A to Z} other{{count} terms, A to Z}}'**
+  String learnGlossaryCount(int count);
+
+  /// No description provided for @learnResultCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 result} other{{count} results}}'**
+  String learnResultCount(int count);
+
+  /// No description provided for @learnFeaturedGuide.
+  ///
+  /// In en, this message translates to:
+  /// **'Featured guide: {title}'**
+  String learnFeaturedGuide(String title);
+
+  /// No description provided for @learnFootnote.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn is here to help you understand Bloom and your pregnancy. It isn’t medical advice. Talk to your healthcare professional about anything that worries you.'**
+  String get learnFootnote;
 }
 
 class _AppLocalizationsDelegate
