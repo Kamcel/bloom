@@ -1566,5 +1566,45 @@
         "type": "int"
       }
     }
+  },
+"learnHowToUseBloom": "Cómo usar Bloom",
+"learnLoadErrorTitle": "No se pudo cargar Aprender",
+"learnLoadErrorMessage": "Inténtalo de nuevo.",
+"learnEmptyTitle": "Todavía no hay contenido",
+"learnEmptyMessage": "Aquí aparecerán nuevas guías y términos.",
+"learnStartHere": "EMPIEZA AQUÍ",
+"learnNoResultsTitle": "No se encontraron resultados para «{query}»",
+"learnNoResultsMessage": "Prueba con una palabra más corta, como «fecha de parto» o «ecografía».",
+"learnGuideTag": "Guía",
+"learnGlossaryTag": "Glosario",
+"learnGuideCount": "{count, plural, one{1 guía} other{{count} guías}}",
+"learnGlossaryCount": "{count, plural, one{1 término, de la A a la Z} other{{count} términos, de la A a la Z}}",
+"learnResultCount": "{count, plural, one{1 resultado} other{{count} resultados}}",
+"learnFeaturedGuide": "Guía destacada: {title}",
+"learnFootnote": "Aprender te ayuda a comprender Bloom y tu embarazo. No sustituye el consejo médico. Habla con tu profesional sanitario sobre cualquier preocupación.",
+"@learnNoResultsTitle": {
+  "placeholders": {
+    "query": {"type": "String"}
   }
+},
+"@learnGuideCount": {
+  "placeholders": {
+    "count": {"type": "int"}
+  }
+},
+"@learnGlossaryCount": {
+  "placeholders": {
+    "count": {"type": "int"}
+  }
+},
+"@learnResultCount": {
+  "placeholders": {
+    "count": {"type": "int"}
+  }
+},
+"@learnFeaturedGuide": {
+  "placeholders": {
+    "title": {"type": "String"}
+  }
+}
 }
