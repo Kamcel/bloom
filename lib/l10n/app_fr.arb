@@ -1566,5 +1566,45 @@
         "type": "int"
       }
     }
+  },
+"learnHowToUseBloom": "Comment utiliser Bloom",
+"learnLoadErrorTitle": "Impossible de charger Découvrir",
+"learnLoadErrorMessage": "Veuillez réessayer.",
+"learnEmptyTitle": "Rien pour le moment",
+"learnEmptyMessage": "De nouveaux guides et termes apparaîtront ici.",
+"learnStartHere": "COMMENCEZ ICI",
+"learnNoResultsTitle": "Aucun résultat pour « {query} »",
+"learnNoResultsMessage": "Essayez un mot plus court, comme « date d’accouchement » ou « échographie ».",
+"learnGuideTag": "Guide",
+"learnGlossaryTag": "Glossaire",
+"learnGuideCount": "{count, plural, one{1 guide} other{{count} guides}}",
+"learnGlossaryCount": "{count, plural, one{1 terme, de A à Z} other{{count} termes, de A à Z}}",
+"learnResultCount": "{count, plural, one{1 résultat} other{{count} résultats}}",
+"learnFeaturedGuide": "Guide à découvrir : {title}",
+"learnFootnote": "La section Découvrir vous aide à mieux comprendre Bloom et votre grossesse. Elle ne remplace pas un avis médical. Parlez à votre professionnel de santé de toute inquiétude.",
+"@learnNoResultsTitle": {
+  "placeholders": {
+    "query": {"type": "String"}
   }
+},
+"@learnGuideCount": {
+  "placeholders": {
+    "count": {"type": "int"}
+  }
+},
+"@learnGlossaryCount": {
+  "placeholders": {
+    "count": {"type": "int"}
+  }
+},
+"@learnResultCount": {
+  "placeholders": {
+    "count": {"type": "int"}
+  }
+},
+"@learnFeaturedGuide": {
+  "placeholders": {
+    "title": {"type": "String"}
+  }
+}
 }
