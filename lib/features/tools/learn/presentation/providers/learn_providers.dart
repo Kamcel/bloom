@@ -1,3 +1,5 @@
+import 'package:bloom/core/models/app_language.dart';
+import 'package:bloom/core/providers/app_language_provider.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../data/datasources/asset_learn_content_data_source.dart';
@@ -8,7 +10,19 @@ import '../../domain/models/learn_entry.dart';
 import '../../domain/repositories/learn_repository.dart';
 
 final learnContentDataSourceProvider = Provider<LearnContentDataSource>((ref) {
-  return AssetLearnContentDataSource();
+  final language =
+      ref.watch(appLanguageControllerProvider).value ?? AppLanguage.english;
+
+  final assetPath = switch (language) {
+    AppLanguage.english =>
+      'lib/features/tools/learn/data/contents/learn_content.json',
+    AppLanguage.french =>
+      'lib/features/tools/learn/data/contents/learn_content_fr.json',
+    AppLanguage.spanish =>
+      'lib/features/tools/learn/data/contents/learn_content_es.json',
+  };
+
+  return AssetLearnContentDataSource(assetPath: assetPath);
 });
 
 final learnRepositoryProvider = Provider<LearnRepository>((ref) {
