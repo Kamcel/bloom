@@ -1,0 +1,880 @@
+[
+  {
+    "id": "amniocentesis",
+    "type": "glossary",
+    "title": "Amniocentèse",
+    "summary": "Un examen qui analyse un petit échantillon de liquide amniotique.",
+    "body": "L'amniocentèse est un examen de diagnostic prénatal au cours duquel un professionnel de santé prélève un petit échantillon du liquide qui entoure le bébé. Cet échantillon peut être analysé pour rechercher certaines anomalies génétiques ou chromosomiques. Votre spécialiste doit vous expliquer les bénéfices, les limites et les risques possibles avant l'intervention.",
+    "category": "Examens et échographies",
+    "initial": "A",
+    "related_entry_ids": [
+      "amniotic-fluid",
+      "ultrasound"
+    ],
+    "search_keywords": [
+      "diagnostic prénatal",
+      "analyse du liquide amniotique",
+      "tests génétiques"
+    ]
+  },
+  {
+    "id": "anaemia",
+    "type": "glossary",
+    "title": "Anémie",
+    "summary": "Une affection dans laquelle le sang manque de globules rouges sains ou d'hémoglobine.",
+    "body": "L'anémie peut réduire la capacité du sang à transporter l'oxygène dans l'organisme. Pendant la grossesse, une carence en fer est l'une des causes possibles. Des analyses de sang peuvent aider à repérer une anémie, et un professionnel de santé peut recommander un traitement adapté.",
+    "category": "Santé pendant la grossesse",
+    "initial": "A",
+    "related_entry_ids": [
+      "iron-supplement"
+    ],
+    "search_keywords": [
+      "anémie",
+      "hémoglobine basse",
+      "taux d'hémoglobine bas",
+      "carence en fer"
+    ]
+  },
+  {
+    "id": "anomaly-scan",
+    "type": "glossary",
+    "title": "Échographie morphologique",
+    "summary": "Une échographie qui vérifie le développement physique du bébé.",
+    "body": "L'échographie morphologique, parfois appelée échographie de dépistage des anomalies, examine certaines parties du corps du bébé et son développement à l'aide des ultrasons. Elle peut repérer certaines différences de structure, mais elle ne peut pas détecter toutes les affections. Votre équipe de maternité peut vous expliquer les résultats.",
+    "category": "Examens et échographies",
+    "initial": "E",
+    "related_entry_ids": [
+      "ultrasound",
+      "fetal-development"
+    ],
+    "search_keywords": [
+      "échographie de dépistage des anomalies",
+      "échographie des 20 semaines",
+      "échographie anatomique"
+    ]
+  },
+  {
+    "id": "anti-d",
+    "type": "glossary",
+    "title": "Immunoglobuline anti-D",
+    "summary": "Une injection qui peut être proposée à certaines personnes enceintes de rhésus négatif.",
+    "body": "L'immunoglobuline anti-D est un médicament utilisé pour réduire le risque que le système immunitaire d'une personne enceinte de rhésus négatif fabrique des anticorps contre des globules rouges de rhésus positif. Sa recommandation, et le moment où elle est donnée, dépendent du groupe sanguin, des circonstances de la grossesse et des recommandations cliniques locales.",
+    "category": "Médicaments et traitements",
+    "initial": "I",
+    "related_entry_ids": [
+      "rh-factor"
+    ],
+    "search_keywords": [
+      "injection d'anti-D",
+      "rhésus négatif",
+      "Rh négatif"
+    ]
+  },
+  {
+    "id": "apgar-score",
+    "type": "glossary",
+    "title": "Score d'Apgar",
+    "summary": "Une évaluation rapide de l'état d'un nouveau-né peu après la naissance.",
+    "body": "Le score d'Apgar évalue l'aspect du nouveau-né, son pouls, sa réaction aux stimulations, son activité musculaire et sa respiration. Il est généralement noté peu après la naissance et aide l'équipe de soins à décider si un soutien immédiat est nécessaire.",
+    "category": "Soins du nouveau-né",
+    "initial": "S",
+    "related_entry_ids": [],
+    "search_keywords": [
+      "évaluation du nouveau-né",
+      "score du bébé",
+      "évaluation à la naissance"
+    ]
+  },
+  {
+    "id": "birth-plan",
+    "type": "glossary",
+    "title": "Projet de naissance",
+    "summary": "Un document qui note vos préférences pour le travail, la naissance et les soins immédiats qui suivent.",
+    "body": "Un projet de naissance consigne vos préférences, comme le lieu de la naissance, la gestion de la douleur, les personnes qui vous accompagnent et les soins immédiats au nouveau-né. Il aide à communiquer vos souhaits à l'équipe de maternité, mais les circonstances peuvent changer et certaines préférences peuvent ne pas être réalisables.",
+    "category": "Naissance",
+    "initial": "P",
+    "related_entry_ids": [
+      "labour",
+      "vaginal-birth",
+      "caesarean-birth"
+    ],
+    "search_keywords": [
+      "préférences de naissance",
+      "plan d'accouchement",
+      "projet de travail"
+    ]
+  },
+  {
+    "id": "blood-pressure",
+    "type": "glossary",
+    "title": "Tension artérielle",
+    "summary": "La force avec laquelle le sang appuie sur les parois des vaisseaux sanguins.",
+    "body": "La tension artérielle se mesure à l'aide de deux chiffres : la pression systolique et la pression diastolique. Elle est contrôlée pendant le suivi prénatal, car des valeurs inhabituellement élevées ou basses peuvent nécessiter une évaluation. Une seule mesure ne suffit pas à établir un diagnostic.",
+    "category": "Examens et échographies",
+    "initial": "T",
+    "related_entry_ids": [
+      "gestational-hypertension",
+      "pre-eclampsia"
+    ],
+    "search_keywords": [
+      "TA",
+      "systolique",
+      "diastolique",
+      "hypertension"
+    ]
+  },
+  {
+    "id": "blood-group",
+    "type": "glossary",
+    "title": "Groupe sanguin",
+    "summary": "Une classification du sang selon des marqueurs présents sur les globules rouges.",
+    "body": "Les groupes sanguins sont généralement décrits à l'aide du système ABO (A, B, AB ou O) et du facteur Rhésus (positif ou négatif). La détermination du groupe sanguin pendant la grossesse aide l'équipe de maternité à planifier des soins adaptés.",
+    "category": "Examens et échographies",
+    "initial": "G",
+    "related_entry_ids": [
+      "rh-factor",
+      "anti-d"
+    ],
+    "search_keywords": [
+      "type sanguin",
+      "ABO",
+      "Rhésus",
+      "Rh"
+    ]
+  },
+  {
+    "id": "cervical-effacement",
+    "type": "glossary",
+    "title": "Effacement du col",
+    "summary": "L'amincissement et le raccourcissement du col de l'utérus lorsque le corps se prépare à la naissance.",
+    "body": "L'effacement décrit à quel point le col de l'utérus s'est aminci et raccourci. Il survient souvent à l'approche du travail ou au cours de celui-ci. Lors d'un examen, les professionnels de santé peuvent l'exprimer en pourcentage.",
+    "category": "Travail",
+    "initial": "E",
+    "related_entry_ids": [
+      "cervix",
+      "dilation"
+    ],
+    "search_keywords": [
+      "amincissement du col",
+      "raccourcissement du col"
+    ]
+  },
+  {
+    "id": "chorionic-villus-sampling",
+    "type": "glossary",
+    "title": "Biopsie de trophoblaste (BT)",
+    "summary": "Un examen de diagnostic prénatal qui analyse un petit échantillon de tissu placentaire.",
+    "body": "La biopsie de trophoblaste consiste à prélever un petit échantillon de tissu du placenta pour des analyses génétiques ou chromosomiques. Elle est proposée dans certaines circonstances et se pratique généralement plus tôt dans la grossesse que l'amniocentèse. Un spécialiste doit vous expliquer l'intervention et ses risques.",
+    "category": "Examens et échographies",
+    "initial": "B",
+    "related_entry_ids": [
+      "placenta",
+      "amniocentesis"
+    ],
+    "search_keywords": [
+      "test BT",
+      "analyse du tissu placentaire",
+      "diagnostic génétique"
+    ]
+  },
+  {
+    "id": "deep-vein-thrombosis",
+    "type": "glossary",
+    "title": "Thrombose veineuse profonde (TVP)",
+    "summary": "Un caillot de sang qui se forme dans une veine profonde, souvent dans la jambe.",
+    "body": "La TVP est un caillot de sang dans une veine profonde. La grossesse peut augmenter le risque de formation de caillots. Une douleur, un gonflement, une chaleur ou une rougeur dans une seule jambe nécessite une évaluation médicale rapide. Une douleur soudaine dans la poitrine ou une difficulté à respirer nécessite des soins d'urgence.",
+    "category": "Santé pendant la grossesse",
+    "initial": "T",
+    "related_entry_ids": [
+      "pulmonary-embolism"
+    ],
+    "search_keywords": [
+      "caillot de sang",
+      "caillot dans la jambe",
+      "thrombose veineuse"
+    ]
+  },
+  {
+    "id": "epidural",
+    "type": "glossary",
+    "title": "Péridurale",
+    "summary": "Un type d'anesthésie locorégionale utilisé pour réduire la douleur pendant le travail ou une intervention chirurgicale.",
+    "body": "Une péridurale consiste à placer un médicament dans l'espace qui entoure les nerfs, dans le bas du dos. Elle peut soulager la douleur pendant le travail ou apporter une anesthésie pour certaines interventions. Un médecin anesthésiste vous explique les bénéfices, les effets secondaires possibles et si elle vous convient.",
+    "category": "Naissance",
+    "initial": "P",
+    "related_entry_ids": [
+      "labour",
+      "caesarean-birth"
+    ],
+    "search_keywords": [
+      "soulagement de la douleur du travail",
+      "anesthésie locorégionale",
+      "analgésie péridurale"
+    ]
+  },
+  {
+    "id": "fetal-development",
+    "type": "glossary",
+    "title": "Développement fœtal",
+    "summary": "La croissance et le développement d'un bébé pendant la grossesse.",
+    "body": "Le développement fœtal décrit la manière dont les organes, les systèmes du corps et les caractéristiques physiques d'un bébé se développent pendant la grossesse. Il suit de grandes tendances, mais tous les bébés ne grandissent pas exactement au même rythme.",
+    "category": "Développement du bébé",
+    "initial": "D",
+    "related_entry_ids": [
+      "gestational-age",
+      "ultrasound"
+    ],
+    "search_keywords": [
+      "développement du bébé",
+      "développement du fœtus",
+      "croissance fœtale"
+    ]
+  },
+  {
+    "id": "folic-acid",
+    "type": "glossary",
+    "title": "Acide folique",
+    "summary": "Un supplément de vitamine B important pour le développement précoce du cerveau et de la colonne vertébrale du bébé.",
+    "body": "L'acide folique est la forme de supplément des folates (vitamine B9). En prendre au moment de la conception et en début de grossesse aide à réduire le risque d'anomalies du tube neural. La quantité recommandée peut être différente pour les personnes ayant une situation médicale particulière ; suivez donc les conseils d'un professionnel.",
+    "category": "Médicaments et compléments",
+    "initial": "A",
+    "related_entry_ids": [
+      "neural-tube-defect"
+    ],
+    "search_keywords": [
+      "vitamine B9",
+      "folates",
+      "vitamine de grossesse"
+    ]
+  },
+  {
+    "id": "group-b-streptococcus",
+    "type": "glossary",
+    "title": "Streptocoque du groupe B (SGB)",
+    "summary": "Un type de bactérie qui peut être présent dans le tube digestif ou les voies génitales.",
+    "body": "Le streptocoque du groupe B est une bactérie que de nombreuses personnes portent sans symptômes. Il peut parfois se transmettre au bébé pendant la naissance et provoquer une infection grave. Les pratiques de dépistage et de traitement préventif diffèrent selon les systèmes de santé.",
+    "category": "Santé pendant la grossesse",
+    "initial": "S",
+    "related_entry_ids": [
+      "labour",
+      "antibiotics"
+    ],
+    "search_keywords": [
+      "SGB",
+      "streptocoque B",
+      "dépistage du streptocoque"
+    ]
+  },
+  {
+    "id": "hcg",
+    "type": "glossary",
+    "title": "Gonadotrophine chorionique humaine (hCG)",
+    "summary": "Une hormone produite pendant la grossesse, que mesurent de nombreux tests de grossesse.",
+    "body": "L'hCG est une hormone produite par les cellules qui deviendront le placenta. Les tests de grossesse la détectent dans l'urine ou dans le sang. Les professionnels de santé peuvent doser l'hCG dans le sang dans certaines situations, mais un résultat doit toujours être interprété avec les autres informations cliniques.",
+    "category": "Datation de la grossesse",
+    "initial": "G",
+    "related_entry_ids": [
+      "estimated-due-date",
+      "placenta"
+    ],
+    "search_keywords": [
+      "hormone de grossesse",
+      "bêta-hCG",
+      "hormone du test de grossesse"
+    ]
+  },
+  {
+    "id": "hyperemesis-gravidarum",
+    "type": "glossary",
+    "title": "Hyperémèse gravidique",
+    "summary": "Des nausées et vomissements sévères pendant la grossesse, qui peuvent affecter l'hydratation et l'alimentation.",
+    "body": "L'hyperémèse gravidique est une forme sévère de nausées et de vomissements liés à la grossesse. Elle peut rendre difficile de garder les aliments ou les liquides, et peut nécessiter un traitement médical ou une hospitalisation. Elle est différente des nausées de grossesse légères habituelles.",
+    "category": "Santé pendant la grossesse",
+    "initial": "H",
+    "related_entry_ids": [
+      "antiemetic"
+    ],
+    "search_keywords": [
+      "nausées matinales sévères",
+      "nausées de grossesse extrêmes",
+      "vomissements persistants"
+    ]
+  },
+  {
+    "id": "gestational-hypertension",
+    "type": "glossary",
+    "title": "Hypertension gestationnelle",
+    "summary": "Une tension artérielle élevée qui apparaît pendant la grossesse.",
+    "body": "L'hypertension gestationnelle est une tension artérielle élevée qui apparaît après 20 semaines de grossesse chez une personne qui n'avait pas d'hypertension auparavant. Elle nécessite une surveillance, car elle peut parfois évoluer vers une affection plus grave.",
+    "category": "Santé pendant la grossesse",
+    "initial": "H",
+    "related_entry_ids": [
+      "blood-pressure",
+      "pre-eclampsia"
+    ],
+    "search_keywords": [
+      "hypertension de la grossesse",
+      "hypertension pendant la grossesse"
+    ]
+  },
+  {
+    "id": "iron-supplement",
+    "type": "glossary",
+    "title": "Suppléments de fer",
+    "summary": "Des médicaments ou des compléments utilisés pour prévenir ou traiter une carence en fer.",
+    "body": "Les suppléments de fer apportent du fer, que l'organisme utilise pour fabriquer l'hémoglobine des globules rouges. Ils peuvent être recommandés lorsque le taux de fer est bas ou lorsque la supplémentation fait partie des recommandations prénatales locales. Le type et la quantité doivent être confirmés avec un professionnel de santé.",
+    "category": "Médicaments et compléments",
+    "initial": "S",
+    "related_entry_ids": [
+      "anaemia"
+    ],
+    "search_keywords": [
+      "comprimés de fer",
+      "sulfate ferreux",
+      "traitement de la carence en fer"
+    ]
+  },
+  {
+    "id": "magnesium-sulfate",
+    "type": "glossary",
+    "title": "Sulfate de magnésium",
+    "summary": "Un médicament utilisé à l'hôpital pour certaines situations liées à la grossesse et au nouveau-né.",
+    "body": "Le sulfate de magnésium peut être administré à l'hôpital pour réduire le risque de convulsions en cas de prééclampsie sévère ou d'éclampsie. Dans certaines situations de naissance très précoce, il peut aussi être utilisé pour la neuroprotection du fœtus. Il nécessite une surveillance et un suivi médicaux.",
+    "category": "Médicaments et traitements",
+    "initial": "S",
+    "related_entry_ids": [
+      "pre-eclampsia",
+      "preterm-birth"
+    ],
+    "search_keywords": [
+      "sulfate de magnésie",
+      "médicament de l'éclampsie",
+      "neuroprotection"
+    ]
+  },
+  {
+    "id": "miscarriage",
+    "type": "glossary",
+    "title": "Fausse couche",
+    "summary": "La perte d'une grossesse avant le stade de viabilité défini par les recommandations cliniques locales.",
+    "body": "Une fausse couche est la perte d'une grossesse à un stade précoce ou intermédiaire. Les définitions et les seuils de déclaration varient selon les pays et les systèmes de santé. Toute personne qui a des saignements ou des douleurs pendant la grossesse doit consulter pour une évaluation médicale appropriée.",
+    "category": "Santé pendant la grossesse",
+    "initial": "F",
+    "related_entry_ids": [
+      "early-pregnancy",
+      "antenatal-care"
+    ],
+    "search_keywords": [
+      "perte de grossesse",
+      "perte de grossesse précoce",
+      "fausse couche spontanée"
+    ]
+  },
+  {
+    "id": "multiple-pregnancy",
+    "type": "glossary",
+    "title": "Grossesse multiple",
+    "summary": "Une grossesse avec deux bébés ou plus.",
+    "body": "Une grossesse multiple survient lorsqu'une personne attend des jumeaux, des triplés ou davantage de bébés. Le type de grossesse multiple, et le fait que les bébés partagent ou non un placenta ou une poche amniotique, peuvent influencer les soins et la surveillance recommandés.",
+    "category": "Grossesse",
+    "initial": "G",
+    "related_entry_ids": [
+      "placenta",
+      "amniotic-fluid",
+      "ultrasound"
+    ],
+    "search_keywords": [
+      "jumeaux",
+      "triplés",
+      "grossesse gémellaire"
+    ]
+  },
+  {
+    "id": "neural-tube-defect",
+    "type": "glossary",
+    "title": "Anomalie du tube neural",
+    "summary": "Une affection qui touche le développement précoce du cerveau, de la colonne vertébrale ou de la moelle épinière.",
+    "body": "Les anomalies du tube neural surviennent lorsque le tube neural ne se ferme pas complètement au début du développement. Le spina-bifida en est un exemple. Prendre de l'acide folique avant la conception et en début de grossesse réduit le risque de certaines anomalies du tube neural.",
+    "category": "Développement du bébé",
+    "initial": "A",
+    "related_entry_ids": [
+      "folic-acid"
+    ],
+    "search_keywords": [
+      "AFTN",
+      "spina-bifida",
+      "développement du cerveau et de la colonne vertébrale"
+    ]
+  },
+  {
+    "id": "nipt",
+    "type": "glossary",
+    "title": "Dépistage prénatal non invasif (DPNI)",
+    "summary": "Une prise de sang qui estime le risque de certaines anomalies chromosomiques.",
+    "body": "Le DPNI analyse de petits fragments d'ADN liés à la grossesse présents dans le sang de la personne enceinte. Il estime la probabilité de certaines anomalies chromosomiques ; c'est un test de dépistage, et non un diagnostic définitif. Un résultat anormal peut nécessiter des examens complémentaires.",
+    "category": "Examens et échographies",
+    "initial": "D",
+    "related_entry_ids": [
+      "amniocentesis",
+      "chorionic-villus-sampling"
+    ],
+    "search_keywords": [
+      "DPNI",
+      "ADN libre circulant",
+      "dépistage génétique prénatal"
+    ]
+  },
+  {
+    "id": "oxytocin",
+    "type": "glossary",
+    "title": "Ocytocine",
+    "summary": "Une hormone qui provoque les contractions de l'utérus et favorise la montée de lait.",
+    "body": "L'ocytocine est produite naturellement par l'organisme. Une forme de synthèse peut être administrée par une équipe de maternité pour déclencher ou renforcer les contractions, ou pour aider à réduire les saignements abondants après la naissance. Son utilisation nécessite une surveillance médicale.",
+    "category": "Médicaments et traitements",
+    "initial": "O",
+    "related_entry_ids": [
+      "contractions",
+      "labour",
+      "postpartum-haemorrhage"
+    ],
+    "search_keywords": [
+      "ocytocine de synthèse",
+      "Syntocinon",
+      "médicament du travail"
+    ]
+  },
+  {
+    "id": "placenta-previa",
+    "type": "glossary",
+    "title": "Placenta praevia",
+    "summary": "Une situation dans laquelle le placenta est implanté bas dans l'utérus et recouvre le col ou s'en approche.",
+    "body": "Le placenta praevia désigne un placenta qui recouvre l'ouverture du col de l'utérus. Un placenta bas inséré peut s'éloigner du col à mesure que l'utérus grandit. L'échographie et l'évaluation par l'équipe de maternité aident à déterminer les soins et le projet de naissance appropriés.",
+    "category": "Santé pendant la grossesse",
+    "initial": "P",
+    "related_entry_ids": [
+      "placenta",
+      "ultrasound",
+      "caesarean-birth"
+    ],
+    "search_keywords": [
+      "placenta bas inséré",
+      "placenta recouvrant le col"
+    ]
+  },
+  {
+    "id": "postpartum-haemorrhage",
+    "type": "glossary",
+    "title": "Hémorragie du post-partum",
+    "summary": "Des saignements abondants après l'accouchement.",
+    "body": "L'hémorragie du post-partum est un saignement excessif après la naissance. Elle peut survenir après un accouchement par voie basse ou par césarienne et nécessite un traitement médical rapide. L'équipe de maternité surveille les saignements et peut utiliser des médicaments, des gestes techniques ou d'autres interventions.",
+    "category": "Après la naissance",
+    "initial": "H",
+    "related_entry_ids": [
+      "oxytocin",
+      "labour"
+    ],
+    "search_keywords": [
+      "hémorragie postpartum",
+      "saignements abondants après l'accouchement",
+      "HPP"
+    ]
+  },
+  {
+    "id": "preterm-birth",
+    "type": "glossary",
+    "title": "Naissance prématurée",
+    "summary": "La naissance d'un bébé avant 37 semaines de grossesse révolues.",
+    "body": "Une naissance prématurée survient avant 37 semaines de gestation révolues. Les bébés nés tôt peuvent avoir besoin d'un soutien supplémentaire, selon leur degré de prématurité et leur état de santé. La prise en charge peut faire intervenir une équipe de néonatologie spécialisée.",
+    "category": "Naissance",
+    "initial": "N",
+    "related_entry_ids": [
+      "gestational-age",
+      "neonatal-intensive-care"
+    ],
+    "search_keywords": [
+      "accouchement prématuré",
+      "prématurité",
+      "naissance précoce"
+    ]
+  },
+  {
+    "id": "progesterone",
+    "type": "glossary",
+    "title": "Progestérone",
+    "summary": "Une hormone qui aide à préparer et à maintenir la muqueuse de l'utérus.",
+    "body": "La progestérone est une hormone qui intervient dans le cycle menstruel et pendant la grossesse. Une progestérone prescrite peut être utilisée dans certaines situations de grossesse, selon les antécédents médicaux et l'évaluation clinique. Elle ne doit être utilisée que selon les indications d'un professionnel qualifié.",
+    "category": "Hormones et traitement",
+    "initial": "P",
+    "related_entry_ids": [
+      "cervix",
+      "preterm-birth"
+    ],
+    "search_keywords": [
+      "hormone de grossesse",
+      "traitement par progestérone",
+      "soutien hormonal"
+    ]
+  },
+  {
+    "id": "proteinuria",
+    "type": "glossary",
+    "title": "Protéinurie",
+    "summary": "La présence dans l'urine de plus de protéines que prévu.",
+    "body": "La protéinurie signifie qu'un test urinaire a détecté des protéines. Pendant la grossesse, elle peut être l'un des éléments pris en compte pour évaluer une possible prééclampsie, mais elle ne suffit pas à elle seule à établir un diagnostic.",
+    "category": "Examens et échographies",
+    "initial": "P",
+    "related_entry_ids": [
+      "pre-eclampsia",
+      "blood-pressure"
+    ],
+    "search_keywords": [
+      "protéines dans les urines",
+      "protéines urinaires",
+      "albumine"
+    ]
+  },
+  {
+    "id": "pulmonary-embolism",
+    "type": "glossary",
+    "title": "Embolie pulmonaire",
+    "summary": "Un caillot de sang qui bloque un vaisseau sanguin dans les poumons.",
+    "body": "Une embolie pulmonaire peut survenir lorsqu'un fragment de caillot de sang migre vers les poumons. C'est une urgence médicale. Un essoufflement soudain, une douleur dans la poitrine, des crachats de sang ou un malaise avec perte de connaissance nécessitent une aide médicale d'urgence.",
+    "category": "Santé pendant la grossesse",
+    "initial": "E",
+    "related_entry_ids": [
+      "deep-vein-thrombosis"
+    ],
+    "search_keywords": [
+      "EP",
+      "caillot dans le poumon",
+      "caillot de sang dans les poumons"
+    ]
+  },
+  {
+    "id": "rh-factor",
+    "type": "glossary",
+    "title": "Facteur Rhésus (Rh)",
+    "summary": "Un marqueur présent sur les globules rouges, qui peut être positif ou négatif.",
+    "body": "Le facteur Rhésus fait partie du groupage sanguin. Si une personne enceinte est de rhésus négatif et que le bébé est de rhésus positif, certaines expositions au sang peuvent entraîner la formation d'anticorps. Des examens prénatals et des soins préventifs peuvent être recommandés.",
+    "category": "Examens et échographies",
+    "initial": "F",
+    "related_entry_ids": [
+      "blood-group",
+      "anti-d"
+    ],
+    "search_keywords": [
+      "Rhésus positif",
+      "Rhésus négatif",
+      "Rh positif",
+      "Rh négatif"
+    ]
+  },
+  {
+    "id": "spina-bifida",
+    "type": "glossary",
+    "title": "Spina-bifida",
+    "summary": "Une affection dans laquelle la colonne vertébrale et les structures qui l'entourent ne se développent pas complètement.",
+    "body": "Le spina-bifida est un type d'anomalie du tube neural. Ses effets varient selon le type et la gravité. L'acide folique pris au moment de la conception et en début de grossesse réduit le risque d'anomalies du tube neural.",
+    "category": "Développement du bébé",
+    "initial": "S",
+    "related_entry_ids": [
+      "neural-tube-defect",
+      "folic-acid"
+    ],
+    "search_keywords": [
+      "colonne ouverte",
+      "anomalie du tube neural",
+      "développement de la colonne vertébrale"
+    ]
+  },
+  {
+    "id": "stillbirth",
+    "type": "glossary",
+    "title": "Mortinaissance",
+    "summary": "La perte d'un bébé avant ou pendant la naissance, au-delà du seuil de gestation retenu par le système de santé d'un pays.",
+    "body": "La mortinaissance désigne la naissance d'un bébé sans signe de vie après un stade défini de la grossesse. Le seuil de gestation exact utilisé pour les déclarations varie selon les pays. Toute personne inquiète d'une diminution ou d'un changement des mouvements de son bébé doit contacter immédiatement sa maternité.",
+    "category": "Grossesse et naissance",
+    "initial": "M",
+    "related_entry_ids": [
+      "baby-movement-tracker"
+    ],
+    "search_keywords": [
+      "perte tardive de grossesse",
+      "mort fœtale",
+      "perte d'un bébé"
+    ]
+  },
+  {
+    "id": "vitamin-d",
+    "type": "glossary",
+    "title": "Vitamine D",
+    "summary": "Une vitamine qui contribue à la santé des os et à la régulation normale du calcium.",
+    "body": "La vitamine D aide l'organisme à absorber le calcium et contribue à la santé des os. Les recommandations de supplémentation pendant la grossesse varient selon les pays, l'alimentation, l'exposition au soleil et les besoins de santé individuels. Demandez à un professionnel de santé quel supplément vous convient.",
+    "category": "Médicaments et compléments",
+    "initial": "V",
+    "related_entry_ids": [
+      "fetal-development"
+    ],
+    "search_keywords": [
+      "supplément de vitamine D",
+      "absorption du calcium",
+      "vitamines de grossesse"
+    ]
+  },
+  {
+    "id": "paracetamol",
+    "type": "glossary",
+    "title": "Paracétamol",
+    "summary": "Un médicament utilisé pour soulager la douleur et faire baisser la fièvre.",
+    "body": "Le paracétamol, aussi appelé acétaminophène, est utilisé contre la douleur et la fièvre. On l'envisage couramment lorsqu'un soulagement de la douleur est nécessaire pendant la grossesse, mais la décision de le prendre doit tenir compte de la situation de chaque personne. Demandez conseil à un pharmacien, à une sage-femme ou à un médecin avant d'en prendre.",
+    "category": "Médicaments",
+    "initial": "P",
+    "related_entry_ids": [],
+    "search_keywords": [
+      "acétaminophène",
+      "antidouleur",
+      "médicament contre la fièvre"
+    ]
+  },
+  {
+    "id": "ibuprofen",
+    "type": "glossary",
+    "title": "Ibuprofène",
+    "summary": "Un anti-inflammatoire non stéroïdien utilisé contre la douleur, l'inflammation et la fièvre.",
+    "body": "L'ibuprofène appartient à une famille de médicaments appelés AINS (anti-inflammatoires non stéroïdiens). Ces médicaments peuvent présenter des risques liés à la grossesse, en particulier à certains stades, et ne doivent pas être pris de votre propre initiative pendant la grossesse. Demandez conseil à un médecin ou à un pharmacien avant d'utiliser de l'ibuprofène ou d'autres anti-inflammatoires.",
+    "category": "Médicaments",
+    "initial": "I",
+    "related_entry_ids": [
+      "paracetamol"
+    ],
+    "search_keywords": [
+      "AINS",
+      "anti-inflammatoire",
+      "médicament contre la douleur"
+    ]
+  },
+  {
+    "id": "low-dose-aspirin",
+    "type": "glossary",
+    "title": "Aspirine à faible dose",
+    "summary": "Un médicament prescrit qui peut être utilisé pour réduire le risque de prééclampsie dans certaines grossesses.",
+    "body": "Un professionnel de santé peut recommander l'aspirine à faible dose à certaines personnes enceintes dont le risque de prééclampsie est accru. Elle ne convient pas à tout le monde et ne doit être prise que sur recommandation précise d'un professionnel de santé.",
+    "category": "Médicaments",
+    "initial": "A",
+    "related_entry_ids": [
+      "pre-eclampsia"
+    ],
+    "search_keywords": [
+      "aspirine pendant la grossesse",
+      "aspirine faiblement dosée",
+      "prévention de la prééclampsie"
+    ]
+  },
+  {
+    "id": "insulin",
+    "type": "glossary",
+    "title": "Insuline",
+    "summary": "Une hormone et un médicament qui aident à réguler le taux de sucre dans le sang.",
+    "body": "L'insuline est une hormone qui aide le glucose à passer du sang vers les cellules. Des médicaments à base d'insuline peuvent être prescrits lorsque la glycémie nécessite un contrôle supplémentaire pendant la grossesse, y compris dans certains cas de diabète gestationnel. Les décisions de traitement et le suivi relèvent de l'équipe de diabétologie et de maternité.",
+    "category": "Médicaments",
+    "initial": "I",
+    "related_entry_ids": [
+      "gestational-diabetes"
+    ],
+    "search_keywords": [
+      "médicament pour la glycémie",
+      "injection pour le diabète",
+      "contrôle de la glycémie"
+    ]
+  },
+  {
+    "id": "metformin",
+    "type": "glossary",
+    "title": "Metformine",
+    "summary": "Un médicament utilisé pour aider à contrôler la glycémie chez certaines personnes atteintes de diabète.",
+    "body": "La metformine est un médicament qui aide l'organisme à gérer la glycémie. Elle peut être utilisée dans certains plans de prise en charge du diabète lié à la grossesse, selon les recommandations cliniques et la situation de chaque personne. Ne la commencez pas et ne l'arrêtez pas sans l'avis du professionnel qui vous suit.",
+    "category": "Médicaments",
+    "initial": "M",
+    "related_entry_ids": [
+      "gestational-diabetes"
+    ],
+    "search_keywords": [
+      "médicament contre le diabète",
+      "comprimés pour la glycémie",
+      "médicament pour le glucose"
+    ]
+  },
+  {
+    "id": "labetalol",
+    "type": "glossary",
+    "title": "Labétalol",
+    "summary": "Un médicament qui peut être prescrit pour contrôler une tension artérielle élevée pendant la grossesse.",
+    "body": "Le labétalol est un médicament qui fait baisser la tension artérielle. C'est l'un des médicaments que les professionnels de santé peuvent envisager en cas d'hypertension pendant la grossesse. Le choix et le suivi dépendent de l'état de santé de chaque personne et de l'évaluation clinique.",
+    "category": "Médicaments",
+    "initial": "L",
+    "related_entry_ids": [
+      "gestational-hypertension",
+      "pre-eclampsia"
+    ],
+    "search_keywords": [
+      "médicament contre la tension artérielle",
+      "traitement de l'hypertension"
+    ]
+  },
+  {
+    "id": "nifedipine",
+    "type": "glossary",
+    "title": "Nifédipine",
+    "summary": "Un médicament qui détend les vaisseaux sanguins et peut être utilisé dans certaines situations liées à la grossesse.",
+    "body": "La nifédipine est un inhibiteur calcique. Selon la situation, les professionnels de santé peuvent la prescrire en cas d'hypertension ou l'utiliser dans certains cas pour retarder brièvement un travail prématuré. Son utilisation pendant la grossesse nécessite une décision médicale individuelle.",
+    "category": "Médicaments",
+    "initial": "N",
+    "related_entry_ids": [
+      "gestational-hypertension",
+      "preterm-birth"
+    ],
+    "search_keywords": [
+      "inhibiteur calcique",
+      "médicament contre la tension artérielle",
+      "tocolytique"
+    ]
+  },
+  {
+    "id": "antiemetic",
+    "type": "glossary",
+    "title": "Antiémétique",
+    "summary": "Un médicament utilisé pour aider à prévenir ou à soulager les nausées et les vomissements.",
+    "body": "Les antiémétiques sont des médicaments utilisés pour traiter les nausées et les vomissements. Certains peuvent être prescrits pour les nausées de grossesse lorsque c'est approprié. Le choix dépend des symptômes, des antécédents médicaux, du stade de la grossesse et de l'évaluation d'un professionnel.",
+    "category": "Médicaments",
+    "initial": "A",
+    "related_entry_ids": [
+      "hyperemesis-gravidarum"
+    ],
+    "search_keywords": [
+      "médicament contre les nausées",
+      "médicament contre les vomissements",
+      "traitement des nausées matinales"
+    ]
+  },
+  {
+    "id": "antibiotics",
+    "type": "glossary",
+    "title": "Antibiotiques",
+    "summary": "Des médicaments utilisés pour traiter les infections causées par des bactéries.",
+    "body": "Les antibiotiques traitent certaines infections bactériennes ; ils ne traitent pas les infections virales. Certains antibiotiques peuvent être utilisés pendant la grossesse, tandis que d'autres peuvent ne pas convenir. Le prescripteur doit choisir un médicament adapté à l'infection et à la situation de la grossesse.",
+    "category": "Médicaments",
+    "initial": "A",
+    "related_entry_ids": [
+      "group-b-streptococcus"
+    ],
+    "search_keywords": [
+      "médicament contre les infections bactériennes",
+      "traitement antibiotique"
+    ]
+  },
+  {
+    "id": "corticosteroids",
+    "type": "glossary",
+    "title": "Corticostéroïdes anténataux",
+    "summary": "Des médicaments parfois donnés lorsqu'une naissance précoce est prévue, pour soutenir le développement des poumons du bébé.",
+    "body": "Les corticostéroïdes anténataux sont des médicaments donnés dans certaines situations où un bébé risque de naître prématurément. Ils aident à accélérer certains aspects du développement des poumons du fœtus et peuvent réduire certaines complications d'une naissance précoce. Le moment et l'opportunité de leur administration sont décidés par l'équipe de maternité.",
+    "category": "Médicaments et traitements",
+    "initial": "C",
+    "related_entry_ids": [
+      "preterm-birth"
+    ],
+    "search_keywords": [
+      "bétaméthasone",
+      "dexaméthasone",
+      "injections de stéroïdes pour les poumons du bébé"
+    ]
+  },
+  {
+    "id": "anticoagulant",
+    "type": "glossary",
+    "title": "Anticoagulant",
+    "summary": "Un médicament qui réduit la capacité du sang à former des caillots.",
+    "body": "Les anticoagulants sont des médicaments utilisés pour prévenir ou traiter les caillots de sang. Certains peuvent être prescrits pendant la grossesse aux personnes qui présentent des risques particuliers de coagulation. Le choix, le moment et le suivi doivent être gérés par un professionnel de santé.",
+    "category": "Médicaments",
+    "initial": "A",
+    "related_entry_ids": [
+      "deep-vein-thrombosis",
+      "pulmonary-embolism"
+    ],
+    "search_keywords": [
+      "fluidifiant sanguin",
+      "héparine",
+      "héparine de bas poids moléculaire"
+    ]
+  },
+  {
+    "id": "calcium-supplement",
+    "type": "glossary",
+    "title": "Suppléments de calcium",
+    "summary": "Des suppléments qui apportent du calcium pour les os et d'autres fonctions de l'organisme.",
+    "body": "Le calcium est un minéral nécessaire aux os, aux dents, aux muscles et au fonctionnement des nerfs. Des suppléments de calcium peuvent être recommandés pendant la grossesse lorsque l'alimentation n'en apporte pas assez ou pour certaines raisons cliniques. Le besoin et la quantité doivent être évalués par un professionnel de santé.",
+    "category": "Médicaments et compléments",
+    "initial": "S",
+    "related_entry_ids": [
+      "vitamin-d"
+    ],
+    "search_keywords": [
+      "comprimés de calcium",
+      "santé des os",
+      "suppléments de grossesse"
+    ]
+  },
+  {
+    "id": "magnesium-supplement",
+    "type": "glossary",
+    "title": "Suppléments de magnésium",
+    "summary": "Des suppléments qui apportent du magnésium, un minéral impliqué dans le fonctionnement normal des muscles et des nerfs.",
+    "body": "Le magnésium intervient dans de nombreux processus de l'organisme. Des suppléments peuvent être utilisés pour des raisons nutritionnelles ou médicales précises, mais ils ne constituent pas un traitement universel des crampes de grossesse ni d'autres symptômes. Demandez l'avis d'un professionnel de santé avant d'en prendre.",
+    "category": "Médicaments et compléments",
+    "initial": "S",
+    "related_entry_ids": [
+      "magnesium-sulfate"
+    ],
+    "search_keywords": [
+      "comprimés de magnésium",
+      "complément minéral"
+    ]
+  },
+  {
+    "id": "prenatal-vitamin",
+    "type": "glossary",
+    "title": "Vitamines prénatales",
+    "summary": "Des suppléments de vitamines et de minéraux conçus pour la période autour de la grossesse.",
+    "body": "Les vitamines prénatales peuvent contenir des nutriments tels que l'acide folique, la vitamine D, le fer, ainsi que d'autres vitamines ou minéraux. Les formulations varient et tous les produits ne conviennent pas à tout le monde. Vérifiez la composition et demandez à un professionnel de santé quel supplément vous convient.",
+    "category": "Médicaments et compléments",
+    "initial": "V",
+    "related_entry_ids": [
+      "folic-acid",
+      "iron-supplement",
+      "vitamin-d"
+    ],
+    "search_keywords": [
+      "multivitamines de grossesse",
+      "supplément prénatal",
+      "vitamines de grossesse"
+    ]
+  },
+  {
+    "id": "uterotonic",
+    "type": "glossary",
+    "title": "Médicament utérotonique",
+    "summary": "Un médicament qui provoque la contraction de l'utérus.",
+    "body": "Les médicaments utérotoniques stimulent les contractions de l'utérus. Ils peuvent être utilisés par des professionnels de maternité formés pendant le travail ou après la naissance, notamment pour aider à prévenir ou à traiter des saignements abondants. Le médicament et la surveillance dépendent de la situation clinique.",
+    "category": "Médicaments et traitements",
+    "initial": "M",
+    "related_entry_ids": [
+      "oxytocin",
+      "postpartum-haemorrhage"
+    ],
+    "search_keywords": [
+      "médicament pour contracter l'utérus",
+      "utérotonique",
+      "traitement des saignements après la naissance"
+    ]
+  }
+]

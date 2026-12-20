@@ -1,0 +1,1462 @@
+{
+  "version": 3,
+  "entries": [
+    {
+      "id": "due-date-calculator",
+      "type": "tool_guide",
+      "title": "Calculadora de fecha probable de parto",
+      "summary": "Aprende a introducir los datos de datación de tu embarazo y a entender tu fecha probable de parto.",
+      "body": "La calculadora de fecha probable de parto ofrece una estimación a partir de los datos de datación que introduces. Es una estimación para ayudarte a organizarte, no una promesa del día exacto en que llegará tu bebé.",
+      "category": "Cómo usar Bloom",
+      "related_tool_id": "due-date-calculator",
+      "when_to_use": "Úsala al configurar los datos de tu embarazo o para revisar la fecha que Bloom ha guardado.",
+      "steps": [
+        {
+          "title": "Abrir la calculadora",
+          "description": "Accede a la calculadora de fecha probable de parto desde el área de herramientas del embarazo correspondiente."
+        },
+        {
+          "title": "Introducir los datos de datación",
+          "description": "Sigue los campos que muestra Bloom. Revisa bien la fecha antes de continuar."
+        },
+        {
+          "title": "Revisar la estimación",
+          "description": "Lee la fecha probable de parto y las indicaciones de fiabilidad o de datación que se muestren."
+        },
+        {
+          "title": "Confirmar antes de guardar",
+          "description": "Revisa la información y confirma solo cuando sea correcta."
+        }
+      ],
+      "understanding_results": "Una fecha probable de parto es un punto de referencia. Los periodos de trimestre de Bloom son: primer trimestre de 0s0d–13s6d, segundo trimestre de 14s0d–27s6d y tercer trimestre desde 28s0d hasta el nacimiento.",
+      "important_note": "Si tus ciclos son irregulares, si tus fechas son inciertas o si un profesional sanitario te ha dado una fecha de parto confirmada por ecografía o por otro método, sigue las indicaciones de datación de tu profesional de maternidad. No uses Bloom para resolver fechas clínicas contradictorias.",
+      "related_entry_ids": [],
+      "search_keywords": [
+        "FPP",
+        "FUR",
+        "fecha de la última regla",
+        "duración del ciclo",
+        "datación del embarazo",
+        "trimestre"
+      ]
+    },
+    {
+      "id": "mood-tracker",
+      "type": "tool_guide",
+      "title": "Registro del estado de ánimo",
+      "summary": "Registra cómo te sientes y encuentra apoyo emocional opcional cuando lo quieras.",
+      "body": "El registro del estado de ánimo te ayuda a notar y anotar tus patrones emocionales. No es un diagnóstico y no juzga cómo deberías sentirte.",
+      "category": "Cómo usar Bloom",
+      "related_tool_id": "mood-tracker",
+      "when_to_use": "Úsalo siempre que quieras hacer un chequeo contigo misma. Puedes registrar un estado de ánimo sin elegir ningún apoyo adicional.",
+      "steps": [
+        {
+          "title": "Abrir el registro del estado de ánimo",
+          "description": "Elige el registro del estado de ánimo en Bloom."
+        },
+        {
+          "title": "Elegir el estado de ánimo más cercano",
+          "description": "Selecciona la opción que mejor describa cómo te sientes ahora mismo. No hay respuestas correctas ni incorrectas."
+        },
+        {
+          "title": "Añadir contexto opcional",
+          "description": "Si Bloom ofrece una nota o un campo de contexto, úsalo solo si quieres."
+        },
+        {
+          "title": "Decidir si quieres explorar apoyo",
+          "description": "Si aparece una sugerencia de apoyo opcional, ábrela solo si te parece útil."
+        }
+      ],
+      "understanding_results": "Un registro del estado de ánimo es una instantánea de cómo te sentías cuando lo anotaste. Verlos a lo largo del tiempo puede ayudarte a notar patrones.",
+      "important_note": "Si no te sientes segura, si crees que podrías hacerte daño o si necesitas ayuda emocional o médica urgente, ponte en contacto con los servicios de emergencia locales o con un profesional sanitario de confianza. El registro no es una atención de crisis.",
+      "related_entry_ids": [],
+      "search_keywords": [
+        "estado de ánimo",
+        "sentimientos",
+        "bienestar emocional",
+        "ansiedad",
+        "tristeza"
+      ]
+    },
+    {
+      "id": "pregnancy-assessment",
+      "type": "tool_guide",
+      "title": "Evaluación del embarazo",
+      "summary": "Entiende para qué sirve la evaluación y cómo responder a sus preguntas.",
+      "body": "La evaluación del embarazo recoge tus respuestas para que Bloom pueda ofrecerte orientación educativa y vías de apoyo relevantes. No diagnostica ninguna enfermedad ni determina si un embarazo es médicamente seguro.",
+      "category": "Cómo usar Bloom",
+      "related_tool_id": "pregnancy-assessment",
+      "when_to_use": "Úsala cuando Bloom te invite a completar o revisar una evaluación.",
+      "steps": [
+        {
+          "title": "Leer cada pregunta",
+          "description": "Tómate tu tiempo y asegúrate de entender lo que se te pregunta."
+        },
+        {
+          "title": "Responder con la mayor exactitud posible",
+          "description": "Elige la respuesta que mejor refleje lo que vives ahora. No adivines si no estás segura."
+        },
+        {
+          "title": "Revisar el resultado",
+          "description": "Lee con atención la información y los posibles siguientes pasos que se sugieran."
+        },
+        {
+          "title": "Decidir si quieres continuar",
+          "description": "Sigue un enlace de apoyo opcional si te resulta relevante."
+        }
+      ],
+      "understanding_results": "Los comentarios de la evaluación son informativos y deben ayudarte a encontrar recursos de Bloom relevantes. No son un diagnóstico médico ni sustituyen la atención prenatal.",
+      "important_note": "Si tienes un síntoma que te preocupa o crees que algo no va bien, ponte en contacto directamente con tu matrona, tu médico o tu unidad de maternidad en lugar de esperar a una evaluación en la aplicación.",
+      "related_entry_ids": [],
+      "search_keywords": [
+        "evaluación",
+        "cribado",
+        "síntomas",
+        "bienestar",
+        "riesgo"
+      ]
+    },
+    {
+      "id": "growth-tracker",
+      "type": "tool_guide",
+      "title": "Seguimiento del crecimiento",
+      "summary": "Explora los hitos del embarazo y descubre cómo se desarrolla tu bebé.",
+      "body": "El seguimiento del crecimiento presenta información educativa general sobre el desarrollo y los hitos del embarazo.",
+      "category": "Cómo usar Bloom",
+      "related_tool_id": "growth-tracker",
+      "when_to_use": "Úsalo para explorar la etapa actual del embarazo y conocer el desarrollo a lo largo del tiempo.",
+      "steps": [
+        {
+          "title": "Abrir el seguimiento del crecimiento",
+          "description": "Elige el seguimiento del crecimiento en Bloom."
+        },
+        {
+          "title": "Seleccionar una semana o un hito",
+          "description": "Explora la semana o el hito disponible para tu etapa del embarazo."
+        },
+        {
+          "title": "Explorar la información",
+          "description": "Lee el resumen del desarrollo y mira la ilustración educativa si la hay."
+        },
+        {
+          "title": "Seguir aprendiendo",
+          "description": "Abre el contenido relacionado de Aprender cuando quieras más detalle."
+        }
+      ],
+      "understanding_results": "Las descripciones semana a semana y las comparaciones de tamaño son ilustraciones aproximadas de un desarrollo típico, no mediciones de tu bebé.",
+      "important_note": "Solo la ecografía y la valoración clínica pueden evaluar el crecimiento de un bebé en concreto. Ponte en contacto con tu profesional de maternidad si tienes dudas sobre el desarrollo de tu bebé.",
+      "related_entry_ids": [],
+      "search_keywords": [
+        "crecimiento del bebé",
+        "desarrollo fetal",
+        "hitos",
+        "semana de embarazo"
+      ]
+    },
+    {
+      "id": "calm-space",
+      "type": "tool_guide",
+      "title": "Espacio de calma",
+      "summary": "Encuentra actividades guiadas de relajación pensadas para acompañarte en momentos de estrés o preocupación.",
+      "body": "El Espacio de calma ofrece actividades de bienestar opcionales, como ejercicios de respiración o de anclaje. Es una herramienta de autoayuda, no una terapia ni un tratamiento médico.",
+      "category": "Cómo usar Bloom",
+      "related_tool_id": "calm-space",
+      "when_to_use": "Úsalo cuando quieras un momento de tranquilidad, un ejercicio de anclaje o una breve pausa en tu día.",
+      "steps": [
+        {
+          "title": "Abrir el Espacio de calma",
+          "description": "Elige el Espacio de calma en Bloom."
+        },
+        {
+          "title": "Elegir una actividad",
+          "description": "Selecciona un ejercicio con el que te sientas cómoda."
+        },
+        {
+          "title": "Seguir la guía con suavidad",
+          "description": "Ve a tu propio ritmo. Puedes hacer una pausa o parar en cualquier momento."
+        },
+        {
+          "title": "Hacer un chequeo contigo misma",
+          "description": "Fíjate en cómo te sientes después. No tienes que sentirte de ninguna manera en particular."
+        }
+      ],
+      "understanding_results": "Las actividades están pensadas para ofrecerte un momento de apoyo. Tu respuesta puede variar de un día a otro.",
+      "important_note": "Detén cualquier ejercicio de respiración o de movimiento que te resulte incómodo, te maree o te haga sentir mal. Busca apoyo profesional cuando el malestar sea persistente o abrumador.",
+      "related_entry_ids": [],
+      "search_keywords": [
+        "respiración",
+        "anclaje",
+        "relajación",
+        "estrés",
+        "calma"
+      ]
+    },
+    {
+      "id": "care-circle",
+      "type": "tool_guide",
+      "title": "Círculo de cuidado",
+      "summary": "Añade a personas de confianza y encuentra información sobre la atención de maternidad cuando la necesites.",
+      "body": "El Círculo de cuidado te ayuda a organizar a las personas con las que quizá quieras contactar y a consultar información sobre centros de atención a la maternidad cuando esté disponible.",
+      "category": "Cómo usar Bloom",
+      "related_tool_id": "care-circle",
+      "when_to_use": "Configúralo con antelación para que sea más fácil encontrar los datos de contacto importantes.",
+      "steps": [
+        {
+          "title": "Abrir el Círculo de cuidado",
+          "description": "Accede al Círculo de cuidado desde Bloom."
+        },
+        {
+          "title": "Añadir contactos de confianza",
+          "description": "Introduce los datos de las personas que elijas incluir. Revisa bien los números de teléfono."
+        },
+        {
+          "title": "Revisar tus contactos",
+          "description": "Asegúrate de que los datos estén al día y de que las personas incluidas aceptan ser tus contactos."
+        },
+        {
+          "title": "Usar las herramientas de ubicación de centros de atención",
+          "description": "Si está disponible la búsqueda de hospitales o centros de maternidad, verifica los datos directamente con el centro antes de desplazarte."
+        }
+      ],
+      "understanding_results": "Los contactos guardados son las personas que has seleccionado. Es posible que un lugar que aparece en un buscador haya cambiado sus servicios o su disponibilidad.",
+      "important_note": "El Círculo de cuidado no envía ayuda de emergencia. En una emergencia, contacta con los servicios de emergencia locales o acude a un centro de maternidad adecuado.",
+      "related_entry_ids": [],
+      "search_keywords": [
+        "contactos",
+        "personas de confianza",
+        "buscador de hospitales",
+        "atención a la maternidad",
+        "contactos de emergencia"
+      ]
+    },
+    {
+      "id": "care-library",
+      "type": "tool_guide",
+      "title": "Biblioteca de cuidados",
+      "summary": "Encuentra información sobre el embarazo organizada por temas que puedes explorar a tu propio ritmo.",
+      "body": "La Biblioteca de cuidados contiene artículos y recursos educativos pensados para ayudarte a entender los temas más comunes del embarazo.",
+      "category": "Cómo usar Bloom",
+      "related_tool_id": "care-library",
+      "when_to_use": "Úsala cuando tengas una pregunta o quieras leer más sobre un tema que se trata en otras partes de Bloom.",
+      "steps": [
+        {
+          "title": "Abrir la Biblioteca de cuidados",
+          "description": "Elige la Biblioteca de cuidados en Bloom."
+        },
+        {
+          "title": "Buscar o explorar",
+          "description": "Escribe un tema en el buscador o explora las categorías disponibles."
+        },
+        {
+          "title": "Abrir un recurso",
+          "description": "Lee el resumen y el contenido completo."
+        },
+        {
+          "title": "Comprobar la fuente",
+          "description": "Usa la fuente citada o el enlace Más información cuando quieras consultar la guía original."
+        }
+      ],
+      "understanding_results": "Los artículos explican información general. Es posible que no se apliquen a todos los embarazos ni a todos los historiales médicos.",
+      "important_note": "Para decisiones médicas personales, consulta a tu médico o a tu matrona. Comprueba la fecha de publicación o de revisión al leer información sobre salud.",
+      "related_entry_ids": [],
+      "search_keywords": [
+        "artículos",
+        "educación",
+        "información sobre el embarazo",
+        "búsqueda",
+        "recursos de salud"
+      ]
+    },
+    {
+      "id": "contraction-tracker",
+      "type": "tool_guide",
+      "title": "Registro de contracciones",
+      "summary": "Aprende a registrar la hora de inicio, la duración y el intervalo de las contracciones.",
+      "body": "El registro de contracciones te ayuda a anotar el patrón de tus contracciones. Es una ayuda de seguimiento y no puede determinar si estás de parto ni si es seguro quedarte en casa.",
+      "category": "Cómo usar Bloom",
+      "related_tool_id": "contraction-tracker",
+      "when_to_use": "Úsalo si te han aconsejado registrar tus contracciones o si quieres anotar lo que sientes mientras sigues tu plan de atención de maternidad.",
+      "steps": [
+        {
+          "title": "Abrir el registro de contracciones",
+          "description": "Elige el registro de contracciones en Bloom."
+        },
+        {
+          "title": "Empezar a cronometrar",
+          "description": "Cuando empiece una contracción, usa el control de inicio. Sigue las instrucciones en pantalla de la aplicación."
+        },
+        {
+          "title": "Terminar la contracción",
+          "description": "Usa el control de fin cuando acabe la contracción."
+        },
+        {
+          "title": "Revisar el patrón",
+          "description": "Mira la duración y el intervalo registrados y comparte la información con tu profesional de maternidad si resulta útil."
+        }
+      ],
+      "understanding_results": "La duración es el tiempo que dura una contracción. El intervalo es el tiempo que transcurre desde el inicio de una contracción hasta el inicio de la siguiente.",
+      "important_note": "No esperes a que la aplicación muestre un patrón concreto si tienes señales de alerta, movimientos reducidos del bebé, sangrado, dolor intenso, pérdida de líquido o sientes que algo no va bien. Sigue las instrucciones de tu equipo de maternidad y pide atención sin demora.",
+      "related_entry_ids": [],
+      "search_keywords": [
+        "parto",
+        "contracciones",
+        "duración",
+        "intervalo",
+        "cronometraje"
+      ]
+    },
+    {
+      "id": "baby-movement-tracker",
+      "type": "tool_guide",
+      "title": "Registro de movimientos del bebé",
+      "summary": "Entiende cómo registrar los movimientos de tu bebé y por qué importan los cambios.",
+      "body": "El registro de movimientos del bebé te ayuda a anotar los movimientos y a observar el patrón habitual de tu bebé, cuando tu equipo de maternidad recomienda esta función.",
+      "category": "Cómo usar Bloom",
+      "related_tool_id": "baby-movement-tracker",
+      "when_to_use": "Úsalo según las indicaciones de tu matrona o de tu médico. No sustituye el consejo profesional sobre los movimientos fetales.",
+      "steps": [
+        {
+          "title": "Abrir el registro de movimientos del bebé",
+          "description": "Elige el registro en Bloom."
+        },
+        {
+          "title": "Seguir las instrucciones",
+          "description": "Usa el método de registro y el periodo de tiempo que se describen en la aplicación y que te indique tu profesional de maternidad."
+        },
+        {
+          "title": "Registrar los movimientos",
+          "description": "Anota los movimientos tal como se te indique. No compares a tu bebé con el de otra persona."
+        },
+        {
+          "title": "Revisar tu registro",
+          "description": "Usa el registro como apoyo en las conversaciones con tu equipo de maternidad."
+        }
+      ],
+      "understanding_results": "El registro es un diario de lo que has introducido. No puede confirmar que tu bebé esté bien.",
+      "important_note": "Si los movimientos de tu bebé disminuyen, son más débiles o distintos de su patrón habitual, ponte en contacto de inmediato con tu unidad de maternidad o con un profesional sanitario. No retrases la consulta para completar un registro ni para esperar a alcanzar un número determinado de movimientos.",
+      "related_entry_ids": [],
+      "search_keywords": [
+        "movimientos fetales",
+        "patadas del bebé",
+        "recuento de movimientos",
+        "movimientos reducidos"
+      ]
+    },
+    {
+      "id": "birth-preparation-checklist",
+      "type": "tool_guide",
+      "title": "Lista de preparación para el parto",
+      "summary": "Organiza los preparativos prácticos antes de que llegue tu bebé.",
+      "body": "La lista de preparación para el parto te ayuda a planificar con antelación el nacimiento, tu estancia en el centro de maternidad y los primeros días con tu bebé. Es una ayuda de planificación; tus necesidades pueden ser distintas.",
+      "category": "Cómo usar Bloom",
+      "related_tool_id": "birth-preparation-checklist",
+      "when_to_use": "Úsala durante el embarazo y vuelve a ella a medida que se acerque tu fecha probable de parto. Puedes prepararte poco a poco, sin intentar hacerlo todo a la vez.",
+      "steps": [
+        {
+          "title": "Abrir la lista",
+          "description": "Elige la lista de preparación para el parto en Bloom."
+        },
+        {
+          "title": "Revisar las categorías",
+          "description": "Repasa las áreas de preparación, como documentos, artículos de la bolsa de maternidad, lo esencial para el bebé, transporte y organización del hogar."
+        },
+        {
+          "title": "Marcar lo que ya está preparado",
+          "description": "Marca los elementos a medida que los consigas u organices. Comprueba las cantidades y los requisitos específicos de tu centro."
+        },
+        {
+          "title": "Repasarla con tu persona de apoyo",
+          "description": "Comparte las tareas pertinentes con las personas que te apoyan y confirma tu plan de transporte y de contacto."
+        },
+        {
+          "title": "Consultar con tu centro de maternidad",
+          "description": "Pregunta qué documentos y qué material se necesitan y si hay alguna indicación local."
+        }
+      ],
+      "understanding_results": "El progreso de la lista muestra qué tareas has marcado como completadas. No indica que estés médicamente preparada para el parto.",
+      "important_note": "La lista es una guía general, no una prescripción universal de qué llevar. Sigue las instrucciones de tu centro de maternidad y los consejos de tu profesional sanitario. Ante señales de alerta del embarazo, busca atención urgente en lugar de centrarte en completar la lista.",
+      "related_entry_ids": [],
+      "search_keywords": [
+        "preparación para el parto",
+        "bolsa del hospital",
+        "bolsa de maternidad",
+        "lo esencial del bebé",
+        "parto",
+        "recién nacido"
+      ]
+    },
+    {
+      "id": "amniotic-fluid",
+      "type": "glossary",
+      "title": "Líquido amniótico",
+      "summary": "El líquido que rodea al bebé dentro del útero.",
+      "body": "El líquido amniótico rodea y protege al bebé en desarrollo dentro del saco amniótico. También favorece su movimiento y su desarrollo. Los profesionales sanitarios pueden valorar su cantidad y su aspecto cuando es necesario.",
+      "category": "Embarazo",
+      "initial": "L",
+      "related_entry_ids": [
+        "placenta"
+      ],
+      "search_keywords": [
+        "aguas",
+        "saco amniótico"
+      ]
+    },
+    {
+      "id": "braxton-hicks",
+      "type": "glossary",
+      "title": "Contracciones de Braxton Hicks",
+      "summary": "Contracciones de práctica que pueden aparecer durante el embarazo.",
+      "body": "Las contracciones de Braxton Hicks son sensaciones de endurecimiento del útero que pueden aparecer durante el embarazo. Suelen ser irregulares, pero no siempre es posible distinguirlas de las contracciones del parto solo por lo que se siente.",
+      "category": "Trabajo de parto",
+      "initial": "C",
+      "related_entry_ids": [
+        "contractions",
+        "cervix"
+      ],
+      "search_keywords": [
+        "contracciones de práctica",
+        "endurecimiento"
+      ]
+    },
+    {
+      "id": "cervix",
+      "type": "glossary",
+      "title": "Cuello uterino",
+      "summary": "La parte inferior y estrecha del útero que se abre hacia la vagina.",
+      "body": "El cuello uterino es la parte inferior del útero. Durante el parto se ablanda, se adelgaza y se abre (se dilata) para permitir el paso del bebé.",
+      "category": "Anatomía",
+      "initial": "C",
+      "related_entry_ids": [
+        "contractions",
+        "braxton-hicks"
+      ],
+      "search_keywords": [
+        "dilatación",
+        "apertura del cuello uterino"
+      ]
+    },
+    {
+      "id": "contractions",
+      "type": "glossary",
+      "title": "Contracciones",
+      "summary": "El endurecimiento y la relajación de los músculos del útero.",
+      "body": "Las contracciones son endurecimientos del útero. Pueden aparecer en distintas etapas del embarazo y del parto. Un profesional de maternidad puede ayudarte a valorar qué significan en tu situación.",
+      "category": "Trabajo de parto",
+      "initial": "C",
+      "related_entry_ids": [
+        "braxton-hicks",
+        "cervix"
+      ],
+      "search_keywords": [
+        "contracciones uterinas",
+        "parto"
+      ]
+    },
+    {
+      "id": "estimated-due-date",
+      "type": "glossary",
+      "title": "Fecha probable de parto (FPP)",
+      "summary": "La fecha estimada en la que un embarazo llega a unas 40 semanas.",
+      "body": "Una fecha probable de parto es una estimación, calculada o establecida clínicamente, de cuándo puede nacer un bebé. Muchos bebés no nacen en la fecha estimada exacta. Tu equipo de maternidad puede revisar la datación a partir de una valoración clínica o de una ecografía.",
+      "category": "Datación del embarazo",
+      "initial": "F",
+      "related_entry_ids": [
+        "gestational-age",
+        "last-menstrual-period",
+        "ultrasound"
+      ],
+      "search_keywords": [
+        "fecha de parto",
+        "FPP"
+      ]
+    },
+    {
+      "id": "gestational-age",
+      "type": "glossary",
+      "title": "Edad gestacional",
+      "summary": "Lo avanzado que está un embarazo, que normalmente se cuenta en semanas y días.",
+      "body": "La edad gestacional es la duración del embarazo, que suele expresarse en semanas completas y días adicionales. Por lo general se data desde el primer día de la última menstruación, salvo que la datación clínica indique otra cosa.",
+      "category": "Datación del embarazo",
+      "initial": "E",
+      "related_entry_ids": [
+        "estimated-due-date",
+        "last-menstrual-period",
+        "ultrasound"
+      ],
+      "search_keywords": [
+        "semanas de embarazo",
+        "semanas de gestación"
+      ]
+    },
+    {
+      "id": "last-menstrual-period",
+      "type": "glossary",
+      "title": "Fecha de la última regla (FUR)",
+      "summary": "El primer día de la última regla antes del embarazo.",
+      "body": "La FUR suele referirse al primer día de la última regla. Puede ayudar a estimar la datación del embarazo, pero esa estimación puede ser menos fiable cuando los ciclos son irregulares o la fecha es incierta.",
+      "category": "Datación del embarazo",
+      "initial": "F",
+      "related_entry_ids": [
+        "estimated-due-date",
+        "gestational-age"
+      ],
+      "search_keywords": [
+        "regla",
+        "ciclo menstrual"
+      ]
+    },
+    {
+      "id": "placenta",
+      "type": "glossary",
+      "title": "Placenta",
+      "summary": "Un órgano que se desarrolla durante el embarazo para sostener al bebé.",
+      "body": "La placenta se desarrolla en el útero y transfiere oxígeno y nutrientes de la sangre de la persona embarazada al bebé, a la vez que ayuda a eliminar los productos de desecho. También produce hormonas que sostienen el embarazo.",
+      "category": "Anatomía",
+      "initial": "P",
+      "related_entry_ids": [
+        "amniotic-fluid"
+      ],
+      "search_keywords": [
+        "alumbramiento"
+      ]
+    },
+    {
+      "id": "ultrasound",
+      "type": "glossary",
+      "title": "Ecografía",
+      "summary": "Una prueba de imagen que usa ondas sonoras para crear imágenes del interior del cuerpo.",
+      "body": "Durante el embarazo, la ecografía puede usarse para fines como valorar la datación del embarazo, el desarrollo del bebé y la posición de la placenta. El momento y el tipo de ecografía dependen de las indicaciones clínicas.",
+      "category": "Atención",
+      "initial": "E",
+      "related_entry_ids": [
+        "estimated-due-date",
+        "gestational-age"
+      ],
+      "search_keywords": [
+        "eco",
+        "sonografía"
+      ]
+    },
+    {
+      "id": "personal-health-record",
+      "type": "tool_guide",
+      "title": "Historiales de salud personales",
+      "summary": "Aprende a organizar y llevar el control de tus documentos médicos del embarazo en Bloom.",
+      "body": "Los historiales de salud personales (HSP) te ofrecen un lugar donde organizar documentos médicos importantes relacionados con el embarazo, como recetas, ecografías, resultados de laboratorio y otros registros.",
+      "category": "Cómo usar Bloom",
+      "related_tool_id": "personal-health-record",
+      "when_to_use": "Úsalos para mantener ordenados tus documentos del embarazo y encontrarlos más fácilmente al preparar tus citas prenatales.",
+      "steps": [
+        {
+          "title": "Abrir los historiales de salud personales",
+          "description": "Ve a Herramientas y selecciona Historiales de salud personales."
+        },
+        {
+          "title": "Elegir una categoría de registro",
+          "description": "Selecciona Recetas, Estudios por imagen, Resultados de pruebas u Otros registros."
+        },
+        {
+          "title": "Subir tu documento",
+          "description": "Usa la opción de subida y sigue las indicaciones para añadir tu documento."
+        },
+        {
+          "title": "Revisar tus registros",
+          "description": "Abre una categoría para ver los documentos que has guardado."
+        }
+      ],
+      "understanding_results": "Tus registros son los documentos que has añadido a Bloom. Te ayudan a organizar la información, pero no sustituyen el historial médico de tu profesional sanitario ni su interpretación clínica.",
+      "important_note": "Conserva los originales de los documentos médicos importantes. Sube solo documentos que te sientas cómoda guardando en la aplicación y no cuentes con Bloom como única copia de un registro médico importante.",
+      "related_entry_ids": [],
+      "search_keywords": [
+        "HSP",
+        "historiales de salud personales",
+        "historial médico",
+        "documentos del embarazo",
+        "ecografía",
+        "informes de imagen",
+        "recetas",
+        "resultados de laboratorio",
+        "historial prenatal",
+        "resultados de pruebas"
+      ]
+    },
+    {
+      "id": "amniocentesis",
+      "type": "glossary",
+      "title": "Amniocentesis",
+      "summary": "Una prueba que analiza una pequeña muestra de líquido amniótico.",
+      "body": "La amniocentesis es un procedimiento de diagnóstico prenatal en el que un profesional sanitario recoge una pequeña muestra del líquido que rodea al bebé. La muestra puede analizarse para detectar ciertas afecciones genéticas o cromosómicas. Tu especialista debe explicarte los beneficios, las limitaciones y los posibles riesgos antes del procedimiento.",
+      "category": "Pruebas y ecografías",
+      "initial": "A",
+      "related_entry_ids": [
+        "amniotic-fluid",
+        "ultrasound"
+      ],
+      "search_keywords": [
+        "diagnóstico prenatal",
+        "análisis del líquido amniótico",
+        "pruebas genéticas"
+      ]
+    },
+    {
+      "id": "anaemia",
+      "type": "glossary",
+      "title": "Anemia",
+      "summary": "Una afección en la que la sangre no tiene suficientes glóbulos rojos sanos ni hemoglobina.",
+      "body": "La anemia puede reducir la capacidad de la sangre para transportar oxígeno por el cuerpo. Durante el embarazo, la falta de hierro es una de las posibles causas. Los análisis de sangre pueden ayudar a detectar la anemia y un profesional sanitario puede recomendar el tratamiento adecuado.",
+      "category": "Salud durante el embarazo",
+      "initial": "A",
+      "related_entry_ids": [
+        "iron-supplement"
+      ],
+      "search_keywords": [
+        "anemia",
+        "hemoglobina baja",
+        "nivel bajo de hemoglobina",
+        "deficiencia de hierro"
+      ]
+    },
+    {
+      "id": "anomaly-scan",
+      "type": "glossary",
+      "title": "Ecografía morfológica",
+      "summary": "Una ecografía que comprueba el desarrollo físico del bebé.",
+      "body": "La ecografía morfológica, a veces llamada ecografía de anomalías, examina partes del cuerpo del bebé y su desarrollo mediante ultrasonidos. Puede identificar algunas diferencias estructurales, pero no puede detectar todas las afecciones. Tu equipo de maternidad puede explicarte los hallazgos.",
+      "category": "Pruebas y ecografías",
+      "initial": "E",
+      "related_entry_ids": [
+        "ultrasound",
+        "fetal-development"
+      ],
+      "search_keywords": [
+        "ecografía de anomalías",
+        "ecografía de las 20 semanas",
+        "ecografía anatómica"
+      ]
+    },
+    {
+      "id": "anti-d",
+      "type": "glossary",
+      "title": "Inmunoglobulina anti-D",
+      "summary": "Una inyección que puede ofrecerse a algunas personas embarazadas con sangre Rh negativa.",
+      "body": "La inmunoglobulina anti-D es un medicamento que se usa para reducir la probabilidad de que el sistema inmunitario de una persona embarazada Rh negativa desarrolle anticuerpos contra glóbulos rojos Rh positivos. Que se recomiende y cuándo depende del grupo sanguíneo, de las circunstancias del embarazo y de las indicaciones clínicas locales.",
+      "category": "Medicamentos y tratamiento",
+      "initial": "I",
+      "related_entry_ids": [
+        "rh-factor"
+      ],
+      "search_keywords": [
+        "inyección de anti-D",
+        "Rh negativo",
+        "rhesus negativo"
+      ]
+    },
+    {
+      "id": "apgar-score",
+      "type": "glossary",
+      "title": "Puntuación de Apgar",
+      "summary": "Una valoración rápida del estado de un recién nacido poco después del parto.",
+      "body": "La puntuación de Apgar valora el aspecto del recién nacido, su pulso, su respuesta a los estímulos, su actividad muscular y su respiración. Suele registrarse poco después del nacimiento y ayuda al equipo de atención a decidir si hace falta apoyo inmediato.",
+      "category": "Cuidado del recién nacido",
+      "initial": "P",
+      "related_entry_ids": [],
+      "search_keywords": [
+        "valoración del recién nacido",
+        "puntuación del bebé",
+        "valoración al nacer"
+      ]
+    },
+    {
+      "id": "birth-plan",
+      "type": "glossary",
+      "title": "Plan de parto",
+      "summary": "Un documento que recoge tus preferencias para el parto, el nacimiento y la atención inmediata posterior.",
+      "body": "Un plan de parto recoge preferencias como el entorno del nacimiento, el alivio del dolor, las personas de apoyo y los cuidados inmediatos del recién nacido. Ayuda a comunicar tus deseos al equipo de maternidad, pero las circunstancias pueden cambiar y es posible que algunas preferencias no se puedan cumplir.",
+      "category": "Nacimiento",
+      "initial": "P",
+      "related_entry_ids": [
+        "labour",
+        "vaginal-birth",
+        "caesarean-birth"
+      ],
+      "search_keywords": [
+        "preferencias de parto",
+        "plan de nacimiento",
+        "plan del trabajo de parto"
+      ]
+    },
+    {
+      "id": "blood-pressure",
+      "type": "glossary",
+      "title": "Presión arterial",
+      "summary": "La fuerza con la que la sangre presiona las paredes de los vasos sanguíneos.",
+      "body": "La presión arterial se mide con dos números: la presión sistólica y la presión diastólica. Se controla durante la atención prenatal porque las lecturas inusualmente altas o bajas pueden necesitar una valoración. Una sola lectura no basta para establecer un diagnóstico.",
+      "category": "Pruebas y ecografías",
+      "initial": "P",
+      "related_entry_ids": [
+        "gestational-hypertension",
+        "pre-eclampsia"
+      ],
+      "search_keywords": [
+        "PA",
+        "sistólica",
+        "diastólica",
+        "hipertensión"
+      ]
+    },
+    {
+      "id": "blood-group",
+      "type": "glossary",
+      "title": "Grupo sanguíneo",
+      "summary": "Una clasificación de la sangre según los marcadores de los glóbulos rojos.",
+      "body": "Los grupos sanguíneos suelen describirse con el sistema ABO (A, B, AB u O) y el factor Rhesus (positivo o negativo). Determinar el grupo sanguíneo durante el embarazo ayuda al equipo de maternidad a planificar la atención adecuada.",
+      "category": "Pruebas y ecografías",
+      "initial": "G",
+      "related_entry_ids": [
+        "rh-factor",
+        "anti-d"
+      ],
+      "search_keywords": [
+        "tipo de sangre",
+        "ABO",
+        "Rhesus",
+        "Rh"
+      ]
+    },
+    {
+      "id": "cervical-effacement",
+      "type": "glossary",
+      "title": "Borramiento del cuello uterino",
+      "summary": "El adelgazamiento y acortamiento del cuello uterino mientras el cuerpo se prepara para el parto.",
+      "body": "El borramiento describe cuánto se ha adelgazado y acortado el cuello uterino. Suele producirse cuando se acerca el parto o a medida que este avanza. Durante una exploración, los profesionales sanitarios pueden expresarlo como un porcentaje.",
+      "category": "Trabajo de parto",
+      "initial": "B",
+      "related_entry_ids": [
+        "cervix",
+        "dilation"
+      ],
+      "search_keywords": [
+        "adelgazamiento del cuello uterino",
+        "acortamiento del cuello uterino"
+      ]
+    },
+    {
+      "id": "chorionic-villus-sampling",
+      "type": "glossary",
+      "title": "Biopsia de vellosidades coriónicas (BVC)",
+      "summary": "Una prueba de diagnóstico prenatal que examina una pequeña muestra de tejido placentario.",
+      "body": "La biopsia de vellosidades coriónicas consiste en recoger una pequeña muestra de tejido de la placenta para realizar pruebas genéticas o cromosómicas. Se ofrece en circunstancias concretas y suele realizarse antes en el embarazo que la amniocentesis. Un especialista debe explicarte el procedimiento y sus riesgos.",
+      "category": "Pruebas y ecografías",
+      "initial": "B",
+      "related_entry_ids": [
+        "placenta",
+        "amniocentesis"
+      ],
+      "search_keywords": [
+        "prueba BVC",
+        "análisis de tejido placentario",
+        "diagnóstico genético"
+      ]
+    },
+    {
+      "id": "deep-vein-thrombosis",
+      "type": "glossary",
+      "title": "Trombosis venosa profunda (TVP)",
+      "summary": "Un coágulo de sangre que se forma en una vena profunda, a menudo en la pierna.",
+      "body": "La TVP es un coágulo de sangre en una vena profunda. El embarazo puede aumentar el riesgo de que se formen coágulos. El dolor, la hinchazón, el calor o el enrojecimiento en una sola pierna necesitan una valoración médica rápida. Un dolor repentino en el pecho o la dificultad para respirar requieren atención de urgencia.",
+      "category": "Salud durante el embarazo",
+      "initial": "T",
+      "related_entry_ids": [
+        "pulmonary-embolism"
+      ],
+      "search_keywords": [
+        "coágulo de sangre",
+        "coágulo en la pierna",
+        "trombosis venosa"
+      ]
+    },
+    {
+      "id": "epidural",
+      "type": "glossary",
+      "title": "Epidural",
+      "summary": "Un tipo de anestesia regional que se usa para reducir el dolor durante el parto o una intervención quirúrgica.",
+      "body": "Una epidural consiste en colocar medicación en el espacio que rodea los nervios de la parte baja de la espalda. Puede aliviar el dolor durante el parto o proporcionar anestesia para ciertos procedimientos. Un anestesista explica los beneficios, los posibles efectos secundarios y si es adecuada para ti.",
+      "category": "Nacimiento",
+      "initial": "E",
+      "related_entry_ids": [
+        "labour",
+        "caesarean-birth"
+      ],
+      "search_keywords": [
+        "alivio del dolor del parto",
+        "anestesia regional",
+        "analgesia epidural"
+      ]
+    },
+    {
+      "id": "fetal-development",
+      "type": "glossary",
+      "title": "Desarrollo fetal",
+      "summary": "El crecimiento y el desarrollo de un bebé durante el embarazo.",
+      "body": "El desarrollo fetal describe cómo se desarrollan los órganos, los sistemas del cuerpo y las características físicas de un bebé durante el embarazo. Sigue patrones generales, pero no todos los bebés crecen exactamente al mismo ritmo.",
+      "category": "Desarrollo del bebé",
+      "initial": "D",
+      "related_entry_ids": [
+        "gestational-age",
+        "ultrasound"
+      ],
+      "search_keywords": [
+        "desarrollo del bebé",
+        "desarrollo del feto",
+        "crecimiento fetal"
+      ]
+    },
+    {
+      "id": "folic-acid",
+      "type": "glossary",
+      "title": "Ácido fólico",
+      "summary": "Un suplemento de vitamina B importante para el desarrollo temprano del cerebro y la columna del bebé.",
+      "body": "El ácido fólico es la forma de suplemento del folato (vitamina B9). Tomarlo en torno a la concepción y durante el inicio del embarazo ayuda a reducir el riesgo de defectos del tubo neural. La cantidad recomendada puede ser distinta en personas con circunstancias médicas concretas, así que sigue las indicaciones de un profesional.",
+      "category": "Medicamentos y suplementos",
+      "initial": "A",
+      "related_entry_ids": [
+        "neural-tube-defect"
+      ],
+      "search_keywords": [
+        "vitamina B9",
+        "folato",
+        "vitamina del embarazo"
+      ]
+    },
+    {
+      "id": "group-b-streptococcus",
+      "type": "glossary",
+      "title": "Estreptococo del grupo B (EGB)",
+      "summary": "Un tipo de bacteria que puede estar presente en el aparato digestivo o genital.",
+      "body": "El estreptococo del grupo B es una bacteria que muchas personas portan sin síntomas. A veces puede pasar al bebé durante el parto y causar una infección grave. Las prácticas de cribado y de tratamiento preventivo difieren entre los distintos sistemas sanitarios.",
+      "category": "Salud durante el embarazo",
+      "initial": "E",
+      "related_entry_ids": [
+        "labour",
+        "antibiotics"
+      ],
+      "search_keywords": [
+        "EGB",
+        "estreptococo B",
+        "cribado de estreptococo"
+      ]
+    },
+    {
+      "id": "hcg",
+      "type": "glossary",
+      "title": "Gonadotropina coriónica humana (hCG)",
+      "summary": "Una hormona que se produce durante el embarazo y que miden muchas pruebas de embarazo.",
+      "body": "La hCG es una hormona producida por las células que se convertirán en la placenta. Las pruebas de embarazo la detectan en la orina o en la sangre. Los profesionales sanitarios pueden medir la hCG en sangre en determinadas situaciones, pero un resultado debe interpretarse junto con el resto de la información clínica.",
+      "category": "Datación del embarazo",
+      "initial": "G",
+      "related_entry_ids": [
+        "estimated-due-date",
+        "placenta"
+      ],
+      "search_keywords": [
+        "hormona del embarazo",
+        "beta hCG",
+        "hormona de la prueba de embarazo"
+      ]
+    },
+    {
+      "id": "hyperemesis-gravidarum",
+      "type": "glossary",
+      "title": "Hiperémesis gravídica",
+      "summary": "Náuseas y vómitos intensos durante el embarazo que pueden afectar a la hidratación y a la nutrición.",
+      "body": "La hiperémesis gravídica es una forma intensa de náuseas y vómitos relacionados con el embarazo. Puede dificultar retener alimentos o líquidos y puede requerir tratamiento médico o atención hospitalaria. Es distinta de las molestias leves habituales del embarazo.",
+      "category": "Salud durante el embarazo",
+      "initial": "H",
+      "related_entry_ids": [
+        "antiemetic"
+      ],
+      "search_keywords": [
+        "náuseas matutinas intensas",
+        "náuseas extremas del embarazo",
+        "vómitos persistentes"
+      ]
+    },
+    {
+      "id": "gestational-hypertension",
+      "type": "glossary",
+      "title": "Hipertensión gestacional",
+      "summary": "Presión arterial alta que aparece durante el embarazo.",
+      "body": "La hipertensión gestacional es una presión arterial alta que aparece después de las 20 semanas de embarazo en una persona que no tenía hipertensión antes. Requiere seguimiento porque a veces puede evolucionar hacia una afección más grave.",
+      "category": "Salud durante el embarazo",
+      "initial": "H",
+      "related_entry_ids": [
+        "blood-pressure",
+        "pre-eclampsia"
+      ],
+      "search_keywords": [
+        "hipertensión del embarazo",
+        "hipertensión durante el embarazo"
+      ]
+    },
+    {
+      "id": "iron-supplement",
+      "type": "glossary",
+      "title": "Suplementos de hierro",
+      "summary": "Medicamentos o suplementos que se usan para prevenir o tratar la deficiencia de hierro.",
+      "body": "Los suplementos de hierro aportan hierro, que el cuerpo utiliza para fabricar hemoglobina en los glóbulos rojos. Pueden recomendarse cuando los niveles de hierro son bajos o cuando la suplementación forma parte de las pautas prenatales locales. El tipo y la cantidad deben confirmarse con un profesional sanitario.",
+      "category": "Medicamentos y suplementos",
+      "initial": "S",
+      "related_entry_ids": [
+        "anaemia"
+      ],
+      "search_keywords": [
+        "comprimidos de hierro",
+        "sulfato ferroso",
+        "tratamiento de la deficiencia de hierro"
+      ]
+    },
+    {
+      "id": "magnesium-sulfate",
+      "type": "glossary",
+      "title": "Sulfato de magnesio",
+      "summary": "Un medicamento que se usa en el hospital en determinadas situaciones relacionadas con el embarazo y con el recién nacido.",
+      "body": "El sulfato de magnesio puede administrarse en el hospital para reducir el riesgo de convulsiones en la preeclampsia grave o la eclampsia. En algunas situaciones de parto muy temprano, también puede usarse para la neuroprotección fetal. Requiere supervisión y seguimiento clínicos.",
+      "category": "Medicamentos y tratamiento",
+      "initial": "S",
+      "related_entry_ids": [
+        "pre-eclampsia",
+        "preterm-birth"
+      ],
+      "search_keywords": [
+        "sulfato magnésico",
+        "medicamento para la eclampsia",
+        "neuroprotección"
+      ]
+    },
+    {
+      "id": "miscarriage",
+      "type": "glossary",
+      "title": "Aborto espontáneo",
+      "summary": "La pérdida de un embarazo antes de la etapa de viabilidad definida por las indicaciones clínicas locales.",
+      "body": "Un aborto espontáneo es la pérdida de un embarazo en sus etapas tempranas o intermedias. Las definiciones y los umbrales de notificación varían entre países y sistemas clínicos. Cualquier persona que tenga sangrado o dolor durante el embarazo debe buscar una valoración médica adecuada.",
+      "category": "Salud durante el embarazo",
+      "initial": "A",
+      "related_entry_ids": [
+        "early-pregnancy",
+        "antenatal-care"
+      ],
+      "search_keywords": [
+        "pérdida del embarazo",
+        "pérdida temprana del embarazo",
+        "aborto espontáneo"
+      ]
+    },
+    {
+      "id": "multiple-pregnancy",
+      "type": "glossary",
+      "title": "Embarazo múltiple",
+      "summary": "Un embarazo con dos o más bebés.",
+      "body": "Un embarazo múltiple se produce cuando alguien espera gemelos, trillizos o más bebés. El tipo de embarazo múltiple y el hecho de que los bebés compartan o no la placenta o el saco amniótico pueden influir en la atención y el seguimiento recomendados.",
+      "category": "Embarazo",
+      "initial": "E",
+      "related_entry_ids": [
+        "placenta",
+        "amniotic-fluid",
+        "ultrasound"
+      ],
+      "search_keywords": [
+        "gemelos",
+        "trillizos",
+        "embarazo gemelar"
+      ]
+    },
+    {
+      "id": "neural-tube-defect",
+      "type": "glossary",
+      "title": "Defecto del tubo neural",
+      "summary": "Una afección que afecta al desarrollo temprano del cerebro, la columna o la médula espinal.",
+      "body": "Los defectos del tubo neural ocurren cuando el tubo neural no se cierra por completo durante el desarrollo temprano. La espina bífida es un ejemplo. Tomar ácido fólico antes de la concepción y al inicio del embarazo reduce el riesgo de algunos defectos del tubo neural.",
+      "category": "Desarrollo del bebé",
+      "initial": "D",
+      "related_entry_ids": [
+        "folic-acid"
+      ],
+      "search_keywords": [
+        "DTN",
+        "espina bífida",
+        "desarrollo del cerebro y de la columna"
+      ]
+    },
+    {
+      "id": "nipt",
+      "type": "glossary",
+      "title": "Prueba prenatal no invasiva (NIPT)",
+      "summary": "Un análisis de sangre que estima la probabilidad de ciertas afecciones cromosómicas.",
+      "body": "La NIPT analiza pequeños fragmentos de ADN relacionados con el embarazo presentes en la sangre de la persona embarazada. Estima la probabilidad de determinadas afecciones cromosómicas; es una prueba de cribado, no un diagnóstico definitivo. Un resultado anormal puede requerir más pruebas.",
+      "category": "Pruebas y ecografías",
+      "initial": "P",
+      "related_entry_ids": [
+        "amniocentesis",
+        "chorionic-villus-sampling"
+      ],
+      "search_keywords": [
+        "NIPS",
+        "ADN libre",
+        "cribado genético prenatal"
+      ]
+    },
+    {
+      "id": "oxytocin",
+      "type": "glossary",
+      "title": "Oxitocina",
+      "summary": "Una hormona que provoca las contracciones del útero y favorece la salida de la leche.",
+      "body": "La oxitocina la produce el cuerpo de forma natural. Un equipo de maternidad puede administrar una forma sintética para iniciar o reforzar las contracciones o para ayudar a reducir el sangrado abundante después del parto. Su uso requiere vigilancia clínica.",
+      "category": "Medicamentos y tratamiento",
+      "initial": "O",
+      "related_entry_ids": [
+        "contractions",
+        "labour",
+        "postpartum-haemorrhage"
+      ],
+      "search_keywords": [
+        "oxitocina sintética",
+        "Syntocinon",
+        "medicamento del parto"
+      ]
+    },
+    {
+      "id": "placenta-previa",
+      "type": "glossary",
+      "title": "Placenta previa",
+      "summary": "Una situación en la que la placenta se encuentra baja en el útero y cubre el cuello uterino o se acerca a él.",
+      "body": "La placenta previa describe una placenta que cubre la abertura del cuello uterino. Una placenta baja puede alejarse del cuello uterino a medida que crece el útero. La ecografía y la valoración del equipo de maternidad ayudan a determinar la atención y el plan de parto adecuados.",
+      "category": "Salud durante el embarazo",
+      "initial": "P",
+      "related_entry_ids": [
+        "placenta",
+        "ultrasound",
+        "caesarean-birth"
+      ],
+      "search_keywords": [
+        "placenta baja",
+        "placenta que cubre el cuello uterino"
+      ]
+    },
+    {
+      "id": "postpartum-haemorrhage",
+      "type": "glossary",
+      "title": "Hemorragia posparto",
+      "summary": "Sangrado abundante después del parto.",
+      "body": "La hemorragia posparto es un sangrado excesivo después del nacimiento. Puede ocurrir tras un parto vaginal o por cesárea y requiere tratamiento médico rápido. El equipo de maternidad vigila el sangrado y puede usar medicamentos, procedimientos u otras intervenciones.",
+      "category": "Después del parto",
+      "initial": "H",
+      "related_entry_ids": [
+        "oxytocin",
+        "labour"
+      ],
+      "search_keywords": [
+        "hemorragia postparto",
+        "sangrado abundante tras el parto",
+        "HPP"
+      ]
+    },
+    {
+      "id": "preterm-birth",
+      "type": "glossary",
+      "title": "Parto prematuro",
+      "summary": "El nacimiento de un bebé antes de las 37 semanas completas de embarazo.",
+      "body": "Un parto prematuro ocurre antes de las 37 semanas completas de gestación. Los bebés que nacen antes de tiempo pueden necesitar apoyo adicional, según lo pronto que lleguen y su salud individual. La atención puede incluir un equipo neonatal especializado.",
+      "category": "Nacimiento",
+      "initial": "P",
+      "related_entry_ids": [
+        "gestational-age",
+        "neonatal-intensive-care"
+      ],
+      "search_keywords": [
+        "nacimiento prematuro",
+        "prematuridad",
+        "parto temprano"
+      ]
+    },
+    {
+      "id": "progesterone",
+      "type": "glossary",
+      "title": "Progesterona",
+      "summary": "Una hormona que ayuda a preparar y mantener el revestimiento del útero.",
+      "body": "La progesterona es una hormona que interviene en el ciclo menstrual y en el embarazo. La progesterona recetada puede usarse en determinadas situaciones del embarazo, según los antecedentes médicos de la persona y la valoración clínica. Solo debe usarse según las indicaciones de un profesional cualificado.",
+      "category": "Hormonas y tratamiento",
+      "initial": "P",
+      "related_entry_ids": [
+        "cervix",
+        "preterm-birth"
+      ],
+      "search_keywords": [
+        "hormona del embarazo",
+        "tratamiento con progesterona",
+        "apoyo hormonal"
+      ]
+    },
+    {
+      "id": "proteinuria",
+      "type": "glossary",
+      "title": "Proteinuria",
+      "summary": "La presencia en la orina de más proteínas de las esperadas.",
+      "body": "La proteinuria significa que una prueba de orina ha detectado proteínas. Durante el embarazo puede ser uno de los hallazgos que se tienen en cuenta al valorar una posible preeclampsia, pero por sí sola no establece un diagnóstico.",
+      "category": "Pruebas y ecografías",
+      "initial": "P",
+      "related_entry_ids": [
+        "pre-eclampsia",
+        "blood-pressure"
+      ],
+      "search_keywords": [
+        "proteínas en la orina",
+        "proteínas urinarias",
+        "albúmina"
+      ]
+    },
+    {
+      "id": "pulmonary-embolism",
+      "type": "glossary",
+      "title": "Embolia pulmonar",
+      "summary": "Un coágulo de sangre que bloquea un vaso sanguíneo de los pulmones.",
+      "body": "Una embolia pulmonar puede producirse cuando una parte de un coágulo de sangre viaja hasta los pulmones. Es una emergencia médica. La falta de aire repentina, el dolor en el pecho, la tos con sangre o un desmayo requieren ayuda médica de urgencia.",
+      "category": "Salud durante el embarazo",
+      "initial": "E",
+      "related_entry_ids": [
+        "deep-vein-thrombosis"
+      ],
+      "search_keywords": [
+        "EP",
+        "coágulo en el pulmón",
+        "coágulo de sangre en los pulmones"
+      ]
+    },
+    {
+      "id": "rh-factor",
+      "type": "glossary",
+      "title": "Factor Rhesus (factor Rh)",
+      "summary": "Un marcador de los glóbulos rojos que puede ser positivo o negativo.",
+      "body": "El factor Rhesus forma parte de la clasificación del grupo sanguíneo. Si una persona embarazada es Rh negativa y el bebé es Rh positivo, ciertas exposiciones a la sangre pueden provocar la formación de anticuerpos. Pueden recomendarse pruebas prenatales y atención preventiva.",
+      "category": "Pruebas y ecografías",
+      "initial": "F",
+      "related_entry_ids": [
+        "blood-group",
+        "anti-d"
+      ],
+      "search_keywords": [
+        "Rhesus positivo",
+        "Rhesus negativo",
+        "Rh positivo",
+        "Rh negativo"
+      ]
+    },
+    {
+      "id": "spina-bifida",
+      "type": "glossary",
+      "title": "Espina bífida",
+      "summary": "Una afección en la que la columna vertebral y las estructuras que la rodean no se desarrollan por completo.",
+      "body": "La espina bífida es un tipo de defecto del tubo neural. Sus efectos varían según el tipo y la gravedad. El ácido fólico tomado en torno a la concepción y al inicio del embarazo reduce el riesgo de defectos del tubo neural.",
+      "category": "Desarrollo del bebé",
+      "initial": "E",
+      "related_entry_ids": [
+        "neural-tube-defect",
+        "folic-acid"
+      ],
+      "search_keywords": [
+        "columna abierta",
+        "defecto del tubo neural",
+        "desarrollo de la columna"
+      ]
+    },
+    {
+      "id": "stillbirth",
+      "type": "glossary",
+      "title": "Muerte fetal",
+      "summary": "La pérdida de un bebé antes o durante el parto, a partir del umbral gestacional que utiliza el sistema sanitario de cada país.",
+      "body": "La muerte fetal se refiere al nacimiento de un bebé sin signos de vida a partir de una etapa definida del embarazo. El umbral gestacional exacto que se usa para notificarla varía entre países. Cualquier persona que esté preocupada por una disminución o un cambio en los movimientos de su bebé debe ponerse en contacto de inmediato con su unidad de maternidad.",
+      "category": "Embarazo y nacimiento",
+      "initial": "M",
+      "related_entry_ids": [
+        "baby-movement-tracker"
+      ],
+      "search_keywords": [
+        "pérdida tardía del embarazo",
+        "muerte fetal intrauterina",
+        "pérdida de un bebé"
+      ]
+    },
+    {
+      "id": "vitamin-d",
+      "type": "glossary",
+      "title": "Vitamina D",
+      "summary": "Una vitamina que contribuye a la salud de los huesos y a la regulación normal del calcio.",
+      "body": "La vitamina D ayuda al cuerpo a absorber el calcio y contribuye a la salud de los huesos. Las recomendaciones de suplementos durante el embarazo varían según el país, la dieta, la exposición al sol y las necesidades de salud individuales. Pregunta a un profesional sanitario qué suplemento es adecuado para ti.",
+      "category": "Medicamentos y suplementos",
+      "initial": "V",
+      "related_entry_ids": [
+        "fetal-development"
+      ],
+      "search_keywords": [
+        "suplemento de vitamina D",
+        "absorción de calcio",
+        "vitaminas del embarazo"
+      ]
+    },
+    {
+      "id": "paracetamol",
+      "type": "glossary",
+      "title": "Paracetamol",
+      "summary": "Un medicamento que se usa para aliviar el dolor y reducir la fiebre.",
+      "body": "El paracetamol, también conocido como acetaminofén, se usa para el dolor y la fiebre. Se suele considerar cuando se necesita aliviar el dolor durante el embarazo, pero la decisión de usarlo debe tener en cuenta las circunstancias de cada persona. Consulta con un farmacéutico, una matrona o un médico antes de tomarlo.",
+      "category": "Medicamentos",
+      "initial": "P",
+      "related_entry_ids": [],
+      "search_keywords": [
+        "acetaminofén",
+        "analgésico",
+        "medicamento para la fiebre"
+      ]
+    },
+    {
+      "id": "ibuprofen",
+      "type": "glossary",
+      "title": "Ibuprofeno",
+      "summary": "Un medicamento antiinflamatorio no esteroideo que se usa para el dolor, la inflamación y la fiebre.",
+      "body": "El ibuprofeno pertenece a un grupo de medicamentos llamados AINE. Estos medicamentos pueden suponer riesgos relacionados con el embarazo, sobre todo en ciertas etapas, y no deben empezar a tomarse por cuenta propia durante el embarazo. Consulta con un médico o un farmacéutico antes de usar ibuprofeno u otros antiinflamatorios.",
+      "category": "Medicamentos",
+      "initial": "I",
+      "related_entry_ids": [
+        "paracetamol"
+      ],
+      "search_keywords": [
+        "AINE",
+        "antiinflamatorio",
+        "medicamento para el dolor"
+      ]
+    },
+    {
+      "id": "low-dose-aspirin",
+      "type": "glossary",
+      "title": "Aspirina en dosis bajas",
+      "summary": "Un medicamento recetado que puede usarse para reducir el riesgo de preeclampsia en determinados embarazos.",
+      "body": "Un profesional sanitario puede recomendar aspirina en dosis bajas a algunas personas embarazadas con mayor riesgo de preeclampsia. No es adecuada para todo el mundo y solo debe tomarse cuando un profesional la recomiende de forma específica.",
+      "category": "Medicamentos",
+      "initial": "A",
+      "related_entry_ids": [
+        "pre-eclampsia"
+      ],
+      "search_keywords": [
+        "aspirina en el embarazo",
+        "aspirina infantil",
+        "prevención de la preeclampsia"
+      ]
+    },
+    {
+      "id": "insulin",
+      "type": "glossary",
+      "title": "Insulina",
+      "summary": "Una hormona y un medicamento que ayudan a regular la glucosa en sangre.",
+      "body": "La insulina es una hormona que ayuda a llevar la glucosa de la sangre a las células. Pueden recetarse medicamentos con insulina cuando la glucosa en sangre necesita un control adicional durante el embarazo, incluso en algunos casos de diabetes gestacional. Las decisiones de tratamiento y el seguimiento corresponden al equipo de diabetes y de maternidad.",
+      "category": "Medicamentos",
+      "initial": "I",
+      "related_entry_ids": [
+        "gestational-diabetes"
+      ],
+      "search_keywords": [
+        "medicamento para el azúcar en sangre",
+        "inyección para la diabetes",
+        "control de la glucosa"
+      ]
+    },
+    {
+      "id": "metformin",
+      "type": "glossary",
+      "title": "Metformina",
+      "summary": "Un medicamento que se usa para ayudar a controlar la glucosa en sangre en algunas personas con diabetes.",
+      "body": "La metformina es un medicamento que ayuda al cuerpo a controlar la glucosa en sangre. Puede usarse en algunos planes de atención de la diabetes relacionada con el embarazo, según las indicaciones clínicas y las circunstancias de cada persona. No la empieces ni la dejes sin el consejo del profesional que te atiende.",
+      "category": "Medicamentos",
+      "initial": "M",
+      "related_entry_ids": [
+        "gestational-diabetes"
+      ],
+      "search_keywords": [
+        "medicamento para la diabetes",
+        "pastillas para el azúcar en sangre",
+        "medicamento para la glucosa"
+      ]
+    },
+    {
+      "id": "labetalol",
+      "type": "glossary",
+      "title": "Labetalol",
+      "summary": "Un medicamento que puede recetarse para controlar la presión arterial alta durante el embarazo.",
+      "body": "El labetalol es un medicamento que reduce la presión arterial. Es uno de los medicamentos que los profesionales sanitarios pueden considerar para la presión arterial alta durante el embarazo. La elección y el seguimiento dependen de la salud de cada persona y de la valoración clínica.",
+      "category": "Medicamentos",
+      "initial": "L",
+      "related_entry_ids": [
+        "gestational-hypertension",
+        "pre-eclampsia"
+      ],
+      "search_keywords": [
+        "medicamento para la presión arterial",
+        "tratamiento de la hipertensión"
+      ]
+    },
+    {
+      "id": "nifedipine",
+      "type": "glossary",
+      "title": "Nifedipino",
+      "summary": "Un medicamento que relaja los vasos sanguíneos y que puede usarse en determinadas situaciones del embarazo.",
+      "body": "El nifedipino es un bloqueador de los canales de calcio. Según la situación, los profesionales sanitarios pueden recetarlo para la presión arterial alta o usarlo en casos seleccionados para retrasar brevemente un parto prematuro. Su uso durante el embarazo requiere una decisión médica individual.",
+      "category": "Medicamentos",
+      "initial": "N",
+      "related_entry_ids": [
+        "gestational-hypertension",
+        "preterm-birth"
+      ],
+      "search_keywords": [
+        "bloqueador de los canales de calcio",
+        "medicamento para la presión arterial",
+        "tocolítico"
+      ]
+    },
+    {
+      "id": "antiemetic",
+      "type": "glossary",
+      "title": "Antiemético",
+      "summary": "Un medicamento que se usa para ayudar a prevenir o aliviar las náuseas y los vómitos.",
+      "body": "Los antieméticos son medicamentos que se usan para tratar las náuseas y los vómitos. Algunos pueden recetarse para las náuseas del embarazo cuando es apropiado. La elección depende de los síntomas, los antecedentes médicos, la etapa del embarazo y la valoración de un profesional.",
+      "category": "Medicamentos",
+      "initial": "A",
+      "related_entry_ids": [
+        "hyperemesis-gravidarum"
+      ],
+      "search_keywords": [
+        "medicamento contra las náuseas",
+        "medicamento contra los vómitos",
+        "tratamiento de las náuseas matutinas"
+      ]
+    },
+    {
+      "id": "antibiotics",
+      "type": "glossary",
+      "title": "Antibióticos",
+      "summary": "Medicamentos que se usan para tratar las infecciones causadas por bacterias.",
+      "body": "Los antibióticos tratan ciertas infecciones bacterianas; no tratan las infecciones víricas. Algunos antibióticos pueden usarse durante el embarazo, mientras que otros pueden no ser adecuados. Quien los receta debe elegir un medicamento apropiado según la infección y las circunstancias del embarazo.",
+      "category": "Medicamentos",
+      "initial": "A",
+      "related_entry_ids": [
+        "group-b-streptococcus"
+      ],
+      "search_keywords": [
+        "medicamento para infecciones bacterianas",
+        "tratamiento antibiótico"
+      ]
+    },
+    {
+      "id": "corticosteroids",
+      "type": "glossary",
+      "title": "Corticoesteroides prenatales",
+      "summary": "Medicamentos que a veces se administran cuando se prevé un parto temprano para favorecer el desarrollo de los pulmones del bebé.",
+      "body": "Los corticoesteroides prenatales son medicamentos que se administran en determinadas situaciones en las que un bebé puede nacer de forma prematura. Ayudan a acelerar algunos aspectos del desarrollo de los pulmones fetales y pueden reducir algunas complicaciones del parto temprano. El momento y la idoneidad los decide el equipo de maternidad.",
+      "category": "Medicamentos y tratamiento",
+      "initial": "C",
+      "related_entry_ids": [
+        "preterm-birth"
+      ],
+      "search_keywords": [
+        "betametasona",
+        "dexametasona",
+        "inyecciones de esteroides para los pulmones del bebé"
+      ]
+    },
+    {
+      "id": "anticoagulant",
+      "type": "glossary",
+      "title": "Anticoagulante",
+      "summary": "Un medicamento que reduce la capacidad de la sangre para formar coágulos.",
+      "body": "Los anticoagulantes son medicamentos que se usan para prevenir o tratar los coágulos de sangre. Algunos pueden recetarse durante el embarazo a personas con riesgos de coagulación concretos. La elección, el momento y el seguimiento deben ser gestionados por un profesional sanitario.",
+      "category": "Medicamentos",
+      "initial": "A",
+      "related_entry_ids": [
+        "deep-vein-thrombosis",
+        "pulmonary-embolism"
+      ],
+      "search_keywords": [
+        "diluyente de la sangre",
+        "heparina",
+        "heparina de bajo peso molecular"
+      ]
+    },
+    {
+      "id": "calcium-supplement",
+      "type": "glossary",
+      "title": "Suplementos de calcio",
+      "summary": "Suplementos que aportan calcio para los huesos y otras funciones del cuerpo.",
+      "body": "El calcio es un mineral necesario para los huesos, los dientes, los músculos y el funcionamiento de los nervios. Pueden recomendarse suplementos de calcio durante el embarazo cuando la alimentación no aporta lo suficiente o por determinados motivos clínicos. La necesidad y la cantidad deben ser valoradas por un profesional sanitario.",
+      "category": "Medicamentos y suplementos",
+      "initial": "S",
+      "related_entry_ids": [
+        "vitamin-d"
+      ],
+      "search_keywords": [
+        "comprimidos de calcio",
+        "salud de los huesos",
+        "suplementos del embarazo"
+      ]
+    },
+    {
+      "id": "magnesium-supplement",
+      "type": "glossary",
+      "title": "Suplementos de magnesio",
+      "summary": "Suplementos que aportan magnesio, un mineral que interviene en el funcionamiento normal de los músculos y los nervios.",
+      "body": "El magnesio interviene en muchos procesos del cuerpo. Los suplementos pueden usarse por motivos nutricionales o médicos concretos, pero no son un tratamiento universal para los calambres del embarazo ni para otros síntomas. Consulta con un profesional sanitario antes de tomarlos.",
+      "category": "Medicamentos y suplementos",
+      "initial": "S",
+      "related_entry_ids": [
+        "magnesium-sulfate"
+      ],
+      "search_keywords": [
+        "comprimidos de magnesio",
+        "suplemento mineral"
+      ]
+    },
+    {
+      "id": "prenatal-vitamin",
+      "type": "glossary",
+      "title": "Vitaminas prenatales",
+      "summary": "Suplementos de vitaminas y minerales formulados para su uso en torno al embarazo.",
+      "body": "Las vitaminas prenatales pueden contener nutrientes como ácido fólico, vitamina D, hierro y otras vitaminas o minerales. Las formulaciones varían y no todos los productos son adecuados para todo el mundo. Revisa los ingredientes y pregunta a un profesional sanitario qué suplemento es adecuado para ti.",
+      "category": "Medicamentos y suplementos",
+      "initial": "V",
+      "related_entry_ids": [
+        "folic-acid",
+        "iron-supplement",
+        "vitamin-d"
+      ],
+      "search_keywords": [
+        "multivitamínico del embarazo",
+        "suplemento prenatal",
+        "vitaminas del embarazo"
+      ]
+    },
+    {
+      "id": "uterotonic",
+      "type": "glossary",
+      "title": "Medicamento uterotónico",
+      "summary": "Un medicamento que hace que el útero se contraiga.",
+      "body": "Los medicamentos uterotónicos estimulan las contracciones del útero. Pueden ser utilizados por profesionales de maternidad formados durante el parto o después del nacimiento, incluso para ayudar a prevenir o tratar el sangrado abundante. El medicamento y el seguimiento dependen de la situación clínica.",
+      "category": "Medicamentos y tratamiento",
+      "initial": "M",
+      "related_entry_ids": [
+        "oxytocin",
+        "postpartum-haemorrhage"
+      ],
+      "search_keywords": [
+        "medicamento para contraer el útero",
+        "oxitócico",
+        "tratamiento del sangrado tras el parto"
+      ]
+    }
+  ]
+}

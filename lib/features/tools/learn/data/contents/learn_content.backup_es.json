@@ -1,0 +1,880 @@
+[
+  {
+    "id": "amniocentesis",
+    "type": "glossary",
+    "title": "Amniocentesis",
+    "summary": "Una prueba que analiza una pequeña muestra de líquido amniótico.",
+    "body": "La amniocentesis es un procedimiento de diagnóstico prenatal en el que un profesional sanitario recoge una pequeña muestra del líquido que rodea al bebé. La muestra puede analizarse para detectar ciertas afecciones genéticas o cromosómicas. Tu especialista debe explicarte los beneficios, las limitaciones y los posibles riesgos antes del procedimiento.",
+    "category": "Pruebas y ecografías",
+    "initial": "A",
+    "related_entry_ids": [
+      "amniotic-fluid",
+      "ultrasound"
+    ],
+    "search_keywords": [
+      "diagnóstico prenatal",
+      "análisis del líquido amniótico",
+      "pruebas genéticas"
+    ]
+  },
+  {
+    "id": "anaemia",
+    "type": "glossary",
+    "title": "Anemia",
+    "summary": "Una afección en la que la sangre no tiene suficientes glóbulos rojos sanos ni hemoglobina.",
+    "body": "La anemia puede reducir la capacidad de la sangre para transportar oxígeno por el cuerpo. Durante el embarazo, la falta de hierro es una de las posibles causas. Los análisis de sangre pueden ayudar a detectar la anemia y un profesional sanitario puede recomendar el tratamiento adecuado.",
+    "category": "Salud durante el embarazo",
+    "initial": "A",
+    "related_entry_ids": [
+      "iron-supplement"
+    ],
+    "search_keywords": [
+      "anemia",
+      "hemoglobina baja",
+      "nivel bajo de hemoglobina",
+      "deficiencia de hierro"
+    ]
+  },
+  {
+    "id": "anomaly-scan",
+    "type": "glossary",
+    "title": "Ecografía morfológica",
+    "summary": "Una ecografía que comprueba el desarrollo físico del bebé.",
+    "body": "La ecografía morfológica, a veces llamada ecografía de anomalías, examina partes del cuerpo del bebé y su desarrollo mediante ultrasonidos. Puede identificar algunas diferencias estructurales, pero no puede detectar todas las afecciones. Tu equipo de maternidad puede explicarte los hallazgos.",
+    "category": "Pruebas y ecografías",
+    "initial": "E",
+    "related_entry_ids": [
+      "ultrasound",
+      "fetal-development"
+    ],
+    "search_keywords": [
+      "ecografía de anomalías",
+      "ecografía de las 20 semanas",
+      "ecografía anatómica"
+    ]
+  },
+  {
+    "id": "anti-d",
+    "type": "glossary",
+    "title": "Inmunoglobulina anti-D",
+    "summary": "Una inyección que puede ofrecerse a algunas personas embarazadas con sangre Rh negativa.",
+    "body": "La inmunoglobulina anti-D es un medicamento que se usa para reducir la probabilidad de que el sistema inmunitario de una persona embarazada Rh negativa desarrolle anticuerpos contra glóbulos rojos Rh positivos. Que se recomiende y cuándo depende del grupo sanguíneo, de las circunstancias del embarazo y de las indicaciones clínicas locales.",
+    "category": "Medicamentos y tratamiento",
+    "initial": "I",
+    "related_entry_ids": [
+      "rh-factor"
+    ],
+    "search_keywords": [
+      "inyección de anti-D",
+      "Rh negativo",
+      "rhesus negativo"
+    ]
+  },
+  {
+    "id": "apgar-score",
+    "type": "glossary",
+    "title": "Puntuación de Apgar",
+    "summary": "Una valoración rápida del estado de un recién nacido poco después del parto.",
+    "body": "La puntuación de Apgar valora el aspecto del recién nacido, su pulso, su respuesta a los estímulos, su actividad muscular y su respiración. Suele registrarse poco después del nacimiento y ayuda al equipo de atención a decidir si hace falta apoyo inmediato.",
+    "category": "Cuidado del recién nacido",
+    "initial": "P",
+    "related_entry_ids": [],
+    "search_keywords": [
+      "valoración del recién nacido",
+      "puntuación del bebé",
+      "valoración al nacer"
+    ]
+  },
+  {
+    "id": "birth-plan",
+    "type": "glossary",
+    "title": "Plan de parto",
+    "summary": "Un documento que recoge tus preferencias para el parto, el nacimiento y la atención inmediata posterior.",
+    "body": "Un plan de parto recoge preferencias como el entorno del nacimiento, el alivio del dolor, las personas de apoyo y los cuidados inmediatos del recién nacido. Ayuda a comunicar tus deseos al equipo de maternidad, pero las circunstancias pueden cambiar y es posible que algunas preferencias no se puedan cumplir.",
+    "category": "Nacimiento",
+    "initial": "P",
+    "related_entry_ids": [
+      "labour",
+      "vaginal-birth",
+      "caesarean-birth"
+    ],
+    "search_keywords": [
+      "preferencias de parto",
+      "plan de nacimiento",
+      "plan del trabajo de parto"
+    ]
+  },
+  {
+    "id": "blood-pressure",
+    "type": "glossary",
+    "title": "Presión arterial",
+    "summary": "La fuerza con la que la sangre presiona las paredes de los vasos sanguíneos.",
+    "body": "La presión arterial se mide con dos números: la presión sistólica y la presión diastólica. Se controla durante la atención prenatal porque las lecturas inusualmente altas o bajas pueden necesitar una valoración. Una sola lectura no basta para establecer un diagnóstico.",
+    "category": "Pruebas y ecografías",
+    "initial": "P",
+    "related_entry_ids": [
+      "gestational-hypertension",
+      "pre-eclampsia"
+    ],
+    "search_keywords": [
+      "PA",
+      "sistólica",
+      "diastólica",
+      "hipertensión"
+    ]
+  },
+  {
+    "id": "blood-group",
+    "type": "glossary",
+    "title": "Grupo sanguíneo",
+    "summary": "Una clasificación de la sangre según los marcadores de los glóbulos rojos.",
+    "body": "Los grupos sanguíneos suelen describirse con el sistema ABO (A, B, AB u O) y el factor Rhesus (positivo o negativo). Determinar el grupo sanguíneo durante el embarazo ayuda al equipo de maternidad a planificar la atención adecuada.",
+    "category": "Pruebas y ecografías",
+    "initial": "G",
+    "related_entry_ids": [
+      "rh-factor",
+      "anti-d"
+    ],
+    "search_keywords": [
+      "tipo de sangre",
+      "ABO",
+      "Rhesus",
+      "Rh"
+    ]
+  },
+  {
+    "id": "cervical-effacement",
+    "type": "glossary",
+    "title": "Borramiento del cuello uterino",
+    "summary": "El adelgazamiento y acortamiento del cuello uterino mientras el cuerpo se prepara para el parto.",
+    "body": "El borramiento describe cuánto se ha adelgazado y acortado el cuello uterino. Suele producirse cuando se acerca el parto o a medida que este avanza. Durante una exploración, los profesionales sanitarios pueden expresarlo como un porcentaje.",
+    "category": "Trabajo de parto",
+    "initial": "B",
+    "related_entry_ids": [
+      "cervix",
+      "dilation"
+    ],
+    "search_keywords": [
+      "adelgazamiento del cuello uterino",
+      "acortamiento del cuello uterino"
+    ]
+  },
+  {
+    "id": "chorionic-villus-sampling",
+    "type": "glossary",
+    "title": "Biopsia de vellosidades coriónicas (BVC)",
+    "summary": "Una prueba de diagnóstico prenatal que examina una pequeña muestra de tejido placentario.",
+    "body": "La biopsia de vellosidades coriónicas consiste en recoger una pequeña muestra de tejido de la placenta para realizar pruebas genéticas o cromosómicas. Se ofrece en circunstancias concretas y suele realizarse antes en el embarazo que la amniocentesis. Un especialista debe explicarte el procedimiento y sus riesgos.",
+    "category": "Pruebas y ecografías",
+    "initial": "B",
+    "related_entry_ids": [
+      "placenta",
+      "amniocentesis"
+    ],
+    "search_keywords": [
+      "prueba BVC",
+      "análisis de tejido placentario",
+      "diagnóstico genético"
+    ]
+  },
+  {
+    "id": "deep-vein-thrombosis",
+    "type": "glossary",
+    "title": "Trombosis venosa profunda (TVP)",
+    "summary": "Un coágulo de sangre que se forma en una vena profunda, a menudo en la pierna.",
+    "body": "La TVP es un coágulo de sangre en una vena profunda. El embarazo puede aumentar el riesgo de que se formen coágulos. El dolor, la hinchazón, el calor o el enrojecimiento en una sola pierna necesitan una valoración médica rápida. Un dolor repentino en el pecho o la dificultad para respirar requieren atención de urgencia.",
+    "category": "Salud durante el embarazo",
+    "initial": "T",
+    "related_entry_ids": [
+      "pulmonary-embolism"
+    ],
+    "search_keywords": [
+      "coágulo de sangre",
+      "coágulo en la pierna",
+      "trombosis venosa"
+    ]
+  },
+  {
+    "id": "epidural",
+    "type": "glossary",
+    "title": "Epidural",
+    "summary": "Un tipo de anestesia regional que se usa para reducir el dolor durante el parto o una intervención quirúrgica.",
+    "body": "Una epidural consiste en colocar medicación en el espacio que rodea los nervios de la parte baja de la espalda. Puede aliviar el dolor durante el parto o proporcionar anestesia para ciertos procedimientos. Un anestesista explica los beneficios, los posibles efectos secundarios y si es adecuada para ti.",
+    "category": "Nacimiento",
+    "initial": "E",
+    "related_entry_ids": [
+      "labour",
+      "caesarean-birth"
+    ],
+    "search_keywords": [
+      "alivio del dolor del parto",
+      "anestesia regional",
+      "analgesia epidural"
+    ]
+  },
+  {
+    "id": "fetal-development",
+    "type": "glossary",
+    "title": "Desarrollo fetal",
+    "summary": "El crecimiento y el desarrollo de un bebé durante el embarazo.",
+    "body": "El desarrollo fetal describe cómo se desarrollan los órganos, los sistemas del cuerpo y las características físicas de un bebé durante el embarazo. Sigue patrones generales, pero no todos los bebés crecen exactamente al mismo ritmo.",
+    "category": "Desarrollo del bebé",
+    "initial": "D",
+    "related_entry_ids": [
+      "gestational-age",
+      "ultrasound"
+    ],
+    "search_keywords": [
+      "desarrollo del bebé",
+      "desarrollo del feto",
+      "crecimiento fetal"
+    ]
+  },
+  {
+    "id": "folic-acid",
+    "type": "glossary",
+    "title": "Ácido fólico",
+    "summary": "Un suplemento de vitamina B importante para el desarrollo temprano del cerebro y la columna del bebé.",
+    "body": "El ácido fólico es la forma de suplemento del folato (vitamina B9). Tomarlo en torno a la concepción y durante el inicio del embarazo ayuda a reducir el riesgo de defectos del tubo neural. La cantidad recomendada puede ser distinta en personas con circunstancias médicas concretas, así que sigue las indicaciones de un profesional.",
+    "category": "Medicamentos y suplementos",
+    "initial": "A",
+    "related_entry_ids": [
+      "neural-tube-defect"
+    ],
+    "search_keywords": [
+      "vitamina B9",
+      "folato",
+      "vitamina del embarazo"
+    ]
+  },
+  {
+    "id": "group-b-streptococcus",
+    "type": "glossary",
+    "title": "Estreptococo del grupo B (EGB)",
+    "summary": "Un tipo de bacteria que puede estar presente en el aparato digestivo o genital.",
+    "body": "El estreptococo del grupo B es una bacteria que muchas personas portan sin síntomas. A veces puede pasar al bebé durante el parto y causar una infección grave. Las prácticas de cribado y de tratamiento preventivo difieren entre los distintos sistemas sanitarios.",
+    "category": "Salud durante el embarazo",
+    "initial": "E",
+    "related_entry_ids": [
+      "labour",
+      "antibiotics"
+    ],
+    "search_keywords": [
+      "EGB",
+      "estreptococo B",
+      "cribado de estreptococo"
+    ]
+  },
+  {
+    "id": "hcg",
+    "type": "glossary",
+    "title": "Gonadotropina coriónica humana (hCG)",
+    "summary": "Una hormona que se produce durante el embarazo y que miden muchas pruebas de embarazo.",
+    "body": "La hCG es una hormona producida por las células que se convertirán en la placenta. Las pruebas de embarazo la detectan en la orina o en la sangre. Los profesionales sanitarios pueden medir la hCG en sangre en determinadas situaciones, pero un resultado debe interpretarse junto con el resto de la información clínica.",
+    "category": "Datación del embarazo",
+    "initial": "G",
+    "related_entry_ids": [
+      "estimated-due-date",
+      "placenta"
+    ],
+    "search_keywords": [
+      "hormona del embarazo",
+      "beta hCG",
+      "hormona de la prueba de embarazo"
+    ]
+  },
+  {
+    "id": "hyperemesis-gravidarum",
+    "type": "glossary",
+    "title": "Hiperémesis gravídica",
+    "summary": "Náuseas y vómitos intensos durante el embarazo que pueden afectar a la hidratación y a la nutrición.",
+    "body": "La hiperémesis gravídica es una forma intensa de náuseas y vómitos relacionados con el embarazo. Puede dificultar retener alimentos o líquidos y puede requerir tratamiento médico o atención hospitalaria. Es distinta de las molestias leves habituales del embarazo.",
+    "category": "Salud durante el embarazo",
+    "initial": "H",
+    "related_entry_ids": [
+      "antiemetic"
+    ],
+    "search_keywords": [
+      "náuseas matutinas intensas",
+      "náuseas extremas del embarazo",
+      "vómitos persistentes"
+    ]
+  },
+  {
+    "id": "gestational-hypertension",
+    "type": "glossary",
+    "title": "Hipertensión gestacional",
+    "summary": "Presión arterial alta que aparece durante el embarazo.",
+    "body": "La hipertensión gestacional es una presión arterial alta que aparece después de las 20 semanas de embarazo en una persona que no tenía hipertensión antes. Requiere seguimiento porque a veces puede evolucionar hacia una afección más grave.",
+    "category": "Salud durante el embarazo",
+    "initial": "H",
+    "related_entry_ids": [
+      "blood-pressure",
+      "pre-eclampsia"
+    ],
+    "search_keywords": [
+      "hipertensión del embarazo",
+      "hipertensión durante el embarazo"
+    ]
+  },
+  {
+    "id": "iron-supplement",
+    "type": "glossary",
+    "title": "Suplementos de hierro",
+    "summary": "Medicamentos o suplementos que se usan para prevenir o tratar la deficiencia de hierro.",
+    "body": "Los suplementos de hierro aportan hierro, que el cuerpo utiliza para fabricar hemoglobina en los glóbulos rojos. Pueden recomendarse cuando los niveles de hierro son bajos o cuando la suplementación forma parte de las pautas prenatales locales. El tipo y la cantidad deben confirmarse con un profesional sanitario.",
+    "category": "Medicamentos y suplementos",
+    "initial": "S",
+    "related_entry_ids": [
+      "anaemia"
+    ],
+    "search_keywords": [
+      "comprimidos de hierro",
+      "sulfato ferroso",
+      "tratamiento de la deficiencia de hierro"
+    ]
+  },
+  {
+    "id": "magnesium-sulfate",
+    "type": "glossary",
+    "title": "Sulfato de magnesio",
+    "summary": "Un medicamento que se usa en el hospital en determinadas situaciones relacionadas con el embarazo y con el recién nacido.",
+    "body": "El sulfato de magnesio puede administrarse en el hospital para reducir el riesgo de convulsiones en la preeclampsia grave o la eclampsia. En algunas situaciones de parto muy temprano, también puede usarse para la neuroprotección fetal. Requiere supervisión y seguimiento clínicos.",
+    "category": "Medicamentos y tratamiento",
+    "initial": "S",
+    "related_entry_ids": [
+      "pre-eclampsia",
+      "preterm-birth"
+    ],
+    "search_keywords": [
+      "sulfato magnésico",
+      "medicamento para la eclampsia",
+      "neuroprotección"
+    ]
+  },
+  {
+    "id": "miscarriage",
+    "type": "glossary",
+    "title": "Aborto espontáneo",
+    "summary": "La pérdida de un embarazo antes de la etapa de viabilidad definida por las indicaciones clínicas locales.",
+    "body": "Un aborto espontáneo es la pérdida de un embarazo en sus etapas tempranas o intermedias. Las definiciones y los umbrales de notificación varían entre países y sistemas clínicos. Cualquier persona que tenga sangrado o dolor durante el embarazo debe buscar una valoración médica adecuada.",
+    "category": "Salud durante el embarazo",
+    "initial": "A",
+    "related_entry_ids": [
+      "early-pregnancy",
+      "antenatal-care"
+    ],
+    "search_keywords": [
+      "pérdida del embarazo",
+      "pérdida temprana del embarazo",
+      "aborto espontáneo"
+    ]
+  },
+  {
+    "id": "multiple-pregnancy",
+    "type": "glossary",
+    "title": "Embarazo múltiple",
+    "summary": "Un embarazo con dos o más bebés.",
+    "body": "Un embarazo múltiple se produce cuando alguien espera gemelos, trillizos o más bebés. El tipo de embarazo múltiple y el hecho de que los bebés compartan o no la placenta o el saco amniótico pueden influir en la atención y el seguimiento recomendados.",
+    "category": "Embarazo",
+    "initial": "E",
+    "related_entry_ids": [
+      "placenta",
+      "amniotic-fluid",
+      "ultrasound"
+    ],
+    "search_keywords": [
+      "gemelos",
+      "trillizos",
+      "embarazo gemelar"
+    ]
+  },
+  {
+    "id": "neural-tube-defect",
+    "type": "glossary",
+    "title": "Defecto del tubo neural",
+    "summary": "Una afección que afecta al desarrollo temprano del cerebro, la columna o la médula espinal.",
+    "body": "Los defectos del tubo neural ocurren cuando el tubo neural no se cierra por completo durante el desarrollo temprano. La espina bífida es un ejemplo. Tomar ácido fólico antes de la concepción y al inicio del embarazo reduce el riesgo de algunos defectos del tubo neural.",
+    "category": "Desarrollo del bebé",
+    "initial": "D",
+    "related_entry_ids": [
+      "folic-acid"
+    ],
+    "search_keywords": [
+      "DTN",
+      "espina bífida",
+      "desarrollo del cerebro y de la columna"
+    ]
+  },
+  {
+    "id": "nipt",
+    "type": "glossary",
+    "title": "Prueba prenatal no invasiva (NIPT)",
+    "summary": "Un análisis de sangre que estima la probabilidad de ciertas afecciones cromosómicas.",
+    "body": "La NIPT analiza pequeños fragmentos de ADN relacionados con el embarazo presentes en la sangre de la persona embarazada. Estima la probabilidad de determinadas afecciones cromosómicas; es una prueba de cribado, no un diagnóstico definitivo. Un resultado anormal puede requerir más pruebas.",
+    "category": "Pruebas y ecografías",
+    "initial": "P",
+    "related_entry_ids": [
+      "amniocentesis",
+      "chorionic-villus-sampling"
+    ],
+    "search_keywords": [
+      "NIPS",
+      "ADN libre",
+      "cribado genético prenatal"
+    ]
+  },
+  {
+    "id": "oxytocin",
+    "type": "glossary",
+    "title": "Oxitocina",
+    "summary": "Una hormona que provoca las contracciones del útero y favorece la salida de la leche.",
+    "body": "La oxitocina la produce el cuerpo de forma natural. Un equipo de maternidad puede administrar una forma sintética para iniciar o reforzar las contracciones o para ayudar a reducir el sangrado abundante después del parto. Su uso requiere vigilancia clínica.",
+    "category": "Medicamentos y tratamiento",
+    "initial": "O",
+    "related_entry_ids": [
+      "contractions",
+      "labour",
+      "postpartum-haemorrhage"
+    ],
+    "search_keywords": [
+      "oxitocina sintética",
+      "Syntocinon",
+      "medicamento del parto"
+    ]
+  },
+  {
+    "id": "placenta-previa",
+    "type": "glossary",
+    "title": "Placenta previa",
+    "summary": "Una situación en la que la placenta se encuentra baja en el útero y cubre el cuello uterino o se acerca a él.",
+    "body": "La placenta previa describe una placenta que cubre la abertura del cuello uterino. Una placenta baja puede alejarse del cuello uterino a medida que crece el útero. La ecografía y la valoración del equipo de maternidad ayudan a determinar la atención y el plan de parto adecuados.",
+    "category": "Salud durante el embarazo",
+    "initial": "P",
+    "related_entry_ids": [
+      "placenta",
+      "ultrasound",
+      "caesarean-birth"
+    ],
+    "search_keywords": [
+      "placenta baja",
+      "placenta que cubre el cuello uterino"
+    ]
+  },
+  {
+    "id": "postpartum-haemorrhage",
+    "type": "glossary",
+    "title": "Hemorragia posparto",
+    "summary": "Sangrado abundante después del parto.",
+    "body": "La hemorragia posparto es un sangrado excesivo después del nacimiento. Puede ocurrir tras un parto vaginal o por cesárea y requiere tratamiento médico rápido. El equipo de maternidad vigila el sangrado y puede usar medicamentos, procedimientos u otras intervenciones.",
+    "category": "Después del parto",
+    "initial": "H",
+    "related_entry_ids": [
+      "oxytocin",
+      "labour"
+    ],
+    "search_keywords": [
+      "hemorragia postparto",
+      "sangrado abundante tras el parto",
+      "HPP"
+    ]
+  },
+  {
+    "id": "preterm-birth",
+    "type": "glossary",
+    "title": "Parto prematuro",
+    "summary": "El nacimiento de un bebé antes de las 37 semanas completas de embarazo.",
+    "body": "Un parto prematuro ocurre antes de las 37 semanas completas de gestación. Los bebés que nacen antes de tiempo pueden necesitar apoyo adicional, según lo pronto que lleguen y su salud individual. La atención puede incluir un equipo neonatal especializado.",
+    "category": "Nacimiento",
+    "initial": "P",
+    "related_entry_ids": [
+      "gestational-age",
+      "neonatal-intensive-care"
+    ],
+    "search_keywords": [
+      "nacimiento prematuro",
+      "prematuridad",
+      "parto temprano"
+    ]
+  },
+  {
+    "id": "progesterone",
+    "type": "glossary",
+    "title": "Progesterona",
+    "summary": "Una hormona que ayuda a preparar y mantener el revestimiento del útero.",
+    "body": "La progesterona es una hormona que interviene en el ciclo menstrual y en el embarazo. La progesterona recetada puede usarse en determinadas situaciones del embarazo, según los antecedentes médicos de la persona y la valoración clínica. Solo debe usarse según las indicaciones de un profesional cualificado.",
+    "category": "Hormonas y tratamiento",
+    "initial": "P",
+    "related_entry_ids": [
+      "cervix",
+      "preterm-birth"
+    ],
+    "search_keywords": [
+      "hormona del embarazo",
+      "tratamiento con progesterona",
+      "apoyo hormonal"
+    ]
+  },
+  {
+    "id": "proteinuria",
+    "type": "glossary",
+    "title": "Proteinuria",
+    "summary": "La presencia en la orina de más proteínas de las esperadas.",
+    "body": "La proteinuria significa que una prueba de orina ha detectado proteínas. Durante el embarazo puede ser uno de los hallazgos que se tienen en cuenta al valorar una posible preeclampsia, pero por sí sola no establece un diagnóstico.",
+    "category": "Pruebas y ecografías",
+    "initial": "P",
+    "related_entry_ids": [
+      "pre-eclampsia",
+      "blood-pressure"
+    ],
+    "search_keywords": [
+      "proteínas en la orina",
+      "proteínas urinarias",
+      "albúmina"
+    ]
+  },
+  {
+    "id": "pulmonary-embolism",
+    "type": "glossary",
+    "title": "Embolia pulmonar",
+    "summary": "Un coágulo de sangre que bloquea un vaso sanguíneo de los pulmones.",
+    "body": "Una embolia pulmonar puede producirse cuando una parte de un coágulo de sangre viaja hasta los pulmones. Es una emergencia médica. La falta de aire repentina, el dolor en el pecho, la tos con sangre o un desmayo requieren ayuda médica de urgencia.",
+    "category": "Salud durante el embarazo",
+    "initial": "E",
+    "related_entry_ids": [
+      "deep-vein-thrombosis"
+    ],
+    "search_keywords": [
+      "EP",
+      "coágulo en el pulmón",
+      "coágulo de sangre en los pulmones"
+    ]
+  },
+  {
+    "id": "rh-factor",
+    "type": "glossary",
+    "title": "Factor Rhesus (factor Rh)",
+    "summary": "Un marcador de los glóbulos rojos que puede ser positivo o negativo.",
+    "body": "El factor Rhesus forma parte de la clasificación del grupo sanguíneo. Si una persona embarazada es Rh negativa y el bebé es Rh positivo, ciertas exposiciones a la sangre pueden provocar la formación de anticuerpos. Pueden recomendarse pruebas prenatales y atención preventiva.",
+    "category": "Pruebas y ecografías",
+    "initial": "F",
+    "related_entry_ids": [
+      "blood-group",
+      "anti-d"
+    ],
+    "search_keywords": [
+      "Rhesus positivo",
+      "Rhesus negativo",
+      "Rh positivo",
+      "Rh negativo"
+    ]
+  },
+  {
+    "id": "spina-bifida",
+    "type": "glossary",
+    "title": "Espina bífida",
+    "summary": "Una afección en la que la columna vertebral y las estructuras que la rodean no se desarrollan por completo.",
+    "body": "La espina bífida es un tipo de defecto del tubo neural. Sus efectos varían según el tipo y la gravedad. El ácido fólico tomado en torno a la concepción y al inicio del embarazo reduce el riesgo de defectos del tubo neural.",
+    "category": "Desarrollo del bebé",
+    "initial": "E",
+    "related_entry_ids": [
+      "neural-tube-defect",
+      "folic-acid"
+    ],
+    "search_keywords": [
+      "columna abierta",
+      "defecto del tubo neural",
+      "desarrollo de la columna"
+    ]
+  },
+  {
+    "id": "stillbirth",
+    "type": "glossary",
+    "title": "Muerte fetal",
+    "summary": "La pérdida de un bebé antes o durante el parto, a partir del umbral gestacional que utiliza el sistema sanitario de cada país.",
+    "body": "La muerte fetal se refiere al nacimiento de un bebé sin signos de vida a partir de una etapa definida del embarazo. El umbral gestacional exacto que se usa para notificarla varía entre países. Cualquier persona que esté preocupada por una disminución o un cambio en los movimientos de su bebé debe ponerse en contacto de inmediato con su unidad de maternidad.",
+    "category": "Embarazo y nacimiento",
+    "initial": "M",
+    "related_entry_ids": [
+      "baby-movement-tracker"
+    ],
+    "search_keywords": [
+      "pérdida tardía del embarazo",
+      "muerte fetal intrauterina",
+      "pérdida de un bebé"
+    ]
+  },
+  {
+    "id": "vitamin-d",
+    "type": "glossary",
+    "title": "Vitamina D",
+    "summary": "Una vitamina que contribuye a la salud de los huesos y a la regulación normal del calcio.",
+    "body": "La vitamina D ayuda al cuerpo a absorber el calcio y contribuye a la salud de los huesos. Las recomendaciones de suplementos durante el embarazo varían según el país, la dieta, la exposición al sol y las necesidades de salud individuales. Pregunta a un profesional sanitario qué suplemento es adecuado para ti.",
+    "category": "Medicamentos y suplementos",
+    "initial": "V",
+    "related_entry_ids": [
+      "fetal-development"
+    ],
+    "search_keywords": [
+      "suplemento de vitamina D",
+      "absorción de calcio",
+      "vitaminas del embarazo"
+    ]
+  },
+  {
+    "id": "paracetamol",
+    "type": "glossary",
+    "title": "Paracetamol",
+    "summary": "Un medicamento que se usa para aliviar el dolor y reducir la fiebre.",
+    "body": "El paracetamol, también conocido como acetaminofén, se usa para el dolor y la fiebre. Se suele considerar cuando se necesita aliviar el dolor durante el embarazo, pero la decisión de usarlo debe tener en cuenta las circunstancias de cada persona. Consulta con un farmacéutico, una matrona o un médico antes de tomarlo.",
+    "category": "Medicamentos",
+    "initial": "P",
+    "related_entry_ids": [],
+    "search_keywords": [
+      "acetaminofén",
+      "analgésico",
+      "medicamento para la fiebre"
+    ]
+  },
+  {
+    "id": "ibuprofen",
+    "type": "glossary",
+    "title": "Ibuprofeno",
+    "summary": "Un medicamento antiinflamatorio no esteroideo que se usa para el dolor, la inflamación y la fiebre.",
+    "body": "El ibuprofeno pertenece a un grupo de medicamentos llamados AINE. Estos medicamentos pueden suponer riesgos relacionados con el embarazo, sobre todo en ciertas etapas, y no deben empezar a tomarse por cuenta propia durante el embarazo. Consulta con un médico o un farmacéutico antes de usar ibuprofeno u otros antiinflamatorios.",
+    "category": "Medicamentos",
+    "initial": "I",
+    "related_entry_ids": [
+      "paracetamol"
+    ],
+    "search_keywords": [
+      "AINE",
+      "antiinflamatorio",
+      "medicamento para el dolor"
+    ]
+  },
+  {
+    "id": "low-dose-aspirin",
+    "type": "glossary",
+    "title": "Aspirina en dosis bajas",
+    "summary": "Un medicamento recetado que puede usarse para reducir el riesgo de preeclampsia en determinados embarazos.",
+    "body": "Un profesional sanitario puede recomendar aspirina en dosis bajas a algunas personas embarazadas con mayor riesgo de preeclampsia. No es adecuada para todo el mundo y solo debe tomarse cuando un profesional la recomiende de forma específica.",
+    "category": "Medicamentos",
+    "initial": "A",
+    "related_entry_ids": [
+      "pre-eclampsia"
+    ],
+    "search_keywords": [
+      "aspirina en el embarazo",
+      "aspirina infantil",
+      "prevención de la preeclampsia"
+    ]
+  },
+  {
+    "id": "insulin",
+    "type": "glossary",
+    "title": "Insulina",
+    "summary": "Una hormona y un medicamento que ayudan a regular la glucosa en sangre.",
+    "body": "La insulina es una hormona que ayuda a llevar la glucosa de la sangre a las células. Pueden recetarse medicamentos con insulina cuando la glucosa en sangre necesita un control adicional durante el embarazo, incluso en algunos casos de diabetes gestacional. Las decisiones de tratamiento y el seguimiento corresponden al equipo de diabetes y de maternidad.",
+    "category": "Medicamentos",
+    "initial": "I",
+    "related_entry_ids": [
+      "gestational-diabetes"
+    ],
+    "search_keywords": [
+      "medicamento para el azúcar en sangre",
+      "inyección para la diabetes",
+      "control de la glucosa"
+    ]
+  },
+  {
+    "id": "metformin",
+    "type": "glossary",
+    "title": "Metformina",
+    "summary": "Un medicamento que se usa para ayudar a controlar la glucosa en sangre en algunas personas con diabetes.",
+    "body": "La metformina es un medicamento que ayuda al cuerpo a controlar la glucosa en sangre. Puede usarse en algunos planes de atención de la diabetes relacionada con el embarazo, según las indicaciones clínicas y las circunstancias de cada persona. No la empieces ni la dejes sin el consejo del profesional que te atiende.",
+    "category": "Medicamentos",
+    "initial": "M",
+    "related_entry_ids": [
+      "gestational-diabetes"
+    ],
+    "search_keywords": [
+      "medicamento para la diabetes",
+      "pastillas para el azúcar en sangre",
+      "medicamento para la glucosa"
+    ]
+  },
+  {
+    "id": "labetalol",
+    "type": "glossary",
+    "title": "Labetalol",
+    "summary": "Un medicamento que puede recetarse para controlar la presión arterial alta durante el embarazo.",
+    "body": "El labetalol es un medicamento que reduce la presión arterial. Es uno de los medicamentos que los profesionales sanitarios pueden considerar para la presión arterial alta durante el embarazo. La elección y el seguimiento dependen de la salud de cada persona y de la valoración clínica.",
+    "category": "Medicamentos",
+    "initial": "L",
+    "related_entry_ids": [
+      "gestational-hypertension",
+      "pre-eclampsia"
+    ],
+    "search_keywords": [
+      "medicamento para la presión arterial",
+      "tratamiento de la hipertensión"
+    ]
+  },
+  {
+    "id": "nifedipine",
+    "type": "glossary",
+    "title": "Nifedipino",
+    "summary": "Un medicamento que relaja los vasos sanguíneos y que puede usarse en determinadas situaciones del embarazo.",
+    "body": "El nifedipino es un bloqueador de los canales de calcio. Según la situación, los profesionales sanitarios pueden recetarlo para la presión arterial alta o usarlo en casos seleccionados para retrasar brevemente un parto prematuro. Su uso durante el embarazo requiere una decisión médica individual.",
+    "category": "Medicamentos",
+    "initial": "N",
+    "related_entry_ids": [
+      "gestational-hypertension",
+      "preterm-birth"
+    ],
+    "search_keywords": [
+      "bloqueador de los canales de calcio",
+      "medicamento para la presión arterial",
+      "tocolítico"
+    ]
+  },
+  {
+    "id": "antiemetic",
+    "type": "glossary",
+    "title": "Antiemético",
+    "summary": "Un medicamento que se usa para ayudar a prevenir o aliviar las náuseas y los vómitos.",
+    "body": "Los antieméticos son medicamentos que se usan para tratar las náuseas y los vómitos. Algunos pueden recetarse para las náuseas del embarazo cuando es apropiado. La elección depende de los síntomas, los antecedentes médicos, la etapa del embarazo y la valoración de un profesional.",
+    "category": "Medicamentos",
+    "initial": "A",
+    "related_entry_ids": [
+      "hyperemesis-gravidarum"
+    ],
+    "search_keywords": [
+      "medicamento contra las náuseas",
+      "medicamento contra los vómitos",
+      "tratamiento de las náuseas matutinas"
+    ]
+  },
+  {
+    "id": "antibiotics",
+    "type": "glossary",
+    "title": "Antibióticos",
+    "summary": "Medicamentos que se usan para tratar las infecciones causadas por bacterias.",
+    "body": "Los antibióticos tratan ciertas infecciones bacterianas; no tratan las infecciones víricas. Algunos antibióticos pueden usarse durante el embarazo, mientras que otros pueden no ser adecuados. Quien los receta debe elegir un medicamento apropiado según la infección y las circunstancias del embarazo.",
+    "category": "Medicamentos",
+    "initial": "A",
+    "related_entry_ids": [
+      "group-b-streptococcus"
+    ],
+    "search_keywords": [
+      "medicamento para infecciones bacterianas",
+      "tratamiento antibiótico"
+    ]
+  },
+  {
+    "id": "corticosteroids",
+    "type": "glossary",
+    "title": "Corticoesteroides prenatales",
+    "summary": "Medicamentos que a veces se administran cuando se prevé un parto temprano para favorecer el desarrollo de los pulmones del bebé.",
+    "body": "Los corticoesteroides prenatales son medicamentos que se administran en determinadas situaciones en las que un bebé puede nacer de forma prematura. Ayudan a acelerar algunos aspectos del desarrollo de los pulmones fetales y pueden reducir algunas complicaciones del parto temprano. El momento y la idoneidad los decide el equipo de maternidad.",
+    "category": "Medicamentos y tratamiento",
+    "initial": "C",
+    "related_entry_ids": [
+      "preterm-birth"
+    ],
+    "search_keywords": [
+      "betametasona",
+      "dexametasona",
+      "inyecciones de esteroides para los pulmones del bebé"
+    ]
+  },
+  {
+    "id": "anticoagulant",
+    "type": "glossary",
+    "title": "Anticoagulante",
+    "summary": "Un medicamento que reduce la capacidad de la sangre para formar coágulos.",
+    "body": "Los anticoagulantes son medicamentos que se usan para prevenir o tratar los coágulos de sangre. Algunos pueden recetarse durante el embarazo a personas con riesgos de coagulación concretos. La elección, el momento y el seguimiento deben ser gestionados por un profesional sanitario.",
+    "category": "Medicamentos",
+    "initial": "A",
+    "related_entry_ids": [
+      "deep-vein-thrombosis",
+      "pulmonary-embolism"
+    ],
+    "search_keywords": [
+      "diluyente de la sangre",
+      "heparina",
+      "heparina de bajo peso molecular"
+    ]
+  },
+  {
+    "id": "calcium-supplement",
+    "type": "glossary",
+    "title": "Suplementos de calcio",
+    "summary": "Suplementos que aportan calcio para los huesos y otras funciones del cuerpo.",
+    "body": "El calcio es un mineral necesario para los huesos, los dientes, los músculos y el funcionamiento de los nervios. Pueden recomendarse suplementos de calcio durante el embarazo cuando la alimentación no aporta lo suficiente o por determinados motivos clínicos. La necesidad y la cantidad deben ser valoradas por un profesional sanitario.",
+    "category": "Medicamentos y suplementos",
+    "initial": "S",
+    "related_entry_ids": [
+      "vitamin-d"
+    ],
+    "search_keywords": [
+      "comprimidos de calcio",
+      "salud de los huesos",
+      "suplementos del embarazo"
+    ]
+  },
+  {
+    "id": "magnesium-supplement",
+    "type": "glossary",
+    "title": "Suplementos de magnesio",
+    "summary": "Suplementos que aportan magnesio, un mineral que interviene en el funcionamiento normal de los músculos y los nervios.",
+    "body": "El magnesio interviene en muchos procesos del cuerpo. Los suplementos pueden usarse por motivos nutricionales o médicos concretos, pero no son un tratamiento universal para los calambres del embarazo ni para otros síntomas. Consulta con un profesional sanitario antes de tomarlos.",
+    "category": "Medicamentos y suplementos",
+    "initial": "S",
+    "related_entry_ids": [
+      "magnesium-sulfate"
+    ],
+    "search_keywords": [
+      "comprimidos de magnesio",
+      "suplemento mineral"
+    ]
+  },
+  {
+    "id": "prenatal-vitamin",
+    "type": "glossary",
+    "title": "Vitaminas prenatales",
+    "summary": "Suplementos de vitaminas y minerales formulados para su uso en torno al embarazo.",
+    "body": "Las vitaminas prenatales pueden contener nutrientes como ácido fólico, vitamina D, hierro y otras vitaminas o minerales. Las formulaciones varían y no todos los productos son adecuados para todo el mundo. Revisa los ingredientes y pregunta a un profesional sanitario qué suplemento es adecuado para ti.",
+    "category": "Medicamentos y suplementos",
+    "initial": "V",
+    "related_entry_ids": [
+      "folic-acid",
+      "iron-supplement",
+      "vitamin-d"
+    ],
+    "search_keywords": [
+      "multivitamínico del embarazo",
+      "suplemento prenatal",
+      "vitaminas del embarazo"
+    ]
+  },
+  {
+    "id": "uterotonic",
+    "type": "glossary",
+    "title": "Medicamento uterotónico",
+    "summary": "Un medicamento que hace que el útero se contraiga.",
+    "body": "Los medicamentos uterotónicos estimulan las contracciones del útero. Pueden ser utilizados por profesionales de maternidad formados durante el parto o después del nacimiento, incluso para ayudar a prevenir o tratar el sangrado abundante. El medicamento y el seguimiento dependen de la situación clínica.",
+    "category": "Medicamentos y tratamiento",
+    "initial": "M",
+    "related_entry_ids": [
+      "oxytocin",
+      "postpartum-haemorrhage"
+    ],
+    "search_keywords": [
+      "medicamento para contraer el útero",
+      "oxitócico",
+      "tratamiento del sangrado tras el parto"
+    ]
+  }
+]

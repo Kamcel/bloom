@@ -1,0 +1,1462 @@
+{
+  "version": 3,
+  "entries": [
+    {
+      "id": "due-date-calculator",
+      "type": "tool_guide",
+      "title": "Calculateur de date d'accouchement",
+      "summary": "Découvrez comment saisir les informations sur la date de début de votre grossesse et comment comprendre votre date prévue d'accouchement.",
+      "body": "Le calculateur de date d'accouchement fournit une estimation à partir des informations de datation que vous saisissez. C'est une estimation pour vous aider à vous organiser, et non une promesse du jour exact où votre bébé arrivera.",
+      "category": "Comment utiliser Bloom",
+      "related_tool_id": "due-date-calculator",
+      "when_to_use": "Utilisez-le pour renseigner les informations de votre grossesse ou pour revoir la date enregistrée par Bloom.",
+      "steps": [
+        {
+          "title": "Ouvrir le calculateur",
+          "description": "Accédez au calculateur de date d'accouchement depuis l'espace des outils de grossesse concerné."
+        },
+        {
+          "title": "Saisir vos informations de datation",
+          "description": "Remplissez les champs affichés dans Bloom. Vérifiez bien la date avant de continuer."
+        },
+        {
+          "title": "Consulter l'estimation",
+          "description": "Lisez la date prévue d'accouchement ainsi que les indications de fiabilité ou de datation qui s'affichent."
+        },
+        {
+          "title": "Confirmer avant d'enregistrer",
+          "description": "Relisez les informations et ne confirmez que si elles sont exactes."
+        }
+      ],
+      "understanding_results": "Une date prévue d'accouchement est un repère. Les périodes de trimestre de Bloom sont : premier trimestre de 0s0j–13s6j, deuxième trimestre de 14s0j–27s6j, et troisième trimestre à partir de 28s0j jusqu'à la naissance.",
+      "important_note": "Si vos cycles sont irréguliers, si vos dates sont incertaines ou si un professionnel de santé vous a donné une date d'accouchement confirmée par échographie ou autrement, suivez les conseils de datation de votre professionnel de maternité. N'utilisez pas Bloom pour trancher entre des dates cliniques contradictoires.",
+      "related_entry_ids": [],
+      "search_keywords": [
+        "DPA",
+        "DDR",
+        "date des dernières règles",
+        "durée du cycle",
+        "datation de la grossesse",
+        "trimestre"
+      ]
+    },
+    {
+      "id": "mood-tracker",
+      "type": "tool_guide",
+      "title": "Suivi de l'humeur",
+      "summary": "Notez ce que vous ressentez et trouvez, si vous le souhaitez, un soutien émotionnel facultatif.",
+      "body": "Le suivi de l'humeur vous aide à repérer et à noter vos variations émotionnelles. Il ne pose aucun diagnostic et ne juge pas ce que vous devriez ressentir.",
+      "category": "Comment utiliser Bloom",
+      "related_tool_id": "mood-tracker",
+      "when_to_use": "Utilisez-le chaque fois que vous avez envie de faire le point avec vous-même. Vous pouvez noter une humeur sans choisir de soutien supplémentaire.",
+      "steps": [
+        {
+          "title": "Ouvrir le suivi de l'humeur",
+          "description": "Choisissez le suivi de l'humeur dans Bloom."
+        },
+        {
+          "title": "Choisir l'humeur qui s'en rapproche le plus",
+          "description": "Sélectionnez l'option qui décrit le mieux ce que vous ressentez en ce moment. Il n'y a ni bonne ni mauvaise réponse."
+        },
+        {
+          "title": "Ajouter un contexte facultatif",
+          "description": "Si Bloom propose une note ou un champ de contexte, utilisez-le uniquement si vous en avez envie."
+        },
+        {
+          "title": "Choisir d'explorer ou non un soutien",
+          "description": "Si une suggestion de soutien facultative apparaît, ouvrez-la uniquement si elle vous semble utile."
+        }
+      ],
+      "understanding_results": "Une entrée d'humeur est un instantané de ce que vous ressentiez au moment où vous l'avez notée. Les consulter dans la durée peut vous aider à repérer des tendances.",
+      "important_note": "Si vous ne vous sentez pas en sécurité, si vous pensez pouvoir vous faire du mal ou si vous avez besoin d'une aide émotionnelle ou médicale urgente, contactez les services d'urgence de votre pays ou un professionnel de santé de confiance. Le suivi n'est pas une prise en charge de crise.",
+      "related_entry_ids": [],
+      "search_keywords": [
+        "humeur",
+        "sentiments",
+        "bien-être émotionnel",
+        "anxiété",
+        "tristesse"
+      ]
+    },
+    {
+      "id": "pregnancy-assessment",
+      "type": "tool_guide",
+      "title": "Évaluation de la grossesse",
+      "summary": "Comprenez à quoi sert l'évaluation et comment répondre à ses questions.",
+      "body": "L'évaluation de la grossesse recueille vos réponses afin que Bloom puisse vous présenter des conseils éducatifs et des pistes de soutien adaptés. Elle ne pose aucun diagnostic et ne détermine pas si une grossesse est médicalement sans risque.",
+      "category": "Comment utiliser Bloom",
+      "related_tool_id": "pregnancy-assessment",
+      "when_to_use": "Utilisez-la lorsque Bloom vous invite à remplir ou à revoir une évaluation.",
+      "steps": [
+        {
+          "title": "Lire chaque question",
+          "description": "Prenez votre temps et assurez-vous de bien comprendre ce qui vous est demandé."
+        },
+        {
+          "title": "Répondre le plus précisément possible",
+          "description": "Choisissez la réponse qui reflète le mieux ce que vous vivez actuellement. Ne devinez pas si vous n'êtes pas sûre."
+        },
+        {
+          "title": "Consulter le résultat",
+          "description": "Lisez attentivement les informations et les éventuelles prochaines étapes suggérées."
+        },
+        {
+          "title": "Choisir de poursuivre ou non",
+          "description": "Suivez un lien de soutien facultatif s'il vous concerne."
+        }
+      ],
+      "understanding_results": "Les retours de l'évaluation sont informatifs et doivent vous aider à trouver des ressources Bloom pertinentes. Ils ne constituent ni un diagnostic médical ni un substitut au suivi prénatal.",
+      "important_note": "Si vous avez un symptôme inquiétant ou pensez que quelque chose ne va pas, contactez directement votre sage-femme, votre médecin ou votre maternité plutôt que d'attendre le résultat d'une évaluation dans l'application.",
+      "related_entry_ids": [],
+      "search_keywords": [
+        "évaluation",
+        "dépistage",
+        "symptômes",
+        "bien-être",
+        "risque"
+      ]
+    },
+    {
+      "id": "growth-tracker",
+      "type": "tool_guide",
+      "title": "Suivi de croissance",
+      "summary": "Découvrez les étapes de la grossesse et le développement de votre bébé.",
+      "body": "Le suivi de croissance présente des informations éducatives générales sur le développement et les grandes étapes de la grossesse.",
+      "category": "Comment utiliser Bloom",
+      "related_tool_id": "growth-tracker",
+      "when_to_use": "Utilisez-le pour découvrir le stade actuel de votre grossesse et en savoir plus sur le développement au fil du temps.",
+      "steps": [
+        {
+          "title": "Ouvrir le suivi de croissance",
+          "description": "Choisissez le suivi de croissance dans Bloom."
+        },
+        {
+          "title": "Sélectionner une semaine ou une étape",
+          "description": "Parcourez la semaine ou l'étape disponible pour votre stade de grossesse."
+        },
+        {
+          "title": "Découvrir les informations",
+          "description": "Lisez le résumé du développement et regardez l'illustration éducative, le cas échéant."
+        },
+        {
+          "title": "Continuer à apprendre",
+          "description": "Ouvrez les contenus Découvrir associés lorsque vous souhaitez en savoir plus."
+        }
+      ],
+      "understanding_results": "Les descriptions semaine par semaine et les comparaisons de taille sont des illustrations approximatives d'un développement typique, et non des mesures de votre bébé.",
+      "important_note": "Seuls l'échographie et l'évaluation clinique permettent d'apprécier la croissance d'un bébé en particulier. Contactez votre professionnel de maternité si vous avez des inquiétudes sur le développement de votre bébé.",
+      "related_entry_ids": [],
+      "search_keywords": [
+        "croissance du bébé",
+        "développement fœtal",
+        "étapes clés",
+        "semaine de grossesse"
+      ]
+    },
+    {
+      "id": "calm-space",
+      "type": "tool_guide",
+      "title": "Espace Calme",
+      "summary": "Trouvez des activités guidées d'apaisement pour vous accompagner dans les moments de stress ou d'inquiétude.",
+      "body": "L'Espace Calme propose des activités de bien-être facultatives, comme des exercices de respiration ou d'ancrage. C'est un outil d'accompagnement personnel, et non une thérapie ni un traitement médical.",
+      "category": "Comment utiliser Bloom",
+      "related_tool_id": "calm-space",
+      "when_to_use": "Utilisez-le lorsque vous souhaitez un moment de calme, un exercice d'ancrage ou une courte pause dans votre journée.",
+      "steps": [
+        {
+          "title": "Ouvrir l'Espace Calme",
+          "description": "Choisissez l'Espace Calme dans Bloom."
+        },
+        {
+          "title": "Choisir une activité",
+          "description": "Sélectionnez un exercice qui vous convient."
+        },
+        {
+          "title": "Suivre les consignes en douceur",
+          "description": "Avancez à votre rythme. Vous pouvez faire une pause ou vous arrêter à tout moment."
+        },
+        {
+          "title": "Faire le point avec vous-même",
+          "description": "Prenez conscience de ce que vous ressentez ensuite. Vous n'avez pas besoin de ressentir quoi que ce soit de particulier."
+        }
+      ],
+      "understanding_results": "Les activités sont conçues pour offrir un moment de soutien. Votre ressenti peut varier d'un jour à l'autre.",
+      "important_note": "Arrêtez tout exercice de respiration ou de mouvement qui vous met mal à l'aise, vous donne des vertiges ou vous fait vous sentir mal. Cherchez un soutien professionnel lorsque la détresse est persistante ou envahissante.",
+      "related_entry_ids": [],
+      "search_keywords": [
+        "respiration",
+        "ancrage",
+        "relaxation",
+        "stress",
+        "apaisement"
+      ]
+    },
+    {
+      "id": "care-circle",
+      "type": "tool_guide",
+      "title": "Cercle de soins",
+      "summary": "Ajoutez des personnes de confiance et trouvez des informations sur les lieux de soins de maternité quand vous en avez besoin.",
+      "body": "Le Cercle de soins vous aide à organiser les personnes que vous pourriez vouloir contacter et à accéder, lorsqu'elles sont disponibles, aux informations sur les lieux de soins de maternité.",
+      "category": "Comment utiliser Bloom",
+      "related_tool_id": "care-circle",
+      "when_to_use": "Configurez-le à l'avance pour retrouver plus facilement les coordonnées importantes.",
+      "steps": [
+        {
+          "title": "Ouvrir le Cercle de soins",
+          "description": "Accédez au Cercle de soins depuis Bloom."
+        },
+        {
+          "title": "Ajouter des contacts de confiance",
+          "description": "Saisissez les coordonnées des personnes que vous choisissez d'inclure. Vérifiez bien les numéros de téléphone."
+        },
+        {
+          "title": "Revoir vos contacts",
+          "description": "Assurez-vous que les coordonnées sont à jour et que les personnes inscrites acceptent d'être vos contacts."
+        },
+        {
+          "title": "Utiliser les outils de localisation des soins",
+          "description": "Si la recherche d'hôpital ou de maternité est disponible, vérifiez les informations directement auprès de l'établissement avant de vous déplacer."
+        }
+      ],
+      "understanding_results": "Les contacts enregistrés sont les personnes que vous avez sélectionnées. Un lieu affiché dans un moteur de recherche peut avoir modifié ses services ou ses disponibilités.",
+      "important_note": "Le Cercle de soins n'envoie pas de secours en cas d'urgence. En cas d'urgence, contactez les services d'urgence de votre pays ou rendez-vous dans un établissement de maternité adapté.",
+      "related_entry_ids": [],
+      "search_keywords": [
+        "contacts",
+        "personnes de confiance",
+        "recherche d'hôpital",
+        "soins de maternité",
+        "contacts d'urgence"
+      ]
+    },
+    {
+      "id": "care-library",
+      "type": "tool_guide",
+      "title": "Bibliothèque de soins",
+      "summary": "Retrouvez des informations sur la grossesse classées par thèmes, à explorer à votre rythme.",
+      "body": "La Bibliothèque de soins contient des articles et des ressources éducatives destinés à vous aider à comprendre les sujets courants de la grossesse.",
+      "category": "Comment utiliser Bloom",
+      "related_tool_id": "care-library",
+      "when_to_use": "Utilisez-la lorsque vous avez une question ou souhaitez en lire davantage sur un sujet abordé ailleurs dans Bloom.",
+      "steps": [
+        {
+          "title": "Ouvrir la Bibliothèque de soins",
+          "description": "Choisissez la Bibliothèque de soins dans Bloom."
+        },
+        {
+          "title": "Rechercher ou parcourir",
+          "description": "Saisissez un sujet dans la recherche ou parcourez les catégories disponibles."
+        },
+        {
+          "title": "Ouvrir une ressource",
+          "description": "Lisez le résumé puis le contenu complet."
+        },
+        {
+          "title": "Vérifier la source",
+          "description": "Utilisez la source citée ou le lien En savoir plus si vous souhaitez consulter les recommandations d'origine."
+        }
+      ],
+      "understanding_results": "Les articles expliquent des informations générales. Ils peuvent ne pas s'appliquer à toutes les grossesses ni à tous les antécédents médicaux.",
+      "important_note": "Pour toute décision médicale vous concernant, adressez-vous à votre médecin ou à votre sage-femme. Vérifiez la date de publication ou de révision lorsque vous lisez des informations de santé.",
+      "related_entry_ids": [],
+      "search_keywords": [
+        "articles",
+        "éducation",
+        "informations sur la grossesse",
+        "recherche",
+        "ressources santé"
+      ]
+    },
+    {
+      "id": "contraction-tracker",
+      "type": "tool_guide",
+      "title": "Suivi des contractions",
+      "summary": "Découvrez comment noter l'heure de début, la durée et l'intervalle des contractions.",
+      "body": "Le suivi des contractions vous aide à noter le rythme de vos contractions. C'est une aide au suivi : il ne peut pas déterminer si vous êtes en travail ni s'il est sûr de rester à la maison.",
+      "category": "Comment utiliser Bloom",
+      "related_tool_id": "contraction-tracker",
+      "when_to_use": "Utilisez-le si on vous a conseillé de suivre vos contractions, ou si vous voulez noter ce que vous ressentez tout en suivant votre plan de suivi de maternité.",
+      "steps": [
+        {
+          "title": "Ouvrir le suivi des contractions",
+          "description": "Choisissez le suivi des contractions dans Bloom."
+        },
+        {
+          "title": "Lancer le chronométrage",
+          "description": "Quand une contraction commence, utilisez la commande de démarrage. Suivez les instructions à l'écran de l'application."
+        },
+        {
+          "title": "Terminer la contraction",
+          "description": "Utilisez la commande de fin lorsque la contraction se termine."
+        },
+        {
+          "title": "Revoir le rythme",
+          "description": "Regardez la durée et l'intervalle enregistrés, et partagez ces informations avec votre professionnel de maternité si cela peut être utile."
+        }
+      ],
+      "understanding_results": "La durée correspond au temps que dure une contraction. L'intervalle est le temps qui sépare le début d'une contraction du début de la suivante.",
+      "important_note": "N'attendez pas qu'un rythme précis apparaisse dans l'application si vous avez des signes d'alerte, une diminution des mouvements du bébé, des saignements, une douleur intense, des pertes de liquide, ou si vous sentez que quelque chose ne va pas. Suivez les instructions de votre équipe de maternité et consultez rapidement.",
+      "related_entry_ids": [],
+      "search_keywords": [
+        "travail",
+        "contractions",
+        "durée",
+        "intervalle",
+        "chronométrage"
+      ]
+    },
+    {
+      "id": "baby-movement-tracker",
+      "type": "tool_guide",
+      "title": "Suivi des mouvements du bébé",
+      "summary": "Comprenez comment noter les mouvements de votre bébé et pourquoi les changements comptent.",
+      "body": "Le suivi des mouvements du bébé vous aide à noter les mouvements et à observer le rythme habituel de votre bébé, lorsque votre équipe de maternité recommande cette fonction.",
+      "category": "Comment utiliser Bloom",
+      "related_tool_id": "baby-movement-tracker",
+      "when_to_use": "Utilisez-le selon les conseils de votre sage-femme ou de votre médecin. Il ne remplace pas l'avis d'un professionnel sur les mouvements du fœtus.",
+      "steps": [
+        {
+          "title": "Ouvrir le suivi des mouvements du bébé",
+          "description": "Choisissez le suivi dans Bloom."
+        },
+        {
+          "title": "Suivre les instructions",
+          "description": "Utilisez la méthode d'enregistrement et la durée indiquées dans l'application et par votre professionnel de maternité."
+        },
+        {
+          "title": "Noter les mouvements",
+          "description": "Enregistrez les mouvements comme indiqué. Ne comparez pas votre bébé à celui d'une autre personne."
+        },
+        {
+          "title": "Revoir votre relevé",
+          "description": "Servez-vous de ce relevé pour appuyer vos échanges avec votre équipe de maternité."
+        }
+      ],
+      "understanding_results": "Le relevé est un journal de ce que vous avez saisi. Il ne peut pas confirmer que votre bébé va bien.",
+      "important_note": "Si les mouvements de votre bébé diminuent, deviennent plus faibles ou changent par rapport à son rythme habituel, contactez immédiatement votre maternité ou un professionnel de santé. Ne retardez pas votre demande d'avis pour terminer un suivi ou atteindre un nombre de mouvements fixé.",
+      "related_entry_ids": [],
+      "search_keywords": [
+        "mouvements fœtaux",
+        "coups de pied du bébé",
+        "comptage des mouvements",
+        "mouvements diminués"
+      ]
+    },
+    {
+      "id": "birth-preparation-checklist",
+      "type": "tool_guide",
+      "title": "Liste de préparation à la naissance",
+      "summary": "Organisez les préparatifs pratiques avant l'arrivée de votre bébé.",
+      "body": "La liste de préparation à la naissance vous aide à anticiper la naissance, votre séjour en maternité et les premiers jours avec votre bébé. C'est une aide à l'organisation ; vos besoins peuvent être différents.",
+      "category": "Comment utiliser Bloom",
+      "related_tool_id": "birth-preparation-checklist",
+      "when_to_use": "Utilisez-la pendant la grossesse et reprenez-la à l'approche de la date prévue. Vous pouvez vous préparer progressivement, sans chercher à tout faire en même temps.",
+      "steps": [
+        {
+          "title": "Ouvrir la liste",
+          "description": "Choisissez la liste de préparation à la naissance dans Bloom."
+        },
+        {
+          "title": "Parcourir les catégories",
+          "description": "Passez en revue les domaines de préparation, comme les documents, les affaires de la valise de maternité, l'essentiel pour bébé, le transport et l'organisation de la maison."
+        },
+        {
+          "title": "Cocher ce qui est prêt",
+          "description": "Cochez les éléments au fur et à mesure que vous les obtenez ou les organisez. Vérifiez les quantités et les exigences propres à votre établissement."
+        },
+        {
+          "title": "Faire le point avec la personne qui vous soutient",
+          "description": "Partagez les tâches utiles avec les personnes qui vous entourent et confirmez votre plan de transport et de contact."
+        },
+        {
+          "title": "Vérifier auprès de votre maternité",
+          "description": "Demandez quels documents et quelles fournitures sont nécessaires et s'il existe des consignes locales."
+        }
+      ],
+      "understanding_results": "L'avancement de la liste indique les tâches que vous avez cochées comme terminées. Il n'indique pas que vous êtes médicalement prête pour la naissance.",
+      "important_note": "La liste est un guide général, et non une règle universelle pour faire sa valise. Suivez les consignes de votre établissement de maternité et les conseils de votre professionnel de santé. En cas de signe d'alerte pendant la grossesse, consultez en urgence plutôt que de vous concentrer sur la liste.",
+      "related_entry_ids": [],
+      "search_keywords": [
+        "préparation à la naissance",
+        "valise de maternité",
+        "sac de maternité",
+        "essentiel pour bébé",
+        "accouchement",
+        "nouveau-né"
+      ]
+    },
+    {
+      "id": "amniotic-fluid",
+      "type": "glossary",
+      "title": "Liquide amniotique",
+      "summary": "Le liquide qui entoure le bébé à l'intérieur de l'utérus.",
+      "body": "Le liquide amniotique entoure et protège le bébé en développement à l'intérieur de la poche amniotique. Il favorise aussi ses mouvements et son développement. Les professionnels de santé peuvent évaluer sa quantité et son aspect lorsque c'est nécessaire.",
+      "category": "Grossesse",
+      "initial": "L",
+      "related_entry_ids": [
+        "placenta"
+      ],
+      "search_keywords": [
+        "eaux",
+        "poche amniotique"
+      ]
+    },
+    {
+      "id": "braxton-hicks",
+      "type": "glossary",
+      "title": "Contractions de Braxton Hicks",
+      "summary": "Des contractions d'entraînement qui peuvent survenir pendant la grossesse.",
+      "body": "Les contractions de Braxton Hicks sont des sensations de durcissement de l'utérus qui peuvent survenir pendant la grossesse. Elles sont souvent irrégulières, mais il n'est pas toujours possible de les distinguer des contractions du travail uniquement par les sensations.",
+      "category": "Travail",
+      "initial": "C",
+      "related_entry_ids": [
+        "contractions",
+        "cervix"
+      ],
+      "search_keywords": [
+        "contractions d'entraînement",
+        "durcissement"
+      ]
+    },
+    {
+      "id": "cervix",
+      "type": "glossary",
+      "title": "Col de l'utérus",
+      "summary": "La partie inférieure et étroite de l'utérus qui s'ouvre sur le vagin.",
+      "body": "Le col de l'utérus est la partie basse de l'utérus. Pendant le travail, il se ramollit, s'amincit et s'ouvre (se dilate) pour permettre le passage du bébé.",
+      "category": "Anatomie",
+      "initial": "C",
+      "related_entry_ids": [
+        "contractions",
+        "braxton-hicks"
+      ],
+      "search_keywords": [
+        "dilatation",
+        "ouverture du col"
+      ]
+    },
+    {
+      "id": "contractions",
+      "type": "glossary",
+      "title": "Contractions",
+      "summary": "Le resserrement et le relâchement des muscles de l'utérus.",
+      "body": "Les contractions sont des resserrements de l'utérus. Elles peuvent survenir à différents moments de la grossesse et du travail. Un professionnel de maternité peut vous aider à évaluer ce qu'elles signifient dans votre situation.",
+      "category": "Travail",
+      "initial": "C",
+      "related_entry_ids": [
+        "braxton-hicks",
+        "cervix"
+      ],
+      "search_keywords": [
+        "contractions utérines",
+        "travail"
+      ]
+    },
+    {
+      "id": "estimated-due-date",
+      "type": "glossary",
+      "title": "Date prévue d'accouchement (DPA)",
+      "summary": "La date estimée à laquelle une grossesse atteint environ 40 semaines.",
+      "body": "Une date prévue d'accouchement est une estimation, calculée ou fixée cliniquement, du moment où un bébé peut naître. De nombreux bébés ne naissent pas à la date prévue exacte. Votre équipe de maternité peut réviser la datation à la suite d'une évaluation clinique ou d'une échographie.",
+      "category": "Datation de la grossesse",
+      "initial": "D",
+      "related_entry_ids": [
+        "gestational-age",
+        "last-menstrual-period",
+        "ultrasound"
+      ],
+      "search_keywords": [
+        "date d'accouchement",
+        "DPA"
+      ]
+    },
+    {
+      "id": "gestational-age",
+      "type": "glossary",
+      "title": "Âge gestationnel",
+      "summary": "L'avancement d'une grossesse, généralement compté en semaines et en jours.",
+      "body": "L'âge gestationnel correspond à la durée de la grossesse, le plus souvent exprimée en semaines complètes et en jours supplémentaires. Il est généralement calculé à partir du premier jour des dernières règles, sauf si la datation clinique indique autre chose.",
+      "category": "Datation de la grossesse",
+      "initial": "A",
+      "related_entry_ids": [
+        "estimated-due-date",
+        "last-menstrual-period",
+        "ultrasound"
+      ],
+      "search_keywords": [
+        "semaines de grossesse",
+        "semaines d'aménorrhée"
+      ]
+    },
+    {
+      "id": "last-menstrual-period",
+      "type": "glossary",
+      "title": "Date des dernières règles (DDR)",
+      "summary": "Le premier jour des dernières règles avant la grossesse.",
+      "body": "La DDR désigne généralement le premier jour des dernières règles. Elle peut aider à estimer la datation de la grossesse, mais cette estimation peut être moins fiable lorsque les cycles sont irréguliers ou que la date est incertaine.",
+      "category": "Datation de la grossesse",
+      "initial": "D",
+      "related_entry_ids": [
+        "estimated-due-date",
+        "gestational-age"
+      ],
+      "search_keywords": [
+        "règles",
+        "cycle menstruel"
+      ]
+    },
+    {
+      "id": "placenta",
+      "type": "glossary",
+      "title": "Placenta",
+      "summary": "Un organe qui se développe pendant la grossesse pour soutenir le bébé.",
+      "body": "Le placenta se développe dans l'utérus et transfère l'oxygène et les nutriments du sang de la personne enceinte vers le bébé, tout en aidant à éliminer les déchets. Il produit aussi des hormones qui soutiennent la grossesse.",
+      "category": "Anatomie",
+      "initial": "P",
+      "related_entry_ids": [
+        "amniotic-fluid"
+      ],
+      "search_keywords": [
+        "délivrance"
+      ]
+    },
+    {
+      "id": "ultrasound",
+      "type": "glossary",
+      "title": "Échographie",
+      "summary": "Un examen d'imagerie qui utilise des ondes sonores pour créer des images de l'intérieur du corps.",
+      "body": "Pendant la grossesse, l'échographie peut servir, par exemple, à évaluer la datation de la grossesse, le développement du bébé et la position du placenta. Le moment et le type d'examen dépendent des recommandations cliniques.",
+      "category": "Soins",
+      "initial": "E",
+      "related_entry_ids": [
+        "estimated-due-date",
+        "gestational-age"
+      ],
+      "search_keywords": [
+        "écho",
+        "sonographie"
+      ]
+    },
+    {
+      "id": "personal-health-record",
+      "type": "tool_guide",
+      "title": "Dossiers de santé personnels",
+      "summary": "Découvrez comment organiser et suivre vos documents médicaux de grossesse dans Bloom.",
+      "body": "Les dossiers de santé personnels (DSP) vous offrent un espace pour organiser les documents médicaux importants liés à votre grossesse, notamment les ordonnances, les échographies, les résultats d'analyses et d'autres documents.",
+      "category": "Comment utiliser Bloom",
+      "related_tool_id": "personal-health-record",
+      "when_to_use": "Utilisez-les pour garder vos documents de grossesse bien rangés et plus faciles à retrouver lorsque vous préparez vos rendez-vous prénatals.",
+      "steps": [
+        {
+          "title": "Ouvrir les dossiers de santé personnels",
+          "description": "Allez dans Outils et sélectionnez Dossiers de santé personnels."
+        },
+        {
+          "title": "Choisir une catégorie de documents",
+          "description": "Sélectionnez Ordonnances, Imagerie, Résultats d'analyses ou Autres documents."
+        },
+        {
+          "title": "Importer votre document",
+          "description": "Utilisez l'option d'importation et suivez les indications pour ajouter votre document."
+        },
+        {
+          "title": "Revoir vos documents",
+          "description": "Ouvrez une catégorie pour consulter les documents que vous avez enregistrés."
+        }
+      ],
+      "understanding_results": "Vos documents sont ceux que vous avez ajoutés à Bloom. Ils vous aident à organiser l'information, mais ne remplacent ni le dossier médical de votre professionnel de santé ni son interprétation clinique.",
+      "important_note": "Conservez les originaux de vos documents médicaux importants. N'importez que des documents que vous acceptez de stocker dans l'application, et ne considérez pas Bloom comme l'unique copie d'un document médical important.",
+      "related_entry_ids": [],
+      "search_keywords": [
+        "DSP",
+        "dossiers de santé personnels",
+        "dossier médical",
+        "documents de grossesse",
+        "échographie",
+        "comptes rendus d'imagerie",
+        "ordonnances",
+        "résultats de laboratoire",
+        "dossier prénatal",
+        "résultats d'analyses"
+      ]
+    },
+    {
+      "id": "amniocentesis",
+      "type": "glossary",
+      "title": "Amniocentèse",
+      "summary": "Un examen qui analyse un petit échantillon de liquide amniotique.",
+      "body": "L'amniocentèse est un examen de diagnostic prénatal au cours duquel un professionnel de santé prélève un petit échantillon du liquide qui entoure le bébé. Cet échantillon peut être analysé pour rechercher certaines anomalies génétiques ou chromosomiques. Votre spécialiste doit vous expliquer les bénéfices, les limites et les risques possibles avant l'intervention.",
+      "category": "Examens et échographies",
+      "initial": "A",
+      "related_entry_ids": [
+        "amniotic-fluid",
+        "ultrasound"
+      ],
+      "search_keywords": [
+        "diagnostic prénatal",
+        "analyse du liquide amniotique",
+        "tests génétiques"
+      ]
+    },
+    {
+      "id": "anaemia",
+      "type": "glossary",
+      "title": "Anémie",
+      "summary": "Une affection dans laquelle le sang manque de globules rouges sains ou d'hémoglobine.",
+      "body": "L'anémie peut réduire la capacité du sang à transporter l'oxygène dans l'organisme. Pendant la grossesse, une carence en fer est l'une des causes possibles. Des analyses de sang peuvent aider à repérer une anémie, et un professionnel de santé peut recommander un traitement adapté.",
+      "category": "Santé pendant la grossesse",
+      "initial": "A",
+      "related_entry_ids": [
+        "iron-supplement"
+      ],
+      "search_keywords": [
+        "anémie",
+        "hémoglobine basse",
+        "taux d'hémoglobine bas",
+        "carence en fer"
+      ]
+    },
+    {
+      "id": "anomaly-scan",
+      "type": "glossary",
+      "title": "Échographie morphologique",
+      "summary": "Une échographie qui vérifie le développement physique du bébé.",
+      "body": "L'échographie morphologique, parfois appelée échographie de dépistage des anomalies, examine certaines parties du corps du bébé et son développement à l'aide des ultrasons. Elle peut repérer certaines différences de structure, mais elle ne peut pas détecter toutes les affections. Votre équipe de maternité peut vous expliquer les résultats.",
+      "category": "Examens et échographies",
+      "initial": "E",
+      "related_entry_ids": [
+        "ultrasound",
+        "fetal-development"
+      ],
+      "search_keywords": [
+        "échographie de dépistage des anomalies",
+        "échographie des 20 semaines",
+        "échographie anatomique"
+      ]
+    },
+    {
+      "id": "anti-d",
+      "type": "glossary",
+      "title": "Immunoglobuline anti-D",
+      "summary": "Une injection qui peut être proposée à certaines personnes enceintes de rhésus négatif.",
+      "body": "L'immunoglobuline anti-D est un médicament utilisé pour réduire le risque que le système immunitaire d'une personne enceinte de rhésus négatif fabrique des anticorps contre des globules rouges de rhésus positif. Sa recommandation, et le moment où elle est donnée, dépendent du groupe sanguin, des circonstances de la grossesse et des recommandations cliniques locales.",
+      "category": "Médicaments et traitements",
+      "initial": "I",
+      "related_entry_ids": [
+        "rh-factor"
+      ],
+      "search_keywords": [
+        "injection d'anti-D",
+        "rhésus négatif",
+        "Rh négatif"
+      ]
+    },
+    {
+      "id": "apgar-score",
+      "type": "glossary",
+      "title": "Score d'Apgar",
+      "summary": "Une évaluation rapide de l'état d'un nouveau-né peu après la naissance.",
+      "body": "Le score d'Apgar évalue l'aspect du nouveau-né, son pouls, sa réaction aux stimulations, son activité musculaire et sa respiration. Il est généralement noté peu après la naissance et aide l'équipe de soins à décider si un soutien immédiat est nécessaire.",
+      "category": "Soins du nouveau-né",
+      "initial": "S",
+      "related_entry_ids": [],
+      "search_keywords": [
+        "évaluation du nouveau-né",
+        "score du bébé",
+        "évaluation à la naissance"
+      ]
+    },
+    {
+      "id": "birth-plan",
+      "type": "glossary",
+      "title": "Projet de naissance",
+      "summary": "Un document qui note vos préférences pour le travail, la naissance et les soins immédiats qui suivent.",
+      "body": "Un projet de naissance consigne vos préférences, comme le lieu de la naissance, la gestion de la douleur, les personnes qui vous accompagnent et les soins immédiats au nouveau-né. Il aide à communiquer vos souhaits à l'équipe de maternité, mais les circonstances peuvent changer et certaines préférences peuvent ne pas être réalisables.",
+      "category": "Naissance",
+      "initial": "P",
+      "related_entry_ids": [
+        "labour",
+        "vaginal-birth",
+        "caesarean-birth"
+      ],
+      "search_keywords": [
+        "préférences de naissance",
+        "plan d'accouchement",
+        "projet de travail"
+      ]
+    },
+    {
+      "id": "blood-pressure",
+      "type": "glossary",
+      "title": "Tension artérielle",
+      "summary": "La force avec laquelle le sang appuie sur les parois des vaisseaux sanguins.",
+      "body": "La tension artérielle se mesure à l'aide de deux chiffres : la pression systolique et la pression diastolique. Elle est contrôlée pendant le suivi prénatal, car des valeurs inhabituellement élevées ou basses peuvent nécessiter une évaluation. Une seule mesure ne suffit pas à établir un diagnostic.",
+      "category": "Examens et échographies",
+      "initial": "T",
+      "related_entry_ids": [
+        "gestational-hypertension",
+        "pre-eclampsia"
+      ],
+      "search_keywords": [
+        "TA",
+        "systolique",
+        "diastolique",
+        "hypertension"
+      ]
+    },
+    {
+      "id": "blood-group",
+      "type": "glossary",
+      "title": "Groupe sanguin",
+      "summary": "Une classification du sang selon des marqueurs présents sur les globules rouges.",
+      "body": "Les groupes sanguins sont généralement décrits à l'aide du système ABO (A, B, AB ou O) et du facteur Rhésus (positif ou négatif). La détermination du groupe sanguin pendant la grossesse aide l'équipe de maternité à planifier des soins adaptés.",
+      "category": "Examens et échographies",
+      "initial": "G",
+      "related_entry_ids": [
+        "rh-factor",
+        "anti-d"
+      ],
+      "search_keywords": [
+        "type sanguin",
+        "ABO",
+        "Rhésus",
+        "Rh"
+      ]
+    },
+    {
+      "id": "cervical-effacement",
+      "type": "glossary",
+      "title": "Effacement du col",
+      "summary": "L'amincissement et le raccourcissement du col de l'utérus lorsque le corps se prépare à la naissance.",
+      "body": "L'effacement décrit à quel point le col de l'utérus s'est aminci et raccourci. Il survient souvent à l'approche du travail ou au cours de celui-ci. Lors d'un examen, les professionnels de santé peuvent l'exprimer en pourcentage.",
+      "category": "Travail",
+      "initial": "E",
+      "related_entry_ids": [
+        "cervix",
+        "dilation"
+      ],
+      "search_keywords": [
+        "amincissement du col",
+        "raccourcissement du col"
+      ]
+    },
+    {
+      "id": "chorionic-villus-sampling",
+      "type": "glossary",
+      "title": "Biopsie de trophoblaste (BT)",
+      "summary": "Un examen de diagnostic prénatal qui analyse un petit échantillon de tissu placentaire.",
+      "body": "La biopsie de trophoblaste consiste à prélever un petit échantillon de tissu du placenta pour des analyses génétiques ou chromosomiques. Elle est proposée dans certaines circonstances et se pratique généralement plus tôt dans la grossesse que l'amniocentèse. Un spécialiste doit vous expliquer l'intervention et ses risques.",
+      "category": "Examens et échographies",
+      "initial": "B",
+      "related_entry_ids": [
+        "placenta",
+        "amniocentesis"
+      ],
+      "search_keywords": [
+        "test BT",
+        "analyse du tissu placentaire",
+        "diagnostic génétique"
+      ]
+    },
+    {
+      "id": "deep-vein-thrombosis",
+      "type": "glossary",
+      "title": "Thrombose veineuse profonde (TVP)",
+      "summary": "Un caillot de sang qui se forme dans une veine profonde, souvent dans la jambe.",
+      "body": "La TVP est un caillot de sang dans une veine profonde. La grossesse peut augmenter le risque de formation de caillots. Une douleur, un gonflement, une chaleur ou une rougeur dans une seule jambe nécessite une évaluation médicale rapide. Une douleur soudaine dans la poitrine ou une difficulté à respirer nécessite des soins d'urgence.",
+      "category": "Santé pendant la grossesse",
+      "initial": "T",
+      "related_entry_ids": [
+        "pulmonary-embolism"
+      ],
+      "search_keywords": [
+        "caillot de sang",
+        "caillot dans la jambe",
+        "thrombose veineuse"
+      ]
+    },
+    {
+      "id": "epidural",
+      "type": "glossary",
+      "title": "Péridurale",
+      "summary": "Un type d'anesthésie locorégionale utilisé pour réduire la douleur pendant le travail ou une intervention chirurgicale.",
+      "body": "Une péridurale consiste à placer un médicament dans l'espace qui entoure les nerfs, dans le bas du dos. Elle peut soulager la douleur pendant le travail ou apporter une anesthésie pour certaines interventions. Un médecin anesthésiste vous explique les bénéfices, les effets secondaires possibles et si elle vous convient.",
+      "category": "Naissance",
+      "initial": "P",
+      "related_entry_ids": [
+        "labour",
+        "caesarean-birth"
+      ],
+      "search_keywords": [
+        "soulagement de la douleur du travail",
+        "anesthésie locorégionale",
+        "analgésie péridurale"
+      ]
+    },
+    {
+      "id": "fetal-development",
+      "type": "glossary",
+      "title": "Développement fœtal",
+      "summary": "La croissance et le développement d'un bébé pendant la grossesse.",
+      "body": "Le développement fœtal décrit la manière dont les organes, les systèmes du corps et les caractéristiques physiques d'un bébé se développent pendant la grossesse. Il suit de grandes tendances, mais tous les bébés ne grandissent pas exactement au même rythme.",
+      "category": "Développement du bébé",
+      "initial": "D",
+      "related_entry_ids": [
+        "gestational-age",
+        "ultrasound"
+      ],
+      "search_keywords": [
+        "développement du bébé",
+        "développement du fœtus",
+        "croissance fœtale"
+      ]
+    },
+    {
+      "id": "folic-acid",
+      "type": "glossary",
+      "title": "Acide folique",
+      "summary": "Un supplément de vitamine B important pour le développement précoce du cerveau et de la colonne vertébrale du bébé.",
+      "body": "L'acide folique est la forme de supplément des folates (vitamine B9). En prendre au moment de la conception et en début de grossesse aide à réduire le risque d'anomalies du tube neural. La quantité recommandée peut être différente pour les personnes ayant une situation médicale particulière ; suivez donc les conseils d'un professionnel.",
+      "category": "Médicaments et compléments",
+      "initial": "A",
+      "related_entry_ids": [
+        "neural-tube-defect"
+      ],
+      "search_keywords": [
+        "vitamine B9",
+        "folates",
+        "vitamine de grossesse"
+      ]
+    },
+    {
+      "id": "group-b-streptococcus",
+      "type": "glossary",
+      "title": "Streptocoque du groupe B (SGB)",
+      "summary": "Un type de bactérie qui peut être présent dans le tube digestif ou les voies génitales.",
+      "body": "Le streptocoque du groupe B est une bactérie que de nombreuses personnes portent sans symptômes. Il peut parfois se transmettre au bébé pendant la naissance et provoquer une infection grave. Les pratiques de dépistage et de traitement préventif diffèrent selon les systèmes de santé.",
+      "category": "Santé pendant la grossesse",
+      "initial": "S",
+      "related_entry_ids": [
+        "labour",
+        "antibiotics"
+      ],
+      "search_keywords": [
+        "SGB",
+        "streptocoque B",
+        "dépistage du streptocoque"
+      ]
+    },
+    {
+      "id": "hcg",
+      "type": "glossary",
+      "title": "Gonadotrophine chorionique humaine (hCG)",
+      "summary": "Une hormone produite pendant la grossesse, que mesurent de nombreux tests de grossesse.",
+      "body": "L'hCG est une hormone produite par les cellules qui deviendront le placenta. Les tests de grossesse la détectent dans l'urine ou dans le sang. Les professionnels de santé peuvent doser l'hCG dans le sang dans certaines situations, mais un résultat doit toujours être interprété avec les autres informations cliniques.",
+      "category": "Datation de la grossesse",
+      "initial": "G",
+      "related_entry_ids": [
+        "estimated-due-date",
+        "placenta"
+      ],
+      "search_keywords": [
+        "hormone de grossesse",
+        "bêta-hCG",
+        "hormone du test de grossesse"
+      ]
+    },
+    {
+      "id": "hyperemesis-gravidarum",
+      "type": "glossary",
+      "title": "Hyperémèse gravidique",
+      "summary": "Des nausées et vomissements sévères pendant la grossesse, qui peuvent affecter l'hydratation et l'alimentation.",
+      "body": "L'hyperémèse gravidique est une forme sévère de nausées et de vomissements liés à la grossesse. Elle peut rendre difficile de garder les aliments ou les liquides, et peut nécessiter un traitement médical ou une hospitalisation. Elle est différente des nausées de grossesse légères habituelles.",
+      "category": "Santé pendant la grossesse",
+      "initial": "H",
+      "related_entry_ids": [
+        "antiemetic"
+      ],
+      "search_keywords": [
+        "nausées matinales sévères",
+        "nausées de grossesse extrêmes",
+        "vomissements persistants"
+      ]
+    },
+    {
+      "id": "gestational-hypertension",
+      "type": "glossary",
+      "title": "Hypertension gestationnelle",
+      "summary": "Une tension artérielle élevée qui apparaît pendant la grossesse.",
+      "body": "L'hypertension gestationnelle est une tension artérielle élevée qui apparaît après 20 semaines de grossesse chez une personne qui n'avait pas d'hypertension auparavant. Elle nécessite une surveillance, car elle peut parfois évoluer vers une affection plus grave.",
+      "category": "Santé pendant la grossesse",
+      "initial": "H",
+      "related_entry_ids": [
+        "blood-pressure",
+        "pre-eclampsia"
+      ],
+      "search_keywords": [
+        "hypertension de la grossesse",
+        "hypertension pendant la grossesse"
+      ]
+    },
+    {
+      "id": "iron-supplement",
+      "type": "glossary",
+      "title": "Suppléments de fer",
+      "summary": "Des médicaments ou des compléments utilisés pour prévenir ou traiter une carence en fer.",
+      "body": "Les suppléments de fer apportent du fer, que l'organisme utilise pour fabriquer l'hémoglobine des globules rouges. Ils peuvent être recommandés lorsque le taux de fer est bas ou lorsque la supplémentation fait partie des recommandations prénatales locales. Le type et la quantité doivent être confirmés avec un professionnel de santé.",
+      "category": "Médicaments et compléments",
+      "initial": "S",
+      "related_entry_ids": [
+        "anaemia"
+      ],
+      "search_keywords": [
+        "comprimés de fer",
+        "sulfate ferreux",
+        "traitement de la carence en fer"
+      ]
+    },
+    {
+      "id": "magnesium-sulfate",
+      "type": "glossary",
+      "title": "Sulfate de magnésium",
+      "summary": "Un médicament utilisé à l'hôpital pour certaines situations liées à la grossesse et au nouveau-né.",
+      "body": "Le sulfate de magnésium peut être administré à l'hôpital pour réduire le risque de convulsions en cas de prééclampsie sévère ou d'éclampsie. Dans certaines situations de naissance très précoce, il peut aussi être utilisé pour la neuroprotection du fœtus. Il nécessite une surveillance et un suivi médicaux.",
+      "category": "Médicaments et traitements",
+      "initial": "S",
+      "related_entry_ids": [
+        "pre-eclampsia",
+        "preterm-birth"
+      ],
+      "search_keywords": [
+        "sulfate de magnésie",
+        "médicament de l'éclampsie",
+        "neuroprotection"
+      ]
+    },
+    {
+      "id": "miscarriage",
+      "type": "glossary",
+      "title": "Fausse couche",
+      "summary": "La perte d'une grossesse avant le stade de viabilité défini par les recommandations cliniques locales.",
+      "body": "Une fausse couche est la perte d'une grossesse à un stade précoce ou intermédiaire. Les définitions et les seuils de déclaration varient selon les pays et les systèmes de santé. Toute personne qui a des saignements ou des douleurs pendant la grossesse doit consulter pour une évaluation médicale appropriée.",
+      "category": "Santé pendant la grossesse",
+      "initial": "F",
+      "related_entry_ids": [
+        "early-pregnancy",
+        "antenatal-care"
+      ],
+      "search_keywords": [
+        "perte de grossesse",
+        "perte de grossesse précoce",
+        "fausse couche spontanée"
+      ]
+    },
+    {
+      "id": "multiple-pregnancy",
+      "type": "glossary",
+      "title": "Grossesse multiple",
+      "summary": "Une grossesse avec deux bébés ou plus.",
+      "body": "Une grossesse multiple survient lorsqu'une personne attend des jumeaux, des triplés ou davantage de bébés. Le type de grossesse multiple, et le fait que les bébés partagent ou non un placenta ou une poche amniotique, peuvent influencer les soins et la surveillance recommandés.",
+      "category": "Grossesse",
+      "initial": "G",
+      "related_entry_ids": [
+        "placenta",
+        "amniotic-fluid",
+        "ultrasound"
+      ],
+      "search_keywords": [
+        "jumeaux",
+        "triplés",
+        "grossesse gémellaire"
+      ]
+    },
+    {
+      "id": "neural-tube-defect",
+      "type": "glossary",
+      "title": "Anomalie du tube neural",
+      "summary": "Une affection qui touche le développement précoce du cerveau, de la colonne vertébrale ou de la moelle épinière.",
+      "body": "Les anomalies du tube neural surviennent lorsque le tube neural ne se ferme pas complètement au début du développement. Le spina-bifida en est un exemple. Prendre de l'acide folique avant la conception et en début de grossesse réduit le risque de certaines anomalies du tube neural.",
+      "category": "Développement du bébé",
+      "initial": "A",
+      "related_entry_ids": [
+        "folic-acid"
+      ],
+      "search_keywords": [
+        "AFTN",
+        "spina-bifida",
+        "développement du cerveau et de la colonne vertébrale"
+      ]
+    },
+    {
+      "id": "nipt",
+      "type": "glossary",
+      "title": "Dépistage prénatal non invasif (DPNI)",
+      "summary": "Une prise de sang qui estime le risque de certaines anomalies chromosomiques.",
+      "body": "Le DPNI analyse de petits fragments d'ADN liés à la grossesse présents dans le sang de la personne enceinte. Il estime la probabilité de certaines anomalies chromosomiques ; c'est un test de dépistage, et non un diagnostic définitif. Un résultat anormal peut nécessiter des examens complémentaires.",
+      "category": "Examens et échographies",
+      "initial": "D",
+      "related_entry_ids": [
+        "amniocentesis",
+        "chorionic-villus-sampling"
+      ],
+      "search_keywords": [
+        "DPNI",
+        "ADN libre circulant",
+        "dépistage génétique prénatal"
+      ]
+    },
+    {
+      "id": "oxytocin",
+      "type": "glossary",
+      "title": "Ocytocine",
+      "summary": "Une hormone qui provoque les contractions de l'utérus et favorise la montée de lait.",
+      "body": "L'ocytocine est produite naturellement par l'organisme. Une forme de synthèse peut être administrée par une équipe de maternité pour déclencher ou renforcer les contractions, ou pour aider à réduire les saignements abondants après la naissance. Son utilisation nécessite une surveillance médicale.",
+      "category": "Médicaments et traitements",
+      "initial": "O",
+      "related_entry_ids": [
+        "contractions",
+        "labour",
+        "postpartum-haemorrhage"
+      ],
+      "search_keywords": [
+        "ocytocine de synthèse",
+        "Syntocinon",
+        "médicament du travail"
+      ]
+    },
+    {
+      "id": "placenta-previa",
+      "type": "glossary",
+      "title": "Placenta praevia",
+      "summary": "Une situation dans laquelle le placenta est implanté bas dans l'utérus et recouvre le col ou s'en approche.",
+      "body": "Le placenta praevia désigne un placenta qui recouvre l'ouverture du col de l'utérus. Un placenta bas inséré peut s'éloigner du col à mesure que l'utérus grandit. L'échographie et l'évaluation par l'équipe de maternité aident à déterminer les soins et le projet de naissance appropriés.",
+      "category": "Santé pendant la grossesse",
+      "initial": "P",
+      "related_entry_ids": [
+        "placenta",
+        "ultrasound",
+        "caesarean-birth"
+      ],
+      "search_keywords": [
+        "placenta bas inséré",
+        "placenta recouvrant le col"
+      ]
+    },
+    {
+      "id": "postpartum-haemorrhage",
+      "type": "glossary",
+      "title": "Hémorragie du post-partum",
+      "summary": "Des saignements abondants après l'accouchement.",
+      "body": "L'hémorragie du post-partum est un saignement excessif après la naissance. Elle peut survenir après un accouchement par voie basse ou par césarienne et nécessite un traitement médical rapide. L'équipe de maternité surveille les saignements et peut utiliser des médicaments, des gestes techniques ou d'autres interventions.",
+      "category": "Après la naissance",
+      "initial": "H",
+      "related_entry_ids": [
+        "oxytocin",
+        "labour"
+      ],
+      "search_keywords": [
+        "hémorragie postpartum",
+        "saignements abondants après l'accouchement",
+        "HPP"
+      ]
+    },
+    {
+      "id": "preterm-birth",
+      "type": "glossary",
+      "title": "Naissance prématurée",
+      "summary": "La naissance d'un bébé avant 37 semaines de grossesse révolues.",
+      "body": "Une naissance prématurée survient avant 37 semaines de gestation révolues. Les bébés nés tôt peuvent avoir besoin d'un soutien supplémentaire, selon leur degré de prématurité et leur état de santé. La prise en charge peut faire intervenir une équipe de néonatologie spécialisée.",
+      "category": "Naissance",
+      "initial": "N",
+      "related_entry_ids": [
+        "gestational-age",
+        "neonatal-intensive-care"
+      ],
+      "search_keywords": [
+        "accouchement prématuré",
+        "prématurité",
+        "naissance précoce"
+      ]
+    },
+    {
+      "id": "progesterone",
+      "type": "glossary",
+      "title": "Progestérone",
+      "summary": "Une hormone qui aide à préparer et à maintenir la muqueuse de l'utérus.",
+      "body": "La progestérone est une hormone qui intervient dans le cycle menstruel et pendant la grossesse. Une progestérone prescrite peut être utilisée dans certaines situations de grossesse, selon les antécédents médicaux et l'évaluation clinique. Elle ne doit être utilisée que selon les indications d'un professionnel qualifié.",
+      "category": "Hormones et traitement",
+      "initial": "P",
+      "related_entry_ids": [
+        "cervix",
+        "preterm-birth"
+      ],
+      "search_keywords": [
+        "hormone de grossesse",
+        "traitement par progestérone",
+        "soutien hormonal"
+      ]
+    },
+    {
+      "id": "proteinuria",
+      "type": "glossary",
+      "title": "Protéinurie",
+      "summary": "La présence dans l'urine de plus de protéines que prévu.",
+      "body": "La protéinurie signifie qu'un test urinaire a détecté des protéines. Pendant la grossesse, elle peut être l'un des éléments pris en compte pour évaluer une possible prééclampsie, mais elle ne suffit pas à elle seule à établir un diagnostic.",
+      "category": "Examens et échographies",
+      "initial": "P",
+      "related_entry_ids": [
+        "pre-eclampsia",
+        "blood-pressure"
+      ],
+      "search_keywords": [
+        "protéines dans les urines",
+        "protéines urinaires",
+        "albumine"
+      ]
+    },
+    {
+      "id": "pulmonary-embolism",
+      "type": "glossary",
+      "title": "Embolie pulmonaire",
+      "summary": "Un caillot de sang qui bloque un vaisseau sanguin dans les poumons.",
+      "body": "Une embolie pulmonaire peut survenir lorsqu'un fragment de caillot de sang migre vers les poumons. C'est une urgence médicale. Un essoufflement soudain, une douleur dans la poitrine, des crachats de sang ou un malaise avec perte de connaissance nécessitent une aide médicale d'urgence.",
+      "category": "Santé pendant la grossesse",
+      "initial": "E",
+      "related_entry_ids": [
+        "deep-vein-thrombosis"
+      ],
+      "search_keywords": [
+        "EP",
+        "caillot dans le poumon",
+        "caillot de sang dans les poumons"
+      ]
+    },
+    {
+      "id": "rh-factor",
+      "type": "glossary",
+      "title": "Facteur Rhésus (Rh)",
+      "summary": "Un marqueur présent sur les globules rouges, qui peut être positif ou négatif.",
+      "body": "Le facteur Rhésus fait partie du groupage sanguin. Si une personne enceinte est de rhésus négatif et que le bébé est de rhésus positif, certaines expositions au sang peuvent entraîner la formation d'anticorps. Des examens prénatals et des soins préventifs peuvent être recommandés.",
+      "category": "Examens et échographies",
+      "initial": "F",
+      "related_entry_ids": [
+        "blood-group",
+        "anti-d"
+      ],
+      "search_keywords": [
+        "Rhésus positif",
+        "Rhésus négatif",
+        "Rh positif",
+        "Rh négatif"
+      ]
+    },
+    {
+      "id": "spina-bifida",
+      "type": "glossary",
+      "title": "Spina-bifida",
+      "summary": "Une affection dans laquelle la colonne vertébrale et les structures qui l'entourent ne se développent pas complètement.",
+      "body": "Le spina-bifida est un type d'anomalie du tube neural. Ses effets varient selon le type et la gravité. L'acide folique pris au moment de la conception et en début de grossesse réduit le risque d'anomalies du tube neural.",
+      "category": "Développement du bébé",
+      "initial": "S",
+      "related_entry_ids": [
+        "neural-tube-defect",
+        "folic-acid"
+      ],
+      "search_keywords": [
+        "colonne ouverte",
+        "anomalie du tube neural",
+        "développement de la colonne vertébrale"
+      ]
+    },
+    {
+      "id": "stillbirth",
+      "type": "glossary",
+      "title": "Mortinaissance",
+      "summary": "La perte d'un bébé avant ou pendant la naissance, au-delà du seuil de gestation retenu par le système de santé d'un pays.",
+      "body": "La mortinaissance désigne la naissance d'un bébé sans signe de vie après un stade défini de la grossesse. Le seuil de gestation exact utilisé pour les déclarations varie selon les pays. Toute personne inquiète d'une diminution ou d'un changement des mouvements de son bébé doit contacter immédiatement sa maternité.",
+      "category": "Grossesse et naissance",
+      "initial": "M",
+      "related_entry_ids": [
+        "baby-movement-tracker"
+      ],
+      "search_keywords": [
+        "perte tardive de grossesse",
+        "mort fœtale",
+        "perte d'un bébé"
+      ]
+    },
+    {
+      "id": "vitamin-d",
+      "type": "glossary",
+      "title": "Vitamine D",
+      "summary": "Une vitamine qui contribue à la santé des os et à la régulation normale du calcium.",
+      "body": "La vitamine D aide l'organisme à absorber le calcium et contribue à la santé des os. Les recommandations de supplémentation pendant la grossesse varient selon les pays, l'alimentation, l'exposition au soleil et les besoins de santé individuels. Demandez à un professionnel de santé quel supplément vous convient.",
+      "category": "Médicaments et compléments",
+      "initial": "V",
+      "related_entry_ids": [
+        "fetal-development"
+      ],
+      "search_keywords": [
+        "supplément de vitamine D",
+        "absorption du calcium",
+        "vitamines de grossesse"
+      ]
+    },
+    {
+      "id": "paracetamol",
+      "type": "glossary",
+      "title": "Paracétamol",
+      "summary": "Un médicament utilisé pour soulager la douleur et faire baisser la fièvre.",
+      "body": "Le paracétamol, aussi appelé acétaminophène, est utilisé contre la douleur et la fièvre. On l'envisage couramment lorsqu'un soulagement de la douleur est nécessaire pendant la grossesse, mais la décision de le prendre doit tenir compte de la situation de chaque personne. Demandez conseil à un pharmacien, à une sage-femme ou à un médecin avant d'en prendre.",
+      "category": "Médicaments",
+      "initial": "P",
+      "related_entry_ids": [],
+      "search_keywords": [
+        "acétaminophène",
+        "antidouleur",
+        "médicament contre la fièvre"
+      ]
+    },
+    {
+      "id": "ibuprofen",
+      "type": "glossary",
+      "title": "Ibuprofène",
+      "summary": "Un anti-inflammatoire non stéroïdien utilisé contre la douleur, l'inflammation et la fièvre.",
+      "body": "L'ibuprofène appartient à une famille de médicaments appelés AINS (anti-inflammatoires non stéroïdiens). Ces médicaments peuvent présenter des risques liés à la grossesse, en particulier à certains stades, et ne doivent pas être pris de votre propre initiative pendant la grossesse. Demandez conseil à un médecin ou à un pharmacien avant d'utiliser de l'ibuprofène ou d'autres anti-inflammatoires.",
+      "category": "Médicaments",
+      "initial": "I",
+      "related_entry_ids": [
+        "paracetamol"
+      ],
+      "search_keywords": [
+        "AINS",
+        "anti-inflammatoire",
+        "médicament contre la douleur"
+      ]
+    },
+    {
+      "id": "low-dose-aspirin",
+      "type": "glossary",
+      "title": "Aspirine à faible dose",
+      "summary": "Un médicament prescrit qui peut être utilisé pour réduire le risque de prééclampsie dans certaines grossesses.",
+      "body": "Un professionnel de santé peut recommander l'aspirine à faible dose à certaines personnes enceintes dont le risque de prééclampsie est accru. Elle ne convient pas à tout le monde et ne doit être prise que sur recommandation précise d'un professionnel de santé.",
+      "category": "Médicaments",
+      "initial": "A",
+      "related_entry_ids": [
+        "pre-eclampsia"
+      ],
+      "search_keywords": [
+        "aspirine pendant la grossesse",
+        "aspirine faiblement dosée",
+        "prévention de la prééclampsie"
+      ]
+    },
+    {
+      "id": "insulin",
+      "type": "glossary",
+      "title": "Insuline",
+      "summary": "Une hormone et un médicament qui aident à réguler le taux de sucre dans le sang.",
+      "body": "L'insuline est une hormone qui aide le glucose à passer du sang vers les cellules. Des médicaments à base d'insuline peuvent être prescrits lorsque la glycémie nécessite un contrôle supplémentaire pendant la grossesse, y compris dans certains cas de diabète gestationnel. Les décisions de traitement et le suivi relèvent de l'équipe de diabétologie et de maternité.",
+      "category": "Médicaments",
+      "initial": "I",
+      "related_entry_ids": [
+        "gestational-diabetes"
+      ],
+      "search_keywords": [
+        "médicament pour la glycémie",
+        "injection pour le diabète",
+        "contrôle de la glycémie"
+      ]
+    },
+    {
+      "id": "metformin",
+      "type": "glossary",
+      "title": "Metformine",
+      "summary": "Un médicament utilisé pour aider à contrôler la glycémie chez certaines personnes atteintes de diabète.",
+      "body": "La metformine est un médicament qui aide l'organisme à gérer la glycémie. Elle peut être utilisée dans certains plans de prise en charge du diabète lié à la grossesse, selon les recommandations cliniques et la situation de chaque personne. Ne la commencez pas et ne l'arrêtez pas sans l'avis du professionnel qui vous suit.",
+      "category": "Médicaments",
+      "initial": "M",
+      "related_entry_ids": [
+        "gestational-diabetes"
+      ],
+      "search_keywords": [
+        "médicament contre le diabète",
+        "comprimés pour la glycémie",
+        "médicament pour le glucose"
+      ]
+    },
+    {
+      "id": "labetalol",
+      "type": "glossary",
+      "title": "Labétalol",
+      "summary": "Un médicament qui peut être prescrit pour contrôler une tension artérielle élevée pendant la grossesse.",
+      "body": "Le labétalol est un médicament qui fait baisser la tension artérielle. C'est l'un des médicaments que les professionnels de santé peuvent envisager en cas d'hypertension pendant la grossesse. Le choix et le suivi dépendent de l'état de santé de chaque personne et de l'évaluation clinique.",
+      "category": "Médicaments",
+      "initial": "L",
+      "related_entry_ids": [
+        "gestational-hypertension",
+        "pre-eclampsia"
+      ],
+      "search_keywords": [
+        "médicament contre la tension artérielle",
+        "traitement de l'hypertension"
+      ]
+    },
+    {
+      "id": "nifedipine",
+      "type": "glossary",
+      "title": "Nifédipine",
+      "summary": "Un médicament qui détend les vaisseaux sanguins et peut être utilisé dans certaines situations liées à la grossesse.",
+      "body": "La nifédipine est un inhibiteur calcique. Selon la situation, les professionnels de santé peuvent la prescrire en cas d'hypertension ou l'utiliser dans certains cas pour retarder brièvement un travail prématuré. Son utilisation pendant la grossesse nécessite une décision médicale individuelle.",
+      "category": "Médicaments",
+      "initial": "N",
+      "related_entry_ids": [
+        "gestational-hypertension",
+        "preterm-birth"
+      ],
+      "search_keywords": [
+        "inhibiteur calcique",
+        "médicament contre la tension artérielle",
+        "tocolytique"
+      ]
+    },
+    {
+      "id": "antiemetic",
+      "type": "glossary",
+      "title": "Antiémétique",
+      "summary": "Un médicament utilisé pour aider à prévenir ou à soulager les nausées et les vomissements.",
+      "body": "Les antiémétiques sont des médicaments utilisés pour traiter les nausées et les vomissements. Certains peuvent être prescrits pour les nausées de grossesse lorsque c'est approprié. Le choix dépend des symptômes, des antécédents médicaux, du stade de la grossesse et de l'évaluation d'un professionnel.",
+      "category": "Médicaments",
+      "initial": "A",
+      "related_entry_ids": [
+        "hyperemesis-gravidarum"
+      ],
+      "search_keywords": [
+        "médicament contre les nausées",
+        "médicament contre les vomissements",
+        "traitement des nausées matinales"
+      ]
+    },
+    {
+      "id": "antibiotics",
+      "type": "glossary",
+      "title": "Antibiotiques",
+      "summary": "Des médicaments utilisés pour traiter les infections causées par des bactéries.",
+      "body": "Les antibiotiques traitent certaines infections bactériennes ; ils ne traitent pas les infections virales. Certains antibiotiques peuvent être utilisés pendant la grossesse, tandis que d'autres peuvent ne pas convenir. Le prescripteur doit choisir un médicament adapté à l'infection et à la situation de la grossesse.",
+      "category": "Médicaments",
+      "initial": "A",
+      "related_entry_ids": [
+        "group-b-streptococcus"
+      ],
+      "search_keywords": [
+        "médicament contre les infections bactériennes",
+        "traitement antibiotique"
+      ]
+    },
+    {
+      "id": "corticosteroids",
+      "type": "glossary",
+      "title": "Corticostéroïdes anténataux",
+      "summary": "Des médicaments parfois donnés lorsqu'une naissance précoce est prévue, pour soutenir le développement des poumons du bébé.",
+      "body": "Les corticostéroïdes anténataux sont des médicaments donnés dans certaines situations où un bébé risque de naître prématurément. Ils aident à accélérer certains aspects du développement des poumons du fœtus et peuvent réduire certaines complications d'une naissance précoce. Le moment et l'opportunité de leur administration sont décidés par l'équipe de maternité.",
+      "category": "Médicaments et traitements",
+      "initial": "C",
+      "related_entry_ids": [
+        "preterm-birth"
+      ],
+      "search_keywords": [
+        "bétaméthasone",
+        "dexaméthasone",
+        "injections de stéroïdes pour les poumons du bébé"
+      ]
+    },
+    {
+      "id": "anticoagulant",
+      "type": "glossary",
+      "title": "Anticoagulant",
+      "summary": "Un médicament qui réduit la capacité du sang à former des caillots.",
+      "body": "Les anticoagulants sont des médicaments utilisés pour prévenir ou traiter les caillots de sang. Certains peuvent être prescrits pendant la grossesse aux personnes qui présentent des risques particuliers de coagulation. Le choix, le moment et le suivi doivent être gérés par un professionnel de santé.",
+      "category": "Médicaments",
+      "initial": "A",
+      "related_entry_ids": [
+        "deep-vein-thrombosis",
+        "pulmonary-embolism"
+      ],
+      "search_keywords": [
+        "fluidifiant sanguin",
+        "héparine",
+        "héparine de bas poids moléculaire"
+      ]
+    },
+    {
+      "id": "calcium-supplement",
+      "type": "glossary",
+      "title": "Suppléments de calcium",
+      "summary": "Des suppléments qui apportent du calcium pour les os et d'autres fonctions de l'organisme.",
+      "body": "Le calcium est un minéral nécessaire aux os, aux dents, aux muscles et au fonctionnement des nerfs. Des suppléments de calcium peuvent être recommandés pendant la grossesse lorsque l'alimentation n'en apporte pas assez ou pour certaines raisons cliniques. Le besoin et la quantité doivent être évalués par un professionnel de santé.",
+      "category": "Médicaments et compléments",
+      "initial": "S",
+      "related_entry_ids": [
+        "vitamin-d"
+      ],
+      "search_keywords": [
+        "comprimés de calcium",
+        "santé des os",
+        "suppléments de grossesse"
+      ]
+    },
+    {
+      "id": "magnesium-supplement",
+      "type": "glossary",
+      "title": "Suppléments de magnésium",
+      "summary": "Des suppléments qui apportent du magnésium, un minéral impliqué dans le fonctionnement normal des muscles et des nerfs.",
+      "body": "Le magnésium intervient dans de nombreux processus de l'organisme. Des suppléments peuvent être utilisés pour des raisons nutritionnelles ou médicales précises, mais ils ne constituent pas un traitement universel des crampes de grossesse ni d'autres symptômes. Demandez l'avis d'un professionnel de santé avant d'en prendre.",
+      "category": "Médicaments et compléments",
+      "initial": "S",
+      "related_entry_ids": [
+        "magnesium-sulfate"
+      ],
+      "search_keywords": [
+        "comprimés de magnésium",
+        "complément minéral"
+      ]
+    },
+    {
+      "id": "prenatal-vitamin",
+      "type": "glossary",
+      "title": "Vitamines prénatales",
+      "summary": "Des suppléments de vitamines et de minéraux conçus pour la période autour de la grossesse.",
+      "body": "Les vitamines prénatales peuvent contenir des nutriments tels que l'acide folique, la vitamine D, le fer, ainsi que d'autres vitamines ou minéraux. Les formulations varient et tous les produits ne conviennent pas à tout le monde. Vérifiez la composition et demandez à un professionnel de santé quel supplément vous convient.",
+      "category": "Médicaments et compléments",
+      "initial": "V",
+      "related_entry_ids": [
+        "folic-acid",
+        "iron-supplement",
+        "vitamin-d"
+      ],
+      "search_keywords": [
+        "multivitamines de grossesse",
+        "supplément prénatal",
+        "vitamines de grossesse"
+      ]
+    },
+    {
+      "id": "uterotonic",
+      "type": "glossary",
+      "title": "Médicament utérotonique",
+      "summary": "Un médicament qui provoque la contraction de l'utérus.",
+      "body": "Les médicaments utérotoniques stimulent les contractions de l'utérus. Ils peuvent être utilisés par des professionnels de maternité formés pendant le travail ou après la naissance, notamment pour aider à prévenir ou à traiter des saignements abondants. Le médicament et la surveillance dépendent de la situation clinique.",
+      "category": "Médicaments et traitements",
+      "initial": "M",
+      "related_entry_ids": [
+        "oxytocin",
+        "postpartum-haemorrhage"
+      ],
+      "search_keywords": [
+        "médicament pour contracter l'utérus",
+        "utérotonique",
+        "traitement des saignements après la naissance"
+      ]
+    }
+  ]
+}
