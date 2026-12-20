@@ -14,21 +14,15 @@ import 'package:bloom/features/tools/learn/presentation/screens/learn_guide_deta
 import 'package:bloom/features/tools/learn/presentation/screens/learn_guides_screen.dart';
 import 'package:bloom/features/tools/learn/presentation/widgets/learn_style.dart';
 import 'package:bloom/features/tools/learn/presentation/widgets/learn_widgets.dart';
-
 import 'package:bloom/features/tools/phr/presentation/widgets/phr_ui.dart';
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
-/// Learn landing page.
-///
-/// Reads the two bundled lists for the cards and counts, and the repository's
-/// `search` (through `learnSearchProvider`) while she types. Everything comes
-/// from the bundled JSON, so it works offline.
 class LearnScreen extends ConsumerStatefulWidget {
   const LearnScreen({super.key, this.showBack = true});
 
-  /// Pass false if Learn is a top-level tab with nothing to go back to.
   final bool showBack;
 
   @override
@@ -60,11 +54,15 @@ class _LearnScreenState extends ConsumerState<LearnScreen> {
   Widget build(BuildContext context) {
     final guides = ref.watch(learnToolGuidesProvider);
     final glossary = ref.watch(learnGlossaryProvider);
+    final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
       backgroundColor: context.colors.background,
-      appBar: CustomAppBar(title: 'Learn', showBack: true, showSkip: false),
-
+      appBar: CustomAppBar(
+        title: l10n.learnTitle,
+        showBack: widget.showBack,
+        showSkip: false,
+      ),
       body: _body(context, guides, glossary),
     );
   }
@@ -74,11 +72,13 @@ class _LearnScreenState extends ConsumerState<LearnScreen> {
     AsyncValue<List<LearnEntry>> guides,
     AsyncValue<List<LearnEntry>> glossary,
   ) {
+    final l10n = AppLocalizations.of(context)!;
+
     if (guides.hasError || glossary.hasError) {
       return AppEmptyView(
-        title: 'Couldn’t load Learn',
-        message: 'Please try again.',
-        actionLabel: 'Try again',
+        title: l10n.learnLoadErrorTitle,
+        message: l10n.learnLoadErrorMessage,
+        actionLabel: l10n.commonRetry,
         onAction: () {
           ref.invalidate(learnToolGuidesProvider);
           ref.invalidate(learnGlossaryProvider);
@@ -88,6 +88,7 @@ class _LearnScreenState extends ConsumerState<LearnScreen> {
 
     final guideList = guides.value;
     final glossaryList = glossary.value;
+
     if (guideList == null || glossaryList == null) {
       return const Center(child: CircularProgressIndicator());
     }
@@ -96,11 +97,10 @@ class _LearnScreenState extends ConsumerState<LearnScreen> {
       child: ListView(
         padding: phrScreenInsets + EdgeInsets.only(bottom: AppSpacing.section),
         children: [
-          Text('Learn', style: context.text.headlineLarge),
+          Text(l10n.learnTitle, style: context.text.headlineLarge),
           SizedBox(height: AppSpacing.tight),
           Text(
-            'Simple guides and plain-language explanations to help you feel '
-            'confident with Bloom and your pregnancy.',
+            l10n.learnDescription,
             style: context.text.bodyLarge?.copyWith(
               color: context.colors.textSecondary,
             ),
@@ -108,7 +108,7 @@ class _LearnScreenState extends ConsumerState<LearnScreen> {
           SizedBox(height: AppSpacing.group),
           LearnSearchField(
             controller: _controller,
-            hint: 'Search guides and pregnancy terms',
+            hint: l10n.learnSearchHint,
             onChanged: _onQueryChanged,
           ),
           SizedBox(height: AppSpacing.group),
@@ -126,11 +126,13 @@ class _LearnScreenState extends ConsumerState<LearnScreen> {
     List<LearnEntry> guides,
     List<LearnEntry> glossary,
   ) {
+    final l10n = AppLocalizations.of(context)!;
+
     if (guides.isEmpty && glossary.isEmpty) {
       return [
-        const AppEmptyView(
-          title: 'Nothing here yet',
-          message: 'New guides and terms will appear here.',
+        AppEmptyView(
+          title: l10n.learnEmptyTitle,
+          message: l10n.learnEmptyMessage,
         ),
       ];
     }
@@ -141,14 +143,20 @@ class _LearnScreenState extends ConsumerState<LearnScreen> {
             (g) => g.id == 'due-date-calculator',
             orElse: () => guides.first,
           );
+
     final more = guides.where((g) => g.id != featured?.id).take(4).toList();
 
-    void openGuides() => Navigator.of(
-      context,
-    ).push(MaterialPageRoute<void>(builder: (_) => const LearnGuidesScreen()));
+    void openGuides() => Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) => const LearnGuidesScreen(),
+          ),
+        );
+
     void openGlossary() => Navigator.of(context).push(
-      MaterialPageRoute<void>(builder: (_) => const LearnGlossaryScreen()),
-    );
+          MaterialPageRoute<void>(
+            builder: (_) => const LearnGlossaryScreen(),
+          ),
+        );
 
     return [
       if (featured != null) ...[
@@ -165,8 +173,8 @@ class _LearnScreenState extends ConsumerState<LearnScreen> {
             child: _ExploreCard(
               icon: PhosphorIconsRegular.compass,
               accent: LearnAccent.lavender,
-              title: 'How to use Bloom',
-              count: '${guides.length} guides',
+              title: l10n.learnHowToUseBloom,
+              count: l10n.learnGuideCount(guides.length),
               onTap: openGuides,
             ),
           ),
@@ -175,8 +183,8 @@ class _LearnScreenState extends ConsumerState<LearnScreen> {
             child: _ExploreCard(
               icon: PhosphorIconsRegular.bookOpenText,
               accent: LearnAccent.rose,
-              title: 'Pregnancy glossary',
-              count: '${glossary.length} terms, A to Z',
+              title: l10n.learnGlossary,
+              count: l10n.learnGlossaryCount(glossary.length),
               onTap: openGlossary,
             ),
           ),
@@ -185,8 +193,8 @@ class _LearnScreenState extends ConsumerState<LearnScreen> {
       if (more.isNotEmpty) ...[
         SizedBox(height: AppSpacing.group),
         LearnSectionTitle(
-          title: 'More guides',
-          actionLabel: 'See all',
+          title: l10n.learnMoreGuides,
+          actionLabel: l10n.commonSeeAll,
           onAction: openGuides,
         ),
         SizedBox(height: AppSpacing.tight),
@@ -204,12 +212,17 @@ class _LearnScreenState extends ConsumerState<LearnScreen> {
         ),
       ],
       SizedBox(height: AppSpacing.section),
-      const LearnFootnote(),
+      Text(
+        l10n.learnFootnote,
+        textAlign: TextAlign.center,
+        style: context.text.bodySmall?.copyWith(
+          color: context.colors.textSecondary,
+        ),
+      ),
     ];
   }
 }
 
-/// Opens the right detail page for a guide or a glossary term.
 void openLearnEntry(BuildContext context, LearnEntry entry) {
   Navigator.of(context).push(
     MaterialPageRoute<void>(
@@ -229,10 +242,11 @@ class _HeroCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final onPrimary = context.colors.onPrimary;
+    final l10n = AppLocalizations.of(context)!;
 
     return Semantics(
       button: true,
-      label: 'Featured guide: ${entry.title}',
+      label: l10n.learnFeaturedGuide(entry.title),
       child: Material(
         color: Colors.transparent,
         borderRadius: BorderRadius.circular(AppRadius.feature),
@@ -249,7 +263,6 @@ class _HeroCard extends StatelessWidget {
             onTap: onTap,
             child: Stack(
               children: [
-                // Soft shapes, so the card has some life without an image.
                 Positioned(
                   right: -30,
                   top: -30,
@@ -282,7 +295,7 @@ class _HeroCard extends StatelessWidget {
                       ),
                       SizedBox(height: AppSpacing.section),
                       Text(
-                        'START HERE',
+                        l10n.learnStartHere,
                         style: context.text.labelSmall?.copyWith(
                           color: onPrimary.withValues(alpha: 0.8),
                           letterSpacing: 1.2,
@@ -343,7 +356,11 @@ class _HeroCard extends StatelessWidget {
 }
 
 class _Bubble extends StatelessWidget {
-  const _Bubble({required this.size, required this.alpha, required this.color});
+  const _Bubble({
+    required this.size,
+    required this.alpha,
+    required this.color,
+  });
 
   final double size;
   final double alpha;
@@ -413,7 +430,6 @@ class _ExploreCard extends StatelessWidget {
   }
 }
 
-/// Live results for what she's typing, guides and terms together.
 class _SearchResults extends ConsumerWidget {
   const _SearchResults({required this.query});
 
@@ -422,6 +438,7 @@ class _SearchResults extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final results = ref.watch(learnSearchProvider(query));
+    final l10n = AppLocalizations.of(context)!;
 
     return results.when(
       skipLoadingOnReload: true,
@@ -438,8 +455,8 @@ class _SearchResults extends ConsumerWidget {
           return Padding(
             padding: EdgeInsets.only(top: AppSpacing.group),
             child: AppEmptyView(
-              title: 'Nothing found for “$query”',
-              message: 'Try a shorter word, like “due date” or “scan”.',
+              title: l10n.learnNoResultsTitle(query),
+              message: l10n.learnNoResultsMessage,
             ),
           );
         }
@@ -448,7 +465,7 @@ class _SearchResults extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              entries.length == 1 ? '1 result' : '${entries.length} results',
+              l10n.learnResultCount(entries.length),
               style: context.text.labelLarge?.copyWith(
                 color: context.colors.textSecondary,
               ),
@@ -460,7 +477,9 @@ class _SearchResults extends ConsumerWidget {
                   LearnRow(
                     icon: entry.visual.icon,
                     color: entry.visual.accent.resolve(context),
-                    tag: entry.isToolGuide ? 'Guide' : 'Glossary',
+                    tag: entry.isToolGuide
+                        ? l10n.learnGuideTag
+                        : l10n.learnGlossaryTag,
                     title: entry.title,
                     subtitle: entry.summary,
                     onTap: () => openLearnEntry(context, entry),
