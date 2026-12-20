@@ -1566,5 +1566,45 @@
         "type": "int"
       }
     }
+  },
+"learnHowToUseBloom": "How to use Bloom",
+"learnLoadErrorTitle": "Couldn’t load Learn",
+"learnLoadErrorMessage": "Please try again.",
+"learnEmptyTitle": "Nothing here yet",
+"learnEmptyMessage": "New guides and terms will appear here.",
+"learnStartHere": "START HERE",
+"learnNoResultsTitle": "Nothing found for “{query}”",
+"learnNoResultsMessage": "Try a shorter word, like “due date” or “scan”.",
+"learnGuideTag": "Guide",
+"learnGlossaryTag": "Glossary",
+"learnGuideCount": "{count, plural, one{1 guide} other{{count} guides}}",
+"learnGlossaryCount": "{count, plural, one{1 term, A to Z} other{{count} terms, A to Z}}",
+"learnResultCount": "{count, plural, one{1 result} other{{count} results}}",
+"learnFeaturedGuide": "Featured guide: {title}",
+"learnFootnote": "Learn is here to help you understand Bloom and your pregnancy. It isn’t medical advice. Talk to your healthcare professional about anything that worries you.",
+"@learnNoResultsTitle": {
+  "placeholders": {
+    "query": {"type": "String"}
   }
+},
+"@learnGuideCount": {
+  "placeholders": {
+    "count": {"type": "int"}
+  }
+},
+"@learnGlossaryCount": {
+  "placeholders": {
+    "count": {"type": "int"}
+  }
+},
+"@learnResultCount": {
+  "placeholders": {
+    "count": {"type": "int"}
+  }
+},
+"@learnFeaturedGuide": {
+  "placeholders": {
+    "title": {"type": "String"}
+  }
+}
 }
