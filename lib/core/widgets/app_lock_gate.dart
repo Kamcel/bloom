@@ -1,3 +1,6 @@
+import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:bloom/l10n/app_localizations.dart';
+
 import 'dart:async';
 
 import 'package:bloom/core/database/providers/database_provider.dart';
@@ -28,6 +31,7 @@ class _AppLockGateState extends ConsumerState<AppLockGate>
   bool _lockOnResume = false;
   bool _biometricAttemptInProgress = false;
   String? _errorMessage;
+  bool _confirmingReset = false;
 
   @override
   void initState() {
@@ -63,6 +67,8 @@ class _AppLockGateState extends ConsumerState<AppLockGate>
   }
 
   Future<void> _loadSecuritySettings() async {
+    var lockRequested = false;
+
     try {
       final settings = await ref
           .read(appDatabaseProvider)
@@ -70,6 +76,7 @@ class _AppLockGateState extends ConsumerState<AppLockGate>
           .getSettings();
 
       final enabled = settings?.appLockEnabled ?? false;
+      lockRequested = enabled;
       final biometric = settings?.biometricEnabled ?? false;
 
       // No lock means no need to read secure storage for a saved PIN.
@@ -113,7 +120,8 @@ class _AppLockGateState extends ConsumerState<AppLockGate>
       // Fail closed if the lock state cannot be read. Do not expose
       // potentially protected content after a settings read failure.
       setState(() {
-        _isLocked = _security.appLockEnabled.value;
+        // Stays locked if the lock is on but the PIN could not be read.
+        _isLocked = lockRequested || _security.appLockEnabled.value;
         _isLoading = false;
       });
     }
@@ -164,7 +172,9 @@ class _AppLockGateState extends ConsumerState<AppLockGate>
     final pin = _pinController.text.trim();
 
     if (!RegExp(r'^\d{6}$').hasMatch(pin)) {
-      setState(() => _errorMessage = 'Enter your six-digit PIN.');
+      setState(
+        () => _errorMessage = AppLocalizations.of(context)!.lockEnterPin,
+      );
       return;
     }
 
@@ -187,17 +197,45 @@ class _AppLockGateState extends ConsumerState<AppLockGate>
         });
       } else {
         setState(() {
-          _errorMessage = 'That PIN is incorrect. Try again.';
+          _errorMessage = AppLocalizations.of(context)!.lockWrongPin;
           _pinController.clear();
         });
       }
     } catch (_) {
       if (mounted) {
         setState(() {
-          _errorMessage = 'Couldn’t verify your PIN. Please try again.';
+          _errorMessage = AppLocalizations.of(context)!.lockVerifyFailed;
           _pinController.clear();
         });
       }
+    } finally {
+      if (mounted) setState(() => _isVerifying = false);
+    }
+  }
+
+  /// Signs out and removes the PIN. Signing in again proves who this is, and
+  /// the account's data stays on the phone.
+  Future<void> _resetPin() async {
+    final l10n = AppLocalizations.of(context)!;
+    final auth = Supabase.instance.client.auth;
+    final userId = auth.currentUser?.id;
+
+    setState(() => _isVerifying = true);
+
+    try {
+      try {
+        await auth.signOut();
+      } catch (_) {
+        // The local session is cleared even when the server is unreachable.
+      }
+
+      if (auth.currentUser != null) throw StateError('Still signed in.');
+
+      await AppLockService.instance.removePin(userId: userId);
+      _security.update(appLock: false, biometric: false);
+      if (mounted) setState(() => _confirmingReset = false);
+    } catch (_) {
+      if (mounted) setState(() => _errorMessage = l10n.lockResetFailed);
     } finally {
       if (mounted) setState(() => _isVerifying = false);
     }
@@ -251,127 +289,177 @@ class _AppLockGateState extends ConsumerState<AppLockGate>
     return Stack(
       fit: StackFit.expand,
       children: [
-        widget.child,
+        // Hidden from focus and screen readers while locked.
+        ExcludeSemantics(
+          excluding: _isLocked,
+          child: ExcludeFocus(excluding: _isLocked, child: widget.child),
+        ),
         if (_isLocked)
-          PopScope(
-            canPop: false,
-            child: Material(
-              color: colors.surface,
-              child: SafeArea(
-                child: Center(
-                  child: SingleChildScrollView(
-                    padding: const EdgeInsets.all(28),
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 380),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Container(
-                            width: 76,
-                            height: 76,
-                            decoration: BoxDecoration(
-                              color: const Color(0xFFF1EAF7),
-                              borderRadius: BorderRadius.circular(24),
-                            ),
-                            child: const Icon(
-                              Icons.lock_outline_rounded,
-                              size: 36,
-                              color: Color(0xFF806B9B),
-                            ),
-                          ),
-                          const SizedBox(height: 24),
-                          Text(
-                            'Welcome back',
-                            style: TextStyle(
-                              fontSize: 25,
-                              fontWeight: FontWeight.w700,
-                              color: colors.primary,
-                            ),
-                          ),
-                          const SizedBox(height: 8),
-                          const Text(
-                            'Unlock Bloom to access your information.',
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              fontSize: 15,
-                              color: Color(0xFF91858C),
-                            ),
-                          ),
-                          const SizedBox(height: 28),
-                          TextField(
-                            controller: _pinController,
-                            autofocus: true,
-                            obscureText: true,
-                            keyboardType: TextInputType.number,
-                            textAlign: TextAlign.center,
-                            maxLength: 6,
-                            inputFormatters: [
-                              FilteringTextInputFormatter.digitsOnly,
-                              LengthLimitingTextInputFormatter(6),
-                            ],
-                            decoration: InputDecoration(
-                              counterText: '',
-                              hintText: '••••••',
-                              errorText: _errorMessage,
-                              filled: true,
-                              fillColor: colors.primaryContainer,
-                              border: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(16),
-                                borderSide: const BorderSide(
-                                  color: Color(0xFFE8DFE8),
+          // This sits above the app's Navigator, so it needs its own to give
+          // the PIN field the Overlay it requires.
+          HeroControllerScope.none(
+            child: Navigator(
+              onDidRemovePage: (_) {},
+              pages: [
+                MaterialPage<void>(
+                  child: Material(
+                    color: colors.surface,
+                    child: SafeArea(
+                      child: Center(
+                        child: SingleChildScrollView(
+                          padding: const EdgeInsets.all(28),
+                          child: ConstrainedBox(
+                            constraints: const BoxConstraints(maxWidth: 380),
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Container(
+                                  width: 76,
+                                  height: 76,
+                                  decoration: BoxDecoration(
+                                    color: const Color(0xFFF1EAF7),
+                                    borderRadius: BorderRadius.circular(24),
+                                  ),
+                                  child: const Icon(
+                                    Icons.lock_outline_rounded,
+                                    size: 36,
+                                    color: Color(0xFF806B9B),
+                                  ),
                                 ),
-                              ),
-                              enabledBorder: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(16),
-                                borderSide: const BorderSide(
-                                  color: Color(0xFFE8DFE8),
+                                const SizedBox(height: 24),
+                                Text(
+                                  AppLocalizations.of(context)!.lockWelcomeBack,
+                                  style: TextStyle(
+                                    fontSize: 25,
+                                    fontWeight: FontWeight.w700,
+                                    color: colors.primary,
+                                  ),
                                 ),
-                              ),
-                            ),
-                            onSubmitted: (_) => _verifyPin(),
-                          ),
-                          const SizedBox(height: 16),
-                          SizedBox(
-                            width: double.infinity,
-                            height: 52,
-                            child: FilledButton(
-                              onPressed: _isVerifying ? null : _verifyPin,
-                              style: FilledButton.styleFrom(
-                                backgroundColor: const Color(0xFF806B9B),
-                                foregroundColor: Colors.white,
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(16),
+                                const SizedBox(height: 8),
+                                Text(
+                                  AppLocalizations.of(context)!.lockSubtitle,
+                                  textAlign: TextAlign.center,
+                                  style: const TextStyle(
+                                    fontSize: 15,
+                                    color: Color(0xFF91858C),
+                                  ),
                                 ),
-                              ),
-                              child: _isVerifying
-                                  ? const SizedBox(
-                                      width: 20,
-                                      height: 20,
-                                      child: CircularProgressIndicator(
-                                        strokeWidth: 2,
-                                        color: Colors.white,
+                                const SizedBox(height: 28),
+                                TextField(
+                                  controller: _pinController,
+                                  autofocus: true,
+                                  obscureText: true,
+                                  keyboardType: TextInputType.number,
+                                  textAlign: TextAlign.center,
+                                  maxLength: 6,
+                                  inputFormatters: [
+                                    FilteringTextInputFormatter.digitsOnly,
+                                    LengthLimitingTextInputFormatter(6),
+                                  ],
+                                  decoration: InputDecoration(
+                                    counterText: '',
+                                    hintText: '••••••',
+                                    errorText: _errorMessage,
+                                    filled: true,
+                                    fillColor: colors.primaryContainer,
+                                    border: OutlineInputBorder(
+                                      borderRadius: BorderRadius.circular(16),
+                                      borderSide: const BorderSide(
+                                        color: Color(0xFFE8DFE8),
                                       ),
-                                    )
-                                  : const Text('Unlock Bloom'),
+                                    ),
+                                    enabledBorder: OutlineInputBorder(
+                                      borderRadius: BorderRadius.circular(16),
+                                      borderSide: const BorderSide(
+                                        color: Color(0xFFE8DFE8),
+                                      ),
+                                    ),
+                                  ),
+                                  onSubmitted: (_) => _verifyPin(),
+                                ),
+                                const SizedBox(height: 16),
+                                SizedBox(
+                                  width: double.infinity,
+                                  height: 52,
+                                  child: FilledButton(
+                                    onPressed: _isVerifying ? null : _verifyPin,
+                                    style: FilledButton.styleFrom(
+                                      backgroundColor: const Color(0xFF806B9B),
+                                      foregroundColor: Colors.white,
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(16),
+                                      ),
+                                    ),
+                                    child: _isVerifying
+                                        ? const SizedBox(
+                                            width: 20,
+                                            height: 20,
+                                            child: CircularProgressIndicator(
+                                              strokeWidth: 2,
+                                              color: Colors.white,
+                                            ),
+                                          )
+                                        : Text(
+                                            AppLocalizations.of(context)!
+                                                .lockUnlock,
+                                          ),
+                                  ),
+                                ),
+                                const SizedBox(height: 8),
+                                if (_confirmingReset) ...[
+                                  Text(
+                                    AppLocalizations.of(context)!
+                                        .lockResetMessage,
+                                    textAlign: TextAlign.center,
+                                  ),
+                                  TextButton(
+                                    onPressed: _isVerifying ? null : _resetPin,
+                                    child: Text(
+                                      AppLocalizations.of(context)!
+                                          .lockResetConfirm,
+                                    ),
+                                  ),
+                                  TextButton(
+                                    onPressed: () => setState(
+                                      () => _confirmingReset = false,
+                                    ),
+                                    child: Text(
+                                      AppLocalizations.of(context)!
+                                          .commonCancel,
+                                    ),
+                                  ),
+                                ] else
+                                  TextButton(
+                                    onPressed: () =>
+                                        setState(() => _confirmingReset = true),
+                                    child: Text(
+                                      AppLocalizations.of(context)!
+                                          .lockForgotPin,
+                                    ),
+                                  ),
+                                if (_security.biometricEnabled.value) ...[
+                                  const SizedBox(height: 16),
+                                  TextButton.icon(
+                                    onPressed: _tryBiometric,
+                                    icon: const Icon(Icons.fingerprint_rounded),
+                                    label: Text(
+                                      AppLocalizations.of(context)!
+                                          .lockBiometrics,
+                                    ),
+                                    style: TextButton.styleFrom(
+                                      foregroundColor: const Color(0xFF806B9B),
+                                    ),
+                                  ),
+                                ],
+                              ],
                             ),
                           ),
-                          if (_security.biometricEnabled.value) ...[
-                            const SizedBox(height: 16),
-                            TextButton.icon(
-                              onPressed: _tryBiometric,
-                              icon: const Icon(Icons.fingerprint_rounded),
-                              label: const Text('Use biometrics'),
-                              style: TextButton.styleFrom(
-                                foregroundColor: const Color(0xFF806B9B),
-                              ),
-                            ),
-                          ],
-                        ],
+                        ),
                       ),
                     ),
                   ),
                 ),
-              ),
+              ],
             ),
           ),
       ],

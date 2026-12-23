@@ -1,3 +1,4 @@
+import 'package:bloom/core/errors/bloom_error_message.dart';
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
 import 'package:bloom/core/widgets/custom_app_bar.dart';
@@ -137,7 +138,7 @@ class _PreparationChecklistScreenState
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (error, stackTrace) => AppErrorView(
           onRetry: () => ref.invalidate(preparationChecklistItemsProvider),
-          message: '$error',
+          message: BloomErrorMessage.from(error),
         ),
         data: (list) {
           if (list.isEmpty) {

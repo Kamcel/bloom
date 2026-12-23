@@ -1,3 +1,4 @@
+import 'package:bloom/core/errors/bloom_error_message.dart';
 import 'package:bloom/core/router/routes.dart';
 import 'package:bloom/core/theme/app_utils.dart';
 import 'package:bloom/core/widgets/custom_app_bar.dart';
@@ -48,7 +49,7 @@ class ProfileScreen extends ConsumerWidget {
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (error, stackTrace) => AppErrorView(
           onRetry: () => ref.invalidate(userProfileProvider(userId)),
-          message: '$error',
+          message: BloomErrorMessage.from(error),
         ),
         data: (saved) => ProfileForm(
           userId: userId,

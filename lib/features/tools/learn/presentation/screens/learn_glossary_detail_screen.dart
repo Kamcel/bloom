@@ -1,3 +1,4 @@
+import 'package:bloom/core/widgets/custom_app_bar.dart';
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
 import 'package:bloom/features/tools/learn/domain/models/learn_entry.dart';
@@ -28,93 +29,96 @@ class LearnGlossaryDetailScreen extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: context.colors.background,
-      appBar: const LearnTopBar(),
-      body: ListView(
-        padding: phrScreenInsets + EdgeInsets.only(bottom: AppSpacing.section),
-        children: [
-          Center(
-            child: _LetterBadge(
-              letter: GlossarySections.letterFor(entry),
-              color: accent,
-            ),
-          ),
-          SizedBox(height: AppSpacing.standard),
-          Text(
-            entry.title,
-            textAlign: TextAlign.center,
-            style: context.text.headlineSmall,
-          ),
-          if (category != null) ...[
-            SizedBox(height: AppSpacing.tight),
+      appBar: const CustomAppBar(showBack: true, showSkip: false),
+      body: SafeArea(
+        child: ListView(
+          padding:
+              phrScreenInsets + EdgeInsets.only(bottom: AppSpacing.section),
+          children: [
             Center(
-              child: Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 14,
-                  vertical: 6,
-                ),
-                decoration: ShapeDecoration(
-                  shape: const StadiumBorder(),
-                  color: accent.withValues(alpha: 0.12),
-                ),
-                child: Text(
-                  category,
-                  style: context.text.labelMedium?.copyWith(color: accent),
-                ),
+              child: _LetterBadge(
+                letter: GlossarySections.letterFor(entry),
+                color: accent,
               ),
             ),
-          ],
-          SizedBox(height: AppSpacing.group),
-          if (entry.summary.isNotEmpty)
-            Container(
-              padding: EdgeInsets.all(AppSpacing.standard),
-              decoration: BoxDecoration(
-                color: accent.withValues(alpha: 0.09),
-                borderRadius: AppRadius.cardAll,
-                border: Border.all(color: accent.withValues(alpha: 0.25)),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'IN SHORT',
-                    style: context.text.labelSmall?.copyWith(
-                      color: accent,
-                      letterSpacing: 1,
-                    ),
+            SizedBox(height: AppSpacing.standard),
+            Text(
+              entry.title,
+              textAlign: TextAlign.center,
+              style: context.text.headlineSmall,
+            ),
+            if (category != null) ...[
+              SizedBox(height: AppSpacing.tight),
+              Center(
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 14,
+                    vertical: 6,
                   ),
-                  SizedBox(height: AppSpacing.tight),
-                  Text(entry.summary, style: context.text.titleMedium),
+                  decoration: ShapeDecoration(
+                    shape: const StadiumBorder(),
+                    color: accent.withValues(alpha: 0.12),
+                  ),
+                  child: Text(
+                    category,
+                    style: context.text.labelMedium?.copyWith(color: accent),
+                  ),
+                ),
+              ),
+            ],
+            SizedBox(height: AppSpacing.group),
+            if (entry.summary.isNotEmpty)
+              Container(
+                padding: EdgeInsets.all(AppSpacing.standard),
+                decoration: BoxDecoration(
+                  color: accent.withValues(alpha: 0.09),
+                  borderRadius: AppRadius.cardAll,
+                  border: Border.all(color: accent.withValues(alpha: 0.25)),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'IN SHORT',
+                      style: context.text.labelSmall?.copyWith(
+                        color: accent,
+                        letterSpacing: 1,
+                      ),
+                    ),
+                    SizedBox(height: AppSpacing.tight),
+                    Text(entry.summary, style: context.text.titleMedium),
+                  ],
+                ),
+              ),
+            if (entry.body.isNotEmpty) ...[
+              SizedBox(height: AppSpacing.group),
+              Text('More detail', style: context.text.titleMedium),
+              SizedBox(height: AppSpacing.tight),
+              Text(
+                entry.body,
+                style: context.text.bodyLarge?.copyWith(
+                  color: context.colors.textSecondary,
+                  height: 1.55,
+                ),
+              ),
+            ],
+            if (entry.relatedEntryIds.isNotEmpty) ...[
+              SizedBox(height: AppSpacing.group),
+              Text('Related terms', style: context.text.titleMedium),
+              SizedBox(height: AppSpacing.tight + 4),
+              Wrap(
+                spacing: AppSpacing.tight,
+                runSpacing: AppSpacing.tight,
+                children: [
+                  for (final id in entry.relatedEntryIds)
+                    _RelatedChip(entryId: id, accent: accent),
                 ],
               ),
-            ),
-          if (entry.body.isNotEmpty) ...[
-            SizedBox(height: AppSpacing.group),
-            Text('More detail', style: context.text.titleMedium),
-            SizedBox(height: AppSpacing.tight),
-            Text(
-              entry.body,
-              style: context.text.bodyLarge?.copyWith(
-                color: context.colors.textSecondary,
-                height: 1.55,
-              ),
-            ),
+            ],
+            SizedBox(height: AppSpacing.section),
+            const LearnFootnote(),
           ],
-          if (entry.relatedEntryIds.isNotEmpty) ...[
-            SizedBox(height: AppSpacing.group),
-            Text('Related terms', style: context.text.titleMedium),
-            SizedBox(height: AppSpacing.tight + 4),
-            Wrap(
-              spacing: AppSpacing.tight,
-              runSpacing: AppSpacing.tight,
-              children: [
-                for (final id in entry.relatedEntryIds)
-                  _RelatedChip(entryId: id, accent: accent),
-              ],
-            ),
-          ],
-          SizedBox(height: AppSpacing.section),
-          const LearnFootnote(),
-        ],
+        ),
       ),
     );
   }

@@ -19,6 +19,9 @@ class PregnancyController extends _$PregnancyController {
       _pregnancySubscription?.cancel();
     });
 
+    // Reloads when the signed-in account changes.
+    ref.watch(pregnancyRepositoryProvider);
+
     unawaited(Future<void>.microtask(loadPregnancy));
 
     return const PregnancyState.initial();

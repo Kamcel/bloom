@@ -128,7 +128,7 @@ class _MovementHomeScreenState extends ConsumerState<MovementHomeScreen> {
         child: activeAsync.when(
           loading: () => const Center(child: CircularProgressIndicator()),
           error: (error, stackTrace) => AppErrorView(
-            message: error.toString(),
+            message: BloomErrorMessage.from(error),
             onRetry: () => ref.invalidate(activeBabyMovementSessionProvider),
           ),
           data: (active) {

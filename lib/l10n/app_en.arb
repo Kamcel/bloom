@@ -1606,5 +1606,16 @@
   "placeholders": {
     "title": {"type": "String"}
   }
-}
+},
+  "lockWelcomeBack": "Welcome back",
+  "lockSubtitle": "Unlock Bloom to access your information.",
+  "lockUnlock": "Unlock Bloom",
+  "lockBiometrics": "Use biometrics",
+  "lockEnterPin": "Enter your six-digit PIN.",
+  "lockWrongPin": "That PIN is incorrect. Try again.",
+  "lockVerifyFailed": "Couldn’t verify your PIN. Please try again.",
+  "lockForgotPin": "Forgot PIN?",
+  "lockResetMessage": "You’ll be signed out and your PIN removed. Sign in with your password to continue.",
+  "lockResetConfirm": "Sign out and reset PIN",
+  "lockResetFailed": "Couldn’t reset your PIN. Please try again."
 }

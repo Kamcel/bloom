@@ -1,3 +1,4 @@
+import 'package:bloom/core/errors/bloom_error_message.dart';
 import 'package:bloom/core/models/dating_method.dart';
 import 'package:bloom/core/models/dating_result.dart';
 import 'package:bloom/core/theme/app_dimension.dart';
@@ -40,7 +41,7 @@ class DueDateCalculatorScreen extends ConsumerWidget {
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (error, stackTrace) => AppErrorView(
           onRetry: () => ref.invalidate(dueDateCalculatorPregnancyProvider),
-          message: '$error',
+          message: BloomErrorMessage.from(error),
         ),
         data: (record) {
           if (record == null) {

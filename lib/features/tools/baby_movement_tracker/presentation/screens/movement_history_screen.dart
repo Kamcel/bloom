@@ -1,3 +1,4 @@
+import 'package:bloom/core/errors/bloom_error_message.dart';
 import 'package:bloom/core/router/routes.dart';
 import 'package:bloom/core/theme/app_colors.dart';
 import 'package:bloom/core/theme/app_dimension.dart';
@@ -66,7 +67,7 @@ class _MovementHistoryScreenState extends ConsumerState<MovementHistoryScreen> {
         child: historyAsync.when(
           loading: () => const Center(child: CircularProgressIndicator()),
           error: (error, stackTrace) => AppErrorView(
-            message: error.toString(),
+            message: BloomErrorMessage.from(error),
             onRetry: () => ref.invalidate(babyMovementSessionHistoryProvider),
           ),
           data: (sessions) => _showChart

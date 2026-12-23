@@ -1,3 +1,4 @@
+import 'package:bloom/l10n/app_localizations.dart';
 import 'package:bloom/core/router/routes.dart';
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:flutter/material.dart';
@@ -59,13 +60,19 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
               context.go(Routes.homeScreen);
             }
           },
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          PhosphorIcon(PhosphorIcons.arrowLeft, color: colors.primary),
-          const SizedBox(width: AppSpacing.tight),
-          Text('Back', style: textTheme.bodyLarge),
-        ],
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            PhosphorIcon(PhosphorIcons.arrowLeft, color: colors.primary),
+            const SizedBox(width: AppSpacing.tight),
+            Text(
+              AppLocalizations.of(context)!.commonBack,
+              style: textTheme.bodyLarge,
+            ),
+          ],
+        ),
       ),
     );
   }

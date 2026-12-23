@@ -6975,6 +6975,39 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Learn is here to help you understand Bloom and your pregnancy. It isn’t medical advice. Talk to your healthcare professional about anything that worries you.'**
   String get learnFootnote;
+
+  /// Welcome back
+  String get lockWelcomeBack;
+
+  /// Unlock Bloom to access your information.
+  String get lockSubtitle;
+
+  /// Unlock Bloom
+  String get lockUnlock;
+
+  /// Use biometrics
+  String get lockBiometrics;
+
+  /// Enter your six-digit PIN.
+  String get lockEnterPin;
+
+  /// That PIN is incorrect. Try again.
+  String get lockWrongPin;
+
+  /// Couldn’t verify your PIN. Please try again.
+  String get lockVerifyFailed;
+
+  /// Forgot PIN?
+  String get lockForgotPin;
+
+  /// You’ll be signed out and your PIN removed. Sign in with your password to continue.
+  String get lockResetMessage;
+
+  /// Sign out and reset PIN
+  String get lockResetConfirm;
+
+  /// Couldn’t reset your PIN. Please try again.
+  String get lockResetFailed;
 }
 
 class _AppLocalizationsDelegate

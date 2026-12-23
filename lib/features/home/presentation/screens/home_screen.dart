@@ -1,3 +1,4 @@
+import 'package:bloom/core/widgets/ticket_card.dart';
 import 'package:bloom/core/router/routes.dart';
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
@@ -159,17 +160,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     SizedBox(height: AppSpacing.standard),
                     _Reveal(
                       index: 1,
-                      child: _PhrHomeCard(
-                        recordCount: phrRecords.maybeWhen(
-                          data: (records) => records.length,
-                          orElse: () => null,
-                        ),
-                        onTap: () => context.push(Routes.phrHomeScreen),
-                      ),
-                    ),
-                    SizedBox(height: AppSpacing.standard),
-                    _Reveal(
-                      index: 2,
                       child: MoodCheckInCard(
                         mood: todayMood?.mood,
                         onTap: () => context.push(Routes.moodCheckInScreen),
@@ -177,10 +167,21 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     ),
                     SizedBox(height: AppSpacing.standard),
                     _Reveal(
-                      index: 3,
+                      index: 2,
                       child: DailySupportCard(
                         firstName: firstName,
                         onTap: () => context.push(Routes.supportScreen),
+                      ),
+                    ),
+                    SizedBox(height: AppSpacing.standard),
+                    _Reveal(
+                      index: 3,
+                      child: _PhrHomeCard(
+                        recordCount: phrRecords.maybeWhen(
+                          data: (records) => records.length,
+                          orElse: () => null,
+                        ),
+                        onTap: () => context.push(Routes.phrHomeScreen),
                       ),
                     ),
                     SizedBox(height: AppSpacing.standard),
@@ -286,52 +287,21 @@ class _PhrHomeCard extends StatelessWidget {
         ? l10n.homePhrEmpty
         : l10n.homePhrRecordsSaved(recordCount!);
 
-    return HomeCard(
+    return TicketCard(
       onTap: onTap,
+      color: const Color(0xFFF6DFD3),
       semanticLabel: '${l10n.homePhrTitle}. $subtitle',
-      child: Row(
-        children: [
-          Container(
-            width: 52,
-            height: 52,
-            decoration: BoxDecoration(
-              color: const Color(0x1FB77B9B),
-              borderRadius: BorderRadius.circular(16),
-            ),
-            child: const Icon(
-              Icons.medical_information_outlined,
-              color: Color(0xFFB77B9B),
-              size: 27,
-            ),
-          ),
-          SizedBox(width: AppSpacing.standard),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  l10n.homePhrTitle,
-                  style: context.text.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                SizedBox(height: AppSpacing.tight),
-                Text(
-                  subtitle,
-                  style: context.text.bodySmall?.copyWith(
-                    color: context.colors.textSecondary,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          SizedBox(width: AppSpacing.tight),
-          Icon(
-            Icons.arrow_forward_ios_rounded,
-            size: 17,
-            color: context.colors.textSecondary,
-          ),
-        ],
+      footer: subtitle,
+      title: Text(
+        l10n.homePhrTitle,
+        style: context.text.headlineMedium?.copyWith(color: HomeInk.text),
+      ),
+      art: const TicketArt(
+        child: Icon(
+          Icons.medical_information_outlined,
+          color: Color(0xFFB77B9B),
+          size: 40,
+        ),
       ),
     );
   }
@@ -366,6 +336,8 @@ class _RevealState extends State<_Reveal> with AutomaticKeepAliveClientMixin {
   @override
   Widget build(BuildContext context) {
     super.build(context);
+
+    if (context.reduceMotion) return widget.child;
 
     return AnimatedSlide(
       offset: _shown ? Offset.zero : const Offset(0, 0.06),

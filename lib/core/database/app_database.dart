@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart' show debugPrint;
+
 import 'dart:io';
 
 import 'package:bloom/core/database/converters/date_only_convert.dart';
@@ -89,7 +91,11 @@ part 'app_database.g.dart';
   ],
 )
 class AppDatabase extends _$AppDatabase {
-  AppDatabase([QueryExecutor? executor]) : super(executor ?? _openConnection());
+  AppDatabase([QueryExecutor? executor, this.userId])
+    : super(executor ?? _openConnection(userId));
+
+  /// The account this database belongs to. Null while signed out.
+  final String? userId;
 
   @override
   int get schemaVersion => 16;
@@ -216,14 +222,47 @@ class AppDatabase extends _$AppDatabase {
     },
     beforeOpen: (details) async {
       await customStatement('PRAGMA foreign_keys = ON');
+      await _repairAttachmentPaths();
     },
   );
+
+  /// iOS moves the app folder on updates, so saved full paths go stale.
+  Future<void> _repairAttachmentPaths() async {
+    try {
+      final docs = (await getApplicationDocumentsDirectory()).path;
+      await customStatement(
+        'UPDATE phr_attachments_table '
+        "SET local_path = ? || substr(local_path, instr(local_path, '/phr/')) "
+        "WHERE instr(local_path, '/phr/') > 0",
+        [docs],
+      );
+    } catch (error) {
+      debugPrint('[Bloom][Database] attachment path repair failed: $error');
+    }
+  }
 }
 
-LazyDatabase _openConnection() {
+LazyDatabase _openConnection(String? userId) {
   return LazyDatabase(() async {
     final dbFolder = await getApplicationDocumentsDirectory();
-    final file = File(p.join(dbFolder.path, 'bloom.db'));
+    final file = File(p.join(dbFolder.path, 'bloom_${userId ?? 'guest'}.db'));
+
+    if (userId != null && !await file.exists()) {
+      // Data saved before accounts were separated goes to the first account
+      // that signs in after the update.
+      final legacy = p.join(dbFolder.path, 'bloom.db');
+      if (await File(legacy).exists()) {
+        for (final suffix in ['-wal', '-shm', '-journal', '']) {
+          final part = File('$legacy$suffix');
+          if (await part.exists()) await part.rename('${file.path}$suffix');
+        }
+      }
+
+      // A new or restored database must not inherit old sync history.
+      final syncState = File(p.join(dbFolder.path, 'sync_$userId.json'));
+      if (await syncState.exists()) await syncState.delete();
+    }
+
     return NativeDatabase(file);
   });
 }

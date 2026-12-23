@@ -1,3 +1,5 @@
+import 'package:bloom/core/widgets/ticket_card.dart';
+
 import 'dart:math' as math;
 
 import 'package:bloom/core/theme/app_colors.dart';
@@ -45,10 +47,7 @@ class PregnancyOverviewCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    l10n.homeYourPregnancy,
-                    style: context.text.titleMedium,
-                  ),
+                  Text(l10n.homeYourPregnancy, style: context.text.titleMedium),
                   SizedBox(height: AppSpacing.tight),
                   Text(
                     l10n.homeDueDateUnavailable,
@@ -95,59 +94,37 @@ class PregnancyOverviewCard extends StatelessWidget {
 
     const ink = HomeInk.text;
 
-    return HomeCard(
+    return TicketCard(
       onTap: onTap,
       semanticLabel:
           '${l10n.homeYourPregnancy}. $weeksLabel'
           '${extra == null ? '' : ' $extra'}. '
           '$daysLabel. ${l10n.homeBabyGrowing}.',
-      gradient: LinearGradient(
-        begin: Alignment.topLeft,
-        end: Alignment.bottomRight,
-        colors: [
-          AppColor.pastelPink,
-          Color.alphaBlend(
-            AppColor.softPurple.withValues(alpha: 0.38),
-            AppColor.pastelPink,
-          ),
-        ],
-      ),
-      child: Row(
+      color: AppColor.pastelPink,
+      footer: daysLabel,
+      trailing: trimesterLabel,
+      title: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                HomePill(label: trimesterLabel),
-                SizedBox(height: AppSpacing.standard),
-                Text(
-                  weeksLabel,
-                  style: context.text.headlineLarge?.copyWith(
-                    color: ink,
-                    fontSize: 38,
-                    fontWeight: FontWeight.w800,
-                    height: 1.05,
-                    letterSpacing: -0.8,
-                  ),
-                ),
-                if (extra != null)
-                  Text(
-                    extra,
-                    style: context.text.titleSmall?.copyWith(
-                      color: HomeInk.soft,
-                    ),
-                  ),
-                SizedBox(height: AppSpacing.tight),
-                Text(
-                  daysLabel,
-                  style: context.text.bodyMedium?.copyWith(color: HomeInk.soft),
-                ),
-              ],
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.centerLeft,
+            child: Text(
+              weeksLabel,
+              style: context.text.headlineLarge?.copyWith(color: ink),
             ),
           ),
-          SizedBox(width: AppSpacing.tight),
-          _ProgressRing(size: _ring, progress: progress, babySize: babySize),
+          if (extra != null)
+            Text(
+              extra,
+              style: context.text.titleSmall?.copyWith(color: HomeInk.soft),
+            ),
         ],
+      ),
+      art: _ProgressRing(
+        size: context.responsive.width < 340 ? 108 : _ring,
+        progress: progress,
+        babySize: babySize,
       ),
     );
   }
@@ -176,7 +153,9 @@ class _ProgressRing extends StatelessWidget {
         children: [
           TweenAnimationBuilder<double>(
             tween: Tween(begin: 0, end: progress),
-            duration: const Duration(milliseconds: 1100),
+            duration: context.reduceMotion
+                ? Duration.zero
+                : const Duration(milliseconds: 1100),
             curve: Curves.easeOutCubic,
             builder: (context, value, _) => CustomPaint(
               size: Size.square(size),
@@ -205,7 +184,7 @@ class _ProgressRing extends StatelessWidget {
             ),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
-              children: [_BabyImage(babySize: babySize)],
+              children: [Flexible(child: _BabyImage(babySize: babySize))],
             ),
           ),
         ],

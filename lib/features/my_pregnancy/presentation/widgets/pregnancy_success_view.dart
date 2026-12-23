@@ -8,11 +8,12 @@ import 'package:bloom/features/my_pregnancy/presentation/provider/pregnancy_week
 import 'package:bloom/features/my_pregnancy/presentation/widgets/expandable_information.dart';
 import 'package:bloom/features/my_pregnancy/presentation/widgets/horizontal_step_selector.dart';
 import 'package:bloom/features/my_pregnancy/presentation/widgets/info_banner.dart';
-import 'package:bloom/features/my_pregnancy/presentation/widgets/information_card.dart';
+import 'package:bloom/features/my_pregnancy/presentation/widgets/guidance_card.dart';
 import 'package:bloom/features/my_pregnancy/presentation/widgets/pregnancy_exercise_section.dart';
 import 'package:bloom/features/my_pregnancy/presentation/widgets/pregnancy_glance_section.dart';
 import 'package:bloom/features/my_pregnancy/presentation/widgets/section_heading.dart';
 import 'package:bloom/features/my_pregnancy/presentation/widgets/week_overview.dart';
+import 'package:bloom/features/my_pregnancy/presentation/widgets/week_story_card.dart';
 import 'package:bloom/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -35,8 +36,7 @@ class PregnancySuccessView extends ConsumerStatefulWidget {
       _PregnancySuccessViewState();
 }
 
-class _PregnancySuccessViewState
-    extends ConsumerState<PregnancySuccessView> {
+class _PregnancySuccessViewState extends ConsumerState<PregnancySuccessView> {
   int? _selectedWeek;
 
   @override
@@ -97,27 +97,24 @@ class _PregnancySuccessViewState
           if (currentWeek == null)
             InfoBanner(message: l10n.pregnancyDatesUnavailable),
 
-          WeekOverview(week: week),
-
-          SectionHeading(
-            title: l10n.pregnancyBabyThisWeek,
-            subtitle: l10n.pregnancyBabyGrowthSubtitle,
+          // Cross-fades when another week is picked.
+          AnimatedSwitcher(
+            duration: context.reduceMotion
+                ? Duration.zero
+                : const Duration(milliseconds: 250),
+            child: Column(
+              key: ValueKey(selectedWeek),
+              children: [
+                WeekOverview(week: week),
+                ...week.tips.map((tip) => GuidanceCard(content: tip)),
+                WeekStoryCard(
+                  baby: week.babyDevelopment,
+                  body: week.maternalChanges,
+                ),
+                if (week.weekNumber >= 3) PregnancyGlanceSection(week: week),
+              ],
+            ),
           ),
-          InformationCard(content: week.babyDevelopment),
-
-          if (week.weekNumber >= 3) PregnancyGlanceSection(week: week),
-
-          SectionHeading(
-            title: l10n.pregnancyBodyThisWeek,
-            subtitle: l10n.pregnancyBodyChangesSubtitle,
-          ),
-          InformationCard(content: week.maternalChanges),
-
-          SectionHeading(
-            title: l10n.pregnancyGuidanceTitle,
-            subtitle: l10n.pregnancyGuidanceSubtitle,
-          ),
-          ...week.tips.map((tip) => InformationCard(content: tip)),
 
           SectionHeading(
             title: l10n.pregnancyLearnMoreTitle,

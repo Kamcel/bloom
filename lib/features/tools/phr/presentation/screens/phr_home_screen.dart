@@ -1,3 +1,4 @@
+import 'package:bloom/core/errors/bloom_error_message.dart';
 import 'package:bloom/core/theme/app_colors.dart';
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
@@ -34,7 +35,7 @@ class PhrHomeScreen extends ConsumerWidget {
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (error, stackTrace) => AppErrorView(
           onRetry: () => ref.invalidate(phrRecordsProvider),
-          message: '$error',
+          message: BloomErrorMessage.from(error),
         ),
         data: (all) => Padding(
           padding: phrScreenInsets,

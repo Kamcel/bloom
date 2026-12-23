@@ -8,66 +8,6 @@ import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 /// Slim top bar for Learn pages: a round back button and nothing else, so the
 /// big title in the page can do the talking.
-class LearnTopBar extends StatelessWidget implements PreferredSizeWidget {
-  const LearnTopBar({super.key, this.showBack = true});
-
-  /// Pass false on the landing page when Learn is a top-level tab.
-  final bool showBack;
-
-  @override
-  Size get preferredSize => const Size.fromHeight(64);
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: context.colors.background,
-      child: SafeArea(
-        bottom: false,
-        child: SizedBox(
-          height: preferredSize.height,
-          child: Padding(
-            padding: phrScreenInsets,
-            child: Align(
-              alignment: Alignment.centerLeft,
-              child: showBack ? const _BackCircle() : const SizedBox.shrink(),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _BackCircle extends StatelessWidget {
-  const _BackCircle();
-
-  @override
-  Widget build(BuildContext context) {
-    return Semantics(
-      button: true,
-      label: 'Back',
-      child: Material(
-        color: context.colors.primarySoft,
-        shape: const CircleBorder(),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: () => Navigator.of(context).maybePop(),
-          child: SizedBox.square(
-            dimension: 44,
-            child: Center(
-              child: PhosphorIcon(
-                PhosphorIconsRegular.caretLeft,
-                color: context.colors.textPrimary,
-                size: 22,
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
 /// Soft squircle holding an icon in a tint of [color].
 class LearnIconTile extends StatelessWidget {
   const LearnIconTile({

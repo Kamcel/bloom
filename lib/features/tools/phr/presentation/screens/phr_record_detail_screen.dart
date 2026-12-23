@@ -1,3 +1,4 @@
+import 'package:bloom/core/errors/bloom_error_message.dart';
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
 import 'package:bloom/core/widgets/custom_app_bar.dart';
@@ -62,7 +63,7 @@ class PhrRecordDetailScreen extends ConsumerWidget {
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (error, stackTrace) => AppErrorView(
           onRetry: () => ref.invalidate(phrRecordByIdProvider(recordId)),
-          message: '$error',
+          message: BloomErrorMessage.from(error),
         ),
         data: (record) {
           if (record == null) {

@@ -18,18 +18,26 @@ class MainScreenAppBar extends StatelessWidget implements PreferredSizeWidget {
       backgroundColor: colors.surface,
       automaticallyImplyLeading: false,
       // Two-line title needs more than the default 56 high toolbar.
-      toolbarHeight: 80,
-      title: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(title, style: context.text.headlineLarge),
-          const SizedBox(height: AppSpacing.tight),
-          Text(subTitle, style: context.text.bodySmall),
-        ],
+      toolbarHeight: _height,
+      // Scales down instead of overflowing on small screens or large text.
+      title: FittedBox(
+        fit: BoxFit.scaleDown,
+        alignment: Alignment.centerLeft,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(title, style: context.text.headlineLarge),
+            const SizedBox(height: AppSpacing.tight),
+            Text(subTitle, style: context.text.bodySmall),
+          ],
+        ),
       ),
     );
   }
 
+  static const double _height = 96;
+
   @override
-  Size get preferredSize => const Size.fromHeight(kToolbarHeight);
+  Size get preferredSize => const Size.fromHeight(_height);
 }

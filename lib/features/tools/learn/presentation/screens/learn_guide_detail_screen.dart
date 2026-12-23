@@ -1,3 +1,4 @@
+import 'package:bloom/core/widgets/custom_app_bar.dart';
 import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
 import 'package:bloom/features/tools/learn/domain/models/learn_entry.dart';
@@ -30,7 +31,7 @@ class LearnGuideDetailScreen extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: context.colors.background,
-      appBar: const LearnTopBar(),
+      appBar: const CustomAppBar(showBack: true, showSkip: false),
       body: ListView(
         padding: phrScreenInsets + EdgeInsets.only(bottom: AppSpacing.section),
         children: [

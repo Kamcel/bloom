@@ -1606,5 +1606,16 @@
   "placeholders": {
     "title": {"type": "String"}
   }
-}
+},
+  "lockWelcomeBack": "Bon retour",
+  "lockSubtitle": "Déverrouillez Bloom pour accéder à vos informations.",
+  "lockUnlock": "Déverrouiller Bloom",
+  "lockBiometrics": "Utiliser la biométrie",
+  "lockEnterPin": "Saisissez votre code PIN à six chiffres.",
+  "lockWrongPin": "Ce code PIN est incorrect. Réessayez.",
+  "lockVerifyFailed": "Impossible de vérifier votre code PIN. Veuillez réessayer.",
+  "lockForgotPin": "Code PIN oublié ?",
+  "lockResetMessage": "Vous serez déconnectée et votre code PIN sera supprimé. Connectez-vous avec votre mot de passe pour continuer.",
+  "lockResetConfirm": "Se déconnecter et réinitialiser le PIN",
+  "lockResetFailed": "Impossible de réinitialiser votre code PIN. Veuillez réessayer."
 }

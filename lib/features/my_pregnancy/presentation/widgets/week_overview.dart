@@ -49,7 +49,10 @@ class WeekOverview extends StatelessWidget {
                 child: Image.asset(
                   imagePath,
                   width: double.infinity,
-                  height: 220,
+                  height: (MediaQuery.sizeOf(context).height * 0.28).clamp(
+                    160.0,
+                    260.0,
+                  ),
                   fit: BoxFit.contain,
                   errorBuilder: (_, __, ___) => Container(
                     height: 180,

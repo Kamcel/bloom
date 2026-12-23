@@ -1,3 +1,6 @@
+import 'package:bloom/core/errors/bloom_error_message.dart';
+import 'package:bloom/core/widgets/custom_app_bar.dart';
+
 import 'dart:async';
 
 import 'package:bloom/core/theme/app_dimension.dart';
@@ -65,13 +68,13 @@ class _LearnGlossaryScreenState extends ConsumerState<LearnGlossaryScreen> {
 
     return Scaffold(
       backgroundColor: context.colors.background,
-      appBar: const LearnTopBar(),
+      appBar: const CustomAppBar(showBack: true, showSkip: false),
       body: glossary.when(
         skipLoadingOnReload: true,
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (error, stackTrace) => AppErrorView(
           onRetry: () => ref.invalidate(learnGlossaryProvider),
-          message: '$error',
+          message: BloomErrorMessage.from(error),
         ),
         data: (entries) {
           if (entries.isEmpty) {
@@ -325,7 +328,7 @@ class _SearchList extends ConsumerWidget {
       loading: () => const Center(child: CircularProgressIndicator()),
       error: (error, stackTrace) => AppErrorView(
         onRetry: () => ref.invalidate(learnSearchProvider(query)),
-        message: '$error',
+        message: BloomErrorMessage.from(error),
       ),
       data: (entries) {
         final terms = GlossarySections.from(

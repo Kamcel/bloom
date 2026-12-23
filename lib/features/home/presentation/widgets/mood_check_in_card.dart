@@ -1,5 +1,5 @@
+import 'package:bloom/core/widgets/ticket_card.dart';
 import 'package:bloom/core/theme/app_colors.dart';
-import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
 import 'package:bloom/features/home/presentation/widgets/home_card.dart';
 import 'package:bloom/features/support/features/mood_tracker/data/models/mood_type.dart';
@@ -41,94 +41,25 @@ class MoodCheckInCard extends StatelessWidget {
     final title = checkedIn
         ? l10n.homeMoodFeelingToday(_moodWords(mood!, l10n))
         : l10n.moodTrackerPrompt;
+    final status = checkedIn ? l10n.homeMoodCheckedIn : l10n.homeMoodNotYet;
 
-    final message = checkedIn ? l10n.homeMoodThanks : l10n.homeMoodQuickCheckIn;
-
-    return HomeCard(
+    return TicketCard(
       onTap: onTap,
       color: AppColor.paleLilac,
-      semanticLabel: '$title. $message',
-      padding: EdgeInsets.zero,
-      child: Row(
-        children: [
-          Container(
-            padding: EdgeInsets.all(8),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Container(
-                  width: 60,
-                  height: 60,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: Colors.white,
-                    boxShadow: [
-                      BoxShadow(
-                        color: lavender.withValues(alpha: 0.25),
-                        blurRadius: 12,
-                        offset: const Offset(0, 4),
-                      ),
-                    ],
-                  ),
-                  child: Center(
-                    child: checkedIn
-                        ? MoodImage(mood: mood!, size: 60)
-                        : PhosphorIcon(
-                            PhosphorIconsRegular.smiley,
-                            color: lavender,
-                            size: 34,
-                          ),
-                  ),
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  checkedIn ? l10n.homeMoodCheckedIn : l10n.homeMoodNotYet,
-                  textAlign: TextAlign.center,
-                  style: context.text.labelSmall?.copyWith(
-                    color: HomeInk.soft,
-                    fontSize: 10.5,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          Expanded(
-            child: Padding(
-              padding: EdgeInsets.all(AppSpacing.standard),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          title,
-                          style: context.text.titleMedium?.copyWith(
-                            color: HomeInk.text,
-                            fontWeight: FontWeight.w700,
-                            height: 1.25,
-                          ),
-                        ),
-                        SizedBox(height: AppSpacing.tight),
-                        Text(
-                          message,
-                          style: context.text.bodySmall?.copyWith(
-                            color: HomeInk.soft,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  SizedBox(width: AppSpacing.tight),
-                  PhosphorIcon(
-                    PhosphorIconsRegular.arrowRight,
-                    color: HomeInk.text,
-                  ),
-                ],
+      semanticLabel: '$title. $status',
+      footer: status,
+      title: Text(
+        title,
+        style: context.text.headlineMedium?.copyWith(color: HomeInk.text),
+      ),
+      art: TicketArt(
+        child: checkedIn
+            ? MoodImage(mood: mood!, size: 60)
+            : const PhosphorIcon(
+                PhosphorIconsRegular.smiley,
+                color: lavender,
+                size: 40,
               ),
-            ),
-          ),
-        ],
       ),
     );
   }

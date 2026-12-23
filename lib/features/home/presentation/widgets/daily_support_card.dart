@@ -1,5 +1,5 @@
+import 'package:bloom/core/widgets/ticket_card.dart';
 import 'package:bloom/core/theme/app_colors.dart';
-import 'package:bloom/core/theme/app_dimension.dart';
 import 'package:bloom/core/theme/app_utils.dart';
 import 'package:bloom/features/home/presentation/widgets/home_card.dart';
 import 'package:bloom/l10n/app_localizations.dart';
@@ -19,7 +19,7 @@ class DailySupportCard extends StatelessWidget {
     const ink = HomeInk.text;
     final name = firstName;
 
-    final title = context.text.headlineSmall?.copyWith(
+    final title = context.text.headlineMedium?.copyWith(
       color: ink,
       fontWeight: FontWeight.w600,
       height: 1.25,
@@ -30,46 +30,33 @@ class DailySupportCard extends StatelessWidget {
         : '${l10n.homeHey} $name, '
               '${l10n.homeDailySupportTitleWithName.trim()}';
 
-    return HomeCard(
+    return TicketCard(
       onTap: onTap,
       semanticLabel: semanticTitle,
       color: AppColor.softPurple,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text.rich(
-            TextSpan(
-              style: title,
-              children: [
-                if (name != null) ...[
-                  TextSpan(text: '${l10n.homeHey} '),
-                  TextSpan(
-                    text: '$name,',
-                    style: const TextStyle(fontStyle: FontStyle.italic),
-                  ),
-                  TextSpan(text: l10n.homeDailySupportTitleWithName),
-                ] else
-                  TextSpan(text: l10n.homeDailySupportTitle),
-              ],
-            ),
-          ),
-          SizedBox(height: AppSpacing.standard),
-          Row(
-            children: [
-              PhosphorIcon(
-                PhosphorIconsRegular.flowerLotus,
-                color: ink,
-                size: 26,
+      footer: l10n.homeTakeFiveMinutes,
+      art: const TicketArt(
+        child: PhosphorIcon(
+          PhosphorIconsRegular.flowerLotus,
+          color: ink,
+          size: 40,
+        ),
+      ),
+      title: Text.rich(
+        TextSpan(
+          style: title,
+          children: [
+            if (name != null) ...[
+              TextSpan(text: '${l10n.homeHey} '),
+              TextSpan(
+                text: '$name,',
+                style: const TextStyle(fontStyle: FontStyle.italic),
               ),
-              SizedBox(width: AppSpacing.tight + 4),
-              HomePill(
-                label: l10n.homeTakeFiveMinutes,
-                foreground: ink,
-                background: HomeInk.frost,
-              ),
-            ],
-          ),
-        ],
+              TextSpan(text: l10n.homeDailySupportTitleWithName),
+            ] else
+              TextSpan(text: l10n.homeDailySupportTitle),
+          ],
+        ),
       ),
     );
   }

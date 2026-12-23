@@ -1606,5 +1606,16 @@
   "placeholders": {
     "title": {"type": "String"}
   }
-}
+},
+  "lockWelcomeBack": "Te damos la bienvenida",
+  "lockSubtitle": "Desbloquea Bloom para acceder a tu información.",
+  "lockUnlock": "Desbloquear Bloom",
+  "lockBiometrics": "Usar biometría",
+  "lockEnterPin": "Introduce tu PIN de seis dígitos.",
+  "lockWrongPin": "Ese PIN no es correcto. Inténtalo de nuevo.",
+  "lockVerifyFailed": "No se pudo verificar tu PIN. Inténtalo de nuevo.",
+  "lockForgotPin": "¿Olvidaste tu PIN?",
+  "lockResetMessage": "Se cerrará tu sesión y se eliminará tu PIN. Inicia sesión con tu contraseña para continuar.",
+  "lockResetConfirm": "Cerrar sesión y restablecer el PIN",
+  "lockResetFailed": "No se pudo restablecer tu PIN. Inténtalo de nuevo."
 }

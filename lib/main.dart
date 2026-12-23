@@ -1,3 +1,8 @@
+import 'package:bloom/core/database/providers/database_provider.dart';
+import 'package:bloom/core/widgets/startup_error_app.dart';
+import 'package:bloom/core/sync/account_session.dart';
+import 'package:flutter/foundation.dart';
+
 import 'dart:async';
 
 import 'package:bloom/core/models/app_language.dart';
@@ -22,15 +27,26 @@ import 'package:flutter_native_splash/flutter_native_splash.dart';
 
 Future<void> main() async {
   final widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
-
-  await dotenv.load(fileName: '.env');
-
-  await Supabase.initialize(
-    url: dotenv.env['SUPABASE_URL']!,
-    publishableKey: dotenv.env['SUPABASE_PUBLISHABLE_KEY']!,
-  );
-
   FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
+
+  // Keep error details out of the device log in release builds.
+  if (kReleaseMode) {
+    debugPrint = (String? message, {int? wrapWidth}) {};
+  }
+
+  try {
+    await dotenv.load(fileName: '.env');
+
+    await Supabase.initialize(
+      url: dotenv.env['SUPABASE_URL']!,
+      publishableKey: dotenv.env['SUPABASE_PUBLISHABLE_KEY']!,
+    );
+  } catch (error) {
+    debugPrint('[Bloom][Startup] $error');
+    FlutterNativeSplash.remove();
+    runApp(StartupErrorApp(onRetry: () => unawaited(main())));
+    return;
+  }
 
   final router = createRouter();
 
@@ -48,21 +64,28 @@ class BloomApp extends ConsumerStatefulWidget {
 
 class _BloomAppState extends ConsumerState<BloomApp>
     with WidgetsBindingObserver {
+  final _account = AccountSession();
+
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    ref.listenManual(appDatabaseProvider, (previous, next) {
+      unawaited(_account.open(next));
+    }, fireImmediately: true);
   }
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
       unawaited(syncPendingExperienceSubmissions(ref));
+      unawaited(_account.syncNow());
     }
   }
 
   @override
   void dispose() {
+    _account.dispose();
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }
@@ -82,6 +105,7 @@ class _BloomAppState extends ConsumerState<BloomApp>
 
         if (hasConnection) {
           unawaited(syncPendingExperienceSubmissions(ref));
+          unawaited(_account.syncNow());
         }
       });
     });

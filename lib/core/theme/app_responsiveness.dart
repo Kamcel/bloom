@@ -51,6 +51,8 @@ class ResponsiveBody extends StatelessWidget {
 }
 
 abstract final class AppResponsiveness {
+  static const double maxAppWidth = 640;
+
   /// Use in MaterialApp.builder. Applies the user's text-size setting on top of
   /// the system setting, and keeps the result in a readable range.
   static Widget wrap(
@@ -62,9 +64,25 @@ abstract final class AppResponsiveness {
     final factor = (media.textScaler.scale(1) * userTextScale)
         .clamp(0.9, 1.6)
         .toDouble();
-    return MediaQuery(
-      data: media.copyWith(textScaler: TextScaler.linear(factor)),
-      child: child ?? const SizedBox.shrink(),
+    // Keep the app a readable column on tablets and in landscape.
+    final width = media.size.width > maxAppWidth
+        ? maxAppWidth
+        : media.size.width;
+
+    return ColoredBox(
+      color: Theme.of(context).colorScheme.surface,
+      child: Center(
+        child: SizedBox(
+          width: width,
+          child: MediaQuery(
+            data: media.copyWith(
+              size: Size(width, media.size.height),
+              textScaler: TextScaler.linear(factor),
+            ),
+            child: child ?? const SizedBox.shrink(),
+          ),
+        ),
+      ),
     );
   }
 }

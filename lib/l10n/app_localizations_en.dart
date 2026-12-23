@@ -3930,4 +3930,37 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get learnFootnote =>
       'Learn is here to help you understand Bloom and your pregnancy. It isn’t medical advice. Talk to your healthcare professional about anything that worries you.';
+
+  @override
+  String get lockWelcomeBack => 'Welcome back';
+
+  @override
+  String get lockSubtitle => 'Unlock Bloom to access your information.';
+
+  @override
+  String get lockUnlock => 'Unlock Bloom';
+
+  @override
+  String get lockBiometrics => 'Use biometrics';
+
+  @override
+  String get lockEnterPin => 'Enter your six-digit PIN.';
+
+  @override
+  String get lockWrongPin => 'That PIN is incorrect. Try again.';
+
+  @override
+  String get lockVerifyFailed => 'Couldn’t verify your PIN. Please try again.';
+
+  @override
+  String get lockForgotPin => 'Forgot PIN?';
+
+  @override
+  String get lockResetMessage => 'You’ll be signed out and your PIN removed. Sign in with your password to continue.';
+
+  @override
+  String get lockResetConfirm => 'Sign out and reset PIN';
+
+  @override
+  String get lockResetFailed => 'Couldn’t reset your PIN. Please try again.';
 }

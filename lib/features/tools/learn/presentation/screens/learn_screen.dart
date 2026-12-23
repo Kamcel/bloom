@@ -1,3 +1,5 @@
+import 'package:bloom/core/errors/bloom_error_message.dart';
+
 import 'dart:async';
 
 import 'package:bloom/core/theme/app_colors.dart';
@@ -146,17 +148,13 @@ class _LearnScreenState extends ConsumerState<LearnScreen> {
 
     final more = guides.where((g) => g.id != featured?.id).take(4).toList();
 
-    void openGuides() => Navigator.of(context).push(
-          MaterialPageRoute<void>(
-            builder: (_) => const LearnGuidesScreen(),
-          ),
-        );
+    void openGuides() => Navigator.of(
+      context,
+    ).push(MaterialPageRoute<void>(builder: (_) => const LearnGuidesScreen()));
 
     void openGlossary() => Navigator.of(context).push(
-          MaterialPageRoute<void>(
-            builder: (_) => const LearnGlossaryScreen(),
-          ),
-        );
+      MaterialPageRoute<void>(builder: (_) => const LearnGlossaryScreen()),
+    );
 
     return [
       if (featured != null) ...[
@@ -356,11 +354,7 @@ class _HeroCard extends StatelessWidget {
 }
 
 class _Bubble extends StatelessWidget {
-  const _Bubble({
-    required this.size,
-    required this.alpha,
-    required this.color,
-  });
+  const _Bubble({required this.size, required this.alpha, required this.color});
 
   final double size;
   final double alpha;
@@ -448,7 +442,7 @@ class _SearchResults extends ConsumerWidget {
       ),
       error: (error, stackTrace) => AppErrorView(
         onRetry: () => ref.invalidate(learnSearchProvider(query)),
-        message: '$error',
+        message: BloomErrorMessage.from(error),
       ),
       data: (entries) {
         if (entries.isEmpty) {
